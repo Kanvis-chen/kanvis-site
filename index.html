@@ -1,0 +1,3748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANVIS · AI+IP 高客单变现与实战工具官网</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --gold: #f59e0b;
+      --gold-bg: linear-gradient(135deg, #111827 0%, #1e293b 55%, #312e81 100%);
+      --green: #10b981;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --border: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* Top Announcement Bar */
+    .top-notice {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a, #0f172a);
+      color: #f8fafc;
+      font-size: 13px;
+      padding: 9px 20px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-notice .badge-hot {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .top-notice button {
+      color: #fde68a;
+      font-weight: 600;
+      text-decoration: underline;
+      font-size: 13px;
+    }
+
+    /* Sticky Navbar - Single Line Official Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      white-space: nowrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .brand-text h1 {
+      font-size: 15.5px;
+      font-weight: 850;
+      letter-spacing: 0.3px;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .nav-link {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--primary); background: var(--primary-light); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-vip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s, background 0.18s;
+    }
+    .btn-vip:hover { transform: translateY(-1px); background: #1e293b; }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Hero Header */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+    .hero-main {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-main h2 {
+      font-size: 30px;
+      font-weight: 850;
+      line-height: 1.28;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .hero-main p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+    .stat-item strong {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      display: block;
+    }
+    .stat-item span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Embedded 999 Membership Website Card */
+    .hero-vip-card {
+      background: var(--gold-bg);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-vip-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .vip-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .vip-pill {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .vip-no-login {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .hero-vip-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .vip-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .vip-price-now {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fde68a;
+    }
+    .vip-early-tag {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .vip-perks {
+      list-style: none;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 5px;
+    }
+    .vip-perks li::before {
+      content: "✓ ";
+      color: #fbbf24;
+      font-weight: 800;
+    }
+    .vip-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-gold {
+      flex: 1;
+      background: linear-gradient(90deg, #f59e0b, #eab308);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    .btn-gold:hover { opacity: 0.92; }
+    .btn-dark-outline {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-dark-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* 4 Focused Asset Zones */
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .zone-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: left;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .zone-tab:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .zone-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+    }
+    .zone-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .zone-count {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    .zone-tab.active .zone-count {
+      background: var(--primary);
+      color: #fff;
+    }
+    .zone-tab-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Filter & Search Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cat-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg);
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cat-pill:hover { color: var(--primary); background: #eff6ff; }
+    .cat-pill.active {
+      background: var(--dark);
+      color: #fff;
+    }
+    .cat-num {
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      width: 210px;
+      outline: none;
+      background: var(--surface-soft);
+    }
+    .search-input:focus { border-color: var(--primary); background: #fff; }
+    .filter-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* 3-Column Homepage Grids & Official Section Headers */
+    .home-section {
+      margin-top: 56px;
+      scroll-margin-top: 84px;
+    }
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .section-bar h2 {
+      font-size: 25px;
+      font-weight: 850;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+    .section-bar p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .live-theater {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .btn-primary-lg {
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.18s;
+    }
+    .btn-primary-lg:hover { background: var(--primary-hover); }
+    .btn-secondary-lg {
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+    .btn-secondary-lg:hover { border-color: var(--primary); color: var(--primary); }
+    .project-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card-top-bar {
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-cover {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .project-card:hover .card-cover-img {
+      transform: scale(1.02);
+    }
+    .cover-theme-blue { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #38bdf8 100%); }
+    .cover-theme-purple { background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 60%, #c084fc 100%); }
+    .cover-theme-emerald { background: linear-gradient(135deg, #064e3b 0%, #059669 65%, #34d399 100%); }
+    .cover-theme-rose { background: linear-gradient(135deg, #4c0519 0%, #e11d48 60%, #fb7185 100%); }
+    .cover-theme-amber { background: linear-gradient(135deg, #451a03 0%, #d97706 60%, #fbbf24 100%); }
+    .cover-theme-slate { background: linear-gradient(135deg, #0f172a 0%, #334155 60%, #64748b 100%); }
+    .cover-theme-indigo { background: linear-gradient(135deg, #0f172a 0%, #4338ca 60%, #818cf8 100%); }
+
+    .card-cover-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .card-top-badges {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .serial-badge {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .access-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .pill-dual { background: rgba(254, 243, 199, 0.95); color: #92400e; }
+    .pill-free { background: rgba(209, 250, 229, 0.95); color: #065f46; }
+    .pill-vip999 { background: linear-gradient(90deg, #fde68a, #f59e0b); color: #0f172a; }
+    .pill-kb399 { background: rgba(219, 234, 254, 0.96); color: #1e40af; }
+    .pill-vote { background: rgba(255, 255, 255, 0.9); color: #334155; }
+
+    .cover-preview-mock {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mock-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .mock-sub {
+      font-size: 11px;
+      color: rgba(248, 250, 252, 0.8);
+    }
+    .mock-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+    .cat-tag-chip {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-ready { background: var(--primary-light); color: var(--primary); }
+    .status-oss { background: var(--green-bg); color: var(--green); }
+    .status-voting { background: var(--amber-bg); color: var(--amber); }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--primary); }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      padding-top: 15px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .deliverable-info strong {
+      display: block;
+      font-size: 13px;
+      color: var(--dark-2);
+      font-weight: 700;
+    }
+    .deliverable-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-card-action {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s;
+    }
+    .btn-card-action:hover { background: var(--primary-hover); }
+    .btn-card-action.btn-oss { background: #059669; }
+    .btn-card-action.btn-oss:hover { background: #047857; }
+    .btn-card-action.btn-vote { background: #f59e0b; color: #0f172a; }
+    .btn-card-action.btn-vote.voted { background: #e2e8f0; color: #475569; }
+
+    /* Pricing & Services Section */
+    .pricing-section {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
+      transform: translateY(-6px);
+    }
+    .price-card.max-tier {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-color: #475569;
+    }
+    .recommend-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .price-tier-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .price-tier-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .max-tier .price-tier-sub { color: #cbd5e1; }
+    .price-num {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .price-num small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .price-note {
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .max-tier .price-note { color: #fde68a; }
+    .price-list {
+      list-style: none;
+      font-size: 13px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--text-secondary);
+    }
+    .max-tier .price-list { color: #e2e8f0; }
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+    .max-tier .price-list li::before { color: #fbbf24; }
+    .btn-price {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--dark);
+      transition: all 0.2s;
+    }
+    .btn-price:hover { background: #e2e8f0; }
+    .featured .btn-price { background: var(--primary); color: #fff; }
+    .featured .btn-price:hover { background: var(--primary-hover); }
+    .max-tier .btn-price { background: linear-gradient(90deg, #f59e0b, #eab308); color: #0f172a; }
+
+    .b2b-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: var(--radius-lg);
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .b2b-banner h4 { font-size: 18px; font-weight: 850; margin-bottom: 6px; color: #fde68a; }
+    .b2b-banner p { font-size: 13.5px; color: #cbd5e1; max-width: 780px; }
+
+    /* mdldm-inspired Live Replay Theater (Always visible in Videos section) */
+    .live-header-banner {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .live-stage-card {
+      background: #0b0e14;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+    .live-player-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 75% 35%, rgba(249, 115, 22, 0.35), transparent 55%),
+                  linear-gradient(135deg, #0b0e14 0%, #171923 55%, #27150c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      color: #fff;
+    }
+    .preview-limit-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .live-play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s;
+    }
+    .live-play-btn:hover { transform: scale(1.06); }
+    .live-player-bar {
+      background: #111827;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .live-stats-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .live-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .live-stat-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .live-stat-cell strong { display: block; font-size: 17px; color: var(--dark); }
+    .live-stat-cell span { font-size: 11px; color: var(--text-secondary); }
+    .live-playlist-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      flex: 1;
+    }
+    .live-lesson-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .live-lesson-item:hover { background: var(--surface-soft); border-color: var(--border); }
+    .live-lesson-item.active { background: #fff7ed; border-color: #fdba74; }
+    .lesson-idx {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .live-lesson-item.active .lesson-idx { background: #ea580c; color: #fff; }
+    .vip-tag-mini {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+    .modal-close:hover { background: #e2e8f0; color: var(--dark); }
+
+    /* 2-Column Clean Acquisition Modal */
+    .acq-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .acq-col {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .acq-col.highlight {
+      border-color: var(--primary);
+      background: #f8fbff;
+      position: relative;
+    }
+    .acq-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .acq-col h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .acq-price { font-size: 26px; font-weight: 900; margin-bottom: 10px; color: var(--dark); }
+    .acq-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .acq-list li::before { content: "• "; color: var(--primary); font-weight: 900; }
+
+    /* 3-Channel Checkout Modal */
+    .channel-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .channel-tab {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .channel-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .checkout-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .qr-placeholder {
+      width: 176px;
+      height: 176px;
+      margin: 14px auto;
+      border-radius: 14px;
+      border: 2px dashed #94a3b8;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .qr-placeholder strong { color: var(--dark); font-size: 13px; margin-top: 6px; }
+
+    .float-cs {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .float-cs:hover { background: var(--primary); }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Multi-Page SPA Switching */
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: pageFadeIn 0.18s ease; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .course-subtabs {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .course-subtab {
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.18s;
+    }
+    .course-subtab:hover { color: var(--primary); }
+    .course-subtab.active { background: var(--dark); color: #fff; }
+    .course-pane { display: none; }
+    .course-pane.active { display: block; }
+    .proj-pane { display: none; }
+    .proj-pane.active { display: block; }
+
+    /* Free AI Skill Directory */
+    .skill-hero-strip {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .skill-hero-strip h3 { font-size: 20px; font-weight: 850; margin-bottom: 6px; }
+    .skill-hero-strip p { font-size: 13.5px; color: #cbd5e1; max-width: 720px; }
+    .skill-client-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .skill-client-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #e2e8f0;
+      background: rgba(255,255,255,0.06);
+      transition: all 0.16s;
+    }
+    .skill-client-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .skill-card > div { min-width: 0; }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .skill-cmd-box {
+      background: #0f172a;
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .skills-sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 16px;
+    }
+    .sidebar-group-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding: 0 6px;
+    }
+    .sidebar-list {
+      display: grid;
+      gap: 3px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .sidebar-item:hover { background: var(--surface-soft); color: var(--dark); }
+    .sidebar-item.active { background: var(--dark); color: #fff; }
+    .sidebar-item .cnt {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    .sidebar-item.active .cnt { background: rgba(255,255,255,0.18); color: #fff; }
+    .sidebar-plat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sidebar-plat-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .sidebar-plat-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .sidebar-plat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .skills-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 960px) {
+      .skills-layout, .detail-layout { grid-template-columns: 1fr; }
+      .skills-sidebar, .detail-side-sticky { position: static; }
+      .skills-cards-grid { grid-template-columns: 1fr; }
+    }
+    /* Dedicated Project Detail Page */
+    .detail-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 18px;
+      transition: all 0.16s;
+    }
+    .detail-back-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .detail-main-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-media-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #090d16;
+      border: 1px solid var(--border);
+      margin: 18px 0 22px;
+    }
+    .detail-media-box video {
+      width: 100%;
+      max-height: 520px;
+      display: block;
+      background: #000;
+    }
+    .detail-media-box img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      display: block;
+    }
+    .detail-tut-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .detail-tut-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .detail-tut-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--dark-2);
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .detail-side-sticky {
+      position: sticky;
+      top: 86px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* About Us Page */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+    .about-profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .about-avatar-frame {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 16px;
+    }
+    .about-avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .about-story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .about-pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .about-pillar h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
+    .about-pillar p { font-size: 13.5px; color: var(--text-secondary); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    .service-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #eef2ff;
+      color: var(--primary);
+    }
+    .service-badge.amber { background: #fef3c7; color: #b45309; }
+    .service-badge.emerald { background: #d1fae5; color: #047857; }
+    .service-badge.slate { background: #f1f5f9; color: #334155; }
+    .service-card h3 {
+      font-size: 19px;
+      font-weight: 850;
+      color: var(--dark);
+      margin-top: 10px;
+    }
+    .service-card .service-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-top: 6px;
+    }
+    .service-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .service-list li {
+      position: relative;
+      padding-left: 18px;
+      list-style: none;
+      line-height: 1.6;
+    }
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .service-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .service-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .closing-cta-banner {
+      margin-top: 52px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .closing-cta-banner h3 {
+      font-size: 22px;
+      font-weight: 850;
+      margin: 6px 0;
+    }
+    .closing-cta-banner p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 640px;
+    }
+
+    @media (max-width: 1080px) {
+      .cards-grid, .articles-grid, .about-pillars { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 980px) {
+      .hero, .about-grid, .services-grid { grid-template-columns: 1fr; }
+      .live-theater { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .acq-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .cards-grid, .articles-grid, .pricing-grid, .channel-tabs, .about-pillars { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Single-Line Official Website Navbar (5 Pages) -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="#home" class="brand" onclick="event.preventDefault();switchPage('home')">
+        <div class="brand-logo">K</div>
+        <div class="brand-text">
+          <h1>KANVIS</h1>
+          <p>AI+IP 高客单变现与实战工具官网</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-link active" data-page="home" onclick="switchPage('home')">首页</button>
+        <button class="nav-link" data-page="projects" onclick="switchPage('projects')">项目</button>
+        <button class="nav-link" data-page="courses" onclick="switchPage('courses')">课程</button>
+        <button class="nav-link" data-page="membership" onclick="switchPage('membership')">会员服务</button>
+        <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openCheckoutModal('¥99 AI 交流社群 / ¥399 永久知识库', 'wechat')">加入社群</button>
+        <button class="btn-vip" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站工具+完整实操+直播回放）', 'zsxq')">开通会员</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PAGE 1: 首页 (HOME SHOWCASE) ==================== -->
+    <div class="page-view active" id="page-home">
+      <section class="hero">
+        <div class="hero-main">
+          <div>
+            <div class="eyebrow">KANVIS · AI + IP 高客单变现体系</div>
+            <h2>把经验做成高客单产品，<br/>用 AI 搭建商业 IP 与获客闭环。</h2>
+            <p>AI 时代，单纯靠卖几十块的低价资料、拼内容数量正在失效。我们帮你用自媒体做前端精准获客，把专业经验做成几千到数万元的高客单产品（无自有产品也可共享成熟后端），并用全套 AI 工具替你扛下剪辑、选品与分发，把精力留给判断、成交与关键交付。</p>
+            <div class="hero-cta-row">
+              <button class="btn-primary-lg" onclick="switchPage('projects')">浏览 AI 工具与合作项目 →</button>
+              <button class="btn-secondary-lg" onclick="document.getElementById('home-services')?.scrollIntoView({behavior:'smooth'})">咨询与定制服务</button>
+              <button class="btn-secondary-lg" onclick="switchPage('courses', 'live')">进入课程与直播</button>
+              <button class="btn-secondary-lg" onclick="switchPage('membership')">看高客单变现体系</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>17 款</strong>
+              <span>自研 AI 工作台与插件</span>
+            </div>
+            <div class="stat-item">
+              <strong>6 期+</strong>
+              <span>实战直播与回放归档</span>
+            </div>
+            <div class="stat-item">
+              <strong>7 篇+</strong>
+              <span>自媒体与 IP 商业专栏</span>
+            </div>
+            <div class="stat-item">
+              <strong>5 大分类</strong>
+              <span>视频 / 图文PPT / 获客电商 / 教育 / 提效</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-vip-card">
+          <div>
+            <div style="aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);margin-bottom:16px;background:#090d16;">
+              <img src="./assets/cover_001_studio_latest.png" alt="Kanvis Studio 工作台" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="vip-tag-row">
+              <span class="vip-pill">👑 深度 AI 实战圈 · 后续涨至 ¥1980</span>
+              <span class="vip-no-login">已含 ¥399 永久知识库</span>
+            </div>
+            <h3>¥999 深度 AI 实战圈 & 全站工具库</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">先用工具跑通前端获客与内容生产：含 14+ 实战同款 AI 工具、全年直播回放、数字人/动效全套教程、1 次 30 分钟 1v1 路线梳理与 50% 推广返佣。</p>
+          </div>
+          <div class="vip-btn-row">
+            <button class="btn-gold" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（同款工具+完整实操+30分钟轻梳理+50%分销）', 'zsxq')">加入 ¥999 实战圈 →</button>
+            <button class="btn-dark-outline" onclick="switchPage('membership')">查看会员体系</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Featured Projects -->
+      <section class="home-section" style="margin-top:36px;">
+        <div class="section-bar">
+          <div>
+            <div class="eyebrow">FEATURED WORKBENCHES</div>
+            <h2>精选自研 AI 工作台</h2>
+            <p>每一款都是真实截图：帮你搞定视频剪辑、数字人出镜、小红书选品、电商采集上架、PPT 排版与 3D 互动课件。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="switchPage('skills')">🧭 AI Skill 技能库</button>
+            <button class="btn-ghost" onclick="switchPage('projects')">查看全部项目 →</button>
+          </div>
+        </div>
+        <div class="cards-grid" id="homeFeaturedProducts"></div>
+      </section>
+
+      <!-- Home Featured Courses & Live -->
+      <section class="home-section">
+        <div class="section-bar">
+          <div>
+            <div class="eyebrow">COURSES & LIVE REPLAYS</div>
+            <h2>课程中心与会员直播</h2>
+            <p>每周/每月直播当天都可以直接来听；如果时间冲突错过了，回放录像、工具操作教程和图文专栏都在「课程」里随时可看。</p>
+          </div>
+          <button class="btn-ghost" onclick="switchPage('courses', 'live')">进入课程中心（直播 / 实操 / 专栏） →</button>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
+          <div>
+            <span class="vip-tag-mini">会员直播回放 · 6 期已沉淀</span>
+            <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h3>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接进来看；如果当天没空错过，开通 ¥999 年度会员就能随时回看高清录播，并直接带走配套工具。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary-lg" onclick="switchPage('courses', 'live')">试看直播回放 →</button>
+              <button class="btn-secondary-lg" onclick="switchPage('courses', 'articles')">阅读 ¥399 商业专栏</button>
+            </div>
+          </div>
+          <div style="aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0f172a;">
+            <img src="./assets/cover_006_kanvis_video.png" alt="课程直播与数字人实战" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Featured Articles -->
+      <section class="home-section">
+        <div class="section-bar">
+          <div>
+            <div class="eyebrow">FEATURED ARTICLES</div>
+            <h2>精选商业文章与知识库</h2>
+            <p>不讲空泛大道理，只写自媒体怎么起号、怎么避坑，以及虚拟资料真实卖出去的复盘笔记。</p>
+          </div>
+          <button class="btn-ghost" onclick="switchPage('courses', 'articles')">阅读全部 7 篇专栏 →</button>
+        </div>
+        <div class="articles-grid" id="homeFeaturedArticles"></div>
+      </section>
+
+      <!-- Home Services & Cooperation Matrix (4 Core Services) -->
+      <section class="home-section" id="home-services">
+        <div class="section-bar">
+          <div>
+            <div class="eyebrow">SERVICES & COOPERATION · 合作与商业服务</div>
+            <h2>除了现成工具与课程，我们也提供 4 类深度交付与合作服务</h2>
+            <p>无论是个人跑通高客单变现、定制专属 AI 工作流，还是企业团队线下内训与品牌全渠道推广，都可以直接按需求对接。</p>
+          </div>
+          <button class="btn-ghost" onclick="openCheckoutModal('合作与服务对接（请备注咨询/定制/培训/广告）', 'wechat')">直接微信沟通需求 →</button>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-card-head">
+                <span class="service-badge">01 · 咨询服务</span>
+                <span class="service-meta">¥800 起 · 精力有限不免费</span>
+              </div>
+              <h3>1对1 商业与 AI 实战咨询</h3>
+              <p class="service-desc">精力有限，不提供免费咨询，敬请谅解。不限于 AI+IP，涵盖 AI 工具与工作流落地、自媒体获客、高客单产品设计与商业卡点诊断。</p>
+              <ul class="service-list">
+                <li><strong>单次轻量诊断（30 分钟）· ¥800</strong>：快速排查业务卡点、AI 工具选型或内容定位问题</li>
+                <li><strong>单次深度梳理（60 分钟）· ¥1,500</strong>：系统拆解商业模式、产品定价结构与落地执行路径</li>
+                <li><strong>咨询覆盖范围</strong>：AI 提效与自动化落地、个人 IP 与高客单变现、自媒体起号与项目避坑</li>
+              </ul>
+            </div>
+            <div class="service-card-foot">
+              <span class="service-meta">支持微信预约排期 · 付费后锁定时间</span>
+              <button class="btn-primary-lg" onclick="openCheckoutModal('1对1 商业与 AI 实战咨询（30分钟¥800 / 60分钟¥1500）', 'wechat')">预约咨询 →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card-head">
+                <span class="service-badge emerald">02 · 定制工具 & 工作流</span>
+                <span class="service-meta">按需求评估报价 · 3–7 天常见交付</span>
+              </div>
+              <h3>定制工具与定制 AI 工作流服务</h3>
+              <p class="service-desc">通用软件太重、人工流程太重复？按你的真实业务环节，直接定制可离线运行的工作台、专用 AI Skill 或端到端自动化管线。</p>
+              <ul class="service-list">
+                <li><strong>定制桌面工作台</strong>：如视频自动剪辑、数字人生成、电商采集上架、排版出图工具</li>
+                <li><strong>专属 Skill 与知识库</strong>：沉淀团队 SOP 与提示词工程，让 AI 稳定按你的标准输出</li>
+                <li><strong>跨平台工作流串联</strong>：打通选题采集、内容生成、合规质检与多平台分发闭环</li>
+              </ul>
+            </div>
+            <div class="service-card-foot">
+              <span class="service-meta">需先发业务流程与需求清单评估报价</span>
+              <button class="btn-primary-lg" onclick="openCheckoutModal('定制工具与定制工作流服务（按需评估报价）', 'wechat')">提交定制需求 →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card-head">
+                <span class="service-badge amber">03 · 企业培训服务</span>
+                <span class="service-meta">按人数与天数定制 · 沟通报价</span>
+              </div>
+              <h3>企业 AI 实战与自媒体获客线下培训</h3>
+              <p class="service-desc">拒绝纯概念科普，把已在实战跑通的 AI 工具、内容生产流与获客 SOP 带到企业现场，让员工当天上手产出真实业务结果。</p>
+              <ul class="service-list">
+                <li><strong>企业线下内训</strong>：1–2 天现场带教，按市场、运营、销售、教培等岗位分组实操</li>
+                <li><strong>自媒体获客工作坊</strong>：现场搭建企业矩阵号选题库、口播脚本流与数字人批产流程</li>
+                <li><strong>训后工具包交付</strong>：参训团队可直接带走对应桌面工具、SOP 模板与回放复盘</li>
+              </ul>
+            </div>
+            <div class="service-card-foot">
+              <span class="service-meta">按团队规模与课程定制沟通报价</span>
+              <button class="btn-primary-lg" onclick="openCheckoutModal('企业线下培训服务（AI提效与获客内训）', 'wechat')">咨询企业内训 →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card-head">
+                <span class="service-badge slate">04 · 广告合作</span>
+                <span class="service-meta">随缘评估排期 · 仅接实测好产品</span>
+              </div>
+              <h3>品牌广告与 AI 产品联合推广合作</h3>
+              <p class="service-desc">不接纯硬广念稿，随缘开放合作。仅面向确实好用的 AI 工具、效率软件、云服务与创作者生态产品，用真实工作流实测输出内容。</p>
+              <ul class="service-list">
+                <li><strong>深度实测与教程种草</strong>：用真实工作流演示产品核心能力，让观众看得懂、用得上</li>
+                <li><strong>多平台矩阵联动</strong>：覆盖短视频、图文专栏、社群公告及官网推荐位曝光</li>
+                <li><strong>合作方式灵活</strong>：支持单篇定制、专场直播联动或分销返佣，按产品匹配度评估</li>
+              </ul>
+            </div>
+            <div class="service-card-foot">
+              <span class="service-meta">发产品介绍与合作形式即可，合适再对接</span>
+              <button class="btn-primary-lg" onclick="openCheckoutModal('品牌广告与内容推广合作（请备注产品名称）', 'wechat')">洽谈广告合作 →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="closing-cta-banner">
+          <div>
+            <div class="eyebrow" style="color:#fde68a;">START COOPERATION · 开启合作</div>
+            <h3>不确定自己适合哪一档工具、咨询还是定制服务？</h3>
+            <p>直接加微信发一句你的现状或业务目标（例如：想做个人 IP、需要定制剪辑工作流、企业想安排线下内训或品牌广告合作），15 分钟内帮你判断最省成本的落地路径。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-gold" onclick="openCheckoutModal('微信联系 Kanvis（咨询 / 定制 / 企业培训 / 广告合作）', 'wechat')">扫码加微信沟通 →</button>
+            <button class="btn-dark-outline" onclick="switchPage('membership')">先看会员与服务对比</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: 项目 (自研工具与工作台 / SKILL / 合作项目) ==================== -->
+    <div class="page-view" id="page-projects">
+      <div class="section-bar" style="margin-top:8px;">
+        <div>
+          <div class="eyebrow">01 · PROJECTS, AI SKILLS & PARTNER PROGRAMS</div>
+          <h2>项目中心（自研工具与工作台 · AI Skill · 合作项目）</h2>
+          <p>自己开发出来的顺手工具、装进 AI 就能用的技能目录，以及可以直接对接学习的成熟合作项目，都在这里。</p>
+        </div>
+      </div>
+
+      <div class="course-subtabs">
+        <button class="course-subtab active" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
+        <button class="course-subtab" data-ptab="skills" onclick="switchProjectTab('skills')">🧭 AI Skill 技能库（自研 / 外部）</button>
+        <button class="course-subtab" data-ptab="partner" onclick="switchProjectTab('partner')">🤝 合作项目（K12 / 直播带货）</button>
+      </div>
+
+      <!-- Sub-tab 1: 17 Self-Developed Workbenches (Left Sidebar + Right 2-Col 4:3 Cards) -->
+      <div class="proj-pane active" id="ppane-projects">
+        <div class="skills-layout">
+          <aside class="skills-sidebar">
+            <div>
+              <div class="sidebar-group-title">业务分类</div>
+              <div class="sidebar-list" id="catPills">
+                <button class="sidebar-item active" data-cat="all" onclick="setCategory('all')"><span>全部工作台</span><span class="cnt" id="cat-count-all">17</span></button>
+                <button class="sidebar-item" data-cat="video" onclick="setCategory('video')"><span>🎥 视频与数字人</span><span class="cnt" id="cat-count-video">5</span></button>
+                <button class="sidebar-item" data-cat="visual" onclick="setCategory('visual')"><span>🎨 图文做图与PPT</span><span class="cnt" id="cat-count-visual">4</span></button>
+                <button class="sidebar-item" data-cat="growth" onclick="setCategory('growth')"><span>🎯 获客与电商工具</span><span class="cnt" id="cat-count-growth">5</span></button>
+                <button class="sidebar-item" data-cat="edu" onclick="setCategory('edu')"><span>🧬 教育与3D课件</span><span class="cnt" id="cat-count-edu">2</span></button>
+                <button class="sidebar-item" data-cat="efficiency" onclick="setCategory('efficiency')"><span>⚡ AI提效与知识库</span><span class="cnt" id="cat-count-efficiency">1</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sidebar-group-title">获取方式</div>
+              <div class="sidebar-plat-grid" id="accessPills">
+                <button class="sidebar-plat-btn active" data-af="all" onclick="setAccessFilter('all')">全部</button>
+                <button class="sidebar-plat-btn" data-af="free" onclick="setAccessFilter('free')">含开源底座</button>
+                <button class="sidebar-plat-btn" data-af="vip999" onclick="setAccessFilter('vip999')">¥999 全套</button>
+              </div>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:15px;">
+              <div style="font-size:11px;color:#fde68a;font-weight:800;margin-bottom:4px;">👑 一站打包带走</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">¥999 深度 AI 实战圈</div>
+              <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">含全站 14+ 同款离线工作台 + 实操教程 + 直播回放 + 50% 分销权。</p>
+              <button class="btn-gold" style="width:100%;padding:8px 12px;font-size:12.5px;" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站工作台+完整实操+直播回放）','zsxq')">了解 ¥999 权益 →</button>
+            </div>
+          </aside>
+
+          <div style="min-width:0;">
+            <section class="toolbar" style="justify-content:space-between;margin-bottom:16px;">
+              <div style="font-size:13.5px;font-weight:700;color:var(--dark);" id="prodResultMeta">共展示 17 款自研 AI 工作台</div>
+              <div class="search-group">
+                <input type="text" class="search-input" style="width:260px;" id="searchInput" placeholder="搜索编号(如 001) / 关键词..." oninput="renderProducts()" />
+              </div>
+            </section>
+
+            <div class="skills-cards-grid" id="cardsGrid"></div>
+
+            <section class="home-section" style="margin-top:44px;">
+              <div class="section-bar">
+                <div>
+                  <div class="eyebrow">ROADMAP VOTING · 30 票即上线</div>
+                  <h2>需求共创与催更排期</h2>
+                  <p>你最想用哪款工具就投一票，满 30 票我们就优先做出来放进会员库，不用等。</p>
+                </div>
+              </div>
+              <div class="skills-cards-grid" id="votesGrid"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: AI Skill Directory (zgg 245 E-commerce + Kanvis Self-Media & Teacher) -->
+      <div class="proj-pane" id="ppane-skills">
+        <div class="skill-hero-strip">
+          <div>
+            <h3>🧭 AI Skill 技能库（电商 245+ 开源技能 · 自媒体 · 教师）</h3>
+            <p>完整沿用开源项目 <a href="https://github.com/zarockfat/zgg-find-ecommerce-skills" target="_blank" rel="noopener" style="color:#6ee7b7;text-decoration:underline;">zgg-find-ecommerce-skills</a> 的 245 个电商 AI 技能与 12 大业务分类，并补充Kanvis 精选的自媒体与教师 Skill。选择客户端即可一键复制安装命令。</p>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">选择你的 AI 客户端（自动切换安装命令）：</div>
+            <div class="skill-client-bar">
+              <button class="skill-client-btn active" data-client="codex" onclick="setSkillClient('codex')">Codex CLI</button>
+              <button class="skill-client-btn" data-client="workbuddy" onclick="setSkillClient('workbuddy')">WorkBuddy / 豆包</button>
+              <button class="skill-client-btn" data-client="claude" onclick="setSkillClient('claude')">Claude Code / 通用助手</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-subtabs" style="margin-bottom:16px;">
+          <button class="course-subtab active" data-sdom="ecom" onclick="setSkillDomain('ecom')">🌐 外部精选 Skill · 电商导航（245个）</button>
+          <button class="course-subtab" data-sdom="media" onclick="setSkillDomain('media')">⚡ Kanvis 自研 Skill · 自媒体 & IP</button>
+          <button class="course-subtab" data-sdom="teacher" onclick="setSkillDomain('teacher')">👩‍🏫 Kanvis 自研 Skill · 教师与教育</button>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Left Sidebar: Categories & Platforms -->
+          <aside class="skills-sidebar">
+            <div>
+              <div class="sidebar-group-title">业务分类</div>
+              <div class="sidebar-list" id="skillCatPills"></div>
+            </div>
+            <div id="skillPlatformSection">
+              <div class="sidebar-group-title">适用平台</div>
+              <div class="sidebar-plat-grid" id="skillPlatformPills"></div>
+            </div>
+          </aside>
+
+          <!-- Right Main: Search + 2-Col Skill Cards -->
+          <div style="min-width:0;">
+            <section class="toolbar" style="justify-content:space-between;margin-bottom:16px;">
+              <div style="font-size:13.5px;font-weight:700;color:var(--dark);" id="skillResultMeta">正在加载技能库...</div>
+              <div class="search-group">
+                <input type="text" class="search-input" style="width:260px;" id="skillSearchInput" placeholder="搜选品 / 达人 / 主图 / 公众号..." oninput="skillPageLimit=24;renderFreeSkills()" />
+              </div>
+            </section>
+
+            <div class="skills-cards-grid" id="freeSkillsGrid"></div>
+
+            <div id="skillLoadMoreWrap" style="text-align:center;margin-top:22px;display:none;">
+              <button class="btn-ghost" style="padding:11px 28px;font-size:14px;" onclick="skillPageLimit+=24;renderFreeSkills()">加载更多开源技能 ↓</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:16px;color:var(--dark);display:block;margin-bottom:4px;">💡 想省去自己折腾环境，直接拿走全套成品工作台 + 实操视频教程？</strong>
+            <span style="font-size:13.5px;color:var(--text-secondary);">开源导航帮你低成本起步；如需 Kanvis 自研 14+ 离线成品软件（选品雷达 / 电商十渠道一键上架 / 数字人中台）与完整教程，欢迎了解社群或会员。</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="openCheckoutModal('¥99 AI 交流社群（社群不解散 + 1年直播分享）','wechat')">¥99 进交流群</button>
+            <button class="btn-vip" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站成品软件+完整实操+直播回放）','zsxq')">了解 ¥999 会员 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: Partner Projects (合作项目) -->
+      <div class="proj-pane" id="ppane-partner">
+        <div class="skill-hero-strip">
+          <div>
+            <h3>🤝 合作项目（资深合作团队主体交付 · 支持流量与项目对接）</h3>
+            <p>这些项目由对应行业的一线合作团队亲自授课带队，适合想直接切入成熟业务、或手里有流量想找稳定后端的人（与 Kanvis 自营的「AI + 个人 IP 陪跑训练营」分开交付）。</p>
+          </div>
+          <button class="btn-gold" style="flex:0 0 auto;" onclick="openCheckoutModal('咨询合作项目（K12获客 / 直播带货陪跑 / 流量对接）','wechat')">加官方微信咨询合作 →</button>
+        </div>
+
+        <div class="skills-cards-grid">
+          <article class="project-card">
+            <div class="card-top-bar">
+              <span class="serial-badge">P01 ｜ 合作项目</span>
+              <span class="access-pill pill-kb399">目前定价 ¥199 · 合作团队交付</span>
+            </div>
+            <div class="card-cover" onclick="window.open('https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ','_blank','noopener')">
+              <img class="card-cover-img" src="./assets/cover_K04_k12_wechat.png" alt="K12 获客训练营项目" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-meta-row">
+                  <span class="cat-tag-chip">🧬 教育 K12 垂直赛道</span>
+                  <span class="status-tag status-ready">目前定价 ¥199</span>
+                </div>
+                <h3 class="card-title" onclick="window.open('https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ','_blank','noopener')">K12 获客训练营项目（图文/贴图号精准进粉变现）</h3>
+                <p class="card-desc">聚焦 K12 学科资料、公众号贴图号与小红书精准获客闭环，由一线跑通大流量进粉与高转化的合作实战团队直接带队教学与日常答疑交付。</p>
+              </div>
+              <div class="card-footer">
+                <div class="deliverable-info">
+                  <strong>目前定价 ¥199 · 合作团队交付</strong>
+                  <span>支持个人报名学习 或 有流量者对接后端</span>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <a href="https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ" target="_blank" rel="noopener" class="btn-card-action">查看详情 ↗</a>
+                  <button class="btn-ghost" style="padding:9px 12px;border-radius:10px;" onclick="openCheckoutModal('P01 K12 获客训练营合作项目咨询（¥199 · 备注：K12项目）','wechat')">咨询合作</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top-bar">
+              <span class="serial-badge">P02 ｜ 合作项目</span>
+              <span class="access-pill pill-kb399">合作团队主体交付</span>
+            </div>
+            <div class="card-cover" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">
+              <img class="card-cover-img" src="./assets/cover_V03_live_review.png" alt="直播带货陪跑项目" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-meta-row">
+                  <span class="cat-tag-chip">🎯 直播电商赛道</span>
+                  <span class="status-tag status-ready">成熟后端 · 合作交付</span>
+                </div>
+                <h3 class="card-title" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">直播带货陪跑项目（选品排品 × 话术起号 × 实战复盘）</h3>
+                <p class="card-desc">面向想切入抖音/视频号直播带货的创作者与商家，从直播间搭建、爆品排品节奏、承接话术到投流复盘，由合作专业操盘团队全程陪跑交付。</p>
+              </div>
+              <div class="card-footer">
+                <div class="deliverable-info">
+                  <strong>合作操盘团队全程陪跑</strong>
+                  <span>适合入局带货 或 对接成熟直播后端</span>
+                </div>
+                <button class="btn-card-action" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">了解项目与对接 →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:24px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:15.5px;color:var(--dark);display:block;margin-bottom:4px;">📌 合作项目 vs Kanvis 自营陪跑的区别说明</strong>
+            <span style="font-size:13.5px;color:var(--text-secondary);">• <strong>¥6980「AI + 个人 IP 陪跑训练营」</strong>：Kanvis 自营核心服务，亲自带你搭建个人 IP 商业系统与 AI 工作流；<br/>• <strong>合作项目（K12 获客 / 直播带货等）</strong>：由细分领域专业合作团队提供主体教学与陪跑服务，Kanvis 协助对接与 AI 提效。</span>
+          </div>
+          <button class="btn-ghost" onclick="switchPage('membership')">查看自营会员与陪跑 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3: 课程 (LIVE + TUTORIALS + ARTICLES) ==================== -->
+    <div class="page-view" id="page-courses">
+      <div class="section-bar" style="margin-top:8px;">
+        <div>
+          <div class="eyebrow">02 · COURSES, LIVE REPLAYS & COLUMNS</div>
+          <h2>课程中心（直播回放 · 实操课 · 商业专栏）</h2>
+          <p>想听直播、看回放、学软件怎么一步步操作，或者读文字复盘笔记，都直接在下面切换查看。</p>
+        </div>
+      </div>
+
+      <div class="course-subtabs">
+        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 会员直播与回放（6期）</button>
+        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操课（¥999会员）</button>
+        <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 商业专栏与知识库（¥399永久）</button>
+      </div>
+
+      <!-- Sub-tab 1: 会员直播与回放 -->
+      <div class="course-pane active" id="cpane-live">
+        <div class="live-theater" id="liveTheater">
+          <div class="live-stage-card">
+            <div class="live-player-screen">
+              <span class="preview-limit-badge">▶ 免费试看高光片段 · 最长 3 分钟</span>
+              <div style="font-size:12px;letter-spacing:2px;color:#fb923c;font-weight:700;">KANVIS LIVE REPLAY · NO LOGIN NEEDED</div>
+              <h4 id="liveCurrentTitle" style="font-size:24px;font-weight:900;margin-top:10px;max-width:520px;">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h4>
+              <button class="live-play-btn" onclick="playLivePreview()">▶</button>
+              <p id="liveCurrentSub" style="font-size:13px;color:#cbd5e1;max-width:460px;">完整演示从长文拆解脚本、自动对齐口播字幕到叠加上大V级动效的实战全过程（完整时长 58 分钟）。</p>
+            </div>
+            <div class="live-player-bar">
+              <span>🎧 当前试看：00:00 / 03:00（直播当天普惠开放 · 错过回放归 ¥999 年度会员）</span>
+              <button class="btn-gold" style="flex:0 0 auto;padding:7px 14px;font-size:12px;" onclick="openCheckoutModal('¥999/年 解锁全年直播完整回放 + 全站工具','zsxq')">🔓 解锁全部回放</button>
+            </div>
+          </div>
+
+          <div class="live-sidebar">
+            <div class="live-stats-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:15px;">直播课程归档总览</strong>
+                <span class="status-tag status-oss">随实战持续归档</span>
+              </div>
+              <div class="live-stats-grid">
+                <div class="live-stat-cell"><strong>6 期</strong><span>已沉淀课时</span></div>
+                <div class="live-stat-cell"><strong>320 分钟</strong><span>干货总时长</span></div>
+                <div class="live-stat-cell"><strong>1 年畅看</strong><span>999 会员专享</span></div>
+              </div>
+            </div>
+
+            <div class="live-playlist-box">
+              <div style="font-size:14px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;">
+                <span>📖 直播课回放目录</span>
+                <span style="font-size:11px;color:#94a3b8;">点击切换试看</span>
+              </div>
+              <div id="livePlaylist" style="display:grid;gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: AI 工具实操课 -->
+      <div class="course-pane" id="cpane-tutorials">
+        <div class="cards-grid" id="courseTutorialsGrid"></div>
+      </div>
+
+      <!-- Sub-tab 3: 商业专栏与知识库 -->
+      <div class="course-pane" id="cpane-articles">
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 4: 会员服务 (PRICING & COACHING) ==================== -->
+    <div class="page-view" id="page-membership">
+      <section class="pricing-section" id="pricing" style="margin-top:8px;padding-top:0;border-top:none;">
+        <div class="section-head">
+          <div class="eyebrow">03 · MEMBERSHIP & HIGH-TICKET SYSTEM</div>
+          <h2>做高做厚（高客单变现）× 做轻做活（AI 降本增效）</h2>
+          <p>按你的当前阶段选择：先花 99 进群看方向，小报童 399 学 IP 变现复盘，999 拿全套实战工具与直播回放，6980 直接带你跑通高客单或共享成熟后端。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: ¥99 -->
+          <div class="price-card">
+            <div>
+              <div class="price-tier-name">AI 交流社群</div>
+              <div class="price-tier-sub">低门槛交朋友 · 先跟上节奏再深入</div>
+              <div class="price-num">¥99 <small>/ 年（交流群长期保留）</small></div>
+              <div class="price-note">含 1 年直播分享权益 · 交流群不解散 · 升档可抵扣</div>
+              <ul class="price-list">
+                <li><strong>1 年内参与内部直播交流与日常卡点讨论</strong></li>
+                <li><strong>交流群长期保留不解散</strong>，结识一线同行持续交流</li>
+                <li>获得 Kanvis 开源工具与 Skill 入门指路，少走弯路</li>
+                <li>后续升级 ¥399 / ¥999 会员，¥99 可全额抵扣</li>
+              </ul>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥99/年 AI 交流社群（1年直播权益 + 交流群长期保留）', 'wechat')">扫码加入 ¥99 交流群</button>
+          </div>
+
+          <!-- Tier 2: ¥399 -->
+          <div class="price-card">
+            <div>
+              <div class="price-tier-name">自媒体实战 & 永久知识库</div>
+              <div class="price-tier-sub">小报童专栏永久查阅 + 群友答疑沉淀</div>
+              <div class="price-num">¥399 <small>/ 永久享有</small></div>
+              <div class="price-note">✨ 小报童永久更新 · 升 ¥999 可全额抵扣 ¥399</div>
+              <ul class="price-list">
+                <li><strong>小报童永久查阅自媒体实战与商业复盘全文</strong></li>
+                <li><strong>群友真实卡点答疑后的精华文档永久更新</strong></li>
+                <li><strong>交流大群长期席位</strong> + 当期普惠直播通知</li>
+                <li>享 30% 官方推荐分佣权益</li>
+              </ul>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥399 永久 · 自媒体实战与商业知识库', 'wechat')">加微信开通 ¥399 知识库</button>
+          </div>
+
+          <!-- Tier 3: ¥999 -->
+          <div class="price-card featured">
+            <div class="recommend-ribbon">🔥 含全年所有直播回放 · 后续涨至 ¥1980</div>
+            <div>
+              <div class="price-tier-name">深度 AI 实战圈 & 全站会员</div>
+              <div class="price-tier-sub">全年直播回放 + 一线同款工具 + 30分钟轻梳理</div>
+              <div class="price-num">¥999 <small>/ 年（后续涨至 ¥1980）</small></div>
+              <div class="price-note">✨ 错过普惠直播随时看回放 · 已含 ¥399 永久权益</div>
+              <ul class="price-list">
+                <li><strong>包含全年所有课程直播课高清完整回放</strong>（不限次数复看）</li>
+                <li><strong>直接获得 14+ Kanvis 一线同款 AI 工具</strong>与完整实操演示</li>
+                <li><strong>深度 AI 实战答疑圈</strong> + <strong>1次 30分钟 1v1 路线轻梳理</strong></li>
+                <li><strong>包含 ¥399 永久知识库与群答疑沉淀</strong></li>
+                <li><strong>开通 50% 官方控价分销权限</strong>（推2单回本 · 升6980可抵扣）</li>
+              </ul>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（含全年直播回放+全站工具+30分钟轻梳理+50%分销）', 'zsxq')">加入 ¥999 拿全站与回放 →</button>
+          </div>
+
+          <!-- Tier 4: ¥6980 -->
+          <div class="price-card max-tier">
+            <div>
+              <div class="price-tier-name">AI + 个人 IP 陪跑训练营</div>
+              <div class="price-tier-sub">前30天贴身陪跑落地 + 后11个月训练营年度闭门</div>
+              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 年（创始前20席）</small></div>
+              <div class="price-note">✨ 满20人涨 ¥9800 · 含 ¥999 深度AI圈全部权益</div>
+              <ul class="price-list">
+                <li><strong>【前30天重交付】120分钟 1v1 深度战略手术 + 5页定制落地方案</strong></li>
+                <li><strong>【前30天强督导】30天微信直达日常卡点纠偏</strong>（跑通最小闭环）</li>
+                <li><strong>【全年训练营】12场月度实战闭门会 + 90天关键节点复诊</strong></li>
+                <li><strong>双轨变现：打造自有高客单 OR 共享 K12/直播等成熟后端拿高分润</strong></li>
+                <li><strong>四大自研中台完整部署 + M1~M8 商业模具全套交付</strong></li>
+              </ul>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥6980 AI+个人IP陪跑训练营申请（备注：私教申请）', 'wechat')">加官方微信申请陪跑席位 →</button>
+          </div>
+        </div>
+
+        <!-- Enterprise B2B Tier (¥20,000 / month) -->
+        <div class="b2b-banner">
+          <div>
+            <h4>🏢 企业 AI 自动化产线与团队深度操盘（¥20,000 / 月起 · 支持年度操盘+增量分润）</h4>
+            <p>面向有团队的公司、教培机构或品牌方：我们按月深度协同，帮你把 AI 剪辑、选品、客服或 3D 教学流程直接搭进团队日常工作里，顺带理顺成交与转化流程。</p>
+          </div>
+          <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="openCheckoutModal('企业级 AI 产线建设与团队操盘（¥20,000/月起）', 'wechat')">预约企业级方案评估 →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 5: 关于我们 (ABOUT & TRUST) ==================== -->
+    <div class="page-view" id="page-about">
+      <div class="section-bar" style="margin-top:8px;">
+        <div>
+          <div class="eyebrow">04 · ABOUT KANVIS</div>
+          <h2>关于我们 · Kanvis AI 商业系统</h2>
+          <p>先做好用的工具，再分享自己跑通的实战经验，不讲虚的。</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-profile-card">
+          <div class="about-avatar-frame">
+            <img src="./assets/kanvis_portrait.png" alt="Kanvis 创始人" />
+          </div>
+          <h3 style="font-size:21px;font-weight:850;color:var(--dark);">Kanvis 主理人</h3>
+          <p style="font-size:13px;color:var(--primary);font-weight:700;margin:4px 0 12px;">Kanvis 创始人 · AI 商业系统实践者</p>
+          <p style="font-size:13.5px;color:var(--text-secondary);text-align:left;line-height:1.7;">
+            十年一线营销与商业化实战派，曾带过成熟运营团队，也亲自跑通「内容 → 流量 → 产品 → 销售 → 运营 → 交付」全链路 AI 商业变现闭环。
+          </p>
+          <button class="btn-card-action" style="width:100%;margin-top:16px;" onclick="openCheckoutModal('添加 Kanvis 官方微信（交流 / 商务合作 / 企业定制）', 'wechat')">联系官方微信 →</button>
+        </div>
+
+        <div class="about-story-card">
+          <div class="eyebrow">WHY KANVIS EXISTS</div>
+          <h3 style="font-size:24px;font-weight:850;color:var(--dark);margin-bottom:14px;">做高做厚：把经验做成高客单；做轻做活：让 AI 成为你的业务外骨骼</h3>
+          <p style="font-size:14.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">
+            为什么 90% 做自媒体或学 AI 的人最后都累瘫在半路？因为只做“低维度的单点消耗”——学了提示词却没有高客单产品承接，或者有专业本事却还在靠按小时卖苦力换钱。真正能穿透周期的，是<strong>把自媒体当成前端获客管道，把行业经验或成熟方案做成几千到数万元的高客单产品，实现十倍商业变现</strong>。
+          </p>
+          <p style="font-size:14.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">
+            同时在成本端，AI 不该只是炫技玩具，而是把<strong>选品调研、数字人替身、智能精剪、全网分发与知识沉淀</strong>连成一套自运转系统，减少繁琐重复的人力消耗，把人的精力留给判断、成交与关键交付。
+          </p>
+          <div style="padding:16px 20px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;margin-top:18px;">
+            <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:6px;">🤝 我们的交付原则与边界：</strong>
+            <ul style="list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--text-secondary);">
+              <li>• <strong>开源透明</strong>：基础底座开源可免费自取，成品软件与实操演示明码标价归属会员。</li>
+              <li>• <strong>买哪一层都不白花</strong>：¥99 社群、¥399 永久知识库向上升级 ¥999 实战圈，实付金额全额抵扣。</li>
+              <li>• <strong>教你建系统，不做空头承诺</strong>：工具资料下载后长期有效，不画大饼、不搞诱导刷屏，踏实做出打开就能用、用完真省时间的好工具。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <h4>🛠️ 100% 一线自研工具池</h4>
+          <p>覆盖自媒体剪辑、封面做图、PPT 转换、数字人口播、选品雷达与 3D 互动教学课件，持续迭代沉淀。</p>
+        </div>
+        <div class="about-pillar">
+          <h4>📚 真实业务复盘知识库</h4>
+          <p>从公众号流量主、小红书教师/生物资料电商到私域高客单成交 SOP，全部基于真实踩坑与群友答疑沉淀。</p>
+        </div>
+        <div class="about-pillar">
+          <h4>🏢 个人陪跑 & 企业定制</h4>
+          <p>个人可选择 ¥6980 年度私教陪跑跑通闭环；企业/机构支持 ¥20,000/月起的 AI 产线搭建与团队深度操盘。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 6: 独立项目详情页 ==================== -->
+    <div class="page-view" id="page-detail">
+      <div id="detailPageContent"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>KANVIS · AI 商业工作台与实战系统</strong> ｜ 100% 全自研工具与商业实战体系</p>
+    <p style="margin-top:6px;font-size:12px;color:#94a3b8;">产品与服务说明：本站工具均经由Kanvis 一线自媒体与电商真实业务打磨，配套标准使用指引与深度圈内交流互助；因 AI 技术迭代迅速，¥999 深度 AI 实战圈重点助你掌握当年最有效的一线实操流程、实用工具与圈内答疑，已获取到本地的工具及教程资料长期有效。</p>
+  </footer>
+
+  <!-- Floating Support Button -->
+  <button class="float-cs" onclick="openCheckoutModal('添加 Kanvis 官方微信（¥99进群 / ¥399经验圈 / ¥999网站会员 / 陪跑）', 'wechat')">
+    💬 联系官方微信
+  </button>
+
+  <!-- Modal 1: Clean 2-Column Acquisition Modal -->
+  <div class="modal-backdrop" id="projectModal" onclick="if(event.target===this)closeProjectModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProjectModal()">×</button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Zero-Login Checkout Modal (WeChat Direct) -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckoutModal()">
+    <div class="modal-box" style="max-width:480px;">
+      <button class="modal-close" onclick="closeCheckoutModal()">×</button>
+      <div class="eyebrow">WECHAT DIRECT · 微信扫码直办</div>
+      <h3 id="checkoutTitle" style="font-size:21px;font-weight:850;margin-bottom:6px;">开通 ¥999 网站会员 + AI 教程</h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">无需在本站注册账号，微信扫码添加好友并发送备注暗号即可办理与对接：</p>
+
+      <div id="panel-wechat" class="checkout-panel">
+        <div style="margin:10px auto 14px;width:220px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm);">
+          <img src="./assets/wechat_qr.jpg" alt="官方微信二维码" style="width:100%;display:block;" />
+        </div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;" id="wechatRemarkTip">扫码添加官方微信，发送备注暗号即可快速办理与对接。</p>
+        <button class="btn-card-action" onclick="copyWechatId()">一键复制备注暗号</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function initAffiliateRef() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) {
+        localStorage.setItem('kanvis_ref', JSON.stringify({ id: ref, ts: Date.now() }));
+      }
+    })();
+
+    const CAT_LABELS = {
+      video: "🎥 视频与数字人",
+      visual: "🎨 图文做图与PPT",
+      growth: "🎯 获客与电商工具",
+      edu: "🧬 教育与3D课件",
+      efficiency: "⚡ AI提效与知识库"
+    };
+
+    const ITEMS = [
+      // ================= ZONE 1: 自研软件与 AI 教程 (self) =================
+      {
+        id: "001",
+        zone: "self",
+        cat: "video",
+        typeLabel: "旗舰桌面工作台",
+        enTag: "KANVIS STUDIO WORKBENCH",
+        title: "Kanvis Studio · AI 动效剪辑工作台",
+        desc: "对齐剪映操作直觉的本地优先剪辑工作台，一句话驱动字幕排版、气口精剪、数字人画中画与 48 层代码光束动效包装。",
+        deliverableMain: "开源底座 + ¥999 会员成品（含数字人剪辑/制作/动效包装教程）",
+        deliverableSub: "内置演示工程与全套教程 · ¥999 实战圈解锁",
+        accessType: "dual",
+        accessBadge: "免费开源 + 999会员",
+        ossUrl: "https://github.com/Kanvis-chen/kanvis-studio",
+        ossLabel: "获取 GitHub 基础版源码",
+        coverImg: "./assets/cover_001_studio_latest.png",
+        demoVideo: "./assets/demo_001_kanvis_studio.mp4",
+        theme: "cover-theme-blue",
+        icon: "🎬",
+        mockTitle: "多轨时间轴 × AI 动效一键合成",
+        mockSub: "支持 1080P/4K 恒定 30fps 本地极速直出",
+        tutorials: [
+          "Kanvis Studio 剪辑台实操与 48 层代码光束动效包装",
+          "数字人怎么剪辑：气口精剪、PIP 画中画与字幕卡点对齐",
+          "怎么做数字人全流程：音色克隆、口型驱动与批量成片",
+          "全套商业动效包装模板套用与短视频引流变现"
+        ]
+      },
+      {
+        id: "002",
+        zone: "self",
+        cat: "video",
+        typeLabel: "商业动效资产包",
+        enTag: "69 PARAMETRIC MOTION OVERLAYS",
+        title: "Kanvis Motion · 69 类原创参数化商业动效库",
+        desc: "把任意口播或实拍底片一键叠加上数据卡、增长指标、正反对比、流程拆解、金句证据链等高级动效。",
+        deliverableMain: "精选开源样板 + 全套 69 类 Pro 组件与教程",
+        deliverableSub: "含动效预览编辑台 · 改字即用零 AE 基础",
+        accessType: "dual",
+        accessBadge: "样板开源 + 999会员",
+        ossUrl: "https://github.com/Kanvis-chen/card-film",
+        ossLabel: "免费获取精选开源动效",
+        coverImg: "./assets/cover_002_motion_studio.png",
+        theme: "cover-theme-purple",
+        icon: "✨",
+        mockTitle: "数据卡 · 对比图 · 证据链 · 章节导航",
+        mockSub: "彻底告别五毛特效，3分钟拉满大V成片质感",
+        tutorials: ["69类动效视觉目录与适用场景速查", "不动代码一键替换品牌配色与字体", "高完播率口播视频动效节奏排布法"]
+      },
+      {
+        id: "003",
+        zone: "self",
+        cat: "visual",
+        typeLabel: "自研开源爆款",
+        enTag: "KANVIS DRAFTS SYNC",
+        title: "Kanvis Drafts · Obsidian 一键进公众号与 X 草稿箱",
+        desc: "写完 Markdown 带图长文，一键自动完成精美主题排版并推入微信公众号草稿箱与 X Article 草稿。",
+        deliverableMain: "100% 免费开源 · 只进草稿不自动发零封号风险",
+        deliverableSub: "内置 15 套公众号高颜值排版样式",
+        accessType: "free",
+        accessBadge: "🟢 100% 免费开源",
+        ossUrl: "https://github.com/Kanvis-chen/kanvis-skill",
+        ossLabel: "直接前往 GitHub 免费获取",
+        coverImg: "./assets/cover_003_drafts.png",
+        theme: "cover-theme-emerald",
+        icon: "📝",
+        mockTitle: "一次写作 → 公众号草稿箱 + X 长文同步就绪",
+        mockSub: "人工点最后一下发布，彻底告别繁琐复制贴图",
+        tutorials: []
+      },
+      {
+        id: "004",
+        zone: "self",
+        cat: "video",
+        typeLabel: "批量视频引擎",
+        enTag: "LISTICLE VIDEO ENGINE",
+        title: "盘点号 / 工具推荐 / 书单视频自动化生成引擎",
+        desc: "输入『5个神器』『10本书』结构化清单，自动生成分段章节进度条、动态卡片切换与配音字幕成片。",
+        deliverableMain: "渲染引擎成品 + 3 套模板 + AI 实操教程",
+        deliverableSub: "👑 ¥999 网站会员全包解锁",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_004_listicle.jpg",
+        theme: "cover-theme-purple",
+        icon: "🎞️",
+        mockTitle: "不出镜做爆款盘点号：输入清单自动渲染分段大片",
+        mockSub: "自带顶部动态章节导航条，完播率提升 40%",
+        tutorials: ["不出镜盘点号15分钟日更一条实操", "AI工具盘点与书单号分销变现路径", "高点击率盘点标题无标点钩子写法"]
+      },
+      {
+        id: "005",
+        zone: "self",
+        cat: "video",
+        typeLabel: "四大中台 · 数字人系统",
+        enTag: "KANVIS COMMUNITY DIGITAL HUMAN",
+        title: "Kanvis 社区版 · 2D 真人数字人口播与音色克隆中台",
+        desc: "不用天天架灯录口播：录一小段声音就能克隆音色，自动检查错别字读音并对齐口型，把文章直接做成自然流畅的真人口播视频。",
+        deliverableMain: "完整数字人中台软件 + 全套 AI 实操教程",
+        deliverableSub: "👑 ¥999 网站会员解锁 · ¥6980 年度私教深度部署",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 会员核心中台",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/ui_digital_human.png",
+        theme: "cover-theme-indigo",
+        icon: "🤖",
+        mockTitle: "语音合成 × 音色克隆 × 多机位形象库 × 文章批量转口播",
+        mockSub: "告别假人感：无需真人打光录像，1人日产批量IP视频",
+        tutorials: ["本地音色克隆与黄金语速调校全流程", "对标爆款深度复刻与爆文转3分钟深度视频实操", "多账号差异化封面与矩阵草稿入库"]
+      },
+      {
+        id: "006",
+        zone: "self",
+        cat: "video",
+        typeLabel: "开源 IP 视频协议",
+        enTag: "KANVIS VIDEO OPEN SKILL",
+        title: "Kanvis Video · 图文一键转数字人口播开源 Skill",
+        desc: "把公众号长文或 IP 观点笔记自动拆解为口播黄金钩子脚本、分镜编排与基础数字人视频工程。",
+        deliverableMain: "GitHub MIT 开源协议 · 支持主流 Agent 调用",
+        deliverableSub: "工业级防错读批量工厂与教程见 005 号",
+        accessType: "free",
+        accessBadge: "🟢 100% 免费开源",
+        ossUrl: "https://github.com/Kanvis-chen/kanvis-video",
+        ossLabel: "前往 GitHub 免费获取源码",
+        coverImg: "./assets/cover_006_kanvis_video.png",
+        theme: "cover-theme-emerald",
+        icon: "🗣️",
+        mockTitle: "一鱼多吃：写完观点长文顺手生成一条 IP 口播初稿",
+        mockSub: "MIT 开源 · 可直接接入 Claude Code 与 Codex",
+        tutorials: []
+      },
+      {
+        id: "007",
+        zone: "self",
+        cat: "growth",
+        typeLabel: "公域精准截流",
+        enTag: "COMMENT LEAD HARVESTER",
+        title: "社媒多平台同行评论采集与意向截流插件",
+        desc: "自动采集同行爆款视频与笔记下方的「求链接 / 多少钱 / 怎么买」高意向询价评论，精准锁定活人准客户。",
+        deliverableMain: "浏览器离线插件成品 + 筛选词库 + 实操教程",
+        deliverableSub: "👑 ¥999 网站会员解锁",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_007_comment_plugin.png",
+        theme: "cover-theme-amber",
+        icon: "🎯",
+        mockTitle: "自动过滤水军 · 精准提取「求购/问价」高意向线索",
+        mockSub: "B端业务、知识付费、副业引流最稳获客武器",
+        tutorials: ["插件极速安装与防风控安全频率设置", "10行业高意向询价关键词过滤模板", "评论区与私信不违规软引导加微话术"]
+      },
+      {
+        id: "008",
+        zone: "self",
+        cat: "growth",
+        typeLabel: "裂变获客引擎",
+        enTag: "SCT LEAD GENERATION SUITE",
+        title: "SCT 精准获客与多平台矩阵内容分发工作台",
+        desc: "把单篇内容自动改写适配视频号/抖音/小红书差异化无标点短标题与封面，并安全组装进矩阵草稿发布池。",
+        deliverableMain: "工作台离线成品 + 矩阵防风控实操教程",
+        deliverableSub: "👑 ¥999 网站会员解锁",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/ui_matrix_publish.png",
+        theme: "cover-theme-blue",
+        icon: "🧲",
+        mockTitle: "一稿多发防判重 × 矩阵账号资产台账管理",
+        mockSub: "合规引流钩子内置，告别「扣1/666」限流雷区",
+        tutorials: ["矩阵号差异化定位与防关联安全规范", "高转化首评承接与私域导流钩子配置"]
+      },
+      {
+        id: "009",
+        zone: "self",
+        cat: "growth",
+        typeLabel: "选品赚钱重器",
+        enTag: "REDNOTE RADAR DESKTOP",
+        title: "红薯选品雷达 · 爆品监控桌面工作台",
+        desc: "自动巡检小红书低粉爆文、飙升虚拟商品与高互动带货笔记，精准揪出正在起量的蓝海细分选品。",
+        deliverableMain: "基础提示词体验 + 桌面成品与选品 AI 教程",
+        deliverableSub: "👑 ¥999 网站会员解锁",
+        accessType: "dual",
+        accessBadge: "提示词免费 + 999会员",
+        ossUrl: "#prompt-preview",
+        ossLabel: "免费查看基础选品提示词",
+        coverImg: "./assets/ui_radar.png",
+        theme: "cover-theme-rose",
+        icon: "📡",
+        mockTitle: "低粉爆款率监控 × 10大赚钱赛道预设词库",
+        mockSub: "把每天2小时盲刷对标缩短为后台5分钟自动筛完",
+        tutorials: ["5分钟配好你的专属类目爆品雷达", "虚拟资料与高毛利选品三大黄金判据", "选出爆品后24小时测品出单闭环"]
+      },
+      {
+        id: "010",
+        zone: "self",
+        cat: "visual",
+        typeLabel: "专门 PPT 工具",
+        enTag: "PPT TO REDNOTE & SLIDES",
+        title: "PPT 与长文一键转小红书高清拼图 / 课件视觉大师",
+        desc: "拖入 PPT、PDF 或课程讲义，一键自动排版切分为高点击率 3:4 小红书多图笔记与资料带货神图。",
+        deliverableMain: "在线轻体验免费 + 离线无水印批量版与教程",
+        deliverableSub: "单 HTML 双击即开 · 含爆款首图边框模板",
+        accessType: "dual",
+        accessBadge: "在线免费 + 999会员",
+        ossUrl: "#online-demo",
+        ossLabel: "免登录打开在线体验版",
+        coverImg: "./assets/cover_010_ppt_xhs.png",
+        theme: "cover-theme-rose",
+        icon: "🧩",
+        mockTitle: "3秒把枯燥课件变成小红书高赞收藏神图",
+        mockSub: "支持自定义书签角标、网格拼图与批量高清导出",
+        tutorials: ["3分钟把一份旧资料批量切成10篇小红书图文", "小红书资料号高收藏率首图配色公式", "图文笔记挂店铺商品卡静默出单实操"]
+      },
+      {
+        id: "011",
+        zone: "self",
+        cat: "growth",
+        typeLabel: "十渠道电商浏览器插件",
+        enTag: "10-CHANNEL ECOMMERCE SCRAPER & LISTER",
+        title: "电商商品采集与十渠道一键上架插件（淘宝/拼多多/小红书/闲鱼等）",
+        desc: "纯本地浏览器扩展，不限次数：一键采集商品标题/SKU/主图/详情图进选品库，支持拼多多、淘宝、抖店、小红书、微信小店、闲鱼、1688等10大平台自动填表与一键搬家上架。",
+        deliverableMain: "离线浏览器插件成品 + 10渠道驱动与上架教程",
+        deliverableSub: "👑 ¥999 网站会员解锁 · 本地存储无账号限制",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_011_shop_helper.png",
+        theme: "cover-theme-amber",
+        icon: "🛒",
+        mockTitle: "全平台商品采集 × 本地选品库 × 十渠道一键搬家上架",
+        mockSub: "支持加价取整规则、素材ZIP导出与断点恢复",
+        tutorials: ["Edge/Chrome 一分钟安装插件与采集商品实操", "10大电商平台一键搬家填表与加价规则设置", "小红书/闲鱼/拼多多防同质化改写与批量铺货闭环"]
+      },
+      {
+        id: "012",
+        zone: "self",
+        cat: "growth",
+        typeLabel: "私域交付闭环",
+        enTag: "PRIVATE COURSE & DELIVERY APP",
+        title: "私域课程与资料轻交付小程序（含合规支付研究）",
+        desc: "为知识付费与虚拟资料卖家打造：把零散网盘链接升级成带目录解锁、更新提醒与防倒卖的轻交付小程序。",
+        deliverableMain: "小程序工程模板 + 合规部署 AI 教程",
+        deliverableSub: "👑 ¥999 网站会员解锁",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_012_miniapp.png",
+        theme: "cover-theme-purple",
+        icon: "💳",
+        mockTitle: "告别发散装网盘链接：给买家高级交付体验",
+        mockSub: "内置阶梯升单入口与资料分类目录",
+        tutorials: ["个人/个体户虚拟资料合规收款路径全解", "30分钟部署你的专属私域资料交付页"]
+      },
+      {
+        id: "013",
+        zone: "self",
+        cat: "efficiency",
+        typeLabel: "第二大脑系统",
+        enTag: "LLM WIKI SECOND BRAIN VAULT",
+        title: "Kanvis 第二大脑 · LLM Wiki 商业知识库",
+        desc: "基于 Karpathy LLM Wiki 理念打造：六大商业系统目录、AGENTS 系统宪法、自动编译回流脚本开箱即用。",
+        deliverableMain: "开源 Content OS 插件 + 完整商业 Vault 与 AI 教程",
+        deliverableSub: "让 Claude/Cursor 秒懂你的全部业务资产",
+        accessType: "dual",
+        accessBadge: "插件开源 + 999会员",
+        ossUrl: "https://github.com/Kanvis-chen",
+        ossLabel: "查看开源插件说明",
+        coverImg: "./assets/cover_013_second_brain.webp",
+        theme: "cover-theme-slate",
+        icon: "🧠",
+        mockTitle: "原始素材 → 编译Wiki → 项目执行 → 交付成品",
+        mockSub: "拒绝笔记吃灰，把文件夹变成 Agent 可读写的印钞系统",
+        tutorials: ["10分钟解压跑通六大商业系统目录", "用 AI 自动把日常碎片灵感编译沉淀为选题资产", "知识库直接生成公众号长文与课程讲义工作流"]
+      },
+      {
+        id: "014",
+        zone: "self",
+        cat: "edu",
+        typeLabel: "教育/生物3D互动课件",
+        enTag: "3D INTERACTIVE COURSEWARE",
+        title: "教育与生物/理科超写实 3D 互动教学系统（锋与天气/安培定律等）",
+        desc: "浏览器内实时拖拽旋转的超写实三维教学模拟、生物生理与地理/物理互动课件样板，支持课堂大屏直接演示。",
+        deliverableMain: "在线交互演示样板 · 含 AI 开发 3D 课件实操拆解",
+        deliverableSub: "👑 ¥999 会员看拆解 · 企业/校方定制 ¥2万/月起",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 解锁 / B端定制",
+        ossUrl: "#3d-showcase",
+        ossLabel: "查看 3D 课件交互预览说明",
+        coverImg: "./assets/cover_014_3d_weather.png",
+        theme: "cover-theme-emerald",
+        icon: "🧬",
+        mockTitle: "生物 / 物理 / 地理 3D 互动教学 × K12 课件变现样本",
+        mockSub: "既可课堂教学提效，也能做成小红书爆款教育资料号",
+        tutorials: ["如何用AI低成本开发高单价K12三维互动课件", "小红书教培课件号引流家长与老师变现闭环"]
+      },
+      {
+        id: "015",
+        zone: "self",
+        cat: "edu",
+        typeLabel: "教师提效12合1",
+        enTag: "12 TEACHER AI SKILLS",
+        title: "教师必备 12 个 AI 备课、出题、学情分析与评语工作流",
+        desc: "专为中小学与高校教师打造：一键生成说课稿教案、双向细目表试卷、班会策划、成绩薄弱点诊断与期末评语。",
+        deliverableMain: "12 套教师专属 Skill + 完整保姆级部署交付指南",
+        deliverableSub: "👑 ¥999 会员解锁 · 小红书/闲鱼教师资料店同款底盘",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_015_workbuddy_ppt.jpg",
+        theme: "cover-theme-blue",
+        icon: "👩‍🏫",
+        mockTitle: "备课教案 × 智能组卷 × 成绩诊断 × 课题申报 10分钟搞定",
+        mockSub: "刚需高频的教师群体虚拟资料与工具代表作",
+        tutorials: ["10分钟把12个教师AI助手装进电脑", "如何用这套教师工具包做小红书老师账号变现"]
+      },
+      {
+        id: "016",
+        zone: "self",
+        cat: "visual",
+        typeLabel: "PPT 一键生成",
+        enTag: "AI PPTX & MOCKUP STUDIO",
+        title: "一句话课件与商业汇报 PPT 自动生成 & 样机展示工具",
+        desc: "输入大纲或讲义文档，自动匹配教学/商业版式生成可编辑 PPTX，并支持一键套用小红书 3:4 手机样机展示图。",
+        deliverableMain: "PPTX 自动生成 Skill + 手机样机拼图HTML",
+        deliverableSub: "👑 ¥999 会员解锁 · 老师备课与资料带货利器",
+        accessType: "vip999",
+        accessBadge: "👑 ¥999 网站会员解锁",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_016_ppt_tool.png",
+        theme: "cover-theme-indigo",
+        icon: "📊",
+        mockTitle: "课件 PPT 一键排版 × 小红书资料展示样机秒出图",
+        mockSub: "告别熬夜调对齐，10分钟搞定整套演示PPT与宣发图",
+        tutorials: ["用AI从教材文本5分钟直出完整教学PPT", "虚拟资料卖家高点击PPT样机首图制作法"]
+      },
+      {
+        id: "017",
+        zone: "self",
+        cat: "visual",
+        typeLabel: "做图与封面引擎",
+        enTag: "KANVIS COVER & POSTER DESIGN",
+        title: "爆款短视频封面、公众号题图与小红书做图模板系统",
+        desc: "沉淀自用高点击视觉规范：支持 3:4 竖版封面、16:9 横屏蓝版封面、朋友圈转化长图与海报 HTML 一键出图。",
+        deliverableMain: "精选 3 套开源模板 + 全套高点击做图 HTML 工程",
+        deliverableSub: "👑 ¥999 会员解锁 · 不用 PS 一句话改字出高清大图",
+        accessType: "dual",
+        accessBadge: "精选开源 + 999全套",
+        ossUrl: "https://github.com/Kanvis-chen",
+        ossLabel: "查看精选开源做图模板",
+        coverImg: "./assets/cover_017_cover_templates.jpg",
+        theme: "cover-theme-purple",
+        icon: "🎨",
+        mockTitle: "自媒体封面 × 课程卖点海报 × 知识长图一键渲染",
+        mockSub: "HTML/CSS 像素级渲染高清 PNG，字字清晰永不模糊",
+        tutorials: ["不用PS做出大V同款高点击率短视频封面", "如何批量生成差异化测试封面提升点击率"]
+      },
+
+      // ================= ZONE 2: ¥399 自媒体与 IP 变现经验库 (kb) =================
+      {
+        id: "K01",
+        zone: "kb",
+        cat: "efficiency",
+        typeLabel: "免费公开试读",
+        enTag: "BUSINESS SYSTEM ARCHITECTURE",
+        title: "《别只顾着囤工具：普通人做 AI 副业怎么跑通从获客到收钱？》",
+        desc: "彻底讲透内容、流量、产品、销售、运营、交付六大系统如何咬合，为什么光堆工具不设计漏斗赚不到钱。",
+        deliverableMain: "万字商业底层架构图文 · 全员免登录免费试读",
+        deliverableSub: "Kanvis 商业知识库核心母纲",
+        accessType: "free",
+        accessBadge: "🟢 免费公开试读",
+        ossUrl: "#read-k01",
+        ossLabel: "立即免费阅读全文大纲",
+        coverImg: "./assets/cover_K01_opc_map.png",
+        theme: "cover-theme-emerald",
+        icon: "🗺️",
+        mockTitle: "先搭收银台，再开印钞机：创作者防瞎忙闭环指南",
+        mockSub: "帮你省掉半年闭门造车弯路的顶层操盘手笔记",
+        tutorials: []
+      },
+      {
+        id: "K02",
+        zone: "kb",
+        cat: "video",
+        typeLabel: "自媒体实战经验",
+        enTag: "CONTENT MONETIZATION SOP",
+        title: "《自媒体实战经验全解：爆款选题、开头结构与合规引流》",
+        desc: "Kanvis 实战踩坑沉淀：如何写无标点高点击标题、怎么避开平台“扣1/666”限流红线，用内容精准吸引高净值买家。",
+        deliverableMain: "自媒体运营经验与变现心法（不含AI软件教程）",
+        deliverableSub: "📘 ¥399 自媒体与IP圈专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 变现经验圈",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K02_media_sop.png",
+        theme: "cover-theme-blue",
+        icon: "📐",
+        mockTitle: "不教软件点哪里，只讲怎么用内容把精准客户吸过来",
+        mockSub: "含视频号/抖音/小红书三端标题与首评承接经验",
+        tutorials: []
+      },
+      {
+        id: "K03",
+        zone: "kb",
+        cat: "visual",
+        typeLabel: "个人IP+AI变现思路",
+        enTag: "PERSONAL IP & AI MONETIZATION",
+        title: "《个人 IP + AI 变现顶层思路：粉丝不多如何卖高客单？》",
+        desc: "不做千篇一律的搬运号：拆解如何把个人真实经历与行业经验产品化，设计出 99→399→999→4980 的赚钱阶梯。",
+        deliverableMain: "个人 IP 商业定位与变现思路拆解",
+        deliverableSub: "📘 ¥399 自媒体与IP圈专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 变现经验圈",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K03_dual_track.png",
+        theme: "cover-theme-indigo",
+        icon: "👑",
+        mockTitle: "流量变现不是接廉价广告：建立高溢价 IP 护城河",
+        mockSub: "含 3 套对标爆款开头结构与观点立场提炼心法",
+        tutorials: []
+      },
+      {
+        id: "K04",
+        zone: "kb",
+        cat: "edu",
+        typeLabel: "教师虚拟资料变现",
+        enTag: "TEACHER DIGITAL GOODS PLAYBOOK",
+        title: "《小红书教师资料 & 生物/K12课件虚拟电商：从选品到日出 30 单》",
+        desc: "专注高付费率的教师与教育人群：拆解教师教案/课件PPT/3D互动教具在小红书的爆款笔记写法与合规自动交付闭环。",
+        deliverableMain: "商业思路 + 教师资料选品与避坑清单（含群答疑沉淀）",
+        deliverableSub: "📘 ¥399 永久知识库专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 永久知识库",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K04_k12_wechat.png",
+        theme: "cover-theme-rose",
+        icon: "📕",
+        mockTitle: "0库存、95%纯毛利：精准吃透老师备课与课件刚需",
+        mockSub: "含真实跑通复盘、防违规红线与高转化首图结构",
+        tutorials: []
+      },
+      {
+        id: "K05",
+        zone: "kb",
+        cat: "growth",
+        typeLabel: "双栖变现复盘",
+        enTag: "WECHAT & XIANYU LOOP",
+        title: "《公众号流量主贴图 × 闲鱼虚拟变现双栖实操经验》",
+        desc: "真实跑通经验复盘：什么样的图文方向最吃公众号推荐流分成，如何顺手用闲鱼承接长尾资料订单。",
+        deliverableMain: "真实项目复盘数据与选题经验分享",
+        deliverableSub: "📘 ¥399 自媒体与IP圈专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 变现经验圈",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K05_tietu_data.png",
+        theme: "cover-theme-amber",
+        icon: "💰",
+        mockTitle: "一份内容赚两份钱：公域流量主分成 + 虚拟商品长尾单",
+        mockSub: "含一线实测有效选题方向与失败避坑总结",
+        tutorials: []
+      },
+      {
+        id: "K06",
+        zone: "kb",
+        cat: "growth",
+        typeLabel: "私域成交思路",
+        enTag: "SILENT FUNNEL & SALES PAGE",
+        title: "《高转化飞书销售文档 × 公众号静默成交定价心理学》",
+        desc: "不擅长口嗨直播怎么办？拆解价格锚点、阶梯差价抵扣与 7 段式销售文案结构，让客户看完文章自己算账下单。",
+        deliverableMain: "定价心理学模型 + 成交文案结构思路",
+        deliverableSub: "📘 ¥399 永久知识库专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 永久知识库",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K06_ladder_pricing.png",
+        theme: "cover-theme-purple",
+        icon: "💎",
+        mockTitle: "把推销变成『帮客户省钱算账』：99→399→999→6980 升单逻辑",
+        mockSub: "内向型创作者最舒服的静默收钱方法论",
+        tutorials: []
+      },
+      {
+        id: "K07",
+        zone: "kb",
+        cat: "growth",
+        typeLabel: "高客单服务思路",
+        enTag: "HIGH TICKET B2B SERVICE",
+        title: "《从几百元标品到收 6980 年度私教 / 2万每月企业单指南》",
+        desc: "如何用公开硬核项目与 30 分钟轻咨询筛出高意向客户，顺滑升单至 6980 个人年度私教或 2万/月 企业深度操盘。",
+        deliverableMain: "高客单筛选思路 + 报价与交付边界模板",
+        deliverableSub: "📘 ¥399 永久知识库专享（¥999全含）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 永久知识库",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K07_service_ladder.png",
+        theme: "cover-theme-slate",
+        icon: "🏆",
+        mockTitle: "散户看热闹，老板看实力：如何接稳高利润陪跑与定制单",
+        mockSub: "防需求无限蔓延的收款与交付边界设计",
+        tutorials: []
+      },
+
+      // ================= ZONE 3: 自研排期 · 催更投票池 (vote) =================
+      {
+        id: "V01",
+        zone: "vote",
+        cat: "growth",
+        typeLabel: "筹备验证中",
+        enTag: "DEMAND VALIDATION · 30 VOTES TO SHIP",
+        title: "【案例库连载】50 个可抄作业的 AI 商业现金流拆解",
+        desc: "按『流量来源 / 产品定价 / 自研工具组合 / 如何冷启动』四维拆解真实 AI 变现项目。满 30 人催更即按周连载进 ¥999 会员库！",
+        deliverableMain: "满 30 票启动连载 · ¥999 会员免费直享",
+        deliverableSub: "按真实投票需求优先拆解大家最想看的赛道",
+        accessType: "vote",
+        accessBadge: "🟡 筹备排期中",
+        baseVotes: 26,
+        coverImg: "./assets/cover_V01_env_changes.png",
+        theme: "cover-theme-amber",
+        icon: "🔥",
+        mockTitle: "不看虚头巴脑融资故事，只拆一个人能跑通的现金流生意",
+        mockSub: "当前进度：距满 30 票正式发车仅差临门一脚！"
+      },
+      {
+        id: "V02",
+        zone: "vote",
+        cat: "video",
+        typeLabel: "筹备验证中",
+        enTag: "WEB ONLINE MOTION STUDIO",
+        title: "Kanvis Studio 免安装纯网页在线版（含 Mac 签名一键包）",
+        desc: "无需下载桌面端，浏览器打开直接选模板改字生成 15 秒商业动效卡片，同时打包 Mac Apple Silicon 原生安装包。",
+        deliverableMain: "满 30 票优先排期打包 · ¥999 会员免费解锁",
+        deliverableSub: "优先根据 Mac 与 Web 用户投票占比决定开发顺序",
+        accessType: "vote",
+        accessBadge: "🟡 筹备排期中",
+        baseVotes: 22,
+        coverImg: "./assets/cover_V02_kanvis_web.png",
+        theme: "cover-theme-blue",
+        icon: "💻",
+        mockTitle: "你更需要 Mac 桌面安装包还是网页直接改字版？点右侧投一票",
+        mockSub: "按真实付费与投票热度决定研发排期"
+      },
+      {
+        id: "V03",
+        zone: "vote",
+        cat: "growth",
+        typeLabel: "筹备验证中",
+        enTag: "24H AI STREAMING TOOLKIT",
+        title: "低成本 AI 半无人绿幕/数字人获客直播搭建工具包与教程",
+        desc: "防判录播的话术轮播结构、实时弹幕关键词智能语音回复配置与高转化直播间引流贴片模板。",
+        deliverableMain: "满 30 票整理上线进 ¥999 会员库",
+        deliverableSub: "差异化蓝海获客玩法 + AI 工具配置教程",
+        accessType: "vote",
+        accessBadge: "🟡 筹备排期中",
+        baseVotes: 19,
+        coverImg: "./assets/cover_V03_live_review.png",
+        theme: "cover-theme-purple",
+        icon: "🎙️",
+        mockTitle: "适合虚拟资料、知识卡片、本地团购的低成本日不落获客方案",
+        mockSub: "投票达标即录制完整实操避坑指南"
+      },
+      {
+        id: "V04",
+        zone: "vote",
+        cat: "edu",
+        typeLabel: "筹备验证中",
+        enTag: "BIOLOGY & K12 INTERACTIVE LAB",
+        title: "高中生物/理化 3D 交互教具库（细胞结构/神经调节/遗传模拟）",
+        desc: "专门针对生物与理科教师的高难抽象知识点，做成浏览器免安装拖拽互动教具与小红书教师资料包。满 30 票优先上线！",
+        deliverableMain: "满 30 票封装上线进 ¥999 会员库",
+        deliverableSub: "教育生物垂直赛道 · 教师自用与资料带货爆款",
+        accessType: "vote",
+        accessBadge: "🟡 筹备排期中",
+        baseVotes: 24,
+        coverImg: "./assets/cover_V04_vr_lesson.png",
+        theme: "cover-theme-emerald",
+        icon: "🔬",
+        mockTitle: "把抽象生物微观机制变成课堂学生一眼看懂的 3D 模型",
+        mockSub: "点催更锁定首发内测资格"
+      },
+      {
+        id: "V05",
+        zone: "vote",
+        cat: "efficiency",
+        typeLabel: "筹备验证中",
+        enTag: "FEISHU WORKBUDDY DISPATCH",
+        title: "手机飞书远程遥控家里电脑 AI 干活（WorkBuddy 调度中台）",
+        desc: "人在外面喝咖啡，用手机飞书发一句话指令，家里电脑自动跑选品、渲染数字人视频并把成片推回飞书审片。",
+        deliverableMain: "满 30 票脱敏打包发布配置教程",
+        deliverableSub: "远程自动调度工作流",
+        accessType: "vote",
+        accessBadge: "🟡 筹备排期中",
+        baseVotes: 17,
+        coverImg: "./assets/cover_V05_workbuddy.png",
+        theme: "cover-theme-slate",
+        icon: "📱",
+        mockTitle: "真正的 24 小时数字员工：飞书发令 → 本地算力执行 → 飞书交片",
+        mockSub: "出门在外也能让家里电脑自动干活"
+      }
+    ];
+
+    let currentZone = 'self';
+    let currentCat = 'all';
+    let currentAccessFilter = 'all';
+
+    function getVotesMap() {
+      try { return JSON.parse(localStorage.getItem('kanvis_votes') || '{}'); }
+      catch { return {}; }
+    }
+
+    function updateCatCounts() {
+      const zoneItems = ITEMS.filter(i => i.zone === 'self');
+      const allEl = document.getElementById('cat-count-all');
+      if (allEl) allEl.textContent = zoneItems.length;
+      Object.keys(CAT_LABELS).forEach(cat => {
+        const el = document.getElementById('cat-count-' + cat);
+        if (el) {
+          const n = zoneItems.filter(i => i.cat === cat).length;
+          el.textContent = n;
+        }
+      });
+    }
+
+    const LIVE_LESSONS = [
+      { idx: "01", title: "AI 剪辑工作台 + 69 类动效 10 分钟出商业大片", dur: "58 分钟", sub: "完整演示从长文拆解脚本、自动对齐口播字幕到叠加上大V级动效的实战全过程（完整时长 58 分钟）。" },
+      { idx: "02", title: "小红书低粉爆品雷达：每天 5 分钟揪出蓝海虚拟品", dur: "52 分钟", sub: "实操演示如何用选品雷达监控销量波动、搭配 PPT 拼图工具批量铺笔记出单。" },
+      { idx: "03", title: "同行评论区意向截流插件 + 合规私域承接话术", dur: "49 分钟", sub: "演示如何在不触发平台风控的前提下精准提取询价线索并导入微信成交。" },
+      { idx: "04", title: "Kanvis 数字人社区版：音色克隆与知行风批量口播", dur: "61 分钟", sub: "拆解如何用本地数字人替代真人反复录像打光，打造日更科普 IP 矩阵。" },
+      { idx: "05", title: "Obsidian 第二大脑 LLM Wiki：让 AI 记住你全部业务", dur: "46 分钟", sub: "把散落笔记、群答疑与会议纪要编译成 AI 可直接调用的生产力资产库。" },
+      { idx: "06", title: "高客单商业闭环设计：从 99 社群到 6980 私教", dur: "54 分钟", sub: "手把手带你梳理产品阶梯、飞书发售文档与免登录官网引流承接。" }
+    ];
+
+    function renderLivePlaylist(activeIndex = 0) {
+      const box = document.getElementById('livePlaylist');
+      if (!box) return;
+      box.innerHTML = LIVE_LESSONS.map((l, i) => `
+        <div class="live-lesson-item ${i === activeIndex ? 'active' : ''}" onclick="selectLiveLesson(${i})">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="lesson-idx">${i + 1}</span>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.title}</div>
+              <div style="font-size:11px;color:#64748b;">⏱ ${l.dur} <span class="vip-tag-mini">999 回放</span></div>
+            </div>
+          </div>
+          <span style="font-size:13px;color:#94a3b8;">🔒</span>
+        </div>
+      `).join('');
+    }
+
+    function selectLiveLesson(i) {
+      const l = LIVE_LESSONS[i];
+      if (!l) return;
+      document.getElementById('liveCurrentTitle').textContent = `第 ${l.idx} 期｜${l.title}`;
+      document.getElementById('liveCurrentSub').textContent = l.sub;
+      renderLivePlaylist(i);
+    }
+
+    function playLivePreview() {
+      showToast('▶ 正在播放 3 分钟免费试看高光片段（正式上线后可嵌入视频号/OSS试看MP4）');
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('#catPills .sidebar-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function setAccessFilter(af) {
+      currentAccessFilter = af;
+      document.querySelectorAll('#accessPills .sidebar-plat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.af === af);
+      });
+      renderProducts();
+    }
+
+    function buildCardHtml(item, votesMap) {
+      const isVote = item.accessType === 'vote';
+      const isFreeOnly = item.accessType === 'free';
+      const pillClass = item.accessType === 'free' ? 'pill-free'
+        : item.accessType === 'vip999' ? 'pill-vip999'
+        : item.accessType === 'kb399' ? 'pill-kb399'
+        : item.accessType === 'vote' ? 'pill-vote' : 'pill-dual';
+
+      const statusClass = isVote ? 'status-voting' : isFreeOnly ? 'status-oss' : 'status-ready';
+      const statusText = isVote ? '催更验证中' : isFreeOnly ? '免登录直享' : '交付已就绪';
+
+      const voted = !!votesMap[item.id];
+      const totalVotes = (item.baseVotes || 0) + (voted ? 1 : 0);
+
+      let actionBtnHtml = '';
+      if (isVote) {
+        actionBtnHtml = `<button class="btn-card-action btn-vote ${voted ? 'voted' : ''}" onclick="toggleVote('${item.id}')">${voted ? '✓ 已投想用 (' + totalVotes + '/30)' : '🔥 想要催更 (' + totalVotes + '/30)'}</button>`;
+      } else if (isFreeOnly) {
+        actionBtnHtml = `<button class="btn-card-action btn-oss" onclick="openProjectModal('${item.id}')">免费获取 →</button>`;
+      } else {
+        actionBtnHtml = `<button class="btn-card-action" onclick="openProjectModal('${item.id}')">查看详情 →</button>`;
+      }
+
+      return `
+        <article class="project-card">
+          <div class="card-top-bar">
+            <span class="serial-badge">${item.id} ｜ ${item.typeLabel}</span>
+            <span class="access-pill ${pillClass}">${item.accessBadge}</span>
+          </div>
+          <div class="card-cover ${item.coverImg ? '' : item.theme}" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">
+            ${item.coverImg
+              ? `<img class="card-cover-img" src="${item.coverImg}" alt="${item.title}" loading="lazy" />`
+              : `<div class="card-cover-grid-bg"></div>`}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta-row">
+                <span class="cat-tag-chip">${CAT_LABELS[item.cat] || ''}</span>
+                <span class="status-tag ${statusClass}">${statusText}</span>
+              </div>
+              <h3 class="card-title" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">${item.title}</h3>
+              <p class="card-desc">${item.desc}</p>
+            </div>
+            <div class="card-footer">
+              <div class="deliverable-info">
+                <strong>${item.deliverableMain}</strong>
+                <span>${item.deliverableSub}</span>
+              </div>
+              ${actionBtnHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('cardsGrid');
+      const kw = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const af = currentAccessFilter;
+      const votesMap = getVotesMap();
+
+      const filtered = ITEMS.filter(item => {
+        if (item.zone !== 'self') return false;
+        if (currentCat !== 'all' && item.cat !== currentCat) return false;
+        if (af === 'free' && !(item.accessType === 'free' || item.accessType === 'dual')) return false;
+        if (af === 'vip999' && !(item.accessType === 'dual' || item.accessType === 'vip999')) return false;
+        if (kw) {
+          const hay = (item.id + ' ' + item.title + ' ' + item.desc + ' ' + item.enTag + ' ' + (CAT_LABELS[item.cat] || '')).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const metaEl = document.getElementById('prodResultMeta');
+      if (metaEl) metaEl.textContent = `共展示 ${filtered.length} 款自研 AI 工作台`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:48px;border-radius:18px;text-align:center;color:#64748b;border:1px solid #e2e8f0;">当前筛选暂无匹配工作台，请点击左侧「全部工作台」或清空搜索词。</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => buildCardHtml(item, votesMap)).join('');
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      if (!grid) return;
+      const votesMap = getVotesMap();
+      const kbItems = ITEMS.filter(i => i.zone === 'kb');
+      grid.innerHTML = kbItems.map(item => buildCardHtml(item, votesMap)).join('');
+    }
+
+    function renderVotes() {
+      const grid = document.getElementById('votesGrid');
+      if (!grid) return;
+      const votesMap = getVotesMap();
+      const voteItems = ITEMS.filter(i => i.zone === 'vote');
+      grid.innerHTML = voteItems.map(item => buildCardHtml(item, votesMap)).join('');
+    }
+
+    function switchPage(page, courseTab) {
+      let target = page;
+      let forceProjectSkills = false;
+      if (page === 'skills') {
+        target = 'projects';
+        forceProjectSkills = true;
+      }
+      const valid = ['home', 'projects', 'courses', 'membership', 'about'];
+      if (!valid.includes(target)) target = 'home';
+
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.toggle('active', el.id === 'page-' + target);
+      });
+      document.querySelectorAll('.nav-link[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === target);
+      });
+      if (target === 'courses' && courseTab) {
+        switchCourseTab(courseTab);
+      }
+      if (target === 'projects') {
+        switchProjectTab(forceProjectSkills ? 'skills' : 'projects');
+      }
+      const hashTarget = forceProjectSkills ? 'skills' : target;
+      if (location.hash !== '#' + hashTarget) {
+        history.replaceState(null, '', '#' + hashTarget);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function switchProjectTab(tab) {
+      const target = ['projects', 'skills', 'partner'].includes(tab) ? tab : 'projects';
+      document.querySelectorAll('.course-subtab[data-ptab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ptab === target);
+      });
+      document.querySelectorAll('.proj-pane').forEach(el => {
+        el.classList.toggle('active', el.id === 'ppane-' + target);
+      });
+      if (target === 'skills') {
+        renderFreeSkills();
+      }
+    }
+
+    function switchCourseTab(tab) {
+      const valid = ['live', 'tutorials', 'articles'];
+      const target = valid.includes(tab) ? tab : 'live';
+      document.querySelectorAll('.course-subtab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ctab === target);
+      });
+      document.querySelectorAll('.course-pane').forEach(el => {
+        el.classList.toggle('active', el.id === 'cpane-' + target);
+      });
+    }
+
+    function renderHomeFeatured() {
+      const votesMap = getVotesMap();
+      const prodEl = document.getElementById('homeFeaturedProducts');
+      if (prodEl) {
+        const picks = ['001', '005', '009', '011', '014', '017']
+          .map(id => ITEMS.find(i => i.id === id))
+          .filter(Boolean);
+        prodEl.innerHTML = picks.map(item => buildCardHtml(item, votesMap)).join('');
+      }
+      const artEl = document.getElementById('homeFeaturedArticles');
+      if (artEl) {
+        const kbPicks = ITEMS.filter(i => i.zone === 'kb').slice(0, 3);
+        artEl.innerHTML = kbPicks.map(item => buildCardHtml(item, votesMap)).join('');
+      }
+    }
+
+    function renderCourseTutorials() {
+      const el = document.getElementById('courseTutorialsGrid');
+      if (!el) return;
+      const votesMap = getVotesMap();
+      const tutItems = ITEMS.filter(i => i.zone === 'self' && i.tutorials && i.tutorials.length > 0);
+      el.innerHTML = tutItems.map(item => buildCardHtml(item, votesMap)).join('');
+    }
+
+    const ZGG_CAT_ORDER = [
+      "选品调研", "Listing 优化", "图片设计", "独立站建设", "经营分析",
+      "内容创作", "库存履约", "广告投放", "合规检查", "客户服务", "找货采购", "达人营销"
+    ];
+
+    const KANVIS_FREE_SKILLS = [
+      {
+        id: "kanvis-drafts",
+        domain: "media",
+        category: "写作与草稿",
+        title: "Kanvis Drafts · Obsidian 一键进公众号与 X 草稿",
+        cost: "完全免费开源 (MIT)",
+        platforms: ["公众号", "X Article", "Obsidian"],
+        summary: "写完 Markdown 带图长文后，一键排版并同步推入微信公众号草稿箱与 X Article 草稿，只存草稿不自动发布，零封号风险。",
+        repo: "Kanvis-chen/kanvis-skill",
+        name: "kanvis-drafts",
+        source_url: "https://github.com/Kanvis-chen/kanvis-skill"
+      },
+      {
+        id: "wechat-article-reader",
+        domain: "media",
+        category: "写作与草稿",
+        title: "公众号爆款文章读取与结构拆解 Skill",
+        cost: "免费开源方法",
+        platforms: ["公众号"],
+        summary: "输入微信公众号文章链接，自动提取全文结构、标题钩子、段落节奏与配图要点，用于对标拆解与二创灵感整理。",
+        repo: "Kanvis-chen/kanvis-skill",
+        name: "wechat-public-article-reader",
+        source_url: "https://github.com/Kanvis-chen/kanvis-skill"
+      },
+      {
+        id: "dbs-media-writing",
+        domain: "media",
+        category: "写作与草稿",
+        title: "自媒体标题封面与发布前合规排雷 Skill",
+        cost: "免费开源方法",
+        platforms: ["视频号", "抖音", "小红书"],
+        summary: "逐句检查标题、正文与口播稿中的敏感诱导词，生成无标点强钩子短标题，提前避开「扣1/666」等限流雷区。",
+        repo: "",
+        name: "dbs-content-risk-check",
+        source_url: ""
+      },
+      {
+        id: "kanvis-video",
+        domain: "media",
+        category: "短视频与数字人",
+        title: "Kanvis Video · 图文一键转数字人口播开源 Skill",
+        cost: "完全免费开源 (MIT)",
+        platforms: ["视频号", "抖音", "小红书"],
+        summary: "把公众号长文或 IP 观点笔记自动拆解为口播黄金钩子脚本、分镜编排与基础数字人视频工程，写完文章顺手出视频。",
+        repo: "Kanvis-chen/kanvis-video",
+        name: "kanvis-video",
+        source_url: "https://github.com/Kanvis-chen/kanvis-video"
+      },
+      {
+        id: "kanvis-studio-oss",
+        domain: "media",
+        category: "短视频与数字人",
+        title: "Kanvis Studio · 对话式 AI 剪辑工作台底座",
+        cost: "完全免费开源 (MIT)",
+        platforms: ["桌面端", "视频号", "抖音"],
+        summary: "本地优先、对齐剪映时间轴直觉的开放式视频剪辑底座，支持用自然语言驱动字幕对齐与镜头编排。",
+        repo: "Kanvis-chen/kanvis-studio",
+        name: "kanvis-studio",
+        source_url: "https://github.com/Kanvis-chen/kanvis-studio"
+      },
+      {
+        id: "card-film",
+        domain: "media",
+        category: "短视频与数字人",
+        title: "Card-Film · 商业动效卡片开源样板库",
+        cost: "完全免费开源 (MIT)",
+        platforms: ["视频剪辑"],
+        summary: "精选自 Kanvis 69 类原创商业动效库，零 AE 基础直接套用数据卡、对比卡与镜头推近动效。",
+        repo: "Kanvis-chen/card-film",
+        name: "card-film",
+        source_url: "https://github.com/Kanvis-chen/card-film"
+      },
+      {
+        id: "ppt-to-xhs-note",
+        domain: "media",
+        category: "小红书与封面",
+        title: "PPT 与长文转小红书 3:4 拼图 Skill",
+        cost: "免费体验版",
+        platforms: ["小红书"],
+        summary: "把干货课件、PPT 或长文提纲快速切分成 3:4 小红书高清图文卡片，适合知识干货与资料带货账号日更。",
+        repo: "",
+        name: "ppt-to-xhs-note",
+        source_url: ""
+      },
+      {
+        id: "kanvis-cover-starter",
+        domain: "media",
+        category: "小红书与封面",
+        title: "HTML 像素级爆款封面与海报做图模板",
+        cost: "免费开源模板",
+        platforms: ["小红书", "视频号", "公众号"],
+        summary: "不用打开 PS，直接让 AI 修改 HTML 模板文字即可渲染出字字锐利的 3:4 / 4:3 短视频与小红书封面图。",
+        repo: "Kanvis-chen",
+        name: "kanvis-cover-template",
+        source_url: "https://github.com/Kanvis-chen"
+      },
+      {
+        id: "teacher-lesson-prompt-kit",
+        domain: "teacher",
+        category: "备课与出题",
+        title: "教师备课 / 双向细目表出题 / 评语基础提示词库",
+        cost: "免费开源提示词",
+        platforms: ["教师", "K12"],
+        summary: "面向中小学与生物/理科老师：快速生成说课稿、分层作业题与学生期末评语（完整 12 个一键装包 Skill 见 015 号）。",
+        repo: "",
+        name: "teacher-lesson-kit",
+        source_url: ""
+      },
+      {
+        id: "kanvis-3d-courseware-demo",
+        domain: "teacher",
+        category: "3D互动课件",
+        title: "HTML5 3D 互动教学课件结构模板参考",
+        cost: "免费开源示例",
+        platforms: ["教师", "生物/地理/物理"],
+        summary: "单文件 HTML + Three.js 浏览器免安装互动教学模板思路，适合地理锋与天气、生物细胞、物理定律等抽象概念演示（完整系统见 014 号）。",
+        repo: "",
+        name: "kanvis-3d-courseware",
+        source_url: ""
+      }
+    ];
+
+    let zggCatalogSkills = [];
+    let zggCatalogLoaded = false;
+    let currentSkillDomain = 'ecom';
+    let currentSkillCat = 'all';
+    let currentSkillPlat = 'all';
+    let currentSkillClient = 'codex';
+    let skillPageLimit = 24;
+
+    const ZGG_PLATFORMS = ["Amazon", "TikTok Shop", "Shopee", "Shopify", "Temu", "淘宝", "拼多多", "小红书", "抖音小店", "1688", "京东", "通用"];
+
+    async function ensureZggCatalog() {
+      if (zggCatalogLoaded) return;
+      try {
+        const res = await fetch('./assets/skills-catalog.json');
+        if (res.ok) {
+          const data = await res.json();
+          zggCatalogSkills = (data.skills || []).map(s => ({ ...s, domain: 'ecom' }));
+          zggCatalogLoaded = true;
+        }
+      } catch (e) {
+        console.warn('Catalog load failed:', e);
+      }
+    }
+
+    function setSkillDomain(dom) {
+      currentSkillDomain = dom;
+      currentSkillCat = 'all';
+      currentSkillPlat = 'all';
+      skillPageLimit = 24;
+      document.querySelectorAll('.course-subtab[data-sdom]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sdom === dom);
+      });
+      const platSec = document.getElementById('skillPlatformSection');
+      if (platSec) platSec.style.display = dom === 'ecom' ? 'block' : 'none';
+      renderFreeSkills();
+    }
+
+    function setSkillClient(client) {
+      currentSkillClient = client;
+      document.querySelectorAll('.skill-client-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.client === client);
+      });
+      renderFreeSkills();
+    }
+
+    function setSkillCategory(cat) {
+      currentSkillCat = cat;
+      skillPageLimit = 24;
+      renderFreeSkills();
+    }
+
+    function setSkillPlatform(plat) {
+      currentSkillPlat = plat;
+      skillPageLimit = 24;
+      renderFreeSkills();
+    }
+
+    function getSkillInstallText(s) {
+      if (currentSkillClient === 'codex') {
+        return s.repo ? `npx skills add ${s.repo} --skill ${s.name} -a codex` : `请在 AI 工具中使用提示词触发 ${s.title}`;
+      }
+      if (s.repo) {
+        return `请帮我从 GitHub 仓库 ${s.repo} 安装 ${s.name} 技能，安装到我当前使用的 AI 工具并检查可用性。`;
+      }
+      return `请作为「${s.title}」专家，帮我处理：`;
+    }
+
+    function copySkillInstall(id) {
+      const pool = currentSkillDomain === 'ecom' ? zggCatalogSkills : KANVIS_FREE_SKILLS;
+      const s = pool.find(x => x.id === id);
+      if (!s) return;
+      navigator.clipboard?.writeText(getSkillInstallText(s));
+      showToast('✅ 已复制安装指令 / 提示词！粘贴到你的 AI 工具即可使用');
+    }
+
+    async function renderFreeSkills() {
+      const grid = document.getElementById('freeSkillsGrid');
+      const pillsBox = document.getElementById('skillCatPills');
+      const loadWrap = document.getElementById('skillLoadMoreWrap');
+      if (!grid || !pillsBox) return;
+
+      if (currentSkillDomain === 'ecom' && !zggCatalogLoaded) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:36px;border-radius:16px;text-align:center;color:#64748b;border:1px solid var(--border);">正在加载 245 个开源电商 AI 技能库...</div>`;
+        await ensureZggCatalog();
+      }
+
+      const pool = currentSkillDomain === 'ecom'
+        ? zggCatalogSkills
+        : KANVIS_FREE_SKILLS.filter(s => s.domain === currentSkillDomain);
+
+      const catCounts = {};
+      pool.forEach(s => { catCounts[s.category] = (catCounts[s.category] || 0) + 1; });
+      const cats = currentSkillDomain === 'ecom'
+        ? ZGG_CAT_ORDER.filter(c => catCounts[c])
+        : Object.keys(catCounts);
+
+      pillsBox.innerHTML = [
+        `<button class="sidebar-item ${currentSkillCat === 'all' ? 'active' : ''}" onclick="setSkillCategory('all')"><span>全部分类</span><span class="cnt">${pool.length}</span></button>`,
+        ...cats.map(c => `<button class="sidebar-item ${currentSkillCat === c ? 'active' : ''}" onclick="setSkillCategory('${c}')"><span>${c}</span><span class="cnt">${catCounts[c]}</span></button>`)
+      ].join('');
+
+      const platBox = document.getElementById('skillPlatformPills');
+      if (platBox && currentSkillDomain === 'ecom') {
+        platBox.innerHTML = [
+          `<button class="sidebar-plat-btn ${currentSkillPlat === 'all' ? 'active' : ''}" onclick="setSkillPlatform('all')">全部</button>`,
+          ...ZGG_PLATFORMS.map(p => `<button class="sidebar-plat-btn ${currentSkillPlat === p ? 'active' : ''}" onclick="setSkillPlatform('${p}')">${p}</button>`)
+        ].join('');
+      }
+
+      const kw = ((document.getElementById('skillSearchInput') && document.getElementById('skillSearchInput').value) || '').trim().toLowerCase();
+
+      const filtered = pool.filter(s => {
+        if (currentSkillCat !== 'all' && s.category !== currentSkillCat) return false;
+        if (currentSkillDomain === 'ecom' && currentSkillPlat !== 'all' && !(s.platforms || []).includes(currentSkillPlat)) return false;
+        if (kw) {
+          const hay = (s.id + ' ' + s.title + ' ' + s.name + ' ' + s.summary + ' ' + s.category + ' ' + (s.platforms || []).join(' ')).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const metaEl = document.getElementById('skillResultMeta');
+      if (metaEl) metaEl.textContent = `共匹配 ${filtered.length} 个开源技能`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:42px;border-radius:16px;text-align:center;color:#64748b;border:1px solid var(--border);">暂无匹配的免费 Skill，请切换分类、平台或清空搜索词。</div>`;
+        if (loadWrap) loadWrap.style.display = 'none';
+        return;
+      }
+
+      const visible = filtered.slice(0, skillPageLimit);
+      grid.innerHTML = visible.map(s => {
+        const cmd = getSkillInstallText(s);
+        const safeId = s.id.replace(/'/g, "\\'");
+        return `
+          <article class="skill-card">
+            <div>
+              <div class="card-meta-row" style="margin-bottom:10px;">
+                <span class="cat-tag-chip">${s.category}</span>
+                <span class="status-tag status-oss">${s.license ? s.license + ' · ' : ''}${s.cost}</span>
+              </div>
+              <h3 style="font-size:17px;font-weight:800;color:var(--dark);margin-bottom:8px;">${s.title}</h3>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">${s.summary}</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                ${(s.platforms || []).slice(0, 4).map(p => `<span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:600;">${p}</span>`).join('')}
+              </div>
+              <div class="skill-cmd-box" title="${cmd.replace(/"/g, '&quot;')}">${cmd}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid #f1f5f9;">
+              <button class="btn-card-action btn-oss" style="flex:1;" onclick="copySkillInstall('${safeId}')">📋 复制安装指令</button>
+              ${s.source_url ? `<a href="${s.source_url}" target="_blank" rel="noopener" class="btn-ghost" style="padding:9px 14px;border-radius:10px;">源码 ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (loadWrap) {
+        if (filtered.length > skillPageLimit) {
+          loadWrap.style.display = 'block';
+          loadWrap.querySelector('button').textContent = `加载更多开源技能（当前显示 ${visible.length} / 共 ${filtered.length} 个）↓`;
+        } else {
+          loadWrap.style.display = 'none';
+        }
+      }
+    }
+
+    function renderCards() {
+      renderHomeFeatured();
+      renderProducts();
+      renderCourseTutorials();
+      renderArticles();
+      renderVotes();
+    }
+
+    function toggleVote(id) {
+      const votesMap = getVotesMap();
+      if (votesMap[id]) {
+        delete votesMap[id];
+        showToast('已取消该项目的催更标记');
+      } else {
+        votesMap[id] = true;
+        showToast('🔥 催更 +1！满 30 票即优先开发并免费更新进 ¥999 会员网站库！');
+      }
+      localStorage.setItem('kanvis_votes', JSON.stringify(votesMap));
+      renderCards();
+    }
+
+    let lastPageBeforeDetail = 'projects';
+
+    function openProjectModal(id) {
+      openProjectDetail(id);
+    }
+
+    function goBackFromDetail() {
+      switchPage(lastPageBeforeDetail || 'projects');
+    }
+
+    function openProjectDetail(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      const activeView = document.querySelector('.page-view.active');
+      if (activeView && activeView.id !== 'page-detail') {
+        lastPageBeforeDetail = activeView.id.replace('page-', '');
+      }
+
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.toggle('active', el.id === 'page-detail');
+      });
+      document.querySelectorAll('.nav-link[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === (item.zone === 'kb' ? 'courses' : 'projects'));
+      });
+
+      const mediaHtml = item.demoVideo
+        ? `<div class="detail-media-box">
+             <video controls playsinline preload="metadata" poster="${item.coverImg || ''}">
+               <source src="${item.demoVideo}" type="video/mp4" />
+               你的浏览器暂不支持视频播放。
+             </video>
+             <div style="padding:10px 14px;background:#111827;color:#cbd5e1;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+               <span>🎬 实拍演示视频：${item.title}</span>
+               <span style="color:#fde68a;font-weight:700;">包含：数字人剪辑 · 制作 · 动效包装</span>
+             </div>
+           </div>`
+        : (item.coverImg
+            ? `<div class="detail-media-box"><img src="${item.coverImg}" alt="${item.title}" /></div>`
+            : '');
+
+      const tutHtml = (item.tutorials && item.tutorials.length)
+        ? `<div class="detail-tut-box">
+             <strong style="font-size:15.5px;color:#0f172a;">🎓 ¥999 会员包含教程清单（实操演示 + 打包下载）：</strong>
+             <ul class="detail-tut-list">
+               ${item.tutorials.map((t, idx) => `<li><span style="width:24px;height:24px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</span><span>${t}</span></li>`).join('')}
+             </ul>
+           </div>`
+        : '';
+
+      let sideHtml = '';
+      if (item.accessType === 'free') {
+        sideHtml = `
+          <div class="acq-col highlight" style="background:#fff;">
+            <div>
+              <span class="acq-badge" style="background:#ecfdf5;color:#059669;">🟢 开源免费 · 无需登录</span>
+              <h4>直接获取开源源码 / 体验</h4>
+              <div class="acq-price">¥0</div>
+              <ul class="acq-list">
+                <li><strong>${item.deliverableMain}</strong></li>
+                <li>${item.deliverableSub}</li>
+                <li>支持本地部署或直接接入 AI 助手</li>
+              </ul>
+            </div>
+            <a href="${item.ossUrl}" target="_blank" rel="noopener" class="btn-card-action btn-oss" style="text-align:center;display:block;padding:12px;" onclick="if('${item.ossUrl}'.startsWith('#')){event.preventDefault();showToast('演示环境已就绪，上线后直达对应地址！');}">${item.ossLabel || '立即获取'} ↗</a>
+          </div>
+          <div class="acq-col" style="background:#0f172a;color:#fff;border-color:#1e293b;">
+            <div>
+              <span class="acq-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;">👑 一站打包全站</span>
+              <h4 style="color:#fff;">¥999 深度 AI 实战圈 & 工具库</h4>
+              <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">打包拿走 14+ 离线成品工作台、数字人剪辑/制作/动效包装全套教程及 50% 分销权。</p>
+            </div>
+            <button class="btn-gold" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站工作台+教程+50%分销）','zsxq')">了解 ¥999 会员权益 →</button>
+          </div>`;
+      } else if (item.accessType === 'kb399') {
+        sideHtml = `
+          <div class="acq-col highlight" style="background:#fff;">
+            <div>
+              <span class="acq-badge" style="background:#eff6ff;color:#1d4ed8;">📘 ¥399 永久知识库</span>
+              <h4>自媒体实战 & IP 变现体系</h4>
+              <div class="acq-price">¥399 <small style="font-size:12px;color:#94a3b8">/ 永久查阅</small></div>
+              <ul class="acq-list">
+                <li><strong>永久查阅全部商业文档与群答疑沉淀精华</strong></li>
+                <li>含永不解散交流大群席位</li>
+                <li>后续升级 ¥999 实战圈，¥399 全额抵扣！</li>
+              </ul>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥399 永久 · 商业知识库与群答疑沉淀圈','wechat')">开通 ¥399 永久知识库 →</button>
+          </div>
+          <div class="acq-col" style="background:#f8fbff;border-color:var(--primary);">
+            <div>
+              <span class="acq-badge" style="background:#2563eb;color:#fff;">🔥 一步到位</span>
+              <h4>¥999 深度 AI 实战圈（已含 ¥399）</h4>
+              <div class="acq-price" style="color:#2563eb;">¥999 <small style="font-size:12px;color:#475569">/ 年</small></div>
+              <ul class="acq-list">
+                <li>包含 ¥399 永久知识库 + 14+ 同款工具 + 直播回放 + 50% 分销</li>
+              </ul>
+            </div>
+            <button class="btn-card-action" style="width:100%;padding:12px;" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（已含¥399知识库+全站工具）','zsxq')">直接加入 ¥999 实战圈 →</button>
+          </div>`;
+      } else {
+        const hasFree = item.accessType === 'dual';
+        sideHtml = `
+          <div class="acq-col highlight" style="background:#fff;">
+            <div>
+              <span class="acq-badge" style="background:#2563eb;color:#fff;">🔥 完整成品 + 全套教程 · 后续涨至 ¥1980</span>
+              <h4>¥999 深度 AI 实战圈 & 全站会员</h4>
+              <div class="acq-price" style="color:#2563eb;">¥999 <small style="font-size:12px;font-weight:600;color:#475569;">/ 年（推2单回本）</small></div>
+              <ul class="acq-list">
+                <li><strong>直接获取 ${item.id} 号成品工作台 + 全套实操教程！</strong></li>
+                <li><strong>含数字人剪辑、制作数字人全流程与动效包装教程</strong></li>
+                <li><strong>全站 14+ 一线同款 AI 工具打包</strong>（已下载长期有效）</li>
+                <li><strong>含 ¥399 永久知识库 + 30 分钟 1v1 路线轻梳理 + 50% 分销权</strong></li>
+              </ul>
+            </div>
+            <button class="btn-card-action" style="width:100%;padding:13px;font-size:14.5px;" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（${item.id}号成品+数字人剪辑制作动效教程+全站工具）','zsxq')">开通 ¥999 获取全套与教程 →</button>
+          </div>
+          ${hasFree ? `
+          <div class="acq-col" style="background:#fff;">
+            <div>
+              <span class="acq-badge" style="background:#ecfdf5;color:#059669;">开源基础版</span>
+              <h4>GitHub 基础源码 / 在线体验</h4>
+              <ul class="acq-list">
+                <li>免登录获取基础开源代码，适合极客自行配置环境</li>
+                <li>不含完整商业成品模板、数字人教程与动效包装课</li>
+              </ul>
+            </div>
+            <a href="${item.ossUrl}" target="_blank" rel="noopener" class="btn-price" style="text-align:center;display:block;" onclick="if('${item.ossUrl}'.startsWith('#')){event.preventDefault();showToast('演示环境已就绪，上线后直达对应地址！');}">${item.ossLabel || '查看开源底座'} ↗</a>
+          </div>` : `
+          <div class="acq-col" style="background:#fff;">
+            <div>
+              <span class="acq-badge" style="background:#eff6ff;color:#1d4ed8;">先交流再升级</span>
+              <h4>¥99 社群 / ¥399 永久知识库</h4>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">已加入 ¥99 社群或 ¥399 知识库，后续升级 ¥999 时实付金额全额抵扣！</p>
+            </div>
+            <button class="btn-price" onclick="openCheckoutModal('¥99 交流群 / ¥399 永久知识库','wechat')">先了解 ¥99 / ¥399 →</button>
+          </div>`}`;
+      }
+
+      document.getElementById('detailPageContent').innerHTML = `
+        <button class="detail-back-btn" onclick="goBackFromDetail()">← 返回上一页</button>
+        <div class="detail-layout">
+          <div class="detail-main-card">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="serial-badge">${item.id} ｜ ${item.typeLabel}</span>
+              <span class="cat-tag-chip">${CAT_LABELS[item.cat] || ''}</span>
+              <span class="access-pill ${item.accessType === 'free' ? 'pill-free' : item.accessType === 'kb399' ? 'pill-kb399' : item.accessType === 'vip999' ? 'pill-vip999' : 'pill-dual'}">${item.accessBadge}</span>
+            </div>
+            <h2 style="font-size:26px;font-weight:850;color:var(--dark);line-height:1.3;">${item.title}</h2>
+            <p style="font-size:15px;color:var(--text-secondary);margin-top:10px;line-height:1.75;">${item.desc}</p>
+            ${mediaHtml}
+            <div style="padding:16px 20px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;">
+              <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:4px;">📦 交付内容与适用对象</strong>
+              <div style="font-size:13.5px;color:var(--text-secondary);">${item.deliverableMain}（${item.deliverableSub}）</div>
+            </div>
+            ${tutHtml}
+          </div>
+
+          <aside class="detail-side-sticky">
+            ${sideHtml}
+          </aside>
+        </div>
+      `;
+
+      history.replaceState(null, '', '#detail/' + item.id);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function openCheckoutModal(title) {
+      document.getElementById('checkoutTitle').textContent = title;
+      const cleanRemark = title.split('（')[0].trim().slice(0, 22);
+      document.getElementById('wechatRemarkTip').innerHTML =
+        `扫码添加官方微信，发送备注暗号 <strong>【${cleanRemark}】</strong> 即可快速办理与对接。`;
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    function switchChannel() {}
+
+    function copyWechatId() {
+      const title = document.getElementById('checkoutTitle').textContent;
+      navigator.clipboard?.writeText('Kanvis_AI （备注：' + title.slice(0, 12) + '）');
+      showToast('✅ 已复制微信号与备注暗号，打开微信粘贴添加即可！');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    updateCatCounts();
+    renderLivePlaylist(0);
+    renderCards();
+    renderFreeSkills();
+    function handleHashRoute(raw) {
+      const h = (raw || '#home').replace('#', '');
+      if (h.startsWith('detail/')) {
+        openProjectDetail(h.slice(7));
+      } else if (['home', 'projects', 'skills', 'courses', 'membership', 'about'].includes(h)) {
+        switchPage(h);
+      }
+    }
+    handleHashRoute(location.hash);
+    window.addEventListener('hashchange', () => handleHashRoute(location.hash));
+  </script>
+</body>
+</html>
