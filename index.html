@@ -2394,7 +2394,7 @@
           </div>
         </div>
 
-        <!-- Enterprise B2B Tier (¥20,000 / month) -->
+        <!-- Enterprise B2B Tier (Backend Revenue Share) -->
         <div class="b2b-banner" style="cursor:pointer;" onclick="openServiceDetail('srv-b2b')">
           <div>
             <h4>🏢 企业 AI 自动化产线与团队深度操盘（支持后端分润制）</h4>
@@ -4238,7 +4238,7 @@
       if (raw.includes('定制')) return '定制';
       if (raw.includes('内训') || raw.includes('培训')) return '企业内训';
       if (raw.includes('广告') || raw.includes('合作')) return '商务合作';
-      if (raw.includes('20,000') || raw.includes('企业')) return '企业操盘';
+      if (raw.includes('企业')) return '企业操盘';
       if (raw.includes('领取') || raw.includes('资料') || raw.includes('直播')) return '领资料';
       return raw.split('（')[0].split('·').pop().trim().slice(0, 6) || '咨询';
     }
