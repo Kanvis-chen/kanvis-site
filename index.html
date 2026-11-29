@@ -4178,18 +4178,21 @@
               <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:4px;">📦 交付内容与适用对象</strong>
               <div style="font-size:13.5px;color:var(--text-secondary);">${item.deliverableMain}（${item.deliverableSub}）</div>
             </div>
-            ${item.zone === 'self' ? `
-            <div style="padding:14px 18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <div style="font-size:13px;color:#1e3a8a;line-height:1.55;">
-                <strong>🔑 API 接口准备：</strong>本工具支持任意 OpenAI / Anthropic 兼容 Key；若暂无官方渠道，可使用站长自测稳定的国内直连中转接口。
-              </div>
-              <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener" class="btn-ghost" style="padding:7px 13px;font-size:12.5px;text-decoration:none;background:#fff;flex-shrink:0;">获取稳定中转 API ↗</a>
-            </div>` : ''}
+
             ${tutHtml}
           </div>
 
           <aside class="detail-side-sticky">
             ${sideHtml}
+            ${item.zone === 'self' ? `
+            <div class="acq-col" style="background:#eff6ff;border-color:#bfdbfe;">
+              <div>
+                <span class="acq-badge" style="background:#dbeafe;color:#1d4ed8;">🔑 API 接口准备 · 国内直连</span>
+                <h4>缺少稳定 API Key？</h4>
+                <p style="font-size:13px;color:#1e3a8a;line-height:1.6;margin-bottom:14px;">本工具支持任意 OpenAI / Anthropic 兼容接口；若暂无官方渠道，可使用站长自测稳定的中转站（按量计费、支持 Claude / GPT / Gemini）。</p>
+              </div>
+              <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener" class="btn-price" style="text-align:center;display:block;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;">获取稳定中转 API ↗</a>
+            </div>` : ''}
           </aside>
         </div>
       `;
