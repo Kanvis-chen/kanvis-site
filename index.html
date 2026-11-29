@@ -1449,14 +1449,16 @@
       text-align: center;
     }
     .about-avatar-frame {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      border-radius: 14px;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
       overflow: hidden;
       background: #0f172a;
-      margin-bottom: 16px;
+      margin: 4px auto 16px;
+      border: 4px solid #fff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
     }
-    .about-avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .about-avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
     .about-story-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -2415,39 +2417,39 @@
       <div class="section-bar" style="margin-top:8px;">
         <div>
           <div class="eyebrow">04 · ABOUT KANVIS</div>
-          <h2>关于我们 · Kanvis AI 商业系统</h2>
-          <p>先做好用的工具，再分享自己跑通的实战经验，不讲虚的。</p>
+          <h2>关于我们 · Kanvis AI 实战与商业系统</h2>
+          <p>先做好用的开源工具，再分享一线跑通的实战经验，不讲虚的。</p>
         </div>
       </div>
 
       <div class="about-grid">
         <div class="about-profile-card">
           <div class="about-avatar-frame">
-            <img src="./assets/kanvis_portrait.png" alt="Kanvis 创始人" />
+            <img src="./assets/kanvis_portrait.png" alt="Kanvis" />
           </div>
-          <h3 style="font-size:21px;font-weight:850;color:var(--dark);">Kanvis 主理人</h3>
-          <p style="font-size:13px;color:var(--primary);font-weight:700;margin:4px 0 12px;">Kanvis 创始人 · AI 商业系统实践者</p>
+          <h3 style="font-size:21px;font-weight:850;color:var(--dark);">Kanvis</h3>
+          <p style="font-size:13px;color:var(--primary);font-weight:700;margin:4px 0 12px;">11 年营销获客 &amp; 电商操盘 · AI 工具开发者</p>
           <p style="font-size:13.5px;color:var(--text-secondary);text-align:left;line-height:1.7;">
-            十年一线营销与商业化实战派，曾带过成熟运营团队，也亲自跑通「内容 → 流量 → 产品 → 销售 → 运营 → 交付」全链路 AI 商业变现闭环。
+            曾操盘近 20 家电商店铺，目前专注于开源 AI 提效工具开发、AI 自媒体获客实战与企业数字化提效改造。
           </p>
-          <button class="btn-card-action" style="width:100%;margin-top:16px;" onclick="openCheckoutModal('添加 Kanvis 官方微信（交流 / 商务合作 / 企业定制）', 'wechat')">联系官方微信 →</button>
+          <button class="btn-card-action" style="width:100%;margin-top:16px;" onclick="openCheckoutModal('pick')">联系官方微信 →</button>
         </div>
 
         <div class="about-story-card">
           <div class="eyebrow">WHY KANVIS EXISTS</div>
-          <h3 style="font-size:24px;font-weight:850;color:var(--dark);margin-bottom:14px;">做高做厚：把经验做成高客单；做轻做活：让 AI 成为你的业务外骨骼</h3>
+          <h3 style="font-size:23px;font-weight:850;color:var(--dark);margin-bottom:14px;">把 AI 变成真正能跑业务的工具与工作流</h3>
           <p style="font-size:14.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">
-            为什么 90% 做自媒体或学 AI 的人最后都累瘫在半路？因为只做“低维度的单点消耗”——学了提示词却没有高客单产品承接，或者有专业本事却还在靠按小时卖苦力换钱。真正能穿透周期的，是<strong>把自媒体当成前端获客管道，把行业经验或成熟方案做成几千到数万元的高客单产品，实现十倍商业变现</strong>。
+            过去 11 年我一直在互联网获客与电商一线操盘，深知大多数个人和企业卡住的，从来不是“缺一个 AI 提示词”，而是缺少能稳定跑在真实业务里的<strong>提效工具</strong>和<strong>获客流程</strong>。
           </p>
           <p style="font-size:14.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">
-            同时在成本端，AI 不该只是炫技玩具，而是把<strong>选品调研、数字人替身、智能精剪、全网分发与知识沉淀</strong>连成一套自运转系统，减少繁琐重复的人力消耗，把人的精力留给判断、成交与关键交付。
+            因此我们坚持「先开源、再成品、后陪跑」：基础代码与实战复盘公开分享；把平时自己用的<strong>剪辑、数字人、选品、排版</strong>流程打包成开箱即用的工具；帮个人跑通自媒体增长，帮企业落地 AI 提效改造。
           </p>
           <div style="padding:16px 20px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;margin-top:18px;">
             <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:6px;">🤝 我们的交付原则与边界：</strong>
             <ul style="list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--text-secondary);">
               <li>• <strong>开源透明</strong>：基础代码开源并配公域视频免费看，懒得折腾的一键成品整合包与星球专属答疑明码标价归属会员。</li>
               <li>• <strong>各档位清晰明了</strong>：¥99 Kanvis AI 交流群、¥399《AI 自媒体与创业经验分享》、¥999 一键成品库与星球答疑，按当前需要直接选择即可。</li>
-              <li>• <strong>教你建系统，不做空头承诺</strong>：工具资料下载后长期有效，不画大饼、不搞诱导刷屏，踏实做出打开就能用、用完真省时间的好工具。</li>
+              <li>• <strong>踏实交付，不画大饼</strong>：工具资料下载后长期有效，不搞虚头概念，做出打开就能用、用完真省时间的好工具。</li>
             </ul>
           </div>
         </div>
@@ -2460,10 +2462,10 @@
         </div>
         <div class="about-pillar">
           <h4>📚 真实业务复盘知识库</h4>
-          <p>从公众号流量主、小红书教师/生物资料电商到私域高客单成交 SOP，全部基于真实踩坑与群友答疑沉淀。</p>
+          <p>从公众号流量主、小红书虚拟资料电商到自媒体起号 SOP，全部基于真实踩坑与一手操盘沉淀。</p>
         </div>
         <div class="about-pillar">
-          <h4>🏢 个人陪跑 & 企业定制</h4>
+          <h4>🏢 个人陪跑 &amp; 企业定制</h4>
           <p>个人可选择 ¥6980 年度私教陪跑跑通闭环；企业/机构支持 AI 产线搭建与团队深度操盘（支持后端分润制）。</p>
         </div>
       </div>
