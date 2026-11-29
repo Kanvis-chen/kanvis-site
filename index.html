@@ -1641,12 +1641,11 @@
           <div>
             <div class="eyebrow">KANVIS · AI + IP 高客单变现体系</div>
             <h2>把经验做成高客单产品，<br/>用 AI 搭建商业 IP 与获客闭环。</h2>
-            <p>AI 时代，单纯靠卖几十块的低价资料、拼内容数量正在失效。我们帮你用自媒体做前端精准获客，把专业经验做成几千到数万元的高客单产品（无自有产品也可共享成熟后端），并用全套 AI 工具替你扛下剪辑、选品与分发，把精力留给判断、成交与关键交付。</p>
+            <p>用自媒体做前端精准获客，用全套自研 AI 工具替你扛下剪辑、做图、选品与分发，把精力留给核心成交与交付。</p>
             <div class="hero-cta-row">
-              <button class="btn-primary-lg" onclick="switchPage('projects')">浏览 AI 工具与合作项目 →</button>
+              <button class="btn-primary-lg" onclick="switchPage('projects')">浏览 AI 工具与项目 →</button>
+              <button class="btn-secondary-lg" onclick="switchPage('membership')">查看社群与会员</button>
               <button class="btn-secondary-lg" onclick="document.getElementById('home-services')?.scrollIntoView({behavior:'smooth'})">咨询与定制服务</button>
-              <button class="btn-secondary-lg" onclick="switchPage('courses', 'live')">进入课程与直播</button>
-              <button class="btn-secondary-lg" onclick="switchPage('membership')">看高客单变现体系</button>
             </div>
           </div>
           <div class="hero-stats">
@@ -1675,15 +1674,15 @@
               <img src="./assets/cover_001_studio_latest.png" alt="Kanvis Studio 工作台" style="width:100%;height:100%;object-fit:cover;display:block;" />
             </div>
             <div class="vip-tag-row">
-              <span class="vip-pill">👑 深度 AI 实战圈 · 后续涨至 ¥1980</span>
+              <span class="vip-pill">👑 深度 AI 实战圈</span>
               <span class="vip-no-login">已含 ¥399 经验专栏与社群</span>
             </div>
             <h3>¥999 深度 AI 实战圈 & 一键成品库</h3>
-            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">源码开源自己配，懒得折腾直接进圈拿成品：含 14+ 开箱即用一键成品整合包、商业 Skill 预设库、知识星球专属提问答疑、不定期实战拆解直播回放与 50% 分销权限。</p>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">14+ 开箱即用一键成品整合包 · 商业 Skill 预设库 · 知识星球专属提问答疑与直播回放。</p>
           </div>
           <div class="vip-btn-row">
-            <button class="btn-gold" onclick="openCheckoutModal('tier999')">加入 ¥999 实战圈 →</button>
-            <button class="btn-dark-outline" onclick="switchPage('membership')">查看会员体系</button>
+            <button class="btn-gold" onclick="openServiceDetail('tier999')">查看权益详情 →</button>
+            <button class="btn-dark-outline" onclick="openCheckoutModal('tier999')">直接加入</button>
           </div>
         </div>
       </section>
@@ -1743,109 +1742,76 @@
         <div class="articles-grid" id="homeFeaturedArticles"></div>
       </section>
 
-      <!-- Home Services & Cooperation Matrix (4 Core Services) -->
+      <!-- Home Services & Cooperation Matrix (4 Core Services - Compact Cards, Details in Secondary View) -->
       <section class="home-section" id="home-services">
         <div class="section-bar">
           <div>
-            <div class="eyebrow">SERVICES & COOPERATION · 合作与商业服务</div>
-            <h2>除了现成工具与课程，我们也提供 4 类深度交付与合作服务</h2>
-            <p>无论是个人跑通高客单变现、定制专属 AI 工作流，还是企业团队线下内训与品牌全渠道推广，都可以直接按需求对接。</p>
+            <div class="eyebrow">SERVICES & COOPERATION · 商业服务与合作</div>
+            <h2>深度交付与合作服务</h2>
+            <p>对哪项服务感兴趣，点击即可进入二级详情页查看具体档位、交付流程与适用范围。</p>
           </div>
-          <button class="btn-ghost" onclick="openCheckoutModal('合作与服务对接（请备注咨询/定制/培训/广告）', 'wechat')">直接微信沟通需求 →</button>
         </div>
 
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card" style="cursor:pointer;padding:22px;" onclick="openServiceDetail('srv-consult')">
             <div>
               <div class="service-card-head">
                 <span class="service-badge">01 · 咨询服务</span>
-                <span class="service-meta">¥800 起 · 精力有限不免费</span>
+                <span class="service-meta">¥800 / ¥1,500</span>
               </div>
-              <h3>1对1 商业与 AI 实战咨询</h3>
-              <p class="service-desc">精力有限，不提供免费咨询，敬请谅解。不限于 AI+IP，涵盖 AI 工具与工作流落地、自媒体获客、高客单产品设计与商业卡点诊断。</p>
-              <ul class="service-list">
-                <li><strong>单次轻量诊断（30 分钟）· ¥800</strong>：快速排查业务卡点、AI 工具选型或内容定位问题</li>
-                <li><strong>单次深度梳理（60 分钟）· ¥1,500</strong>：系统拆解商业模式、产品定价结构与落地执行路径</li>
-                <li><strong>咨询覆盖范围</strong>：AI 提效与自动化落地、个人 IP 与高客单变现、自媒体起号与项目避坑</li>
-              </ul>
+              <h3 style="margin-bottom:6px;">1对1 商业与 AI 实战咨询</h3>
+              <p class="service-desc" style="margin-bottom:0;">针对 AI 工作流落地、自媒体起号与高客单变现卡点，提供 30 / 60 分钟 1v1 诊断梳理。</p>
             </div>
-            <div class="service-card-foot">
-              <span class="service-meta">支持微信预约排期 · 付费后锁定时间</span>
-              <button class="btn-primary-lg" onclick="openCheckoutModal('1对1 商业与 AI 实战咨询（30分钟¥800 / 60分钟¥1500）', 'wechat')">预约咨询 →</button>
+            <div class="service-card-foot" style="margin-top:16px;padding-top:12px;">
+              <span class="service-meta" style="color:var(--primary);font-weight:700;">查看服务详情 →</span>
+              <button class="btn-ghost" style="padding:7px 14px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('1对1 商业与 AI 实战咨询')">预约咨询</button>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" style="cursor:pointer;padding:22px;" onclick="openServiceDetail('srv-custom')">
             <div>
               <div class="service-card-head">
-                <span class="service-badge emerald">02 · 定制工具 & 工作流</span>
-                <span class="service-meta">按需求评估报价 · 3–7 天常见交付</span>
+                <span class="service-badge emerald">02 · 定制开发</span>
+                <span class="service-meta">按需评估 · 3-7天交付</span>
               </div>
-              <h3>定制工具与定制 AI 工作流服务</h3>
-              <p class="service-desc">通用软件太重、人工流程太重复？按你的真实业务环节，直接定制可离线运行的工作台、专用 AI Skill 或端到端自动化管线。</p>
-              <ul class="service-list">
-                <li><strong>定制桌面工作台</strong>：如视频自动剪辑、数字人生成、电商采集上架、排版出图工具</li>
-                <li><strong>专属 Skill 与知识库</strong>：沉淀团队 SOP 与提示词工程，让 AI 稳定按你的标准输出</li>
-                <li><strong>跨平台工作流串联</strong>：打通选题采集、内容生成、合规质检与多平台分发闭环</li>
-              </ul>
+              <h3 style="margin-bottom:6px;">定制工具与 AI 工作流开发</h3>
+              <p class="service-desc" style="margin-bottom:0;">按你的真实业务环节，定制可离线运行的桌面工作台、专用 AI Skill 或自动化生产管线。</p>
             </div>
-            <div class="service-card-foot">
-              <span class="service-meta">需先发业务流程与需求清单评估报价</span>
-              <button class="btn-primary-lg" onclick="openCheckoutModal('定制工具与定制工作流服务（按需评估报价）', 'wechat')">提交定制需求 →</button>
+            <div class="service-card-foot" style="margin-top:16px;padding-top:12px;">
+              <span class="service-meta" style="color:var(--primary);font-weight:700;">查看服务详情 →</span>
+              <button class="btn-ghost" style="padding:7px 14px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('定制工具与 AI 工作流开发')">提交需求</button>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" style="cursor:pointer;padding:22px;" onclick="openServiceDetail('srv-training')">
             <div>
               <div class="service-card-head">
-                <span class="service-badge amber">03 · 企业培训服务</span>
-                <span class="service-meta">按人数与天数定制 · 沟通报价</span>
+                <span class="service-badge amber">03 · 企业培训</span>
+                <span class="service-meta">按人数与天数定制</span>
               </div>
-              <h3>企业 AI 实战与自媒体获客线下培训</h3>
-              <p class="service-desc">拒绝纯概念科普，把已在实战跑通的 AI 工具、内容生产流与获客 SOP 带到企业现场，让员工当天上手产出真实业务结果。</p>
-              <ul class="service-list">
-                <li><strong>企业线下内训</strong>：1–2 天现场带教，按市场、运营、销售、教培等岗位分组实操</li>
-                <li><strong>自媒体获客工作坊</strong>：现场搭建企业矩阵号选题库、口播脚本流与数字人批产流程</li>
-                <li><strong>训后工具包交付</strong>：参训团队可直接带走对应桌面工具、SOP 模板与回放复盘</li>
-              </ul>
+              <h3 style="margin-bottom:6px;">企业 AI 实战与获客线下内训</h3>
+              <p class="service-desc" style="margin-bottom:0;">把实战跑通的 AI 工具、内容生产流与获客 SOP 带到企业现场，分组实操并交付配套工具包。</p>
             </div>
-            <div class="service-card-foot">
-              <span class="service-meta">按团队规模与课程定制沟通报价</span>
-              <button class="btn-primary-lg" onclick="openCheckoutModal('企业线下培训服务（AI提效与获客内训）', 'wechat')">咨询企业内训 →</button>
+            <div class="service-card-foot" style="margin-top:16px;padding-top:12px;">
+              <span class="service-meta" style="color:var(--primary);font-weight:700;">查看服务详情 →</span>
+              <button class="btn-ghost" style="padding:7px 14px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('企业 AI 实战线下内训')">咨询内训</button>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" style="cursor:pointer;padding:22px;" onclick="openServiceDetail('srv-ads')">
             <div>
               <div class="service-card-head">
                 <span class="service-badge slate">04 · 广告合作</span>
-                <span class="service-meta">随缘评估排期 · 仅接实测好产品</span>
+                <span class="service-meta">随缘评估 · 仅接好产品</span>
               </div>
-              <h3>品牌广告与 AI 产品联合推广合作</h3>
-              <p class="service-desc">不接纯硬广念稿，随缘开放合作。仅面向确实好用的 AI 工具、效率软件、云服务与创作者生态产品，用真实工作流实测输出内容。</p>
-              <ul class="service-list">
-                <li><strong>深度实测与教程种草</strong>：用真实工作流演示产品核心能力，让观众看得懂、用得上</li>
-                <li><strong>多平台矩阵联动</strong>：覆盖短视频、图文专栏、社群公告及官网推荐位曝光</li>
-                <li><strong>合作方式灵活</strong>：支持单篇定制、专场直播联动或分销返佣，按产品匹配度评估</li>
-              </ul>
+              <h3 style="margin-bottom:6px;">品牌广告与 AI 产品联合推广</h3>
+              <p class="service-desc" style="margin-bottom:0;">不接硬广念稿，仅面向优质 AI 工具与效率产品，用真实工作流深度实测并多平台联动分发。</p>
             </div>
-            <div class="service-card-foot">
-              <span class="service-meta">发产品介绍与合作形式即可，合适再对接</span>
-              <button class="btn-primary-lg" onclick="openCheckoutModal('品牌广告与内容推广合作（请备注产品名称）', 'wechat')">洽谈广告合作 →</button>
+            <div class="service-card-foot" style="margin-top:16px;padding-top:12px;">
+              <span class="service-meta" style="color:var(--primary);font-weight:700;">查看服务详情 →</span>
+              <button class="btn-ghost" style="padding:7px 14px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('品牌广告与联合推广合作')">洽谈合作</button>
             </div>
           </article>
-        </div>
-
-        <div class="closing-cta-banner">
-          <div>
-            <div class="eyebrow" style="color:#fde68a;">START COOPERATION · 开启合作</div>
-            <h3>不确定自己适合哪一档工具、咨询还是定制服务？</h3>
-            <p>直接加微信发一句你的现状或业务目标（例如：想做个人 IP、需要定制剪辑工作流、企业想安排线下内训或品牌广告合作），15 分钟内帮你判断最省成本的落地路径。</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-gold" onclick="openCheckoutModal('微信联系 Kanvis（咨询 / 定制 / 企业培训 / 广告合作）', 'wechat')">扫码加微信沟通 →</button>
-            <button class="btn-dark-outline" onclick="switchPage('membership')">先看会员与服务对比</button>
-          </div>
         </div>
       </section>
     </div>
@@ -1864,6 +1830,7 @@
         <button class="course-subtab active" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
         <button class="course-subtab" data-ptab="skills" onclick="switchProjectTab('skills')">🧭 AI Skill 技能库（自研 / 外部）</button>
         <button class="course-subtab" data-ptab="partner" onclick="switchProjectTab('partner')">🤝 合作项目（K12 / 直播带货）</button>
+        <button class="course-subtab" data-ptab="votes" onclick="switchProjectTab('votes')">🔥 待开发投票（共创排期）</button>
       </div>
 
       <!-- Sub-tab 1: 17 Self-Developed Workbenches (Left Sidebar + Right 2-Col 4:3 Cards) -->
@@ -1908,19 +1875,20 @@
             </section>
 
             <div class="skills-cards-grid" id="cardsGrid"></div>
-
-            <section class="home-section" style="margin-top:44px;">
-              <div class="section-bar">
-                <div>
-                  <div class="eyebrow">ROADMAP VOTING · 30 票即上线</div>
-                  <h2>需求共创与催更排期</h2>
-                  <p>你最想用哪款工具就投一票，满 30 票我们就优先做出来放进会员库，不用等。</p>
-                </div>
-              </div>
-              <div class="skills-cards-grid" id="votesGrid"></div>
-            </section>
           </div>
         </div>
+      </div>
+
+      <!-- Sub-tab 4: Roadmap Voting (待开发投票) -->
+      <div class="proj-pane" id="ppane-votes">
+        <div class="section-bar" style="margin-bottom:18px;">
+          <div>
+            <div class="eyebrow">ROADMAP VOTING · 30 票即上线</div>
+            <h2>需求共创与催更排期</h2>
+            <p>你最想用哪款工具就投一票，满 30 票优先开发并更新进 ¥999 成品库。</p>
+          </div>
+        </div>
+        <div class="skills-cards-grid" id="votesGrid"></div>
       </div>
 
       <!-- Sub-tab 2: AI Skill Directory (zgg 245 E-commerce + Kanvis Self-Media & Teacher) -->
@@ -2167,84 +2135,94 @@
 
         <div class="pricing-grid">
           <!-- Tier 1: ¥99 -->
-          <div class="price-card">
+          <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier99')">
             <div>
               <div class="price-tier-name">Kanvis AI 交流群</div>
               <div class="price-tier-sub">支持开源作者持续维护与项目迭代</div>
               <div class="price-num">¥99 <small>/ 年</small></div>
               <div class="price-note">代码免费开源，付费进群同频成长 · 群不解散</div>
               <ul class="price-list">
-                <li><strong>Kanvis 的专属社群</strong>（汇聚高质量 AI 学习者，分享实战经验，互相鼓励、共同进步）</li>
-                <li><strong>1 年内不定期内部直播分享与交流</strong>（围绕 AI 实战经验、前沿工具与灵感拆解）</li>
-                <li><strong>资源与机会对接</strong>（高质量同频圈子，互通工具、项目与合作机会）</li>
-                <li><strong>适用人群</strong>：持续学习 AI、有强执行力和灵感，并尝试通过 AI 提效或变现的人</li>
+                <li><strong>Kanvis 的专属 AI 学习者社群</strong></li>
+                <li><strong>1 年内不定期内部直播分享与交流</strong></li>
+                <li><strong>同频圈子资源与合作机会对接</strong></li>
+                <li><strong>适合持续学习 AI、有强执行力的人</strong></li>
               </ul>
             </div>
-            <button class="btn-price" onclick="openCheckoutModal('¥99/年 Kanvis AI 交流群（专属社群长期保留）', 'wechat')">扫码加入 ¥99 Kanvis AI 交流群</button>
+            <div style="display:grid;gap:8px;">
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier99')">查看服务详情 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier99')">直接扫码进群</button>
+            </div>
           </div>
 
           <!-- Tier 2: ¥399 -->
-          <div class="price-card">
+          <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier399')">
             <div>
               <div class="price-tier-name">AI 自媒体与创业经验分享</div>
               <div class="price-tier-sub">分享我个人的商业方法和创业实战社群交流</div>
               <div class="price-num">¥399 <small>/ 永久享有</small></div>
               <div class="price-note">✨ 一次买断永久享有 · 持续更新不按年续费</div>
               <ul class="price-list">
-                <li><strong>AI 自媒体起号与 IP 实战</strong>：围绕真人出镜、教程讲解和工具分享型账号，分享如何做好内容、打造强个人 IP、扩大影响力与进阶自媒体技巧</li>
-                <li><strong>真实变现路径与商业专栏</strong>：我与社群成员实践过的 AI 变现路径与思路，含从 0-1 商业拆解与 11 大创业专题永久查阅</li>
-                <li><strong>单独的 AI 自媒体与创业社群</strong>：与同方向的创作者在独立社群里交流，互相鼓励、共同进步与资源对接</li>
-                <li><strong>适用人群</strong>：已经会使用 AI，希望探索 AI 自媒体与变现机会、或已开始创作想突破卡点的人（不适合完全没接触过 AI 的纯小白）</li>
+                <li><strong>AI 自媒体起号与强个人 IP 实战经验</strong></li>
+                <li><strong>真实 AI 变现路径与 11 大商业创业专栏</strong></li>
+                <li><strong>单独的 AI 自媒体与创业者交流社群</strong></li>
+                <li><strong>适合已会用 AI、想突破创作与变现卡点的人</strong></li>
               </ul>
             </div>
-            <button class="btn-price" onclick="openCheckoutModal('¥399 永久 · AI 自媒体与创业经验分享专栏', 'wechat')">加微信开通 ¥399 经验专栏</button>
+            <div style="display:grid;gap:8px;">
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier399')">查看服务详情 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier399')">直接扫码开通</button>
+            </div>
           </div>
 
           <!-- Tier 3: ¥999 -->
-          <div class="price-card featured">
+          <div class="price-card featured" style="cursor:pointer;" onclick="openServiceDetail('tier999')">
             <div class="recommend-ribbon">🔥 一键成品工作台 + 星球专属答疑</div>
             <div>
               <div class="price-tier-name">深度 AI 实战圈 & 一键成品库</div>
               <div class="price-tier-sub">开箱即用成品包 + 星球专属答疑 + 实战拆解回放</div>
               <div class="price-num">¥999 <small>/ 年（后续涨至 ¥1980）</small></div>
-              <div class="price-note">✨ 源码开源自己配，懒得折腾直接进圈拿成品包 · 已含 ¥399 永久权益</div>
+              <div class="price-note">✨ 懒得配环境直接拿成品包 · 已含 ¥399 全部权益</div>
               <ul class="price-list">
-                <li><strong>14+ 一线同款一键成品整合包</strong>（免折腾 Python/依赖环境，下载配置好直接跑通）</li>
-                <li><strong>知识星球专属提问答疑权</strong> + <strong>不定期实战拆解直播与高清回放</strong></li>
-                <li><strong>商业 Skill 集合 & 工作流预设库</strong>（数字人/剪辑/选题等半成品模板持续同步）</li>
-                <li><strong>包含 ¥399 永久经验专栏与创作者社群</strong>（自媒体起号与创业避坑沉淀）</li>
-                <li><strong>开通 50% 官方控价分销权限</strong>（推 2 单回本）</li>
+                <li><strong>14+ 一线同款开箱即用一键成品整合包</strong></li>
+                <li><strong>知识星球专属提问答疑 + 实战直播回放</strong></li>
+                <li><strong>商业 Skill 集合 & 工作流半成品预设库</strong></li>
+                <li><strong>包含 ¥399 永久专栏与社群 + 50% 分销权</strong></li>
               </ul>
             </div>
-            <button class="btn-price" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（一键成品包+Skill预设+星球专属答疑+50%分销）', 'zsxq')">加入 ¥999 拿成品包与答疑权 →</button>
+            <div style="display:grid;gap:8px;">
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier999')">查看服务详情 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier999')">直接扫码加入</button>
+            </div>
           </div>
 
           <!-- Tier 4: ¥6980 -->
-          <div class="price-card max-tier">
+          <div class="price-card max-tier" style="cursor:pointer;" onclick="openServiceDetail('tier6980')">
             <div>
               <div class="price-tier-name">AI + 个人 IP 陪跑训练营</div>
               <div class="price-tier-sub">前30天贴身陪跑落地 + 后11个月训练营年度闭门</div>
               <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 年（创始前20席）</small></div>
               <div class="price-note">✨ 满20人涨 ¥9800 · 含 ¥999 深度AI圈全部权益</div>
               <ul class="price-list">
-                <li><strong>【前30天重交付】120分钟 1v1 深度战略手术 + 5页定制落地方案</strong></li>
-                <li><strong>【前30天强督导】30天微信直达日常卡点纠偏</strong>（跑通最小闭环）</li>
-                <li><strong>【全年训练营】12场月度实战闭门会 + 90天关键节点复诊</strong></li>
-                <li><strong>双轨变现：打造自有高客单 OR 共享 K12/直播等成熟后端拿高分润</strong></li>
-                <li><strong>四大自研中台完整部署 + M1~M8 商业模具全套交付</strong></li>
+                <li><strong>前 30 天 120 分钟 1v1 战略手术与定制方案</strong></li>
+                <li><strong>前 30 天微信直达日常卡点督导纠偏</strong></li>
+                <li><strong>全年 12 场实战闭门会 + 关键节点复诊</strong></li>
+                <li><strong>双轨变现（自有高客单 / 共享成熟后端）</strong></li>
               </ul>
             </div>
-            <button class="btn-price" onclick="openCheckoutModal('¥6980 AI+个人IP陪跑训练营申请（备注：私教申请）', 'wechat')">加官方微信申请陪跑席位 →</button>
+            <div style="display:grid;gap:8px;">
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier6980')">查看陪跑详情 →</button>
+              <button class="btn-dark-outline" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier6980')">直接申请席位</button>
+            </div>
           </div>
         </div>
 
         <!-- Enterprise B2B Tier (¥20,000 / month) -->
-        <div class="b2b-banner">
+        <div class="b2b-banner" style="cursor:pointer;" onclick="openServiceDetail('srv-b2b')">
           <div>
-            <h4>🏢 企业 AI 自动化产线与团队深度操盘（¥20,000 / 月起 · 支持年度操盘+增量分润）</h4>
-            <p>面向有团队的公司、教培机构或品牌方：我们按月深度协同，帮你把 AI 剪辑、选品、客服或 3D 教学流程直接搭进团队日常工作里，顺带理顺成交与转化流程。</p>
+            <h4>🏢 企业 AI 自动化产线与团队深度操盘（¥20,000 / 月起）</h4>
+            <p>按月深度协同，把 AI 剪辑、选品、客服与获客成交闭环直接搭进企业日常团队流程。</p>
           </div>
-          <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="openCheckoutModal('企业级 AI 产线建设与团队操盘（¥20,000/月起）', 'wechat')">预约企业级方案评估 →</button>
+          <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="event.stopPropagation();openServiceDetail('srv-b2b')">查看操盘详情 →</button>
         </div>
       </section>
     </div>
@@ -3103,31 +3081,24 @@
       }
 
       return `
-        <article class="project-card">
+        <article class="project-card" style="cursor:pointer;" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">
           <div class="card-top-bar">
-            <span class="serial-badge">${item.id} ｜ ${item.typeLabel}</span>
+            <span class="serial-badge">${item.id} ｜ ${CAT_LABELS[item.cat] || item.typeLabel}</span>
             <span class="access-pill ${pillClass}">${item.accessBadge}</span>
           </div>
-          <div class="card-cover ${item.coverImg ? '' : item.theme}" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">
+          <div class="card-cover ${item.coverImg ? '' : item.theme}">
             ${item.coverImg
               ? `<img class="card-cover-img" src="${item.coverImg}" alt="${item.title}" loading="lazy" />`
               : `<div class="card-cover-grid-bg"></div>`}
           </div>
-          <div class="card-body">
+          <div class="card-body" style="padding:16px 18px;">
             <div>
-              <div class="card-meta-row">
-                <span class="cat-tag-chip">${CAT_LABELS[item.cat] || ''}</span>
-                <span class="status-tag ${statusClass}">${statusText}</span>
-              </div>
-              <h3 class="card-title" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">${item.title}</h3>
-              <p class="card-desc">${item.desc}</p>
+              <h3 class="card-title" style="margin-bottom:6px;">${item.title}</h3>
+              <p class="card-desc" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px;">${item.desc}</p>
             </div>
-            <div class="card-footer">
-              <div class="deliverable-info">
-                <strong>${item.deliverableMain}</strong>
-                <span>${item.deliverableSub}</span>
-              </div>
-              ${actionBtnHtml}
+            <div class="card-footer" style="padding-top:10px;">
+              <span style="font-size:12px;color:var(--text-secondary);">${item.typeLabel}</span>
+              <span onclick="event.stopPropagation();${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">${actionBtnHtml}</span>
             </div>
           </div>
         </article>
@@ -3208,7 +3179,7 @@
     }
 
     function switchProjectTab(tab) {
-      const target = ['projects', 'skills', 'partner'].includes(tab) ? tab : 'projects';
+      const target = ['projects', 'skills', 'partner', 'votes'].includes(tab) ? tab : 'projects';
       document.querySelectorAll('.course-subtab[data-ptab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ptab === target);
       });
@@ -3580,6 +3551,300 @@
       switchPage(lastPageBeforeDetail || 'projects');
     }
 
+    const SERVICE_DETAILS = {
+      tier99: {
+        badge: "社群详情 · ¥99 / 年",
+        title: "Kanvis AI 交流群",
+        price: "¥99",
+        unit: "/ 年（群长期保留）",
+        sub: "Kanvis 的专属社群 · 支持开源作者持续维护与项目迭代",
+        checkoutKey: "tier99",
+        ctaText: "扫码加入 Kanvis AI 交流群 →",
+        sections: [
+          {
+            heading: "【社群定位】",
+            body: "Kanvis 的专属社群，汇聚高质量 AI 学习者，分享实战经验，互助成长。希望大家在这个社群里互相鼓励、共同进步，同时也是对 Kanvis 开源项目持续维护与更新的赞助支持。"
+          },
+          {
+            heading: "【服务内容】",
+            bullets: [
+              "1 年内不定期内部直播分享与交流（围绕 AI 实战经验、前沿工具与灵感拆解）。",
+              "日常群内同频交流与互助成长（交流群长期保留不解散）。",
+              "资源与机会对接（互通 AI 工具经验、业务项目与合作机会）。"
+            ]
+          },
+          {
+            heading: "【适用人群】",
+            body: "持续学习 AI、有强执行力和灵感，并尝试通过 AI 提效或变现的人。购买后扫码添加官方微信，发送备注暗号【99进群】即可邀请入群。"
+          }
+        ]
+      },
+      tier399: {
+        badge: "专栏与社群详情 · ¥399 / 永久",
+        title: "AI 自媒体与创业经验分享",
+        price: "¥399",
+        unit: "/ 永久享有",
+        sub: "分享我个人的商业方法和创业实战社群交流 · 一次买断持续更新",
+        checkoutKey: "tier399",
+        ctaText: "扫码开通 ¥399 经验专栏与社群 →",
+        sections: [
+          {
+            heading: "【分享内容】",
+            body: "围绕真人出镜、教程讲解和工具分享型账号，分享我自己的实践经验与商业方法：",
+            bullets: [
+              "1. 如何制作一条好的 AI 自媒体内容（选题对标、黄金钩子与留存结构）",
+              "2. 如何做一个强个人 IP 的 AI 自媒体账号",
+              "3. 如何扩大影响力和探索 AI 商业变现",
+              "4. 进阶自媒体实操技巧与从 0-1 商业体系拆解（含 11 大商学院专栏与 24 个创业专题永久查阅）"
+            ]
+          },
+          {
+            heading: "【适用人群】",
+            body: "已经会使用 AI，希望探索 AI 自媒体方向与变现机会的人；想做真人出镜、教程讲解或工具分享型账号，或已经开始创作、希望突破卡点的人。<br/><span style='color:#64748b;'>注：不适合完全没有接触过 AI 的纯小白，建议先使用 AI 工具、积累基础体验后再考虑。</span>"
+          },
+          {
+            heading: "【经验与机会】",
+            bullets: [
+              "亲身实践的起号、内容创作与个人 IP 经验沉淀（一次买断，永久查阅更新）。",
+              "我与社群成员实践过的真实变现路径、商业模式拆解与创业踩坑复盘。",
+              "与同方向的创作者在单独的 AI 自媒体与创业社群里深入交流，互相鼓励，共同进步与对接合作。"
+            ]
+          }
+        ]
+      },
+      tier999: {
+        badge: "年度会员详情 · ¥999 / 年",
+        title: "深度 AI 实战圈 & 一键成品库",
+        price: "¥999",
+        unit: "/ 年（后续涨至 ¥1980）",
+        sub: "开箱即用一键成品整合包 + 知识星球专属答疑 + 实战拆解回放",
+        checkoutKey: "tier999",
+        ctaText: "扫码加入 ¥999 深度实战圈 →",
+        sections: [
+          {
+            heading: "【核心价值：源码开源自己配，懒得折腾直接拿成品】",
+            body: "基础代码开源在 GitHub 供极客自行折腾环境；如果你不想把时间花在装 Python、配依赖、排报错上，加入 ¥999 实战圈即可直接获取打包配置好的开箱即用成品包与专属答疑支持。"
+          },
+          {
+            heading: "【包含权益】",
+            bullets: [
+              "14+ 一线同款一键成品整合包：含 Kanvis Studio 动效剪辑工作台、数字人中台、全网矩阵分发、小红书封面工厂、电商选品与上架等成品包。",
+              "商业 Skill 集合 & 工作流半成品预设库：数字人参数、口播脚本结构、高转化动效模板持续同步。",
+              "知识星球专属提问答疑权 + 不定期实战拆解直播与高清回放归档。",
+              "直接包含 ¥399《AI 自媒体与创业经验分享》永久专栏与创作者社群全部权益。",
+              "开通 50% 官方控价分销权限（推 2 单即可回本）。"
+            ]
+          },
+          {
+            heading: "【适用人群】",
+            body: "想直接拿现成 AI 生产工具提效的内容创作者、电商/教培从业者与业务负责人，希望省去环境折腾时间并获得专属答疑支持的人。"
+          }
+        ]
+      },
+      tier6980: {
+        badge: "高客单陪跑详情 · ¥6980 / 年",
+        title: "AI + 个人 IP 陪跑训练营",
+        price: "¥6980",
+        unit: "/ 年（创始前 20 席）",
+        sub: "前 30 天 1v1 贴身陪跑落地 + 后 11 个月训练营年度闭门复诊",
+        checkoutKey: "tier6980",
+        ctaText: "扫码申请 ¥6980 陪跑席位 →",
+        sections: [
+          {
+            heading: "【陪跑定位】",
+            body: "¥999 解决的是「工具与通法」，而 ¥6980 陪跑训练营直接针对「你个人的赛道定位、账号起号与高客单成交闭环」提供 1v1 贴身督导，带你跑通最小商业闭环。"
+          },
+          {
+            heading: "【交付内容与阶段安排】",
+            bullets: [
+              "【前 30 天重交付】120 分钟 1v1 深度战略手术 + 5 页定制落地方案（定赛道、定人设、定高客单产品阶梯）。",
+              "【前 30 天强督导】30 天微信直达日常卡点纠偏（审选题、改脚本、调转化话术，跑通最小闭环）。",
+              "【全年训练营】12 场月度实战闭门会 + 90 天关键节点复诊。",
+              "【双轨变现支持】既可打造自有高客单产品，也可共享 K12 资料、直播带货等成熟合作后端拿高分润。",
+              "【全套工具部署】包含 ¥999 深度 AI 实战圈全部成品工具与商业模具。"
+            ]
+          },
+          {
+            heading: "【适用人群】",
+            body: "有行业专业经验、实体业务或明确变现目标，不想自己慢慢摸索试错，希望有人 1v1 帮定方向、盯执行、直接搭建高客单变现系统的创业者与个人 IP。"
+          }
+        ]
+      },
+      "srv-b2b": {
+        badge: "企业操盘详情 · ¥20,000 / 月起",
+        title: "企业 AI 自动化产线与团队深度操盘",
+        price: "¥20,000",
+        unit: "/ 月起（支持年度操盘+分润）",
+        sub: "把 AI 剪辑、选品、客服与获客成交闭环直接搭进企业日常团队流程",
+        checkoutKey: "企业级 AI 产线建设与团队操盘",
+        ctaText: "扫码预约企业级方案评估 →",
+        sections: [
+          {
+            heading: "【服务内容】",
+            bullets: [
+              "企业现有内容生产、获客与销售转化全流程诊断，识别可被 AI 替代与提效的关键节点。",
+              "定制部署适合企业团队协同的本地 AI 工作台、专属知识库与自动化生产 SOP。",
+              "按月深度驻场或远程协同带教，帮市场、运营、销售团队真正跑出批量获客与转化增量。"
+            ]
+          },
+          {
+            heading: "【适用对象】",
+            body: "有成熟业务与团队（教培机构、电商公司、品牌方或知识付费团队），希望系统性引入 AI 降本增效并放大获客规模的企业。"
+          }
+        ]
+      },
+      "srv-consult": {
+        badge: "01 · 咨询服务详情",
+        title: "1对1 商业与 AI 实战咨询",
+        price: "¥800 / ¥1,500",
+        unit: "（30 分钟 / 60 分钟）",
+        sub: "精力有限，不提供免费咨询，敬请谅解 · 付费后锁定排期",
+        checkoutKey: "1对1 商业与 AI 实战咨询",
+        ctaText: "扫码预约 1对1 咨询 →",
+        sections: [
+          {
+            heading: "【收费档位】",
+            bullets: [
+              "单次轻量诊断（30 分钟）· ¥800：快速排查当前业务卡点、AI 工具选型或账号内容定位问题。",
+              "单次深度梳理（60 分钟）· ¥1,500：系统拆解商业模式、高客单产品定价结构与落地执行路径。"
+            ]
+          },
+          {
+            heading: "【咨询覆盖范围】",
+            bullets: [
+              "AI 提效与自动化工作流落地（数字人、批量剪辑、知识库搭建）",
+              "个人 IP 定位、自媒体起号与高客单变现闭环设计",
+              "创业项目可行性评估与避坑诊断"
+            ]
+          },
+          {
+            heading: "【预约流程】",
+            body: "扫码添加官方微信（备注【咨询】）→ 简述你的问题与现状 → 确认档位并付款锁定语音/腾讯会议时间。"
+          }
+        ]
+      },
+      "srv-custom": {
+        badge: "02 · 定制开发详情",
+        title: "定制工具与定制 AI 工作流服务",
+        price: "按需评估报价",
+        unit: "（常见 3–7 天交付）",
+        sub: "针对具体业务环节，定制可离线运行的桌面工作台、专用 Skill 或自动化管线",
+        checkoutKey: "定制工具与 AI 工作流开发",
+        ctaText: "扫码提交定制需求 →",
+        sections: [
+          {
+            heading: "【可定制范围】",
+            bullets: [
+              "定制桌面工作台：如视频自动剪辑、数字人批产、电商多平台采集上架、自动排版出图软件。",
+              "专属 AI Skill 与企业知识库：沉淀团队业务 SOP 与提示词工程，让 AI 稳定按你的标准输出。",
+              "跨平台工作流串联：打通选题采集、内容生成、合规质检与多平台草稿分发闭环。"
+            ]
+          },
+          {
+            heading: "【对接与交付流程】",
+            body: "扫码添加微信（备注【定制】）→ 发送你的现有业务流程与需求清单 → 评估工期与报价 → 开发验收并交付源码/成品包及使用说明。"
+          }
+        ]
+      },
+      "srv-training": {
+        badge: "03 · 企业培训详情",
+        title: "企业 AI 实战与自媒体获客线下培训",
+        price: "按定制报价",
+        unit: "（按人数与天数评估）",
+        sub: "拒绝纯概念科普，把实战跑通的 AI 工具与获客 SOP 带到企业现场",
+        checkoutKey: "企业 AI 实战线下内训",
+        ctaText: "扫码咨询企业线下内训 →",
+        sections: [
+          {
+            heading: "【内训内容】",
+            bullets: [
+              "企业线下实战带教（1–2 天）：按市场、运营、销售、教培等岗位分组现场实操。",
+              "自媒体获客工作坊：现场搭建企业矩阵号选题库、口播脚本流与数字人批产流程。",
+              "训后工具包交付：参训团队可直接带走对应桌面工具、SOP 模板与回放复盘。"
+            ]
+          },
+          {
+            heading: "【对接流程】",
+            body: "扫码添加微信（备注【企业内训】）→ 沟通参训团队岗位、人数与期望解决的业务场景 → 定制内训大纲与报价排期。"
+          }
+        ]
+      },
+      "srv-ads": {
+        badge: "04 · 广告合作详情",
+        title: "品牌广告与 AI 产品联合推广合作",
+        price: "随缘评估排期",
+        unit: "（仅接实测好产品）",
+        sub: "不接纯硬广念稿，用真实工作流深度实测并多平台联动分发",
+        checkoutKey: "品牌广告与联合推广合作",
+        ctaText: "扫码洽谈广告合作 →",
+        sections: [
+          {
+            heading: "【合作形式】",
+            bullets: [
+              "深度实测与教程种草：把产品融入真实业务工作流演示核心能力，让受众看得懂、用得上。",
+              "多平台矩阵联动：覆盖短视频（抖音/视频号/小红书）、公众号长文、社群公告及官网推荐位。",
+              "灵活合作模式：支持单篇定制、专场直播联动或分销合作，按产品匹配度评估。"
+            ]
+          },
+          {
+            heading: "【对接方式】",
+            body: "扫码添加微信（备注【商务合作】），直接发送产品介绍、体验账号及期望合作形式，实测匹配后再沟通排期。"
+          }
+        ]
+      }
+    };
+
+    function openServiceDetail(key) {
+      const srv = SERVICE_DETAILS[key];
+      if (!srv) return;
+
+      const activeView = document.querySelector('.page-view.active');
+      if (activeView && activeView.id !== 'page-detail') {
+        lastPageBeforeDetail = activeView.id.replace('page-', '');
+      }
+
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.toggle('active', el.id === 'page-detail');
+      });
+
+      const sectionsHtml = srv.sections.map(sec => `
+        <div style="padding:18px 22px;background:#f8fafc;border:1px solid var(--border);border-radius:14px;margin-top:16px;">
+          <strong style="font-size:15.5px;color:var(--dark);display:block;margin-bottom:8px;">${sec.heading}</strong>
+          ${sec.body ? `<p style="font-size:14.5px;color:var(--text-secondary);line-height:1.75;margin-bottom:${sec.bullets ? '10px' : '0'};">${sec.body}</p>` : ''}
+          ${sec.bullets ? `<ul style="padding-left:18px;display:grid;gap:8px;font-size:14.5px;color:var(--text-secondary);line-height:1.7;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('detailPageContent').innerHTML = `
+        <button class="detail-back-btn" onclick="goBackFromDetail()">← 返回上一页</button>
+        <div class="detail-layout">
+          <div class="detail-main-card">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="access-pill pill-kb399">${srv.badge}</span>
+            </div>
+            <h2 style="font-size:26px;font-weight:850;color:var(--dark);line-height:1.3;">${srv.title}</h2>
+            <p style="font-size:15px;color:var(--text-secondary);margin-top:6px;">${srv.sub}</p>
+            ${sectionsHtml}
+          </div>
+
+          <aside class="detail-side-sticky">
+            <div class="acq-col highlight" style="background:#fff;">
+              <div>
+                <span class="acq-badge" style="background:#eff6ff;color:#1d4ed8;">${srv.badge}</span>
+                <h4>${srv.title}</h4>
+                <div class="acq-price" style="color:var(--primary);margin:8px 0 12px;">${srv.price} <small style="font-size:12px;color:#64748b;font-weight:600;">${srv.unit}</small></div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">无需注册网站账号，点击下方按钮扫码添加官方微信，发送对应短暗号即可快速办理。</p>
+              </div>
+              <button class="btn-card-action" style="width:100%;padding:13px;font-size:14.5px;" onclick="openCheckoutModal('${srv.checkoutKey}')">${srv.ctaText}</button>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      history.replaceState(null, '', '#service/' + key);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     function openProjectDetail(id) {
       const item = ITEMS.find(i => i.id === id);
       if (!item) return;
@@ -3867,6 +4132,8 @@
       const h = (raw || '#home').replace('#', '');
       if (h.startsWith('detail/')) {
         openProjectDetail(h.slice(7));
+      } else if (h.startsWith('service/')) {
+        openServiceDetail(h.slice(8));
       } else if (['home', 'projects', 'skills', 'courses', 'membership', 'about'].includes(h)) {
         switchPage(h);
       }
