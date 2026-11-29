@@ -1806,7 +1806,7 @@
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
       <div class="nav-actions">
-        <button class="btn-ghost" onclick="openCheckoutModal('tier99')">加入社群</button>
+        <button class="btn-ghost" onclick="openCheckoutModal('pick')">加入社群</button>
         <button class="btn-vip" onclick="openCheckoutModal('tier999')">开通会员</button>
       </div>
     </div>
@@ -2481,7 +2481,7 @@
   </footer>
 
   <!-- Floating Support Button -->
-  <button class="float-cs" onclick="openCheckoutModal('tier99')">
+  <button class="float-cs" onclick="openCheckoutModal('pick')">
     💬 联系官方微信
   </button>
 
@@ -4267,8 +4267,10 @@
         matchedTier = 'tier99';
       }
 
+      const showSwitcher = raw === 'pick';
+      if (raw === 'pick') matchedTier = 'tier99';
       if (matchedTier) {
-        if (switcher) switcher.style.display = matchedTier === 'tier6980' ? 'none' : 'grid';
+        if (switcher) switcher.style.display = showSwitcher ? 'grid' : 'none';
         selectCheckoutTier(matchedTier);
       } else {
         if (switcher) switcher.style.display = 'none';
