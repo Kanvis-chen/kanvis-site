@@ -2088,6 +2088,13 @@
           </div>
         </div>
 
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="font-size:13px;color:#1e3a8a;line-height:1.6;">
+            <strong>💡 缺少稳定 API Key？</strong> 支持自备官方 Key；如需国内直连 Claude / GPT / Gemini 的兼容中转（按量计费、兼容 Codex CLI 与本站全部 Skill）：
+          </div>
+          <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener" class="btn-card-action" style="padding:8px 14px;font-size:12.5px;text-decoration:none;flex-shrink:0;">前往获取 API 接口 ↗</a>
+        </div>
+
         <div class="course-subtabs" style="margin-bottom:16px;">
           <button class="course-subtab active" data-sdom="ecom" onclick="setSkillDomain('ecom')">🌐 外部精选 Skill · 电商导航（245个）</button>
           <button class="course-subtab" data-sdom="media" onclick="setSkillDomain('media')">⚡ Kanvis 自研 Skill · 自媒体 & IP</button>
@@ -4171,6 +4178,13 @@
               <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:4px;">📦 交付内容与适用对象</strong>
               <div style="font-size:13.5px;color:var(--text-secondary);">${item.deliverableMain}（${item.deliverableSub}）</div>
             </div>
+            ${item.zone === 'self' ? `
+            <div style="padding:14px 18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="font-size:13px;color:#1e3a8a;line-height:1.55;">
+                <strong>🔑 API 接口准备：</strong>本工具支持任意 OpenAI / Anthropic 兼容 Key；若暂无官方渠道，可使用站长自测稳定的国内直连中转接口。
+              </div>
+              <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener" class="btn-ghost" style="padding:7px 13px;font-size:12.5px;text-decoration:none;background:#fff;flex-shrink:0;">获取稳定中转 API ↗</a>
+            </div>` : ''}
             ${tutHtml}
           </div>
 
