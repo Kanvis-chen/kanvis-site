@@ -1596,10 +1596,10 @@
       .cards-grid, .articles-grid, .about-pillars { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 980px) {
-      .hero, .about-grid, .services-grid { grid-template-columns: 1fr; }
-      .live-theater { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-      .acq-grid-2 { grid-template-columns: 1fr; }
+      .hero, .about-grid, .services-grid, .skills-layout, .detail-layout, .live-theater, .acq-grid-2 { grid-template-columns: 1fr !important; }
+      .skills-sidebar, .detail-side-sticky { position: static !important; }
+      .pricing-grid, .skills-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .live-stage-card, .live-sidebar, .detail-main-card, .detail-side-sticky, .project-card { min-width: 0; max-width: 100%; }
     }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
@@ -1682,7 +1682,8 @@
       /* Mobile Cards */
       .project-card { border-radius: 14px; }
       .card-top-bar { padding: 8px 12px; }
-      .serial-badge, .access-pill { font-size: 11px; padding: 3px 8px; }
+      .serial-badge, .access-pill { font-size: 10.5px; padding: 2px 7px; white-space: nowrap; }
+      .skills-cards-grid { grid-template-columns: 1fr !important; }
       .card-cover { aspect-ratio: 16 / 9; }
       .card-body { padding: 12px 14px !important; }
       .card-title { font-size: 16px; line-height: 1.35; }
