@@ -1,0 +1,79 @@
+{
+  "version": "2026.11.29",
+  "source": "Kanvis 官网云端模板库",
+  "siteUrl": "https://kanvis-chen.github.io/kanvis-site/",
+  "templates": [
+    {
+      "id": "tpl-talk-beam",
+      "title": "48层代码光束口播模板",
+      "category": "口播",
+      "orientation": "横版",
+      "tier": "free",
+      "badge": "体验",
+      "desc": "对齐剪映直觉的横屏口播包装：自动双语字幕、章节进度条、金句药丸与光束节奏点。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_001_studio_latest.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_001_kanvis_studio.mp4",
+      "presetComponents": ["KanvisCaptionBar", "KanvisChapterBar", "TitleCard"]
+    },
+    {
+      "id": "tpl-promo-v3",
+      "title": "V3 品牌宣传与功能发布模板",
+      "category": "产品宣传",
+      "orientation": "横版",
+      "tier": "free",
+      "badge": "体验",
+      "desc": "适合软件发布、AI 工具演示与产品亮点拆解，含指标增长卡与多屏节奏转场。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_002_motion_studio.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
+      "presetComponents": ["KanvisMetricCard", "TitleCard", "StatCounter"]
+    },
+    {
+      "id": "tpl-edu-zhixing",
+      "title": "知行风竖屏深度科普模板",
+      "category": "知识讲解",
+      "orientation": "竖版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "9:16 竖屏深度科普成片方案：人物右上角画中画、卡片时空互斥、纯净字幕零遮挡。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_006_kanvis_video.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
+      "presetComponents": ["KanvisPortraitFocus", "KanvisQuotePill", "KanvisChapterTimeline"]
+    },
+    {
+      "id": "tpl-talk-contrast",
+      "title": "口播观点对比与证据链模板",
+      "category": "口播",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "针对干货口播与商业拆解账号：左右对比卡、排行榜条、指标环注水与结尾定格 CTA。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_K06_ladder_pricing.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_001_kanvis_studio.mp4",
+      "presetComponents": ["KanvisCompareCard", "KanvisRankBars", "KanvisEndCta"]
+    },
+    {
+      "id": "tpl-visual-terminal",
+      "title": "3D 终端代码与教程标注模板",
+      "category": "视觉创意",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "面向 AI 编程、Skill 演示与硬核教程：3D 终端逐字打命令 + 界面圈选引线标注。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_003_drafts.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
+      "presetComponents": ["KanvisTerminal3D", "KanvisUiCallout", "KanvisTypewriter"]
+    },
+    {
+      "id": "tpl-edu-3d",
+      "title": "学科与 3D 课件知识讲解模板",
+      "category": "知识讲解",
+      "orientation": "竖版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "结合教师备课、生物/物理 3D 互动演示与术语卡，适合教育类自媒体批量出片。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_014_3d_weather.png",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
+      "presetComponents": ["KanvisTermCard", "KanvisGrowthCurve", "KanvisNailBoard"]
+    }
+  ]
+}
