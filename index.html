@@ -2432,7 +2432,7 @@
           <p style="font-size:13.5px;color:var(--text-secondary);text-align:left;line-height:1.7;">
             曾操盘近 20 家电商店铺，目前专注于开源 AI 提效工具开发、AI 自媒体获客实战与企业数字化提效改造。
           </p>
-          <button class="btn-card-action" style="width:100%;margin-top:16px;" onclick="openCheckoutModal('pick')">联系官方微信 →</button>
+          <button class="btn-card-action" style="width:100%;margin-top:16px;" onclick="openCheckoutModal('contact')">联系官方微信 →</button>
         </div>
 
         <div class="about-story-card">
@@ -2483,7 +2483,7 @@
   </footer>
 
   <!-- Floating Support Button -->
-  <button class="float-cs" onclick="openCheckoutModal('pick')">
+  <button class="float-cs" onclick="openCheckoutModal('contact')">
     💬 联系官方微信
   </button>
 
@@ -4267,6 +4267,22 @@
         matchedTier = 'tier399';
       } else if (raw.includes('99')) {
         matchedTier = 'tier99';
+      }
+
+      if (raw === 'contact') {
+        if (switcher) switcher.style.display = 'none';
+        document.getElementById('checkoutTitle').textContent = '添加 Kanvis 官方微信';
+        currentCheckoutRemark = 'CXYX011';
+        if (descEl) {
+          descEl.style.display = 'block';
+          descEl.innerHTML = '<strong>微信对接：</strong>无论是咨询、商务合作、定制工具/企业内训，还是加入社群，均可扫码添加微信简述来意。';
+        }
+        document.getElementById('wechatRemarkTip').innerHTML =
+          '扫码添加或搜索微信号 <strong>CXYX011</strong>，说明来意即可快速对接：';
+        const copyBtn = document.getElementById('copyRemarkBtn');
+        if (copyBtn) copyBtn.textContent = '一键复制微信号：CXYX011';
+        document.getElementById('checkoutModal').classList.add('open');
+        return;
       }
 
       const showSwitcher = raw === 'pick';
