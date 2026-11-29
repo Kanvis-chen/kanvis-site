@@ -2366,7 +2366,7 @@
           <img src="./assets/wechat_qr.jpg" alt="官方微信二维码" style="width:100%;display:block;" />
         </div>
         <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;" id="wechatRemarkTip">扫码添加官方微信，验证时粘贴下方备注暗号即可快速通过：</p>
-        <button class="btn-card-action" id="copyRemarkBtn" onclick="copyWechatId()">一键复制备注暗号：【¥99 AI交流群】</button>
+        <button class="btn-card-action" id="copyRemarkBtn" onclick="copyWechatId()">一键复制暗号：【99进群】</button>
       </div>
     </div>
   </div>
@@ -3746,26 +3746,26 @@
       tier99: {
         title: "加入 Kanvis AI 交流群（¥99/年）",
         desc: "<strong>当前选择（¥99/年）：</strong>Kanvis 专属 AI 学习者社群，分享实战经验、互助成长，含 1 年内不定期内部直播交流与资源对接（群长期保留）。",
-        remark: "¥99 AI交流群"
+        remark: "99进群"
       },
       tier399: {
         title: "开通 AI 自媒体与创业经验分享（¥399/永久）",
         desc: "<strong>当前选择（¥399/永久）：</strong>真人出镜/教程/工具账号起号与 IP 实战 + 11 大创业专题永久查阅 + <strong>单独的 AI 自媒体与创业交流社群</strong>。",
-        remark: "¥399 经验专栏与社群"
+        remark: "399专栏"
       },
       tier999: {
         title: "加入 深度 AI 实战圈 & 一键成品库（¥999/年）",
         desc: "<strong>当前选择（¥999/年）：</strong>14+ 开箱即用一键成品整合包（免配环境）+ 商业 Skill 预设库 + 知识星球专属提问答疑 + 已含 ¥399 全部权益。",
-        remark: "¥999 深度AI实战圈"
+        remark: "999会员"
       },
       tier6980: {
         title: "申请 AI + 个人 IP 陪跑训练营（¥6980/年）",
         desc: "<strong>当前选择（¥6980/年）：</strong>前 30 天 1v1 深度战略定位与日常卡点督导纠偏 + 后 11 个月训练营闭门复诊 + 含 ¥999 全部成品与权益。",
-        remark: "¥6980 陪跑训练营申请"
+        remark: "陪跑"
       }
     };
 
-    let currentCheckoutRemark = "¥99 AI交流群";
+    let currentCheckoutRemark = "99进群";
 
     function selectCheckoutTier(tierKey) {
       const cfg = CHECKOUT_TIERS[tierKey];
@@ -3778,9 +3778,9 @@
       }
       currentCheckoutRemark = cfg.remark;
       document.getElementById('wechatRemarkTip').innerHTML =
-        `扫码添加官方微信，发送备注暗号 <strong>【${cfg.remark}】</strong> 即可快速通过并拉群/开通：`;
+        `扫码添加官方微信，备注暗号 <strong>【${cfg.remark}】</strong> 即可快速通过：`;
       const copyBtn = document.getElementById('copyRemarkBtn');
-      if (copyBtn) copyBtn.textContent = `一键复制备注暗号：【${cfg.remark}】`;
+      if (copyBtn) copyBtn.textContent = `一键复制暗号：【${cfg.remark}】`;
 
       document.querySelectorAll('.tier-pick-btn').forEach(btn => {
         const active = btn.getAttribute('data-tier') === tierKey;
@@ -3788,6 +3788,16 @@
         btn.style.background = active ? '#eff6ff' : '#f8fafc';
         btn.style.boxShadow = active ? '0 0 0 2px rgba(37,99,235,0.12)' : 'none';
       });
+    }
+
+    function getShortRemark(raw) {
+      if (raw.includes('咨询')) return '咨询';
+      if (raw.includes('定制')) return '定制';
+      if (raw.includes('内训') || raw.includes('培训')) return '企业内训';
+      if (raw.includes('广告') || raw.includes('合作')) return '商务合作';
+      if (raw.includes('20,000') || raw.includes('企业')) return '企业操盘';
+      if (raw.includes('领取') || raw.includes('资料') || raw.includes('直播')) return '领资料';
+      return raw.split('（')[0].split('·').pop().trim().slice(0, 6) || '咨询';
     }
 
     function openCheckoutModal(titleOrKey) {
@@ -3815,16 +3825,16 @@
       } else {
         if (switcher) switcher.style.display = 'none';
         document.getElementById('checkoutTitle').textContent = raw;
-        const cleanRemark = raw.split('（')[0].split('·').pop().trim();
+        const cleanRemark = getShortRemark(raw);
         currentCheckoutRemark = cleanRemark;
         if (descEl) {
           descEl.style.display = 'block';
           descEl.innerHTML = `<strong>对接事项：</strong>${raw}`;
         }
         document.getElementById('wechatRemarkTip').innerHTML =
-          `扫码添加官方微信，发送备注暗号 <strong>【${cleanRemark}】</strong> 即可快速办理与对接：`;
+          `扫码添加官方微信，备注暗号 <strong>【${cleanRemark}】</strong> 即可快速通过：`;
         const copyBtn = document.getElementById('copyRemarkBtn');
-        if (copyBtn) copyBtn.textContent = `一键复制备注暗号：【${cleanRemark}】`;
+        if (copyBtn) copyBtn.textContent = `一键复制暗号：【${cleanRemark}】`;
       }
       document.getElementById('checkoutModal').classList.add('open');
     }
