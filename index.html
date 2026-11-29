@@ -1680,23 +1680,22 @@
           </div>
         </div>
 
-        <div class="hero-vip-card">
+        <div class="hero-vip-card" style="cursor:pointer;" onclick="openServiceDetail('tier999')">
           <div>
-
             <div class="vip-tag-row">
-              <span class="vip-pill">👑 深度 AI 实战圈</span>
-              <span class="vip-no-login">已含 ¥399 经验专栏与社群</span>
+              <span class="vip-pill">👑 核心实战工作台 & 经验圈</span>
+              <span class="vip-no-login">开箱即用 · 免配环境</span>
             </div>
-            <h3>¥999 深度 AI 实战圈 & 一键成品库</h3>
-                        <ul style="list-style:none;display:grid;gap:6px;font-size:13px;color:#e2e8f0;margin:10px 0 14px;padding:10px 12px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
-              <li>✓ <strong>14+ 开箱即用一键成品整合包</strong>（免配 Python 环境）</li>
-              <li>✓ <strong>知识星球专属提问答疑</strong> + 商业 Skill 预设库</li>
-              <li>✓ <strong>已含 ¥399 永久创业专栏与独立社群</strong> + 50% 分销权</li>
+            <h3>深度 AI 实战圈 & 一键成品工作台</h3>
+            <ul style="list-style:none;display:grid;gap:6px;font-size:13px;color:#e2e8f0;margin:10px 0 14px;padding:10px 12px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+              <li>✓ <strong>10 分钟成片</strong>：自动气口精剪、48 层代码动效与 2D 数字人克隆一键出片</li>
+              <li>✓ <strong>全链路提效</strong>：覆盖爆品选品雷达、多平台矩阵分发、封面工厂与 3D 课件</li>
+              <li>✓ <strong>免折腾直接跑</strong>：14+ 打包好的桌面成品工具 + 商业 Skill 预设与专属答疑</li>
             </ul>
           </div>
           <div class="vip-btn-row">
-            <button class="btn-gold" onclick="openServiceDetail('tier999')">查看权益详情 →</button>
-            <button class="btn-dark-outline" onclick="openCheckoutModal('tier999')">直接加入</button>
+            <button class="btn-gold" onclick="event.stopPropagation();openServiceDetail('tier999')">查看详情与获取方式 →</button>
+            <button class="btn-dark-outline" onclick="event.stopPropagation();switchPage('projects')">看全部工具</button>
           </div>
         </div>
       </section>
@@ -1771,7 +1770,7 @@
             <div>
               <div class="service-card-head">
                 <span class="service-badge">01 · 咨询服务</span>
-                <span class="service-meta">¥800 / ¥1,500</span>
+                <span class="service-meta">1v1 诊断破局</span>
               </div>
               <h3 style="margin-bottom:6px;">1对1 商业与 AI 实战咨询</h3>
               <p class="service-desc" style="margin-bottom:0;">针对 AI 工作流落地、自媒体起号与高客单变现卡点，提供 30 / 60 分钟 1v1 诊断梳理。</p>
@@ -1786,7 +1785,7 @@
             <div>
               <div class="service-card-head">
                 <span class="service-badge emerald">02 · 定制开发</span>
-                <span class="service-meta">按需评估 · 3-7天交付</span>
+                <span class="service-meta">3-7 天定制落地</span>
               </div>
               <h3 style="margin-bottom:6px;">定制工具与 AI 工作流开发</h3>
               <p class="service-desc" style="margin-bottom:0;">按你的真实业务环节，定制可离线运行的桌面工作台、专用 AI Skill 或自动化生产管线。</p>
@@ -1801,7 +1800,7 @@
             <div>
               <div class="service-card-head">
                 <span class="service-badge amber">03 · 企业培训</span>
-                <span class="service-meta">按人数与天数定制</span>
+                <span class="service-meta">现场分组实操带教</span>
               </div>
               <h3 style="margin-bottom:6px;">企业 AI 实战与获客线下内训</h3>
               <p class="service-desc" style="margin-bottom:0;">把实战跑通的 AI 工具、内容生产流与获客 SOP 带到企业现场，分组实操并交付配套工具包。</p>
@@ -1873,10 +1872,10 @@
             </div>
 
             <div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:15px;">
-              <div style="font-size:11px;color:#fde68a;font-weight:800;margin-bottom:4px;">👑 一站打包带走</div>
-              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">¥999 深度 AI 实战圈</div>
-              <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">含全站 14+ 同款离线工作台 + 实操教程 + 直播回放 + 50% 分销权。</p>
-              <button class="btn-gold" style="width:100%;padding:8px 12px;font-size:12.5px;" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站工作台+完整实操+直播回放）','zsxq')">了解 ¥999 权益 →</button>
+              <div style="font-size:11px;color:#fde68a;font-weight:800;margin-bottom:4px;">👑 免配环境 · 开箱即用</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">深度 AI 实战圈 & 成品库</div>
+              <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">一键拿走 14+ 离线成品工作台、商业 Skill 预设库与专属提问答疑。</p>
+              <button class="btn-gold" style="width:100%;padding:8px 12px;font-size:12.5px;" onclick="openServiceDetail('tier999')">查看详情与权益 →</button>
             </div>
           </aside>
 
@@ -3098,7 +3097,7 @@
         <article class="project-card" style="cursor:pointer;" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">
           <div class="card-top-bar">
             <span class="serial-badge">${item.id} ｜ ${CAT_LABELS[item.cat] || item.typeLabel}</span>
-            <span class="access-pill ${pillClass}">${item.accessBadge}</span>
+            <span class="access-pill ${pillClass}">${item.accessType === 'free' ? '开源免费直享' : item.accessType === 'kb399' ? '实战经验专栏' : item.accessType === 'vip999' ? '一键成品工作台' : item.accessType === 'vote' ? '共创催更中' : '开源底座 + 成品工作台'}</span>
           </div>
           <div class="card-cover ${item.coverImg ? '' : item.theme}">
             ${item.coverImg
