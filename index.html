@@ -1602,8 +1602,22 @@
       .acq-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
+      .container { padding: 14px 14px 60px; }
       .cards-grid, .articles-grid, .pricing-grid, .channel-tabs, .about-pillars { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand-text p { display: none; }
+      .nav-links { display: flex; width: 100%; order: 3; overflow-x: auto; justify-content: flex-start; padding-top: 6px; border-top: 1px solid #f1f5f9; gap: 4px; }
+      .nav-link { padding: 5px 10px; font-size: 12.5px; flex-shrink: 0; }
+      .hero { gap: 12px; margin-bottom: 18px; }
+      .hero-main { padding: 16px 18px; }
+      .hero-main h2 { font-size: 21px; margin-bottom: 10px; }
+      .hero-cta-row { gap: 8px; }
+      .hero-cta-row button { flex: 1; padding: 9px 12px; font-size: 13px; justify-content: center; }
+      .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 12px; margin-top: 12px; }
+      .stat-item strong { font-size: 15px; }
+      .stat-item span { font-size: 10.5px; display: block; line-height: 1.25; }
+      .hero-vip-card { padding: 16px 18px; }
+      .hero-vip-img { display: none; }
     }
   </style>
 </head>
@@ -1641,36 +1655,34 @@
           <div>
             <div class="eyebrow">KANVIS · AI + IP 高客单变现体系</div>
             <h2>把经验做成高客单产品，<br/>用 AI 搭建商业 IP 与获客闭环。</h2>
-            <p>用自媒体做前端精准获客，用全套自研 AI 工具替你扛下剪辑、做图、选品与分发，把精力留给核心成交与交付。</p>
-            <div class="hero-cta-row">
+            <div class="hero-cta-row" style="margin-top:14px;">
               <button class="btn-primary-lg" onclick="switchPage('projects')">浏览 AI 工具与项目 →</button>
               <button class="btn-secondary-lg" onclick="switchPage('membership')">查看社群与会员</button>
-              <button class="btn-secondary-lg" onclick="document.getElementById('home-services')?.scrollIntoView({behavior:'smooth'})">咨询与定制服务</button>
             </div>
           </div>
           <div class="hero-stats">
             <div class="stat-item">
               <strong>17 款</strong>
-              <span>自研 AI 工作台与插件</span>
+              <span>自研 AI 工作台</span>
             </div>
             <div class="stat-item">
               <strong>6 期+</strong>
-              <span>实战直播与回放归档</span>
+              <span>实战直播回放</span>
             </div>
             <div class="stat-item">
-              <strong>7 篇+</strong>
-              <span>自媒体与 IP 商业专栏</span>
+              <strong>11 大</strong>
+              <span>创业与IP专栏</span>
             </div>
             <div class="stat-item">
-              <strong>5 大分类</strong>
-              <span>视频 / 图文PPT / 获客电商 / 教育 / 提效</span>
+              <strong>4 档</strong>
+              <span>社群与陪跑体系</span>
             </div>
           </div>
         </div>
 
         <div class="hero-vip-card">
           <div>
-            <div style="aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);margin-bottom:16px;background:#090d16;">
+            <div class="hero-vip-img" style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);margin-bottom:14px;background:#090d16;">
               <img src="./assets/cover_001_studio_latest.png" alt="Kanvis Studio 工作台" style="width:100%;height:100%;object-fit:cover;display:block;" />
             </div>
             <div class="vip-tag-row">
@@ -1678,7 +1690,7 @@
               <span class="vip-no-login">已含 ¥399 经验专栏与社群</span>
             </div>
             <h3>¥999 深度 AI 实战圈 & 一键成品库</h3>
-            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">14+ 开箱即用一键成品整合包 · 商业 Skill 预设库 · 知识星球专属提问答疑与直播回放。</p>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">14+ 一键成品整合包 · 商业 Skill 预设 · 星球专属答疑。</p>
           </div>
           <div class="vip-btn-row">
             <button class="btn-gold" onclick="openServiceDetail('tier999')">查看权益详情 →</button>
