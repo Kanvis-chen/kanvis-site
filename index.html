@@ -1627,8 +1627,8 @@
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
       <div class="nav-actions">
-        <button class="btn-ghost" onclick="openCheckoutModal('¥99 AI 交流社群 / ¥399 永久知识库', 'wechat')">加入社群</button>
-        <button class="btn-vip" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（全站工具+完整实操+直播回放）', 'zsxq')">开通会员</button>
+        <button class="btn-ghost" onclick="openCheckoutModal('tier99')">加入社群</button>
+        <button class="btn-vip" onclick="openCheckoutModal('tier999')">开通会员</button>
       </div>
     </div>
   </header>
@@ -1676,13 +1676,13 @@
             </div>
             <div class="vip-tag-row">
               <span class="vip-pill">👑 深度 AI 实战圈 · 后续涨至 ¥1980</span>
-              <span class="vip-no-login">已含 ¥399 永久知识库</span>
+              <span class="vip-no-login">已含 ¥399 经验专栏与社群</span>
             </div>
-            <h3>¥999 深度 AI 实战圈 & 全站工具库</h3>
-            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">先用工具跑通前端获客与内容生产：含 14+ 实战同款 AI 工具、全年直播回放、数字人/动效全套教程、1 次 30 分钟 1v1 路线梳理与 50% 推广返佣。</p>
+            <h3>¥999 深度 AI 实战圈 & 一键成品库</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">源码开源自己配，懒得折腾直接进圈拿成品：含 14+ 开箱即用一键成品整合包、商业 Skill 预设库、知识星球专属提问答疑、不定期实战拆解直播回放与 50% 分销权限。</p>
           </div>
           <div class="vip-btn-row">
-            <button class="btn-gold" onclick="openCheckoutModal('¥999/年 深度 AI 实战圈（同款工具+完整实操+30分钟轻梳理+50%分销）', 'zsxq')">加入 ¥999 实战圈 →</button>
+            <button class="btn-gold" onclick="openCheckoutModal('tier999')">加入 ¥999 实战圈 →</button>
             <button class="btn-dark-outline" onclick="switchPage('membership')">查看会员体系</button>
           </div>
         </div>
@@ -2320,7 +2320,7 @@
   </footer>
 
   <!-- Floating Support Button -->
-  <button class="float-cs" onclick="openCheckoutModal('添加 Kanvis 官方微信（¥99进群 / ¥399经验圈 / ¥999网站会员 / 陪跑）', 'wechat')">
+  <button class="float-cs" onclick="openCheckoutModal('tier99')">
     💬 联系官方微信
   </button>
 
@@ -2334,18 +2334,39 @@
 
   <!-- Modal 2: Zero-Login Checkout Modal (WeChat Direct) -->
   <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckoutModal()">
-    <div class="modal-box" style="max-width:480px;">
+    <div class="modal-box" style="max-width:500px;">
       <button class="modal-close" onclick="closeCheckoutModal()">×</button>
       <div class="eyebrow">WECHAT DIRECT · 微信扫码直办</div>
-      <h3 id="checkoutTitle" style="font-size:21px;font-weight:850;margin-bottom:6px;">开通 ¥999 网站会员 + AI 教程</h3>
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">无需在本站注册账号，微信扫码添加好友并发送备注暗号即可办理与对接：</p>
+      <h3 id="checkoutTitle" style="font-size:20px;font-weight:850;margin-bottom:6px;">加入 Kanvis AI 交流群（¥99/年）</h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">无需注册账号，选择你要加入的社群或服务，扫码添加微信发送对应备注即可：</p>
+
+      <!-- Tier Quick Switcher -->
+      <div id="checkoutTierSwitcher" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <button type="button" class="tier-pick-btn" data-tier="tier99" onclick="selectCheckoutTier('tier99')" style="padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;cursor:pointer;text-align:center;transition:all .15s;">
+          <div style="font-size:13px;font-weight:800;color:var(--dark);">¥99 / 年</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Kanvis AI 交流群</div>
+        </button>
+        <button type="button" class="tier-pick-btn" data-tier="tier399" onclick="selectCheckoutTier('tier399')" style="padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;cursor:pointer;text-align:center;transition:all .15s;">
+          <div style="font-size:13px;font-weight:800;color:var(--dark);">¥399 / 永久</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">自媒体与创业社群</div>
+        </button>
+        <button type="button" class="tier-pick-btn" data-tier="tier999" onclick="selectCheckoutTier('tier999')" style="padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;cursor:pointer;text-align:center;transition:all .15s;">
+          <div style="font-size:13px;font-weight:800;color:var(--dark);">¥999 / 年</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">实战圈 & 成品库</div>
+        </button>
+      </div>
+
+      <!-- Selected Tier Benefit Summary -->
+      <div id="checkoutTierDesc" style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:12.5px;line-height:1.55;margin-bottom:12px;text-align:left;">
+        <strong>当前选择：</strong>Kanvis 专属 AI 学习者社群，分享实战经验、互助成长，含 1 年内不定期内部直播交流与资源对接（群长期保留）。
+      </div>
 
       <div id="panel-wechat" class="checkout-panel">
-        <div style="margin:10px auto 14px;width:220px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm);">
+        <div style="margin:6px auto 12px;width:210px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm);">
           <img src="./assets/wechat_qr.jpg" alt="官方微信二维码" style="width:100%;display:block;" />
         </div>
-        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;" id="wechatRemarkTip">扫码添加官方微信，发送备注暗号即可快速办理与对接。</p>
-        <button class="btn-card-action" onclick="copyWechatId()">一键复制备注暗号</button>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;" id="wechatRemarkTip">扫码添加官方微信，验证时粘贴下方备注暗号即可快速通过：</p>
+        <button class="btn-card-action" id="copyRemarkBtn" onclick="copyWechatId()">一键复制备注暗号：【¥99 AI交流群】</button>
       </div>
     </div>
   </div>
@@ -3721,11 +3742,90 @@
       document.getElementById('projectModal').classList.remove('open');
     }
 
-    function openCheckoutModal(title) {
-      document.getElementById('checkoutTitle').textContent = title;
-      const cleanRemark = title.split('（')[0].trim().slice(0, 22);
+    const CHECKOUT_TIERS = {
+      tier99: {
+        title: "加入 Kanvis AI 交流群（¥99/年）",
+        desc: "<strong>当前选择（¥99/年）：</strong>Kanvis 专属 AI 学习者社群，分享实战经验、互助成长，含 1 年内不定期内部直播交流与资源对接（群长期保留）。",
+        remark: "¥99 AI交流群"
+      },
+      tier399: {
+        title: "开通 AI 自媒体与创业经验分享（¥399/永久）",
+        desc: "<strong>当前选择（¥399/永久）：</strong>真人出镜/教程/工具账号起号与 IP 实战 + 11 大创业专题永久查阅 + <strong>单独的 AI 自媒体与创业交流社群</strong>。",
+        remark: "¥399 经验专栏与社群"
+      },
+      tier999: {
+        title: "加入 深度 AI 实战圈 & 一键成品库（¥999/年）",
+        desc: "<strong>当前选择（¥999/年）：</strong>14+ 开箱即用一键成品整合包（免配环境）+ 商业 Skill 预设库 + 知识星球专属提问答疑 + 已含 ¥399 全部权益。",
+        remark: "¥999 深度AI实战圈"
+      },
+      tier6980: {
+        title: "申请 AI + 个人 IP 陪跑训练营（¥6980/年）",
+        desc: "<strong>当前选择（¥6980/年）：</strong>前 30 天 1v1 深度战略定位与日常卡点督导纠偏 + 后 11 个月训练营闭门复诊 + 含 ¥999 全部成品与权益。",
+        remark: "¥6980 陪跑训练营申请"
+      }
+    };
+
+    let currentCheckoutRemark = "¥99 AI交流群";
+
+    function selectCheckoutTier(tierKey) {
+      const cfg = CHECKOUT_TIERS[tierKey];
+      if (!cfg) return;
+      document.getElementById('checkoutTitle').textContent = cfg.title;
+      const descEl = document.getElementById('checkoutTierDesc');
+      if (descEl) {
+        descEl.style.display = 'block';
+        descEl.innerHTML = cfg.desc;
+      }
+      currentCheckoutRemark = cfg.remark;
       document.getElementById('wechatRemarkTip').innerHTML =
-        `扫码添加官方微信，发送备注暗号 <strong>【${cleanRemark}】</strong> 即可快速办理与对接。`;
+        `扫码添加官方微信，发送备注暗号 <strong>【${cfg.remark}】</strong> 即可快速通过并拉群/开通：`;
+      const copyBtn = document.getElementById('copyRemarkBtn');
+      if (copyBtn) copyBtn.textContent = `一键复制备注暗号：【${cfg.remark}】`;
+
+      document.querySelectorAll('.tier-pick-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tier') === tierKey;
+        btn.style.borderColor = active ? '#2563eb' : 'var(--border)';
+        btn.style.background = active ? '#eff6ff' : '#f8fafc';
+        btn.style.boxShadow = active ? '0 0 0 2px rgba(37,99,235,0.12)' : 'none';
+      });
+    }
+
+    function openCheckoutModal(titleOrKey) {
+      const raw = String(titleOrKey || '');
+      const switcher = document.getElementById('checkoutTierSwitcher');
+      const descEl = document.getElementById('checkoutTierDesc');
+
+      // Map common community/tier strings to structured tier keys
+      let matchedTier = null;
+      if (CHECKOUT_TIERS[raw]) {
+        matchedTier = raw;
+      } else if (raw.includes('6980') || raw.includes('陪跑')) {
+        matchedTier = 'tier6980';
+      } else if (raw.includes('999')) {
+        matchedTier = 'tier999';
+      } else if (raw.includes('399') && !raw.includes('99 ')) {
+        matchedTier = 'tier399';
+      } else if (raw.includes('99')) {
+        matchedTier = 'tier99';
+      }
+
+      if (matchedTier) {
+        if (switcher) switcher.style.display = matchedTier === 'tier6980' ? 'none' : 'grid';
+        selectCheckoutTier(matchedTier);
+      } else {
+        if (switcher) switcher.style.display = 'none';
+        document.getElementById('checkoutTitle').textContent = raw;
+        const cleanRemark = raw.split('（')[0].split('·').pop().trim();
+        currentCheckoutRemark = cleanRemark;
+        if (descEl) {
+          descEl.style.display = 'block';
+          descEl.innerHTML = `<strong>对接事项：</strong>${raw}`;
+        }
+        document.getElementById('wechatRemarkTip').innerHTML =
+          `扫码添加官方微信，发送备注暗号 <strong>【${cleanRemark}】</strong> 即可快速办理与对接：`;
+        const copyBtn = document.getElementById('copyRemarkBtn');
+        if (copyBtn) copyBtn.textContent = `一键复制备注暗号：【${cleanRemark}】`;
+      }
       document.getElementById('checkoutModal').classList.add('open');
     }
 
@@ -3736,9 +3836,8 @@
     function switchChannel() {}
 
     function copyWechatId() {
-      const title = document.getElementById('checkoutTitle').textContent;
-      navigator.clipboard?.writeText('Kanvis_AI （备注：' + title.slice(0, 12) + '）');
-      showToast('✅ 已复制微信号与备注暗号，打开微信粘贴添加即可！');
+      navigator.clipboard?.writeText(currentCheckoutRemark);
+      showToast(`✅ 已复制备注暗号【${currentCheckoutRemark}】，扫码加微信粘贴即可！`);
     }
 
     let toastTimer = null;
