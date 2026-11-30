@@ -1,8 +1,24 @@
 {
-  "version": "2026.11.29-r4",
+  "version": "2026.11.30-r5",
   "source": "Kanvis 官网云端模板库",
   "siteUrl": "https://kanvis-chen.github.io/kanvis-site/",
   "templates": [
+    {
+      "id": "tpl-flagship-liquid-glass",
+      "title": "液态玻璃质感指标模板（旗舰体验）",
+      "category": "视觉创意",
+      "orientation": "横版",
+      "tier": "free",
+      "badge": "免费体验",
+      "desc": "高饱和透底磨砂 + 镜面高边 + 斜向扫掠高光（Sweep Glint），免费体验商业级视觉质感。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_liquid_glass.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_liquid_glass.mp4",
+      "presetComponents": ["LiquidGlass", "FlipCounter", "RadialTicks"],
+      "componentLabels": ["液态玻璃卡", "机械翻牌数字", "HUD 刻度环"],
+      "presetProps": {
+        "LiquidGlass": { "title": "LIQUID GLASS", "value": "98.4%", "subtitle": "镜面高光 · 折射质感", "accentColor": "#2fd6a3" }
+      }
+    },
     {
       "id": "tpl-talk-hud",
       "title": "口播数据与 HUD 仪表模板",
@@ -40,22 +56,95 @@
       }
     },
     {
-      "id": "tpl-data-matrix",
-      "title": "多维指标与柱状对比模板",
+      "id": "tpl-flagship-text-behind",
+      "title": "人物身后大字与景深层次模板",
+      "category": "口播",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "巨型标题置于人物前景与背景之间，配合微漂移与辉光描边，打造强视觉压迫感。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_text_behind.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_text_behind.mp4",
+      "presetComponents": ["KanvisTextBehind", "KanvisPunchPill", "KanvisEntityChips"],
+      "componentLabels": ["人物身后大字", "金句药丸", "人物名牌"]
+    },
+    {
+      "id": "tpl-flagship-spatial-cam",
+      "title": "无限画布大运镜串联模板",
+      "category": "视觉创意",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "虚拟摄像机沿贝塞尔连线平滑平移串联 3 大模块，不清场硬切，保持空间连续性。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_spatial_cam.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_spatial_cam.mp4",
+      "presetComponents": ["KanvisSpatialCam", "KanvisChapterBar"],
+      "componentLabels": ["无限画布运镜", "章节进度条"]
+    },
+    {
+      "id": "tpl-flagship-punch-zoom",
+      "title": "重点急推与荧光笔高亮模板",
+      "category": "口播",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "讲到金句瞬间镜头急推放大一档（1.0x→1.12x），并由左向右划出高亮色块踩点。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_punch_zoom.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_punch_zoom.mp4",
+      "presetComponents": ["KanvisPunchZoom", "KanvisBlurFocus"],
+      "componentLabels": ["急推高亮卡", "模糊聚焦"]
+    },
+    {
+      "id": "tpl-flagship-flip-3d",
+      "title": "3D 双面翻牌反转揭晓模板",
       "category": "知识讲解",
       "orientation": "横版",
-      "tier": "free",
-      "badge": "免费体验",
-      "desc": "干货拆解与课程讲解专用：动态柱状图 + 环形进度 + 涨跌标签，一键铺入时间轴。",
-      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/tpl_matrix.jpg",
-      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
-      "presetComponents": ["BarChart", "ProgressRing", "DeltaBadge"],
-      "componentLabels": ["动态柱状图", "环形进度条", "涨跌标签卡"],
-      "presetProps": {
-        "BarChart": { "title": "内容数据对比", "item1": "完播率", "item2": "互动率", "item3": "转化率", "accentColor": "#f59e0b" },
-        "ProgressRing": { "title": "课程完成度", "value": "92%", "subtitle": "PHASE 03", "accentColor": "#f59e0b" },
-        "DeltaBadge": { "title": "本周新增粉丝", "value": "+3,420", "subtitle": "环比上周 +42%", "accentColor": "#2fd6a3" }
-      }
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "卡片沿 Y 轴 180° 景深翻转，从红色“传统误区”丝滑翻面为高光“全新解法”。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_flip_3d.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_flip_3d.mp4",
+      "presetComponents": ["KanvisFlip3D", "KanvisVersusCard"],
+      "componentLabels": ["3D 双面翻牌", "左右对比卡"]
+    },
+    {
+      "id": "tpl-flagship-stamp-slam",
+      "title": "印章砸下与镜头冲击微震模板",
+      "category": "口播",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "印章从大尺寸倾斜角高速砸落目标位，落地瞬间触发高频阻尼震动，适合定稿/认证。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_stamp_slam.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_stamp_slam.mp4",
+      "presetComponents": ["KanvisStampSlam", "KanvisStatProof"],
+      "componentLabels": ["印章砸下微震", "证据数字卡"]
+    },
+    {
+      "id": "tpl-flagship-screen-zoom",
+      "title": "截图局部聚焦与高亮框选模板",
+      "category": "产品宣传",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "实操/软件评测必备：推近放大局部功能区，周围压暗退居次位并弹出标注胶囊。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_screen_zoom.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_screen_zoom.mp4",
+      "presetComponents": ["KanvisScreenZoom", "KanvisUICallout"],
+      "componentLabels": ["截图局部框选", "界面引线标注"]
+    },
+    {
+      "id": "tpl-flagship-flow-path",
+      "title": "路径描绘与流动数据流模板",
+      "category": "知识讲解",
+      "orientation": "横版",
+      "tier": "pro",
+      "badge": "会员专属",
+      "desc": "SVG 修剪路径实时绘线 + 流动虚线数据流 + 3 节点错峰弹入，清晰表达工作流运转。",
+      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_flow_path.jpg",
+      "video": "https://kanvis-chen.github.io/kanvis-site/assets/flagship_flow_path.mp4",
+      "presetComponents": ["KanvisFlowPath", "KanvisStepTimeline"],
+      "componentLabels": ["路径描绘流程图", "章节大纲时间线"]
     },
     {
       "id": "tpl-talk-beam",
@@ -82,45 +171,6 @@
       "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
       "presetComponents": ["KanvisFocusCam", "KanvisPunchPill", "KanvisStepTimeline"],
       "componentLabels": ["人物聚焦运镜", "金句药丸", "章节大纲线"]
-    },
-    {
-      "id": "tpl-talk-contrast",
-      "title": "口播观点对比与证据链模板",
-      "category": "口播",
-      "orientation": "横版",
-      "tier": "pro",
-      "badge": "会员专属",
-      "desc": "针对干货口播与商业拆解账号：VS 对比卡、排行榜条、折线增长曲线形成完整说服链。",
-      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/tpl_contrast.jpg",
-      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_001_kanvis_studio.mp4",
-      "presetComponents": ["KanvisVersusCard", "KanvisRankBars", "KanvisGrowthCurve"],
-      "componentLabels": ["VS 对比卡", "排行榜条", "增长曲线"]
-    },
-    {
-      "id": "tpl-visual-terminal",
-      "title": "3D 终端代码与教程标注模板",
-      "category": "视觉创意",
-      "orientation": "横版",
-      "tier": "pro",
-      "badge": "会员专属",
-      "desc": "面向 AI 编程、Skill 演示与硬核教程：3D 终端逐字打命令 + 界面圈选引线标注 + 打字机大字。",
-      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/tpl_terminal.jpg",
-      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
-      "presetComponents": ["KanvisTerminal3D", "KanvisUICallout", "KanvisTypeShift"],
-      "componentLabels": ["3D 终端打字机", "界面引线标注", "打字机大字"]
-    },
-    {
-      "id": "tpl-edu-3d",
-      "title": "学科与 3D 课件知识讲解模板",
-      "category": "知识讲解",
-      "orientation": "竖版",
-      "tier": "pro",
-      "badge": "会员专属",
-      "desc": "结合教师备课、物理/化学 3D 互动演示与术语卡、要点钉板、滚轮计数，批量出片。",
-      "cover": "https://kanvis-chen.github.io/kanvis-site/assets/cover_014_3d_weather.png",
-      "video": "https://kanvis-chen.github.io/kanvis-site/assets/demo_002_motion_v3.mp4",
-      "presetComponents": ["KanvisTermCard", "KanvisPinBoard", "KanvisOdometer"],
-      "componentLabels": ["术语解释卡", "要点钉板", "滚轮计数器"]
     }
   ]
 }
