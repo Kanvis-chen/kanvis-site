@@ -1209,6 +1209,24 @@
     .proj-pane { display: none; }
     .proj-pane.active { display: block; }
 
+    /* Delivered Projects */
+    .deliver-card { display: grid; grid-template-columns: 340px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; transition: box-shadow .2s, transform .2s, border-color .2s; box-shadow: var(--shadow-sm); }
+    .deliver-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #c7d2fe; }
+    .dc-media { position: relative; overflow: hidden; background: var(--surface-soft); }
+    .dc-media img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; object-position: center top; display: block; }
+    .dc-badge { position: absolute; top: 12px; left: 12px; background: var(--green); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 20px; box-shadow: 0 4px 12px rgba(16,185,129,.3); }
+    .dc-body { padding: 24px 26px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .dc-kicker { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; color: var(--primary); }
+    .dc-body h3 { font-size: 19px; font-weight: 850; color: var(--dark); letter-spacing: -.2px; }
+    .dc-body p { font-size: 13px; line-height: 1.7; color: var(--text-secondary); }
+    .dc-facts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+    .dc-facts span { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); background: var(--surface-soft); border: 1px solid var(--border); padding: 4px 9px; border-radius: 7px; }
+    .dc-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .dc-ways div { font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+    .dc-ways b { display: block; font-size: 12.5px; font-weight: 800; color: var(--dark); margin-bottom: 2px; }
+    .dc-enter { margin-top: auto; padding-top: 14px; font-size: 13.5px; font-weight: 800; color: var(--primary); }
+    .deliver-more { margin-top: 16px; padding: 18px; border: 1px dashed var(--border); border-radius: var(--radius-md); font-size: 12.5px; color: var(--text-muted); text-align: center; background: var(--surface-soft); }
+
     /* Free AI Skill Directory */
     .skill-hero-strip {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -1635,6 +1653,11 @@
     }
     @media (max-width: 980px) {
       .hero, .about-grid, .services-grid, .skills-layout, .detail-layout, .live-theater, .acq-grid-2 { grid-template-columns: minmax(0, 1fr) !important; }
+      .deliver-card { grid-template-columns: minmax(0, 1fr); }
+      .dc-media img { min-height: 200px; max-height: 210px; }
+      .dc-body { padding: 20px 20px 22px; }
+      .dc-ways { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .dc-body h3 { font-size: 17.5px; }
       .skills-sidebar, .detail-side-sticky { position: static !important; }
       .pricing-grid, .skills-cards-grid { grid-template-columns: repeat(2, 1fr); }
       .live-stage-card, .live-sidebar, .live-playlist-box, .live-lesson-item, .detail-main-card, .detail-side-sticky, .project-card { min-width: 0; max-width: 100%; overflow: hidden; }
@@ -1661,7 +1684,7 @@
       }
       .nav-links {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         width: 100%;
         order: 3;
         padding-top: 7px;
@@ -1670,7 +1693,7 @@
       }
       .nav-link {
         padding: 6px 2px;
-        font-size: 11.5px;
+        font-size: 12.5px;
         letter-spacing: -0.2px;
         text-align: center;
         border-radius: 8px;
@@ -1737,22 +1760,24 @@
       .service-card .service-desc { font-size: 12.5px; }
       .service-card-foot { margin-top: 10px !important; padding-top: 10px !important; }
 
-      /* Mobile Subtabs (2x2 or full-width grid) */
+      /* Mobile Subtabs (horizontal scroll, single row) */
       .course-subtabs {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
         width: 100%;
         gap: 6px;
         padding: 5px;
         margin-bottom: 14px;
+        scrollbar-width: none;
       }
+      .course-subtabs::-webkit-scrollbar { display: none; }
       .course-subtab {
-        padding: 8px 6px;
+        flex: 0 0 auto;
+        padding: 8px 13px;
         font-size: 12px;
         text-align: center;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       /* Mobile Project Center Sidebar -> Compact Horizontal Filter Bar */
@@ -1842,7 +1867,6 @@
         <button class="nav-link active" data-page="home" onclick="switchPage('home')">首页</button>
         <button class="nav-link" data-page="projects" onclick="switchPage('projects')">项目</button>
         <button class="nav-link" data-page="courses" onclick="switchPage('courses')">课程</button>
-        <a class="nav-link nav-courseware" href="courseware/" style="text-decoration:none;">互动课件</a>
         <button class="nav-link" data-page="membership" onclick="switchPage('membership')">会员服务</button>
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
@@ -1926,9 +1950,9 @@
       <section class="home-section">
         <div class="section-bar">
           <div>
-            <div class="eyebrow">INTERACTIVE COURSEWARE · 打开即用</div>
-            <h2>小学数学互动课件库（10 个成品 · 在线直接使用）</h2>
-            <p>不用装软件、不用登录，点开就是能投屏演示、能拖能算能出题的课堂工具；电脑、平板、希沃白板都能直接跑。想要源文件自己改，¥68 拿走课件包 + AI 赋能课程；没有你要的那节课，可以直接按教案定制。</p>
+            <div class="eyebrow">PROJECT 001 · 成品课件</div>
+            <h2>成品课件 · 10 个小学数学教具（在线直接使用）</h2>
+            <p>用 KANVIS 的 AI 工作流做出来的 10 个互动课件：不用装软件、不用登录，点开就是能投屏演示、能拖能算能出题的课堂工具，电脑、平板、希沃白板都能直接跑。想要源文件自己改，¥68 拿走课件包 + AI 赋能课程；没有你要的那节课，可以直接按教案定制。</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a class="btn-primary-lg" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;">进入课件库 →</a>
@@ -2111,20 +2135,49 @@
       <div class="section-bar" style="margin-top:8px;">
         <div>
           <div class="eyebrow">01 · PROJECTS, AI SKILLS & PARTNER PROGRAMS</div>
-          <h2>项目中心（自研工具与工作台 · AI Skill · 合作项目）</h2>
-          <p>自己开发出来的顺手工具、装进 AI 就能用的技能目录，以及可以直接对接学习的成熟合作项目，都在这里。</p>
+          <h2>项目中心（已交付项目 · 自研工具 · Skill 库 · 合作）</h2>
+          <p>已经上线、可以直接交付的项目，我自研的工具与工作台，装进 AI 就能用的技能目录，以及可以对接合作的项目，都在这里。</p>
         </div>
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
+        <button class="course-subtab active" data-ptab="delivered" onclick="switchProjectTab('delivered')">📦 交付项目（已上线）</button>
+        <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
         <button class="course-subtab" data-ptab="skills" onclick="switchProjectTab('skills')">🧭 AI Skill 技能库（自研 / 外部）</button>
         <button class="course-subtab" data-ptab="partner" onclick="switchProjectTab('partner')">🤝 合作项目（K12 / 直播带货）</button>
         <button class="course-subtab" data-ptab="votes" onclick="switchProjectTab('votes')">🔥 待开发投票（共创排期）</button>
       </div>
 
+      <!-- Sub-tab 0: Delivered Projects -->
+      <div class="proj-pane active" id="ppane-delivered">
+        <a class="deliver-card" href="courseware/">
+          <div class="dc-media">
+            <img src="courseware/thumbs/cw02.webp" alt="圆的面积推导演示台课件界面" loading="lazy" />
+            <span class="dc-badge">已上线</span>
+          </div>
+          <div class="dc-body">
+            <div class="dc-kicker">PROJECT 001 · 教育交付</div>
+            <h3>KANVIS 成品课件 · 小学数学</h3>
+            <p>10 个用 KANVIS 的 AI 工作流做出来的互动课件，浏览器点开就能投屏上课。老师在线用不要钱，想改成本班版本再拿源文件。</p>
+            <div class="dc-facts">
+              <span>10 个课件</span>
+              <span>小学 1~6 年级</span>
+              <span>0 安装</span>
+              <span>希沃 / 平板可跑</span>
+            </div>
+            <div class="dc-ways">
+              <div><b>在线使用</b>点开就能上课</div>
+              <div><b>¥68 下载</b>源文件 + AI 赋能课</div>
+              <div><b>定制</b>按你的教案做</div>
+            </div>
+            <div class="dc-enter">进入项目 →</div>
+          </div>
+        </a>
+        <div class="deliver-more">更多交付项目筹备中 · 下一个做哪个方向，可以在「待开发投票」里投一票</div>
+      </div>
+
       <!-- Sub-tab 1: 17 Self-Developed Workbenches (Left Sidebar + Right 2-Col 4:3 Cards) -->
-      <div class="proj-pane active" id="ppane-projects">
+      <div class="proj-pane" id="ppane-projects">
         <div class="skills-layout">
           <aside class="skills-sidebar">
             <div>
@@ -2159,7 +2212,7 @@
           <div style="min-width:0;">
             <div id="eduCwStrip" class="edu-cw" style="display:none">
               <div class="edu-cw-txt">
-                <div class="edu-cw-title">📚 这里还有 10 个成品互动课件（K12 数学）· 在线使用免费</div>
+                <div class="edu-cw-title">📚 这 10 个成品课件（小学数学）在「交付项目」里 · 在线使用免费</div>
                 <p>上面这些是 <b>3D 理科教具与教师 AI 工作流</b>（¥999 会员）；数学成品课件是另一套东西——浏览器点开就能投屏上课，付费只解决「把源文件改成自己班的」（¥68 含 AI 赋能课程）。</p>
               </div>
               <a href="courseware/" class="edu-cw-btn">去看课件库 →</a>
@@ -2347,7 +2400,7 @@
           <h2>课程中心（直播回放 · 实操课 · 商业专栏）</h2>
           <p>想听直播、看回放、学软件怎么一步步操作，或者读文字复盘笔记，都直接在下面切换查看。</p>
         </div>
-        <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 互动课件库（10 个课件） →</a>
+        <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 成品课件库（10 个） →</a>
       </div>
 
       <div class="course-subtabs">
@@ -3478,7 +3531,7 @@
         switchCourseTab(courseTab);
       }
       if (target === 'projects') {
-        switchProjectTab(forceProjectSkills ? 'skills' : 'projects');
+        switchProjectTab(forceProjectSkills ? 'skills' : 'delivered');
       }
       const hashTarget = forceProjectSkills ? 'skills' : target;
       if (location.hash !== '#' + hashTarget) {
@@ -3488,7 +3541,7 @@
     }
 
     function switchProjectTab(tab) {
-      const target = ['projects', 'skills', 'partner', 'votes'].includes(tab) ? tab : 'projects';
+      const target = ['delivered', 'projects', 'skills', 'partner', 'votes'].includes(tab) ? tab : 'delivered';
       document.querySelectorAll('.course-subtab[data-ptab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ptab === target);
       });
@@ -3938,7 +3991,7 @@
             heading: "【包含权益】",
             bullets: [
               "14+ 一线同款一键成品整合包：含 Kanvis Studio 动效剪辑工作台、数字人中台、全网矩阵分发、小红书封面工厂、电商选品与上架等成品包。",
-              "小学数学互动课件库全套：10 个可上课的互动课件源文件 + AI 赋能课程（教你自己用 AI 产出课件）。",
+              "成品课件库全套：10 个可上课的互动课件源文件 + AI 赋能课程（教你自己用 AI 产出课件）。",
               "商业 Skill 集合 & 工作流半成品预设库：数字人参数、口播脚本结构、高转化动效模板持续同步。",
               "知识星球专属提问答疑权 + 不定期实战拆解直播与高清回放归档。",
               "直接包含 ¥399《AI 自媒体与创业经验分享》永久专栏与创作者社群全部权益。",
