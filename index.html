@@ -1634,10 +1634,12 @@
       }
       .nav-link {
         padding: 6px 2px;
-        font-size: 12.5px;
+        font-size: 11.5px;
+        letter-spacing: -0.2px;
         text-align: center;
         border-radius: 8px;
         white-space: nowrap;
+        min-width: 0;
       }
 
       /* Mobile Hero Compact */
@@ -1655,8 +1657,8 @@
       }
       .hero-stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px 10px;
         padding-top: 10px;
       }
       .stat-item strong { font-size: 15px; }
@@ -1804,7 +1806,7 @@
         <button class="nav-link active" data-page="home" onclick="switchPage('home')">首页</button>
         <button class="nav-link" data-page="projects" onclick="switchPage('projects')">项目</button>
         <button class="nav-link" data-page="courses" onclick="switchPage('courses')">课程</button>
-        <a class="nav-link" href="courseware/" style="text-decoration:none;">互动课件</a>
+        <a class="nav-link nav-courseware" href="courseware/" style="text-decoration:none;">互动课件</a>
         <button class="nav-link" data-page="membership" onclick="switchPage('membership')">会员服务</button>
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
