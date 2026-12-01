@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KANVIS 小学数学互动课件库 · 打开就能上课</title>
-<meta name="description" content="10 个可直接使用的互动课件：分段计费、圆的面积推导、圆的认识、捆圆问题、羊吃草、角的度量、铺地毯、长方体正方体、认识时间、多巴计算。无需安装，打开浏览器即可上课；¥68 可下载源文件 + AI 赋能课程，¥999 全站会员。" />
+<meta name="description" content="10 个可直接使用的互动课件：分段计费、圆的面积推导、圆的认识、捆圆问题、羊吃草、角的度量、铺地毯、长方体正方体、认识时间、多巴计算。无需安装，打开浏览器即可上课；单个课件源文件 + AI 赋能基础课 ¥68，全部课件年会员 ¥198。" />
 <style>
   :root{
     --bg:#f4f6fb;
@@ -150,6 +150,9 @@
 
   /* ---------- Pricing ---------- */
   .pricing{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;align-items:stretch}
+  .pricing-more{margin-top:18px;text-align:center;font-size:12.5px;color:var(--text-muted)}
+  .pricing-more a{color:var(--primary);font-weight:750;text-decoration:none;margin-left:4px}
+  .pricing-more a:hover{text-decoration:underline}
   .price-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
   .price-card.hot{border:2px solid #312e81;box-shadow:0 24px 60px rgba(49,46,129,.18)}
   .hot-flag{position:absolute;top:-13px;left:24px;font-size:11.5px;font-weight:800;color:#1f1300;background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:4px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(245,158,11,.3)}
@@ -167,10 +170,10 @@
   .tick{color:var(--green);font-weight:900;flex-shrink:0}
   .tick.gold{color:var(--gold)}
   .price-btn{width:100%;font-size:14.5px;font-weight:800;padding:13px 0;border-radius:12px;transition:.18s}
-  .pb-cw{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 10px 26px rgba(245,158,11,.32)}
-  .pb-cw:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,158,11,.4)}
-  .pb-vip{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.2)}
-  .pb-vip:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,23,42,.26)}
+  .pb-cw{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.2)}
+  .pb-cw:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,23,42,.26)}
+  .pb-vip{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 10px 26px rgba(245,158,11,.32)}
+  .pb-vip:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,158,11,.4)}
   .pay-note{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:9px}
 
   /* ---------- AI course ---------- */
@@ -234,6 +237,8 @@
     .pricing{grid-template-columns:1fr}
     .custom-wrap{grid-template-columns:1fr}
     .nav-links{display:none}
+    .nav-actions{gap:6px}
+    .nav-actions .btn-ghost,.nav-actions .btn-vip{padding:7px 11px;font-size:12px}
   }
   @media (max-width:520px){
     .hero h1{font-size:24px}
@@ -263,8 +268,8 @@
       <a href="../index.html#projects">← 返回 KANVIS</a>
     </nav>
     <div class="nav-actions">
-      <button class="btn-ghost" onclick="openBuy('cw')">¥68 下载课件</button>
-      <button class="btn-vip" onclick="openBuy('vip')">¥999 全站会员</button>
+      <button class="btn-ghost" onclick="openBuy('cw')">¥68 单课</button>
+      <button class="btn-vip" onclick="openBuy('year')">¥198 会员</button>
     </div>
   </div>
 </header>
@@ -294,24 +299,24 @@
         </div>
         <div class="hero-cta">
           <a class="btn-primary" href="#library">先看课件，直接使用 →</a>
-          <button class="btn-outline" onclick="openBuy('cw')">¥68 下载全部源文件</button>
+          <button class="btn-outline" onclick="openBuy('year')">¥198 拿全部源文件</button>
         </div>
         <div class="hero-origin">
-          这 10 个课件不是买来的模板，是<b>用 KANVIS 的 AI 工作流一个个做出来的</b>。你不用会写代码、不用会设计——¥68 的 AI 赋能课程教的就是这件事：说清年级、知识点和要什么交互，AI 出成品。
+          这 10 个课件不是买来的模板，是<b>用 KANVIS 的 AI 工作流一个个做出来的</b>。你不用会写代码、不用会设计——AI 赋能课程教的就是这件事：说清年级、知识点和要什么交互，AI 出成品。
         </div>
       </div>
       <aside class="hero-side">
-        <div class="kicker">👑 全站会员 · ¥999</div>
-        <h3>课件只是其中一项权益</h3>
+        <div class="kicker">👑 年会员 · ¥198</div>
+        <h3>不想一个个挑，就一次拿全</h3>
         <ul>
-          <li>全部课件源文件 + 后续新增</li>
-          <li>¥68 课件包与 AI 赋能课程</li>
-          <li>17 款自研 AI 工作台成品</li>
-          <li>会员直播回放与实操课</li>
+          <li>现有 10 个课件全部源文件</li>
+          <li>全年至少 12 个新增课件</li>
+          <li>AI 赋能进阶课（批量做 / 复杂交互）</li>
+          <li>提需求优先排期 + 一对一答疑</li>
         </ul>
         <div class="side-cta">
-          <button class="side-buy" onclick="openBuy('vip')">开通会员</button>
-          <button class="side-more" onclick="location.href='../index.html#membership'">看全部权益</button>
+          <button class="side-buy" onclick="openBuy('year')">开通年会员</button>
+          <button class="side-more" onclick="location.href='#pricing'">对比两种买法</button>
         </div>
       </aside>
     </div>
@@ -320,7 +325,7 @@
       <div class="stat"><strong>10</strong><span>成品互动课件</span></div>
       <div class="stat"><strong>1~6</strong><span>年级全覆盖</span></div>
       <div class="stat"><strong>0</strong><span>安装 / 注册 / 登录</span></div>
-      <div class="stat"><strong>¥68</strong><span>源文件 + AI 课程</span></div>
+      <div class="stat"><strong>¥198</strong><span>年会员拿全部</span></div>
     </div>
   </section>
 
@@ -330,7 +335,7 @@
       <div>
         <div class="eyebrow">COURSEWARE LIBRARY</div>
         <h2>课件库 · 点开就能用</h2>
-        <p>全部课件在线直接使用、免费开放。想拿到 HTML 源文件自己改、放到自己电脑或学校平台离线用，走下面的 ¥68 下载包。</p>
+        <p>全部课件在线直接使用、免费开放，但<b>改不了</b>——换校名、改数据、调难度都做不到，也不能离线。想拿到 HTML 源文件自己改、放到教室电脑或班级平板，单个 ¥68，全部 ¥198/年。</p>
       </div>
     </div>
 
@@ -351,52 +356,55 @@
     <div class="sec-head">
       <div>
         <div class="eyebrow">PRICING</div>
-        <h2>¥68 拿走全部课件 + AI 赋能课程</h2>
-        <p>在线使用一直免费。付费只解决两件事：把源文件拿走改成自己班的，以及学会用 AI 自己造课件。要整套 AI 工作台再加会员。</p>
+        <h2>单个 68，还是一年 198 拿全部</h2>
+        <p>在线使用一直免费。付费只解决两件事：把源文件改成自己班的，以及学会用 AI 自己造。只想要某一节课就买单课，要一整套就上年会员。</p>
       </div>
     </div>
 
     <div class="pricing">
       <article class="price-card">
-        <div class="tier">Option 02 · 进阶</div>
-        <h3>KANVIS 全站会员</h3>
-        <p class="tagline">如果你同时在用 AI 做内容：全部自研工作台、实操课与直播回放一次性解锁。</p>
+        <div class="tier">Option 01 · 先试一个</div>
+        <h3>单个课件 + AI 赋能基础课</h3>
+        <p class="tagline">只想要某一节课，不用为别的付钱。</p>
         <div class="amount">
-          <span class="cur">¥</span><span class="num">999</span><span class="unit">/ 年</span>
+          <span class="cur">¥</span><span class="num">68</span><span class="unit">/ 每个课件</span>
         </div>
-        <div class="old-price">后续调整至 ¥1980</div>
+        <div class="old-price" style="text-decoration:none;">买 1 个 · 不是全部 · 一次买断</div>
         <ul>
-          <li><span class="tick gold">✓</span><span><b>包含 ¥68 课件包全部内容</b>（源文件 + AI 赋能课程）</span></li>
-          <li><span class="tick gold">✓</span><span><b>17 款自研 AI 工作台成品</b>：剪辑、数字人、封面、矩阵分发、选品采集</span></li>
-          <li><span class="tick gold">✓</span><span>会员直播回放（6 期+）与 AI 工具实操课</span></li>
-          <li><span class="tick gold">✓</span><span>AI Skill 技能库（电商 245+ / 自媒体 / 教师）</span></li>
-          <li><span class="tick gold">✓</span><span>后续新增课件与工具<b>全部免费更新</b></span></li>
-          <li><span class="tick gold">✓</span><span>专属答疑群 + 50% 分销权</span></li>
+          <li><span class="tick">✓</span><span>任选 <b>1 个课件 HTML 源文件</b>（点课件卡上的「下载课件」指定）</span></li>
+          <li><span class="tick">✓</span><span>可改：换校名、改数据、调难度、换配色、加校徽</span></li>
+          <li><span class="tick">✓</span><span>可离线：拷到 U 盘、教室电脑、班级平板都能跑</span></li>
+          <li><span class="tick">✓</span><span><b>AI 赋能基础课</b>（4 讲）：从提需求到出第一套课件</span></li>
+          <li><span class="tick">✓</span><span>不含后续新增课件</span></li>
         </ul>
-        <button class="price-btn pb-vip" onclick="openBuy('vip')">¥999 开通全站会员 →</button>
-        <div class="pay-note">含一年权益，到期不自动续费</div>
+        <button class="price-btn pb-cw" onclick="openBuy('cw')">¥68 选一个下载 →</button>
+        <div class="pay-note">扫码付款 → 备注课件名 → 发源文件与课程</div>
       </article>
 
       <article class="price-card hot">
-        <div class="hot-flag">👑 推荐 · 下课件就选这个</div>
-        <div class="tier">Option 01 · 主推</div>
-        <h3>课件下载 + AI 赋能课程</h3>
-        <p class="tagline">拿到源文件，还能学会自己做一套——下次缺课件不用等别人更新。</p>
+        <div class="hot-flag">👑 推荐 · 想拿全套选这个</div>
+        <div class="tier">Option 02 · 更划算</div>
+        <h3>课件年会员 · 全部 + 持续更新</h3>
+        <p class="tagline">10 个单买要 680，年会员 198 直接拿全，还带一年新增。</p>
         <div class="amount">
-          <span class="cur">¥</span><span class="num">68</span><span class="unit">/ 一次性买断</span>
+          <span class="cur">¥</span><span class="num">198</span><span class="unit">/ 年</span>
         </div>
-        <div class="old-price" style="text-decoration:none;">一次买断 · 不是订阅 · 文件长期可用</div>
+        <div class="old-price" style="text-decoration:none;">相当于每个课件 9 元 · 单买 68</div>
         <ul>
-          <li><span class="tick">✓</span><span>当前 <b>10 个课件 HTML 源文件</b>，单个文件可直接双击打开</span></li>
-          <li><span class="tick">✓</span><span>离线可用：拷到 U 盘、教室电脑、班级平板都能跑</span></li>
-          <li><span class="tick">✓</span><span>可二次修改：改题目、改数字、改校名、换配色</span></li>
-          <li><span class="tick">✓</span><span><b>AI 赋能课程</b>（4 讲）：从提需求到出成品课件全流程</span></li>
-          <li><span class="tick">✓</span><span>后续同系列新增课件，按老用户价补差价</span></li>
-          <li><span class="tick">✓</span><span>专属答疑：改不动的地方发微信，帮你定位</span></li>
+          <li><span class="tick gold">✓</span><span><b>现有 10 个课件全部源文件</b>，可改可离线</span></li>
+          <li><span class="tick gold">✓</span><span><b>全年至少 12 个新增课件</b>，上新直接发你</span></li>
+          <li><span class="tick gold">✓</span><span><b>AI 赋能进阶课</b>：批量做、复杂交互、多页联动</span></li>
+          <li><span class="tick gold">✓</span><span>提需求优先排期 + 一对一答疑</span></li>
+          <li><span class="tick gold">✓</span><span>已买过 ¥68 单课的，<b>补 130 元升级</b></span></li>
         </ul>
-        <button class="price-btn pb-cw" onclick="openBuy('cw')">¥68 立即获取课件包 →</button>
-        <div class="pay-note">扫码付款 → 备注暗号 → 拉群发文件与课程</div>
+        <button class="price-btn pb-vip" onclick="openBuy('year')">¥198 开通年会员 →</button>
+        <div class="pay-note">含一年权益 · 到期不自动续费 · 续费不加价</div>
       </article>
+    </div>
+
+    <div class="pricing-more">
+      想卖课件赚钱（分销授权）或需要 17 款 AI 工具全集？
+      <a href="javascript:void(0)" onclick="openBuy('contact')">微信聊一下 →</a>
     </div>
   </section>
 
@@ -453,7 +461,7 @@
   <!-- AI COURSE -->
   <section class="block" id="ai-course">
     <div class="ai-band">
-      <div class="kicker">AI EMPOWERMENT COURSE · 含在 ¥68 里</div>
+      <div class="kicker">AI EMPOWERMENT COURSE · 68 / 198 都含</div>
       <h2>AI 赋能课程：让你自己就能造课件</h2>
       <p class="lead">这 10 个课件不是终点，是样品。课程讲的是「怎么让 AI 按你的教案产出一个能上课的互动课件」——教哪个年级、哪个知识点、要什么交互，说清楚就能出，改两句话就能变成本班版本。</p>
       <div class="ai-grid">
@@ -496,11 +504,15 @@
       </div>
       <div class="faq-item">
         <h4>¥68 买到的是什么？</h4>
-        <p>10 个课件的 HTML 源文件（可直接双击打开、可自己改）+ AI 赋能课程 4 讲 + 使用答疑。付款后加微信备注暗号，拉群发文件。</p>
+        <p><b>1 个</b>课件的 HTML 源文件（你指定是哪一节课）+ AI 赋能基础课 4 讲 + 使用答疑。付款后加微信备注课件名，直接发文件与课程。想要全部 10 个，走 ¥198 年会员。</p>
       </div>
       <div class="faq-item">
-        <h4>¥999 会员和 ¥68 有什么区别？</h4>
-        <p>¥68 只有课件与 AI 赋能课程；¥999 是全站会员，除课件外还包括 17 款自研 AI 工作台成品、直播回放、实操课、Skill 库与后续全部更新。</p>
+        <h4>¥198 年会员和 ¥68 单课有什么区别？</h4>
+        <p>¥68 是<b>一个</b>课件，一次买断；¥198 是<b>全部 10 个 + 全年至少 12 个新增</b>，还含 AI 赋能进阶课、提需求优先排期与一对一答疑。10 个单买要 680，年会员 198。已经买过单课的，补 130 元就能升级。</p>
+      </div>
+      <div class="faq-item">
+        <h4>在线能免费用的课件，为什么要花钱下载？</h4>
+        <p>因为在线版只能看着用：换不了校名、改不了数据、调不了难度，也不能离线。下载拿到的是源文件，一个 HTML 双击就能改、能拷到教室电脑和班级平板，断网也照跑。</p>
       </div>
       <div class="faq-item">
         <h4>能在希沃白板 / 班级一体机上用吗？</h4>
@@ -536,7 +548,7 @@
 <div class="modal-backdrop" id="buyModal" onclick="if(event.target===this)closeBuy()">
   <div class="modal-box">
     <button class="modal-close" onclick="closeBuy()">✕</button>
-    <h3 id="buyTitle">获取课件包</h3>
+    <h3 id="buyTitle">获取单个课件源文件</h3>
     <p class="m-sub" id="buySub"></p>
     <div class="qr-wrap">
       <img src="../assets/wechat_qr.jpg" alt="KANVIS 官方微信二维码" />
@@ -675,7 +687,7 @@
     });
 
     document.getElementById("resultMeta").textContent =
-      `共 ${list.length} 个课件 · 在线直接使用免费 · 下载源文件走 ¥68 打包（10 个 + AI 赋能课程），不单卖`;
+      `共 ${list.length} 个课件 · 在线直接使用免费 · 下载源文件：单个 ¥68 / 全部 ¥198 年会员`;
 
     const grid = document.getElementById("cardGrid");
     if (!list.length) {
@@ -698,7 +710,7 @@
         <div class="feat-list">${c.feats.map(f => `<span class="feat">${f}</span>`).join("")}</div>
         <div class="card-actions">
           <a class="btn-use" href="./lessons/${c.file}" target="_blank" rel="noopener">直接使用 →</a>
-          <button class="btn-dl" onclick="openBuy('cw')">下载课件</button>
+          <button class="btn-dl" onclick="openBuy('cw', '${c.title}')">¥68 下载</button>
         </div>
       </article>
     `).join("");
@@ -709,20 +721,20 @@
 
   const BUY_CONFIG = {
     cw: {
-      title: "获取 ¥68 课件包",
-      sub: "10 个课件源文件 + AI 赋能课程 4 讲",
+      title: "获取单个课件源文件",
+      sub: "1 个课件 HTML 源文件 + AI 赋能基础课 4 讲",
       remark: "课件68",
-      tip: "扫码加官方微信，付款后把截图发过去，备注暗号快速通过："
+      tip: "扫码加官方微信，付款后把截图和<b>要哪一节课</b>一起发过去，备注暗号快速通过："
     },
-    vip: {
-      title: "开通 ¥999 全站会员",
-      sub: "含课件包 + 17 款 AI 工作台 + 课程与直播回放",
-      remark: "会员999",
-      tip: "扫码加官方微信，备注暗号快速通过，核对后开通全站权益："
+    year: {
+      title: "开通 ¥198 课件年会员",
+      sub: "全部 10 个源文件 + 全年至少 12 个新增 + AI 赋能进阶课",
+      remark: "课件年会员198",
+      tip: "扫码加官方微信，备注暗号快速通过，核对后拉群发全部文件："
     },
     contact: {
       title: "联系 KANVIS 官方微信",
-      sub: "课件修改、批量采购、学校/机构合作都可以聊",
+      sub: "分销授权、课件修改、批量采购、学校/机构合作都可以聊",
       remark: "课件咨询",
       tip: "扫码加官方微信，备注暗号快速通过："
     },
@@ -734,13 +746,19 @@
     }
   };
 
-  function openBuy(type) {
+  function openBuy(type, name) {
     const cfg = BUY_CONFIG[type] || BUY_CONFIG.contact;
-    currentRemark = cfg.remark;
-    document.getElementById("buyTitle").textContent = cfg.title;
-    document.getElementById("buySub").textContent = cfg.sub;
-    document.getElementById("buyRemarkTip").innerHTML = cfg.tip + ` <strong>【${cfg.remark}】</strong>`;
-    document.getElementById("copyRemarkBtn").textContent = `一键复制暗号：【${cfg.remark}】`;
+    let title = cfg.title, sub = cfg.sub, remark = cfg.remark;
+    if (type === "cw" && name) {
+      title = `获取《${name}》源文件`;
+      sub = "1 个课件 HTML 源文件 + AI 赋能基础课 4 讲";
+      remark = `课件68-${name}`;
+    }
+    currentRemark = remark;
+    document.getElementById("buyTitle").textContent = title;
+    document.getElementById("buySub").textContent = sub;
+    document.getElementById("buyRemarkTip").innerHTML = cfg.tip + ` <strong>【${remark}】</strong>`;
+    document.getElementById("copyRemarkBtn").textContent = `一键复制暗号：【${remark}】`;
     document.getElementById("buyModal").classList.add("open");
   }
 
