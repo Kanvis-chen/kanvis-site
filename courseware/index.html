@@ -117,6 +117,12 @@
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#c7d2fe}
   .card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#2563eb,#7c3aed);opacity:0;transition:.2s}
   .card:hover::before{opacity:1}
+  .card-thumb{margin:-18px -18px 0;position:relative;aspect-ratio:4/3;background:#eef2f7;overflow:hidden}
+  .card-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s ease}
+  .card:hover .card-thumb img{transform:scale(1.04)}
+  .thumb-badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+  .thumb-badges .grade-badge{background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+  .thumb-badges .tool-badge{background:rgba(255,251,235,.96);box-shadow:0 2px 8px rgba(15,23,42,.14)}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .grade-badge{font-size:11.5px;font-weight:800;color:var(--primary);background:var(--primary-light);border:1px solid #dbeafe;padding:3px 9px;border-radius:7px;white-space:nowrap}
   .grade-badge.mid{color:#0f766e;background:#ecfdf5;border-color:#a7f3d0}
@@ -659,9 +665,12 @@
 
     grid.innerHTML = list.map(c => `
       <article class="card">
-        <div class="card-top">
-          <span class="grade-badge ${gradeClass(c.gradeKey)}">${c.grade}</span>
-          ${c.tool ? '<span class="tool-badge">通用工具</span>' : ''}
+        <div class="card-thumb">
+          <img src="./thumbs/${c.id}.webp" alt="${c.title} 课件界面预览" width="800" height="600" loading="lazy" />
+          <div class="thumb-badges">
+            <span class="grade-badge ${gradeClass(c.gradeKey)}">${c.grade}</span>
+            ${c.tool ? '<span class="tool-badge">通用工具</span>' : ''}
+          </div>
         </div>
         <h3>${c.title}</h3>
         <div class="unit">${c.unit}</div>
