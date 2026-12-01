@@ -156,7 +156,14 @@
   var frame = document.getElementById('kvwFrame');
   frame.src = './lessons/' + file;
   frame.addEventListener('load', function () {
-    try { frame.contentWindow.focus(); } catch (e) {}
+    try {
+      frame.contentWindow.focus();
+      // 让外壳底色跟课件一致，避免底部露出一条异色空白
+      var w = frame.contentWindow, d = frame.contentDocument;
+      var bg = w.getComputedStyle(d.body).backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)') bg = w.getComputedStyle(d.documentElement).backgroundColor;
+      if (bg && bg !== 'rgba(0, 0, 0, 0)') document.body.style.background = bg;
+    } catch (e) {}
   });
 
   var mask = document.getElementById('kvwMask');
