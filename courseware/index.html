@@ -145,6 +145,8 @@
   .card-actions{display:flex;gap:8px;padding-top:4px}
   .btn-use{flex:1.1;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);padding:10px 0;border-radius:10px;text-align:center;transition:.16s;box-shadow:0 6px 16px rgba(37,99,235,.22)}
   .btn-use:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-share{flex:0 0 auto;font-size:12.5px;font-weight:650;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;padding:10px 13px;border-radius:10px;cursor:pointer;transition:.16s;font-family:inherit;white-space:nowrap}
+  .btn-share:hover{background:#e2e8f0;color:#0f172a}
   .btn-dl{flex:1;font-size:13px;font-weight:700;color:var(--dark);background:#fff;border:1.5px solid var(--border);padding:9px 0;border-radius:10px;text-align:center;transition:.16s}
   .btn-dl:hover{border-color:#fcd34d;background:#fffbeb;color:#b45309}
   .card-hint{font-size:11.5px;color:#94a3b8;text-align:center;margin-top:-4px;line-height:1.5}
@@ -732,6 +734,7 @@
         <div class="feat-list">${c.feats.map(f => `<span class="feat">${f}</span>`).join("")}</div>
         <div class="card-actions">
           <a class="btn-use" href="./viewer.html?l=${c.file}&t=${encodeURIComponent(c.title)}" target="_blank" rel="noopener">直接使用 →</a>
+          <button class="btn-share" title="复制带演示外壳的分享链接" onclick='copyShareLink(${JSON.stringify(c.file)},${JSON.stringify(c.title)})'>复制链接</button>
         </div>
         <div class="card-hint">在线用免费 · 想改的话，进去后点「下载源文件」</div>
       </article>
@@ -811,6 +814,16 @@
       return true;
     }
     return fallbackCopy(text);
+  }
+
+  function copyShareLink(file, title) {
+    try {
+      const u = new URL("./viewer.html", location.href);
+      u.searchParams.set("l", file);
+      u.searchParams.set("t", title);
+      if (!writeClipboard(u.href)) { showToast("复制失败，请手动复制地址栏"); return; }
+      showToast("已复制，发出去带演示外壳");
+    } catch (e) { showToast("复制失败，请手动复制地址栏"); }
   }
 
   function copyWxField(kind) {
