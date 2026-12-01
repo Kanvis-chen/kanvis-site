@@ -152,10 +152,10 @@
   .tick{color:var(--green);font-weight:900;flex-shrink:0}
   .tick.gold{color:var(--gold)}
   .price-btn{width:100%;font-size:14.5px;font-weight:800;padding:13px 0;border-radius:12px;transition:.18s}
-  .pb-cw{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.2)}
-  .pb-cw:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,23,42,.26)}
-  .pb-vip{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 10px 26px rgba(245,158,11,.32)}
-  .pb-vip:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,158,11,.4)}
+  .pb-cw{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 10px 26px rgba(245,158,11,.32)}
+  .pb-cw:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,158,11,.4)}
+  .pb-vip{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.2)}
+  .pb-vip:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,23,42,.26)}
   .pay-note{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:9px}
 
   /* ---------- AI course ---------- */
@@ -168,6 +168,23 @@
   .ai-item .n{font-size:11px;font-weight:800;color:#93c5fd;letter-spacing:1px}
   .ai-item h4{font-size:14.5px;font-weight:800;margin:6px 0 6px}
   .ai-item p{font-size:12.5px;color:#a9b6c9;line-height:1.55}
+
+  /* ---------- Custom ---------- */
+  .custom-wrap{display:grid;grid-template-columns:1.42fr .58fr;gap:18px;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm)}
+  .custom-list{display:grid;gap:10px}
+  .custom-item{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px}
+  .custom-item .idx{width:26px;height:26px;border-radius:8px;background:var(--dark);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .custom-item h4{font-size:14px;font-weight:800;color:var(--dark);margin-bottom:3px}
+  .custom-item p{font-size:12.5px;color:var(--text-secondary);line-height:1.55}
+  .custom-side{background:linear-gradient(160deg,#0f172a,#1e293b 58%,#312e81);border-radius:16px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .custom-side .kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fde68a;margin-bottom:12px}
+  .custom-steps{list-style:none;counter-reset:cs;display:grid;gap:10px;font-size:12.5px;color:#cbd5e1}
+  .custom-steps li{counter-increment:cs;position:relative;padding-left:22px;line-height:1.55}
+  .custom-steps li::before{content:counter(cs);position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .custom-steps b{color:#fff;font-weight:750}
+  .custom-btn{margin-top:16px;width:100%;font-size:13px;font-weight:800;color:#1f1300;background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:11px 0;border-radius:10px;box-shadow:0 8px 20px rgba(245,158,11,.3);transition:.16s}
+  .custom-btn:hover{transform:translateY(-1px)}
+  .custom-note{font-size:11px;color:#8fa0b6;margin-top:9px;line-height:1.5}
 
   /* ---------- FAQ ---------- */
   .faq{display:grid;gap:10px}
@@ -200,6 +217,7 @@
     .hero h1{font-size:28px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .pricing{grid-template-columns:1fr}
+    .custom-wrap{grid-template-columns:1fr}
     .nav-links{display:none}
   }
   @media (max-width:520px){
@@ -224,6 +242,7 @@
     <nav class="nav-links">
       <a href="#library">课件库</a>
       <a href="#pricing">课件下载</a>
+      <a href="#custom">定制课件</a>
       <a href="#ai-course">AI 赋能课程</a>
       <a href="#faq">常见问题</a>
       <a href="../index.html#home">返回官网</a>
@@ -306,37 +325,16 @@
     <div class="sec-head">
       <div>
         <div class="eyebrow">PRICING</div>
-        <h2>两种拿法：只要课件，还是把整套 AI 系统一起拿走</h2>
-        <p>在线使用一直免费。付费只解决两件事：把源文件拿走改成自己的，以及学会用 AI 自己造课件。</p>
+        <h2>¥68 拿走全部课件 + AI 赋能课程</h2>
+        <p>在线使用一直免费。付费只解决两件事：把源文件拿走改成自己班的，以及学会用 AI 自己造课件。要整套 AI 工作台再加会员。</p>
       </div>
     </div>
 
     <div class="pricing">
       <article class="price-card">
-        <div class="tier">Option 01 · 课件包</div>
-        <h3>课件下载 + AI 赋能课程</h3>
-        <p class="tagline">拿到源文件，还能学会自己做一套——下次缺课件不用等别人更新。</p>
-        <div class="amount">
-          <span class="cur">¥</span><span class="num">68</span><span class="unit">/ 一次性买断</span>
-        </div>
-        <div class="old-price">一次买断 · 不是订阅 · 文件长期可用</div>
-        <ul>
-          <li><span class="tick">✓</span><span>当前 <b>10 个课件 HTML 源文件</b>，单个文件可直接双击打开</span></li>
-          <li><span class="tick">✓</span><span>离线可用：拷到 U 盘、教室电脑、班级平板都能跑</span></li>
-          <li><span class="tick">✓</span><span>可二次修改：改题目、改数字、改校名、换配色</span></li>
-          <li><span class="tick">✓</span><span><b>AI 赋能课程</b>（4 讲）：从提需求到出成品课件全流程</span></li>
-          <li><span class="tick">✓</span><span>后续同系列新增课件，按老用户价补差价</span></li>
-          <li><span class="tick">✓</span><span>专属答疑：改不动的地方发微信，帮你定位</span></li>
-        </ul>
-        <button class="price-btn pb-cw" onclick="openBuy('cw')">¥68 立即获取课件包 →</button>
-        <div class="pay-note">扫码付款 → 备注暗号 → 拉群发文件与课程</div>
-      </article>
-
-      <article class="price-card hot">
-        <div class="hot-flag">👑 推荐 · 已含 ¥68 课件包</div>
-        <div class="tier">Option 02 · 全站会员</div>
+        <div class="tier">Option 02 · 进阶</div>
         <h3>KANVIS 全站会员</h3>
-        <p class="tagline">不只课件：全部自研 AI 工具、课程、直播回放与知识库一次性解锁。</p>
+        <p class="tagline">如果你同时在用 AI 做内容：全部自研工作台、实操课与直播回放一次性解锁。</p>
         <div class="amount">
           <span class="cur">¥</span><span class="num">999</span><span class="unit">/ 年</span>
         </div>
@@ -352,6 +350,77 @@
         <button class="price-btn pb-vip" onclick="openBuy('vip')">¥999 开通全站会员 →</button>
         <div class="pay-note">含一年权益，到期不自动续费</div>
       </article>
+
+      <article class="price-card hot">
+        <div class="hot-flag">👑 推荐 · 下课件就选这个</div>
+        <div class="tier">Option 01 · 主推</div>
+        <h3>课件下载 + AI 赋能课程</h3>
+        <p class="tagline">拿到源文件，还能学会自己做一套——下次缺课件不用等别人更新。</p>
+        <div class="amount">
+          <span class="cur">¥</span><span class="num">68</span><span class="unit">/ 一次性买断</span>
+        </div>
+        <div class="old-price" style="text-decoration:none;">一次买断 · 不是订阅 · 文件长期可用</div>
+        <ul>
+          <li><span class="tick">✓</span><span>当前 <b>10 个课件 HTML 源文件</b>，单个文件可直接双击打开</span></li>
+          <li><span class="tick">✓</span><span>离线可用：拷到 U 盘、教室电脑、班级平板都能跑</span></li>
+          <li><span class="tick">✓</span><span>可二次修改：改题目、改数字、改校名、换配色</span></li>
+          <li><span class="tick">✓</span><span><b>AI 赋能课程</b>（4 讲）：从提需求到出成品课件全流程</span></li>
+          <li><span class="tick">✓</span><span>后续同系列新增课件，按老用户价补差价</span></li>
+          <li><span class="tick">✓</span><span>专属答疑：改不动的地方发微信，帮你定位</span></li>
+        </ul>
+        <button class="price-btn pb-cw" onclick="openBuy('cw')">¥68 立即获取课件包 →</button>
+        <div class="pay-note">扫码付款 → 备注暗号 → 拉群发文件与课程</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CUSTOM -->
+  <section class="block" id="custom">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">CUSTOM COURSEWARE · 按你的教案做</div>
+        <h2>没有你要的那节课？定制一个</h2>
+        <p>现有 10 个是通用版。你要上的那节课、你们班的学情、你习惯的讲法——这些只能定制。把教案发微信，说清楚知识点和你想要学生动手做什么，就能报价。</p>
+      </div>
+    </div>
+
+    <div class="custom-wrap">
+      <div>
+        <div class="custom-list">
+          <div class="custom-item">
+            <span class="idx">01</span>
+            <div>
+              <h4>按教案做新的</h4>
+              <p>你给知识点、例题和课堂节奏，做成能拖动、能演示、能出题判分的互动课件，交付源文件归你。</p>
+            </div>
+          </div>
+          <div class="custom-item">
+            <span class="idx">02</span>
+            <div>
+              <h4>改造现有课件</h4>
+              <p>换校名班名、加校徽、把例题换成你们用的教辅、调难度分层——不想自己动手的，改好给你。</p>
+            </div>
+          </div>
+          <div class="custom-item">
+            <span class="idx">03</span>
+            <div>
+              <h4>成套定制</h4>
+              <p>一个单元、一个学期、整个年级组的课件包；学校、教研组、培训机构批量需求也可以聊。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="custom-side">
+        <div class="kicker">怎么开始</div>
+        <ol class="custom-steps">
+          <li><b>发教案</b>：年级、知识点、想让学生动手做哪一步</li>
+          <li><b>给方案与报价</b>：按知识点数量与交互复杂度报固定价</li>
+          <li><b>出成品</b>：先看演示确认效果，再交付可改的源文件</li>
+        </ol>
+        <button class="custom-btn" onclick="openBuy('custom')">微信聊需求 · 备注【定制课件】</button>
+        <p class="custom-note">不接「先做出来看看」——先聊清需求再动手，对双方都省时间。</p>
+      </aside>
     </div>
   </section>
 
@@ -412,6 +481,10 @@
         <p>能。课件是标准网页，在希沃、鸿合等一体机的浏览器里打开即可，支持触屏拖动与全屏演示；建议课前先打开一次让浏览器缓存。</p>
       </div>
       <div class="faq-item">
+        <h4>可以按我的教案定制一个吗？</h4>
+        <p>可以。把年级、知识点、想让学生在哪一步动手操作发微信（备注【定制课件】），按知识点数量与交互复杂度给固定报价；先看演示确认效果，再交付可继续修改的源文件。</p>
+      </div>
+      <div class="faq-item">
         <h4>可以改成我们学校/自己班的版本吗？</h4>
         <p>可以，源文件就是给你改的。改题目数字、换情境、加校名都在课程第 04 讲里讲了做法；改不动可以发微信帮你定位。</p>
       </div>
@@ -425,6 +498,7 @@
     <div>© 2026 KANVIS · 小学数学互动课件库</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <a href="../index.html#home">返回官网首页</a>
+      <a href="#custom">定制课件</a>
       <a href="../index.html#membership">会员权益</a>
       <a href="../index.html#courses">课程中心</a>
       <a href="javascript:void(0)" onclick="openBuy('contact')">联系官方微信</a>
@@ -575,7 +649,7 @@
     });
 
     document.getElementById("resultMeta").textContent =
-      `共 ${list.length} 个课件 · 全部可在线上直接使用`;
+      `共 ${list.length} 个课件 · 在线直接使用免费 · 下载源文件走 ¥68 打包（10 个 + AI 赋能课程），不单卖`;
 
     const grid = document.getElementById("cardGrid");
     if (!list.length) {
@@ -621,6 +695,12 @@
       title: "联系 KANVIS 官方微信",
       sub: "课件修改、批量采购、学校/机构合作都可以聊",
       remark: "课件咨询",
+      tip: "扫码加官方微信，备注暗号快速通过："
+    },
+    custom: {
+      title: "定制课件 · 先聊需求",
+      sub: "发教案给固定报价，确认效果后交付源文件",
+      remark: "定制课件",
       tip: "扫码加官方微信，备注暗号快速通过："
     }
   };
