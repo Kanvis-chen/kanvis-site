@@ -761,9 +761,28 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       align-items: stretch;
+    }
+    .community-bar {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+    .community-bar .cb-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: var(--primary); }
+    .community-bar h3 { font-size: 16px; font-weight: 850; color: var(--dark); margin: 6px 0 7px; }
+    .community-bar p { font-size: 12.5px; line-height: 1.72; color: var(--text-secondary); }
+    .community-bar p strong { color: var(--dark); }
+    @media (max-width: 768px) {
+      .community-bar { grid-template-columns: minmax(0, 1fr); }
+      .community-bar button { width: 100%; }
     }
     .price-card {
       background: var(--surface);
@@ -1908,8 +1927,8 @@
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
       <div class="nav-actions">
-        <button class="btn-ghost" onclick="openCheckoutModal('pick')">加入社群</button>
-        <button class="btn-vip" onclick="openCheckoutModal('tier1980')">开通服务</button>
+        <button class="btn-ghost" onclick="openCheckoutModal('tier99')">加入社群</button>
+        <button class="btn-vip" onclick="goServicePricing()">开通服务</button>
       </div>
     </div>
   </header>
@@ -2507,31 +2526,11 @@
       <section class="pricing-section" id="pricing" style="margin-top:8px;padding-top:0;border-top:none;">
         <div class="section-head">
           <div class="eyebrow">03 · MEMBERSHIP & HIGH-TICKET SYSTEM</div>
-          <h2>四个服务，按你现在的阶段选</h2>
-          <p>前端与单点工具开源免费学；要抱团、要经验、要装好能跑的环境、要有人盯着出结果，分别对应下面四个。</p>
+          <h2>三档服务，按你现在的阶段选</h2>
+          <p>要经验看 399，要装好能跑的环境看 1980，要有人盯着出结果看 6980；只是先来交流、问问题，下面有一条 99 的群入口。</p>
         </div>
 
         <div class="pricing-grid">
-          <!-- Tier 1: ¥99 -->
-          <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier99')">
-            <div>
-              <div class="price-tier-name">Kanvis AI 交流群</div>
-              <div class="price-tier-sub">支持开源作者持续维护与项目迭代</div>
-              <div class="price-num">¥99 <small>/ 年</small></div>
-              <div class="price-note">代码免费开源，付费进群同频成长 · 群不解散</div>
-              <ul class="price-list">
-                <li><strong>Kanvis 的专属 AI 学习者社群</strong></li>
-                <li><strong>1 年内不定期</strong>内部直播分享与交流</li>
-                <li><strong>同频圈子</strong>资源与合作机会对接</li>
-                <li>适合持续学习 AI、<strong>有强执行力</strong>的人</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier99')">查看服务详情 →</button>
-              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier99')">直接扫码进群</button>
-            </div>
-          </div>
-
           <!-- Tier 2: ¥399 -->
           <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier399')">
             <div>
@@ -2593,6 +2592,15 @@
               <button class="btn-dark-outline" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier6980')">直接申请席位</button>
             </div>
           </div>
+        </div>
+
+        <div class="community-bar">
+          <div>
+            <div class="cb-kicker">AI 答疑与交流 · ¥99 / 年</div>
+            <h3>答疑全部放在群里，不接私聊</h3>
+            <p>每周三晚 20:00 集中答疑一次：群里提问、统一回答、答完归档，往期答案随时翻。交流、围观、找人合作也在这里。<strong>需要一对一另按次算：¥398 / 次，30 分钟聊一个具体问题，不办卡、不包月。</strong></p>
+          </div>
+          <button class="btn-price" style="flex:0 0 auto;padding:12px 22px;" onclick="openCheckoutModal('tier99')">99 加入社群 →</button>
         </div>
 
         <!-- Enterprise B2B Tier (Backend Revenue Share) -->
@@ -3525,6 +3533,12 @@
       const votesMap = getVotesMap();
       const voteItems = ITEMS.filter(i => i.zone === 'vote');
       grid.innerHTML = voteItems.map(item => buildCardHtml(item, votesMap)).join('');
+    }
+
+    function goServicePricing() {
+      switchPage('membership');
+      const el = document.getElementById('pricing');
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90);
     }
 
     function switchPage(page, courseTab) {
