@@ -101,7 +101,7 @@
     <button class="kvw-x" id="kvwX" type="button" aria-label="关闭">×</button>
     <div class="kvw-kick">课件源文件 · 可选</div>
     <h3 class="kvw-h">这一课在线上一直免费，不限次数</h3>
-    <p class="kvw-p">打开就能上课，不用付钱。只有当你想<b>改校名、换数据、调难度</b>，或者把它拷到教室电脑上离线跑，才需要拿走它的 HTML 源文件——那是我一节一节做出来的东西。只要这一节选 68，整套要选 198 或 365。</p>
+    <p class="kvw-p">打开就能上课，不用付钱。只有当你想<b>改校名、换数据、调难度</b>，或者把它拷到教室电脑上离线跑，才需要拿走它的 HTML 源文件——那是我一节一节做出来的东西。只要这一节选 68；整套 + 3 个月更新选 198；一整年更新选 365。</p>
     <div class="kvw-plans">
       <div class="kvw-plan">
         <div class="kvw-pt">单个课件</div>
@@ -114,19 +114,19 @@
         <button class="kvw-buy" type="button" data-plan="68">加微信拿这一课</button>
       </div>
       <div class="kvw-plan">
-        <div class="kvw-pt">一次买断</div>
-        <div class="kvw-pp">¥198<span> / 十个</span></div>
+        <div class="kvw-pt">季度更新会员</div>
+        <div class="kvw-pp">¥198<span> / 3 个月</span></div>
         <ul>
           <li>现有 13 个课件源文件</li>
+          <li>3 个月内新增的<b>全部发你</b></li>
           <li>AI 赋能基础课 4 讲</li>
-          <li>一次付清，不用续</li>
-          <li>后面新增的<b>不含</b></li>
+          <li>到期已发文件永久归你</li>
         </ul>
-        <button class="kvw-buy" type="button" data-plan="198">加微信买断全部</button>
+        <button class="kvw-buy" type="button" data-plan="198">加微信开通季度会员</button>
       </div>
       <div class="kvw-plan kvw-plan-hot">
-        <div class="kvw-tag">要更新选这个</div>
-        <div class="kvw-pt">全年会员</div>
+        <div class="kvw-tag">要一年更新选这个</div>
+        <div class="kvw-pt">年度会员</div>
         <div class="kvw-pp">¥365<span> / 一年</span></div>
         <ul>
           <li>13 个 + 全年至少 12 个新增</li>
@@ -181,7 +181,7 @@
   var toastEl = document.getElementById('kvwToast');
   var RK_SINGLE = '课件68-' + title;
   var RK_YEAR = '课件年会员365';
-  var RK_ONCE = '课件买断198';
+  var RK_ONCE = '课件季度198';
 
   var tTimer = null;
   function toast(msg) {
