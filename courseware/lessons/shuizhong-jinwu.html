@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>水中浸物 · 排水法求体积</title>
+<style>
+:root{
+  --ink:#000; --paper:#fff; --soft:#F6F6F7; --mute:#8A8A8E;
+  --accent:#EF7676; --pink:#FFB3B3; --blue:#B3D9FF; --val:#FF5600; --green:#3FB27F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+header{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:11px 20px;border-bottom:2px solid var(--ink);background:var(--paper);z-index:6;
+}
+.hd-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.hd-title small{font-size:11.5px;font-weight:600;color:var(--mute);margin-left:9px;letter-spacing:0}
+.tabs{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.tab{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;
+  cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+#stage{flex:1 1 auto;position:relative;min-height:0;display:flex}
+.canvasbox{flex:1 1 auto;position:relative;min-width:0;min-height:0}
+canvas{display:block;width:100%;height:100%}
+
+.card{
+  position:absolute;right:18px;top:16px;width:268px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:14px;
+  padding:12px 15px;box-shadow:6px 6px 0 rgba(0,0,0,.07);
+}
+.card h4{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:1.2px;margin-bottom:9px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;padding:4px 0}
+.row span{color:var(--mute);font-weight:600}
+.row b{font-variant-numeric:tabular-nums;font-size:14.5px;letter-spacing:-.3px}
+.row.hi b{color:var(--val);font-size:17px}
+.rule{height:2px;background:var(--ink);margin:8px 0 6px;opacity:.12}
+.card .eq{font-size:12px;font-weight:700;color:var(--mute);line-height:1.75;margin-top:6px}
+.card .eq b{color:var(--val)}
+.warn{
+  margin-top:9px;border:2px solid var(--val);border-radius:10px;padding:7px 10px;
+  font-size:11.5px;font-weight:700;color:var(--val);line-height:1.55;display:none;
+}
+.warn.on{display:block}
+
+footer{flex:0 0 auto;border-top:2px solid var(--ink);background:var(--paper);padding:9px 20px;z-index:6}
+.dock{display:flex;align-items:center;gap:13px;flex-wrap:wrap;min-height:34px}
+.field{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700}
+.field label{color:var(--mute);font-weight:600;white-space:nowrap;font-size:12px}
+.field .num{min-width:34px;text-align:center;font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:800;color:var(--val)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:86px;height:2px;background:var(--ink);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.btn{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;
+  font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#222}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.sep{width:1px;height:20px;background:#DCDCE0}
+.grow{flex:1 1 auto}
+
+.toast{
+  position:fixed;left:50%;bottom:74px;transform:translate(-50%,14px);
+  background:#111;color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:80vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  header{padding:8px 10px;gap:6px;flex-wrap:wrap}
+  .hd-title{font-size:13px;flex:1 1 auto}
+  .hd-title small{display:none}
+  .tabs{margin-left:0;width:100%;justify-content:flex-start;gap:5px}
+  .tab{padding:4px 10px;font-size:11px}
+  .card{right:8px;top:8px;width:184px;padding:8px 10px;box-shadow:4px 4px 0 rgba(0,0,0,.07)}
+  .card h4{font-size:9.5px;margin-bottom:5px}
+  .row{font-size:10.5px;padding:2px 0}
+  .row b{font-size:12px}
+  .row.hi b{font-size:14px}
+  .card .eq{font-size:10.5px}
+  .warn{font-size:10px;padding:5px 7px}
+  footer{padding:6px 10px}
+  .dock{gap:7px;row-gap:7px}
+  .dock .grow{display:none}
+  .btn{padding:6px 11px;font-size:11.5px}
+  input[type=range]{width:58px}
+  .field label{font-size:10.5px}
+  .field .num{font-size:11.5px;min-width:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-title">水中浸物<small>五年级下册 · 排水法求不规则物体体积</small></div>
+  <div class="tabs" role="tablist" aria-label="演示方式">
+    <button class="tab" role="tab" aria-selected="true" data-i="0">放进水里</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="1">取出来</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="canvasbox">
+    <canvas id="cv"></canvas>
+    <div class="card">
+      <h4>按「上升的水」算体积</h4>
+      <div class="row"><span>容器底面</span><b id="vBase">—</b></div>
+      <div class="row"><span>水面上涨</span><b id="vRise">—</b></div>
+      <div class="rule"></div>
+      <div class="row hi"><span>物体体积</span><b id="vObj">—</b></div>
+      <div class="eq" id="vEq"></div>
+      <div class="warn" id="vWarn"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="dock">
+    <div class="field"><label>底面长</label><input type="range" id="rL" min="10" max="30" step="1" value="24"><div class="num">24</div></div>
+    <div class="field"><label>底面宽</label><input type="range" id="rW" min="10" max="30" step="1" value="16"><div class="num">16</div></div>
+    <div class="field"><label>原水面高</label><input type="range" id="rH" min="4" max="20" step="1" value="12"><div class="num">12</div></div>
+    <div class="field"><label>物体棱长</label><input type="range" id="rA" min="2" max="12" step="1" value="8"><div class="num">8</div></div>
+    <div class="sep"></div>
+    <button class="btn primary" id="bGo">放进水里 →</button>
+    <button class="btn" id="bReset">重置</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s,r){ return (r||document).querySelector(s); };
+
+var INK='#000', PAPER='#fff', VAL='#FF5600', ACCENT='#EF7676';
+var WATER='#DCEEFB', WATER_ADD='#8FC2EA', WATER_LINE='#5FA6DC';
+
+var TANK_H = 24;   // 容器高 24cm（固定）
+
+var toastEl = $('#toast'), toastTm=null;
+function toast(m){ toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(toastTm); toastTm=setTimeout(function(){ toastEl.classList.remove('on'); },1900); }
+
+/* ---------------- 状态 ---------------- */
+var S = {
+  L: 24, W: 16, h0: 12, a: 8,
+  tab: 0,
+  t: 0,          // 0 = 物体在外面, 1 = 完全浸没
+  tTarget: 0
+};
+
+function base(){ return S.L * S.W; }
+function objVol(){ return S.a*S.a*S.a; }
+function riseWant(){ return objVol() / base(); }
+function hWant(){ return S.h0 + riseWant(); }
+function hShown(){ return Math.min(hWant(), TANK_H); }
+function riseShown(){ return hShown() - S.h0; }
+function spill(){ return hWant() > TANK_H ? (hWant()-TANK_H)*base() : 0; }
+
+function fmt(v){
+  var r = Math.round(v*100)/100;
+  if (Math.abs(r - Math.round(r)) < 0.005) return String(Math.round(r));
+  return r.toFixed(2).replace(/0$/,'');
+}
+
+/* ---------------- 绘制 ---------------- */
+var cv = $('#cv');
+
+function fit(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var r = cv.getBoundingClientRect();
+  cv.width = Math.max(1, Math.round(r.width*dpr));
+  cv.height = Math.max(1, Math.round(r.height*dpr));
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {w:r.width, h:r.height, ctx:ctx};
+}
+
+function draw(){
+  var f = fit();
+  var ctx = f.ctx, W = f.w, H = f.h;
+  ctx.clearRect(0,0,W,H);
+
+  // 画布留出右侧卡片与底部标注空间
+  var padding = { l: W>900?64:42, r: W>900?300:184, t: W>900?26:12, b: W>900?56:32 };
+  var availW = W - padding.l - padding.r;
+  var availH = H - padding.t - padding.b;
+
+  // 场景范围：宽取容器长，高取容器高
+  var sceneW = S.L, sceneH = TANK_H;
+  var sc = Math.min(availW/sceneW, availH/sceneH);
+  var tankW = sceneW*sc, tankH = sceneH*sc;
+  var ox = padding.l + (availW - tankW)/2;
+  var oy = padding.t + (availH - tankH)/2;
+
+  // cm → px
+  function X(cm){ return ox + cm*sc; }
+  function Y(cm){ return oy + tankH - cm*sc; }   // cm 从底往上
+
+  var wall = Math.min(6, Math.max(3, sc*0.34));
+  var inset = wall/2;   // 水画在墙内侧
+
+  /* ---- 容器 ---- */
+  ctx.save();
+  ctx.fillStyle = '#FCFCFD';
+  ctx.fillRect(ox, oy, tankW, tankH);
+
+  // 水（原始）+ 上升的那一层（深色）
+  var hNow = S.h0 + riseShown()*S.t;
+  var h0p = Math.min(S.h0, hNow);
+
+  var wx = ox + inset, ww = tankW - inset*2;
+  var wb = oy + tankH - inset;
+
+  // 原始水
+  ctx.fillStyle = WATER;
+  ctx.fillRect(wx, Y(h0p), ww, wb - Y(h0p));
+
+  // 上升部分（深一档，就是被物体挤上去的那层水）
+  var addTop = Y(hNow);
+  var addBot = Y(h0p);
+  if (addBot - addTop > 0.8){
+    ctx.fillStyle = WATER_ADD;
+    ctx.fillRect(wx, addTop, ww, addBot - addTop);
+  }
+
+  // 水面线
+  ctx.beginPath();
+  ctx.moveTo(wx, Y(hNow));
+  ctx.lineTo(wx+ww, Y(hNow));
+  ctx.strokeStyle = WATER_LINE; ctx.lineWidth = 2.5; ctx.stroke();
+
+  /* ---- 物体 ---- */
+  var aPx = S.a*sc;
+  // 静止时物体坐底
+  var restY = oy + tankH - aPx;
+  var startY = oy - aPx - 26;
+  var objY = startY + (restY - startY)*S.t;
+  var objX = ox + tankW/2 - aPx/2;
+
+  if (S.t > 0.01 && objY < oy + tankH){
+    ctx.save();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(objX, objY, aPx, aPx, 5);
+    else ctx.rect(objX, objY, aPx, aPx);
+    ctx.fillStyle = PAPER; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.stroke();
+    // 斜纹，表示"不规则物体"
+    ctx.clip();
+    ctx.strokeStyle = '#E4E4EA'; ctx.lineWidth = 1.2;
+    for (var d=-aPx; d<aPx*2; d+=9){
+      ctx.beginPath(); ctx.moveTo(objX+d, objY); ctx.lineTo(objX+d-aPx, objY+aPx); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---- 容器边线 ---- */
+  ctx.strokeStyle = INK; ctx.lineWidth = wall; ctx.lineJoin='miter';
+  ctx.beginPath();
+  ctx.moveTo(ox, oy);
+  ctx.lineTo(ox, oy+tankH);
+  ctx.lineTo(ox+tankW, oy+tankH);
+  ctx.lineTo(ox+tankW, oy);
+  ctx.stroke();
+
+  /* ---- 刻度 ---- */
+  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
+  ctx.fillStyle = 'rgba(0,0,0,.42)';
+  ctx.font = '600 10px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (var cm=5; cm<TANK_H; cm+=5){
+    ctx.beginPath();
+    ctx.moveTo(ox, Y(cm)); ctx.lineTo(ox+7, Y(cm));
+    ctx.stroke();
+    ctx.fillText(cm, ox-11, Y(cm));
+  }
+
+  /* ---- 上升高度标注 ---- */
+  if (S.t > 0.6 && riseShown() > 0.01){
+    var xr = ox + tankW - Math.max(14, tankW*0.05);
+    var yA = Y(S.h0), yB = Y(hNow);
+    ctx.strokeStyle = VAL; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xr, yA); ctx.lineTo(xr, yB);
+    // 两端小横
+    ctx.moveTo(xr-5, yA); ctx.lineTo(xr+5, yA);
+    ctx.moveTo(xr-5, yB); ctx.lineTo(xr+5, yB);
+    ctx.stroke();
+    // 标签放在水面线以上，避免压住深色水带
+    var label = '上升 ' + fmt(riseShown()) + ' cm';
+    ctx.font = '800 12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    var tw = ctx.measureText(label).width;
+    var bx = Math.max(ox + 4, xr - tw - 30);
+    var byy = Math.max(oy - 2, yB - 30);
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(bx, byy, tw+14, 22);
+    ctx.strokeStyle = VAL; ctx.lineWidth = 1.6;
+    ctx.strokeRect(bx, byy, tw+14, 22);
+    ctx.fillStyle = VAL; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, bx+7, byy+12);
+  }
+
+  /* ---- 底部标注：底面 ---- */
+  ctx.fillStyle = 'rgba(0,0,0,.55)';
+  ctx.font = '700 11.5px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('底面 ' + S.L + ' × ' + S.W + ' = ' + base() + ' cm²', ox + tankW/2, oy + tankH + 14);
+
+  /* ---- 溢出提示 ---- */
+  if (spill() > 0 && S.t > 0.3){
+    ctx.fillStyle = VAL;
+    ctx.font = '800 12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('水满了，溢出 ' + fmt(spill()) + ' cm³', ox, oy - 9);
+  }
+  ctx.restore();
+
+  syncCard();
+}
+
+/* ---------------- 公式卡 ---------------- */
+function syncCard(){
+  $('#vBase').textContent = base() + ' cm²';
+  $('#vRise').textContent = (S.t > 0.6 ? fmt(riseShown()) : '0') + ' cm';
+  $('#vObj').textContent = (S.t > 0.6 ? fmt(objVol()) : '?') + ' cm³';
+
+  var a = S.a, b = base();
+  if (S.t > 0.6){
+    $('#vEq').innerHTML = fmt(objVol()) + ' ÷ ' + b + ' = <b>' + fmt(riseWant()) + '</b> cm' +
+      '<br><span style="color:#B0B0B6">物体体积 ÷ 底面积 = 水面上升</span>';
+  } else {
+    $('#vEq').innerHTML = '<span style="color:#B0B0B6">把物体放进去，看水位涨多少</span>';
+  }
+
+  var w = $('#vWarn'), msg = '';
+  if (S.a > S.h0) msg = '物体棱长 ' + S.a + ' cm 比原水深 ' + S.h0 + ' cm 还高，水没不过它，用 a³ 算会出错。';
+  else if (spill() > 0) msg = '水已经满了，上升的高度被"削顶"，不能直接用体积÷底面积。';
+  if (msg){ w.textContent = msg; w.classList.add('on'); }
+  else w.classList.remove('on');
+}
+
+/* ---------------- 动画 ---------------- */
+var timer = null;
+function loop(){
+  var need = false;
+  if (Math.abs(S.t - S.tTarget) > 0.004){
+    S.t += (S.tTarget - S.t) * 0.14;
+    if (Math.abs(S.tTarget - S.t) < 0.004) S.t = S.tTarget;
+    need = true;
+  }
+  draw();
+  timer = need ? setTimeout(loop, 16) : null;
+}
+function kick(){ if (!timer) timer = setTimeout(loop, 16); }
+
+/* ---------------- 交互 ---------------- */
+function setTab(i){
+  S.tab = i;
+  document.querySelectorAll('.tab').forEach(function(t,k){ t.setAttribute('aria-selected', k===i?'true':'false'); });
+  var b = $('#bGo');
+  if (i === 0){
+    b.textContent = '放进水里 →';
+    S.t = 0; S.tTarget = 0;
+  } else {
+    b.textContent = '取出来 ↑';
+    S.t = 1; S.tTarget = 1;
+  }
+  draw();
+}
+document.querySelectorAll('.tab').forEach(function(t,i){ t.addEventListener('click', function(){ setTab(i); }); });
+
+$('#bGo').addEventListener('click', function(){
+  if (S.tab === 0){
+    if (S.tTarget === 1) { S.tTarget = 0; S.t = 1; kick(); toast('先拿出来，再放一次'); return; }
+    S.tTarget = 1; S.t = 0; kick();
+    setTimeout(function(){
+      toast('水位涨了 ' + fmt(riseShown()) + ' cm，物体体积 = ' + fmt(objVol()) + ' cm³');
+    }, 700);
+  } else {
+    if (S.tTarget === 0){ S.tTarget = 1; kick(); return; }
+    S.t = 1; S.tTarget = 0; kick();
+    setTimeout(function(){
+      toast('水位降回 ' + S.h0 + ' cm，物体体积还是 ' + fmt(objVol()) + ' cm³');
+    }, 700);
+  }
+});
+
+function bind(id, key){
+  var el = $('#'+id);
+  el.addEventListener('input', function(){
+    S[key] = +this.value;
+    this.parentNode.querySelector('.num').textContent = this.value;
+    // 物体放不进容器时自动收小
+    if (key === 'L' || key === 'W'){
+      var lim = Math.min(S.L, S.W);
+      if (S.a > lim){
+        S.a = lim;
+        var ra = $('#rA');
+        ra.value = lim;
+        ra.parentNode.querySelector('.num').textContent = lim;
+      }
+    }
+    if (S.tab === 0 && S.tTarget === 1){ S.t = 1; }
+    if (S.tab === 1 && S.tTarget === 0){ S.t = 0; }
+    draw(); syncCard();
+  });
+}
+bind('rL','L'); bind('rW','W'); bind('rH','h0'); bind('rA','a');
+
+$('#bReset').addEventListener('click', function(){
+  S.L=24; S.W=16; S.h0=12; S.a=8;
+  ['rL','rW','rH','rA'].forEach(function(id){
+    var el = $('#'+id);
+    el.value = S[{rL:'L',rW:'W',rH:'h0',rA:'a'}[id]];
+    el.parentNode.querySelector('.num').textContent = el.value;
+  });
+  setTab(0);
+  toast('已重置');
+});
+
+window.addEventListener('resize', function(){ draw(); });
+
+(function boot(){
+  draw();
+  setTimeout(draw, 60);
+})();
+
+})();
+</script>
+</body>
+</html>
