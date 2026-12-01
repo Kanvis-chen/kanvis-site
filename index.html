@@ -1904,12 +1904,12 @@
         <button class="nav-link active" data-page="home" onclick="switchPage('home')">首页</button>
         <button class="nav-link" data-page="projects" onclick="switchPage('projects')">项目</button>
         <button class="nav-link" data-page="courses" onclick="switchPage('courses')">课程</button>
-        <button class="nav-link" data-page="membership" onclick="switchPage('membership')">会员服务</button>
+        <button class="nav-link" data-page="membership" onclick="switchPage('membership')">服务与价格</button>
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
       <div class="nav-actions">
         <button class="btn-ghost" onclick="openCheckoutModal('pick')">加入社群</button>
-        <button class="btn-vip" onclick="openCheckoutModal('tier1980')">开通会员</button>
+        <button class="btn-vip" onclick="openCheckoutModal('tier1980')">开通服务</button>
       </div>
     </div>
   </header>
@@ -1924,7 +1924,7 @@
             <h2>把经验做成高客单产品，<br/>用 AI 搭建商业 IP 与获客闭环。</h2>
             <div class="hero-cta-row" style="margin-top:14px;">
               <button class="btn-primary-lg" onclick="switchPage('projects')">浏览 AI 工具与项目 →</button>
-              <button class="btn-secondary-lg" onclick="switchPage('membership')">查看社群与会员</button>
+              <button class="btn-secondary-lg" onclick="switchPage('membership')">查看社群与服务</button>
             </div>
           </div>
           <div class="hero-stats">
@@ -2059,14 +2059,14 @@
         <div class="section-bar">
           <div>
             <div class="eyebrow">COURSES & LIVE REPLAYS</div>
-            <h2>课程中心与会员直播</h2>
+            <h2>课程中心与社群直播</h2>
             <p>每周/每月直播当天都可以直接来听；如果时间冲突错过了，回放录像、工具操作教程和图文专栏都在「课程」里随时可看。</p>
           </div>
           <button class="btn-ghost" onclick="switchPage('courses', 'live')">进入课程中心（直播 / 实操 / 专栏） →</button>
         </div>
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
           <div>
-            <span class="vip-tag-mini">会员直播回放 · 6 期已沉淀</span>
+            <span class="vip-tag-mini">社群直播回放 · 6 期已沉淀</span>
             <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h3>
             <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接进来看；如果当天没空错过，进 ¥99 交流群就能随时回看高清录播。</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -2390,7 +2390,7 @@
         <div style="margin-top:28px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div>
             <strong style="font-size:16px;color:var(--dark);display:block;margin-bottom:4px;">💡 想省去自己折腾环境，直接拿走全套成品工作台 + 实操视频教程？</strong>
-            <span style="font-size:13.5px;color:var(--text-secondary);">开源导航帮你低成本起步；如需 Kanvis 自研 14+ 离线成品软件（选品雷达 / 电商十渠道一键上架 / 数字人中台）与完整教程，欢迎了解社群或会员。</span>
+            <span style="font-size:13.5px;color:var(--text-secondary);">开源导航帮你低成本起步；如需 Kanvis 自研 14+ 离线成品软件（选品雷达 / 电商十渠道一键上架 / 数字人中台）与完整教程，欢迎了解社群或部署服务。</span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn-ghost" onclick="openCheckoutModal('¥99 AI 交流社群（社群不解散 + 1年直播分享）','wechat')">¥99 进交流群</button>
@@ -2473,7 +2473,7 @@
             <strong style="font-size:15.5px;color:var(--dark);display:block;margin-bottom:4px;">📌 合作项目 vs Kanvis 自营陪跑的区别说明</strong>
             <span style="font-size:13.5px;color:var(--text-secondary);">• <strong>¥6980「AI + 个人 IP 陪跑训练营」</strong>：Kanvis 自营核心服务，亲自带你搭建个人 IP 商业系统与 AI 工作流；<br/>• <strong>合作项目（K12 获客 / 直播带货等）</strong>：由细分领域专业合作团队提供主体教学与陪跑服务，Kanvis 协助对接与 AI 提效。</span>
           </div>
-          <button class="btn-ghost" onclick="switchPage('membership')">查看自营会员与陪跑 →</button>
+          <button class="btn-ghost" onclick="switchPage('membership')">查看部署服务与陪跑 →</button>
         </div>
       </div>
     </div>
@@ -2490,7 +2490,7 @@
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 会员直播与回放（6期）</button>
+        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 社群直播与回放（6期）</button>
         <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操课（1980 部署用户）</button>
         <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 商业专栏与知识库（¥399永久）</button>
       </div>
@@ -2578,8 +2578,8 @@
       <section class="pricing-section" id="pricing" style="margin-top:8px;padding-top:0;border-top:none;">
         <div class="section-head">
           <div class="eyebrow">03 · MEMBERSHIP & HIGH-TICKET SYSTEM</div>
-          <h2>选择适合你的会员与服务</h2>
-          <p>基础代码开源免费学，按当前阶段按需直选：同好抱团交流、买断实战经验、拿开箱即用成品，或 1v1 陪跑落地。</p>
+          <h2>四个服务，按你现在的阶段选</h2>
+          <p>前端与单点工具开源免费学；要抱团、要经验、要装好能跑的环境、要有人盯着出结果，分别对应下面四个。</p>
         </div>
 
         <div class="pricing-grid">
@@ -2630,7 +2630,7 @@
               <div class="price-tier-name">AI 工作流部署 · 全年复诊</div>
               <div class="price-tier-sub">Claude Code / Codex / Gemini 装到能跑 + 工具库 + 全年复诊</div>
               <div class="price-num">¥1980 <small>/ 首年（续复诊 ¥980）</small></div>
-              <div class="price-note">✨ 远程部署一次搞定 · 可全额抵扣 ¥6980 陪跑</div>
+              <div class="price-note">✨ 独立服务：装好能跑 + 全年 4 次复诊，不含陪跑</div>
               <ul class="price-list">
                 <li><strong>远程部署 90 分钟</strong>：Claude Code / Codex / Gemini 任选 2 套，装到跑通第一个任务</li>
                 <li><strong>17 款成品工作台授权</strong>：剪辑 / 数字人 / 矩阵分发 / 封面工厂，装好即用</li>
@@ -2651,7 +2651,7 @@
               <div class="price-tier-name">AI + 个人 IP 陪跑训练营</div>
               <div class="price-tier-sub">前30天贴身陪跑落地 + 后11个月训练营年度闭门</div>
               <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 年（创始前20席）</small></div>
-              <div class="price-note">✨ 满20人涨 ¥9800 · 含 ¥1980 AI 工作流部署全部权益</div>
+              <div class="price-note">✨ 满20人涨 ¥9800 · 含一次工具环境装配（不含复诊）</div>
               <ul class="price-list">
                 <li><strong>前 30 天 120 分钟 1v1 战略手术与定制方案</strong></li>
                 <li><strong>前 30 天微信直达日常卡点督导纠偏</strong></li>
@@ -2712,7 +2712,7 @@
           <div style="padding:16px 20px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;margin-top:18px;">
             <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:6px;">🤝 我们的交付原则与边界：</strong>
             <ul style="list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--text-secondary);">
-              <li>• <strong>开源透明</strong>：基础代码开源并配公域视频免费看，懒得折腾的一键成品整合包与星球专属答疑明码标价归属会员。</li>
+              <li>• <strong>开源透明</strong>：基础代码开源并配公域视频免费看，懒得折腾的一键成品整合包与专属答疑，只在部署服务里给。</li>
               <li>• <strong>各档位清晰明了</strong>：¥99 AI 交流群、¥399 经验专栏、¥1980 AI 工作流部署，按当前需要直接选择即可。</li>
               <li>• <strong>踏实交付，不画大饼</strong>：工具资料下载后长期有效，不搞虚头概念，做出打开就能用、用完真省时间的好工具。</li>
             </ul>
@@ -2895,9 +2895,9 @@
         title: "盘点号 / 工具推荐 / 书单视频自动化生成引擎",
         desc: "输入『5个神器』『10本书』结构化清单，自动生成分段章节进度条、动态卡片切换与配音字幕成片。",
         deliverableMain: "渲染引擎成品 + 3 套模板 + AI 实操教程",
-        deliverableSub: "👑 ¥1980 网站会员全包解锁",
+        deliverableSub: "👑 ¥1980 部署用户解锁",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_004_listicle.jpg",
@@ -2916,7 +2916,7 @@
         title: "Kanvis 社区版 · 2D 真人数字人口播与音色克隆中台",
         desc: "不用天天架灯录口播：录一小段声音就能克隆音色，自动检查错别字读音并对齐口型，把文章直接做成自然流畅的真人口播视频。",
         deliverableMain: "完整数字人中台软件 + 全套 AI 实操教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁 · ¥6980 年度私教深度部署",
+        deliverableSub: "👑 ¥1980 部署用户解锁 · ¥6980 陪跑单独申请",
         accessType: "vip999",
         accessBadge: "👑 ¥1980 部署用户核心中台",
         ossUrl: "",
@@ -2958,9 +2958,9 @@
         title: "社媒多平台同行评论采集与意向截流插件",
         desc: "自动采集同行爆款视频与笔记下方的「求链接 / 多少钱 / 怎么买」高意向询价评论，精准锁定活人准客户。",
         deliverableMain: "浏览器离线插件成品 + 筛选词库 + 实操教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁",
+        deliverableSub: "👑 ¥1980 部署用户解锁",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_007_comment_plugin.png",
@@ -2979,9 +2979,9 @@
         title: "SCT 精准获客与多平台矩阵内容分发工作台",
         desc: "把单篇内容自动改写适配视频号/抖音/小红书差异化无标点短标题与封面，并安全组装进矩阵草稿发布池。",
         deliverableMain: "工作台离线成品 + 矩阵防风控实操教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁",
+        deliverableSub: "👑 ¥1980 部署用户解锁",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/ui_matrix_publish.png",
@@ -3000,7 +3000,7 @@
         title: "红薯选品雷达 · 爆品监控桌面工作台",
         desc: "自动巡检小红书低粉爆文、飙升虚拟商品与高互动带货笔记，精准揪出正在起量的蓝海细分选品。",
         deliverableMain: "基础提示词体验 + 桌面成品与选品 AI 教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁",
+        deliverableSub: "👑 ¥1980 部署用户解锁",
         accessType: "dual",
         accessBadge: "提示词免费 + 1980部署用户",
         ossUrl: "#prompt-preview",
@@ -3042,9 +3042,9 @@
         title: "电商商品采集与十渠道一键上架插件（淘宝/拼多多/小红书/闲鱼等）",
         desc: "纯本地浏览器扩展，不限次数：一键采集商品标题/SKU/主图/详情图进选品库，支持拼多多、淘宝、抖店、小红书、微信小店、闲鱼、1688等10大平台自动填表与一键搬家上架。",
         deliverableMain: "离线浏览器插件成品 + 10渠道驱动与上架教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁 · 本地存储无账号限制",
+        deliverableSub: "👑 ¥1980 部署用户解锁 · 本地存储无账号限制",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_011_shop_helper.png",
@@ -3063,9 +3063,9 @@
         title: "私域课程与资料轻交付小程序（含合规支付研究）",
         desc: "为知识付费与虚拟资料卖家打造：把零散网盘链接升级成带目录解锁、更新提醒与防倒卖的轻交付小程序。",
         deliverableMain: "小程序工程模板 + 合规部署 AI 教程",
-        deliverableSub: "👑 ¥1980 网站会员解锁",
+        deliverableSub: "👑 ¥1980 部署用户解锁",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_012_miniapp.png",
@@ -3128,7 +3128,7 @@
         deliverableMain: "12 套教师专属 Skill + 完整保姆级部署交付指南",
         deliverableSub: "👑 ¥1980 部署用户解锁 · 小红书/闲鱼教师资料店同款底盘",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_015_workbuddy_ppt.jpg",
@@ -3149,7 +3149,7 @@
         deliverableMain: "PPTX 自动生成 Skill + 手机样机拼图HTML",
         deliverableSub: "👑 ¥1980 部署用户解锁 · 老师备课与资料带货利器",
         accessType: "vip999",
-        accessBadge: "👑 ¥1980 网站会员解锁",
+        accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_016_ppt_tool.png",
@@ -4091,8 +4091,8 @@
             body: "999 卖的是一次安装，装完你所有问题都会回来找我，第 3 个月我就被售后拖死了。<b>1980 卖的是「装好 + 陪它活一年」</b>：把无限售后收成 4 次复诊，边界清楚，你也知道什么时候该找我。"
           },
           {
-            heading: "【和 ¥6980 的关系】",
-            body: "1980 可以先抵扣：<b>30 天内升级 ¥6980 陪跑，这 1980 全额抵扣</b>，等于补 5000 就进陪跑。已经在我这儿装过环境的人，进陪跑成功率更高。"
+            heading: "【和 ¥6980 陪跑的关系】",
+            body: "<b>两个独立服务，不打包、不互抵、不互为前置。</b>1980 卖的是「工具能用」——装好、配好、出问题有人修，不承诺你的生意结果；6980 卖的是「生意能跑」——定方向、盯执行、跑通第一笔，不负责替你装环境。<b>先做哪个都行</b>：环境卡住先做 1980，方向卡住先做 6980。"
           }
         ]
       },
@@ -4107,7 +4107,7 @@
         sections: [
           {
             heading: "【陪跑定位】",
-            body: "¥1980 解决的是「工具与通法」，而 ¥6980 陪跑训练营直接针对「你个人的赛道定位、账号起号与高客单成交闭环」提供 1v1 贴身督导，带你跑通最小商业闭环。"
+            body: "这是独立于 ¥1980 的第二类服务：¥1980 让工具能用，<b>¥6980 让生意能跑</b>。它针对「你个人的赛道定位、账号起号与高客单成交闭环」提供 1v1 贴身督导，交付的是第一笔钱，不是一套环境。"
           },
           {
             heading: "【交付内容与阶段安排】",
@@ -4116,7 +4116,7 @@
               "【前 30 天强督导】30 天微信直达日常卡点纠偏（审选题、改脚本、调转化话术，跑通最小闭环）。",
               "【全年训练营】12 场月度实战闭门会 + 90 天关键节点复诊。",
               "【双轨变现支持】既可打造自有高客单产品，也可共享 K12 资料、直播带货等成熟合作后端拿高分润。",
-              "【全套工具部署】包含 ¥1980 AI 工作流部署全部成品工具与商业模具。"
+              "【工具环境装配】含一次 17 款成品工作台装配与跑通（<b>不含 ¥1980 的全年复诊</b>，复诊按需另购）。"
             ]
           },
           {
@@ -4449,7 +4449,7 @@
                  <div style="font-size:13px;font-weight:800;color:#1d4ed8;margin-bottom:8px;">👑 完整付费版（随 ¥1980 工作流部署解锁）</div>
                  <ul style="margin:0;padding-left:16px;font-size:12.5px;color:#1e293b;line-height:1.75;">
                    <li>解锁 <strong>19 张 KANVIS 商业精调卡源码</strong>（3D 终端/光束/翻牌/金句/增长曲线）</li>
-                   <li>解锁 <strong>模板中心全量会员专属高阶模板</strong> + 持续更新</li>
+                   <li>解锁 <strong>模板中心全量部署用户专属高阶模板</strong> + 持续更新</li>
                    <li><strong>免配环境离线一键成品包</strong> + 全站 14+ 一线工作台</li>
                    <li>含数字人剪辑/制作/动效包装全套教程 + 答疑 + 50% 分销权</li>
                  </ul>
@@ -4515,12 +4515,12 @@
       },
       tier1980: {
         title: "AI 工作流部署 · 全年复诊（¥1980/首年）",
-        desc: "<strong>当前选择（¥1980/首年）：</strong>1 次远程部署（Claude Code / Codex / Gemini 任选 2 套）+ 17 款成品工作台授权 + 全年 4 次季度复诊 + 30 天文字跟进；<strong>30 天内升级 ¥6980 陪跑可全额抵扣</strong>。",
+        desc: "<strong>当前选择（¥1980/首年）：</strong>1 次远程部署（Claude Code / Codex / Gemini 任选 2 套）+ 17 款成品工作台授权 + 全年 4 次季度复诊 + 30 天文字跟进。<strong>独立服务，不含 ¥6980 陪跑。</strong>",
         remark: "部署"
       },
       tier6980: {
         title: "申请 AI + 个人 IP 陪跑训练营（¥6980/年）",
-        desc: "<strong>当前选择（¥6980/年）：</strong>前 30 天 1v1 深度战略定位与日常卡点督导 + 后 11 个月训练营闭门复诊 + 含 ¥1980 工作流部署全部权益。",
+        desc: "<strong>当前选择（¥6980/年）：</strong>前 30 天 1v1 深度战略定位与日常卡点督导 + 后 11 个月训练营闭门复诊 + 含一次工具环境装配。<strong>独立服务，不含 ¥1980 的全年复诊。</strong>",
         remark: "陪跑"
       }
     };
