@@ -2156,13 +2156,13 @@
       </section>
     </div>
 
-    <!-- ==================== PAGE 2: 项目 (自研工具与工作台 / SKILL / 合作项目) ==================== -->
+    <!-- ==================== PAGE 2: 项目 (交付项目 / 自研工具与工作台 / SKILL) ==================== -->
     <div class="page-view" id="page-projects">
       <div class="section-bar" style="margin-top:8px;">
         <div>
-          <div class="eyebrow">01 · PROJECTS, AI SKILLS & PARTNER PROGRAMS</div>
-          <h2>项目中心（已交付项目 · 自研工具 · Skill 库 · 合作）</h2>
-          <p>已经上线、可以直接交付的项目，我自研的工具与工作台，装进 AI 就能用的技能目录，以及可以对接合作的项目，都在这里。</p>
+          <div class="eyebrow">01 · PROJECTS &amp; AI SKILLS</div>
+          <h2>项目中心（已交付项目 · 自研工具 · Skill 库）</h2>
+          <p>已经上线、可以直接交付的项目，我自研的工具与工作台，还有装进 AI 就能用的技能目录，都在这里。</p>
         </div>
       </div>
 
@@ -2170,8 +2170,6 @@
         <button class="course-subtab active" data-ptab="delivered" onclick="switchProjectTab('delivered')">📦 交付项目（已上线）</button>
         <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
         <button class="course-subtab" data-ptab="skills" onclick="switchProjectTab('skills')">🧭 AI Skill 技能库（自研 / 外部）</button>
-        <button class="course-subtab" data-ptab="partner" onclick="switchProjectTab('partner')">🤝 合作项目（K12 / 直播带货）</button>
-        <button class="course-subtab" data-ptab="votes" onclick="switchProjectTab('votes')">🔥 待开发投票（共创排期）</button>
       </div>
 
       <!-- Sub-tab 0: Delivered Projects -->
@@ -2304,18 +2302,6 @@
         </div>
       </div>
 
-      <!-- Sub-tab 4: Roadmap Voting (待开发投票) -->
-      <div class="proj-pane" id="ppane-votes">
-        <div class="section-bar" style="margin-bottom:18px;">
-          <div>
-            <div class="eyebrow">ROADMAP VOTING · 30 票即上线</div>
-            <h2>需求共创与催更排期</h2>
-            <p>你最想用哪款工具就投一票，满 30 票优先开发并更新进 ¥1980 工具库。</p>
-          </div>
-        </div>
-        <div class="skills-cards-grid" id="votesGrid"></div>
-      </div>
-
       <!-- Sub-tab 2: AI Skill Directory (zgg 245 E-commerce + Kanvis Self-Media & Teacher) -->
       <div class="proj-pane" id="ppane-skills">
         <div class="skill-hero-strip">
@@ -2388,83 +2374,6 @@
         </div>
       </div>
 
-      <!-- Sub-tab 3: Partner Projects (合作项目) -->
-      <div class="proj-pane" id="ppane-partner">
-        <div class="skill-hero-strip">
-          <div>
-            <h3>🤝 合作项目（资深合作团队主体交付 · 支持流量与项目对接）</h3>
-            <p>这些项目由对应行业的一线合作团队亲自授课带队，适合想直接切入成熟业务、或手里有流量想找稳定后端的人（与 Kanvis 自营的「AI + 个人 IP 陪跑训练营」分开交付）。</p>
-          </div>
-          <button class="btn-gold" style="flex:0 0 auto;" onclick="openCheckoutModal('咨询合作项目（K12获客 / 直播带货陪跑 / 流量对接）','wechat')">加官方微信咨询合作 →</button>
-        </div>
-
-        <div class="skills-cards-grid">
-          <article class="project-card">
-            <div class="card-top-bar">
-              <span class="serial-badge">P01 ｜ 合作项目</span>
-              <span class="access-pill pill-kb399">目前定价 ¥199 · 合作团队交付</span>
-            </div>
-            <div class="card-cover" onclick="window.open('https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ','_blank','noopener')">
-              <img class="card-cover-img" src="./assets/cover_K04_k12_wechat.png" alt="K12 获客训练营项目" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="card-meta-row">
-                  <span class="cat-tag-chip">🧬 教育 K12 垂直赛道</span>
-                  <span class="status-tag status-ready">目前定价 ¥199</span>
-                </div>
-                <h3 class="card-title" onclick="window.open('https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ','_blank','noopener')">K12 获客训练营项目（图文/贴图号精准进粉变现）</h3>
-                <p class="card-desc">聚焦 K12 学科资料、公众号贴图号与小红书精准获客闭环，由一线跑通大流量进粉与高转化的合作实战团队直接带队教学与日常答疑交付。</p>
-              </div>
-              <div class="card-footer">
-                <div class="deliverable-info">
-                  <strong>目前定价 ¥199 · 合作团队交付</strong>
-                  <span>支持个人报名学习 或 有流量者对接后端</span>
-                </div>
-                <div style="display:flex;gap:8px;">
-                  <a href="https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ" target="_blank" rel="noopener" class="btn-card-action">查看详情 ↗</a>
-                  <button class="btn-ghost" style="padding:9px 12px;border-radius:10px;" onclick="openCheckoutModal('P01 K12 获客训练营合作项目咨询（¥199 · 备注：K12项目）','wechat')">咨询合作</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="card-top-bar">
-              <span class="serial-badge">P02 ｜ 合作项目</span>
-              <span class="access-pill pill-kb399">合作团队主体交付</span>
-            </div>
-            <div class="card-cover" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">
-              <img class="card-cover-img" src="./assets/cover_V03_live_review.png" alt="直播带货陪跑项目" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="card-meta-row">
-                  <span class="cat-tag-chip">🎯 直播电商赛道</span>
-                  <span class="status-tag status-ready">成熟后端 · 合作交付</span>
-                </div>
-                <h3 class="card-title" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">直播带货陪跑项目（选品排品 × 话术起号 × 实战复盘）</h3>
-                <p class="card-desc">面向想切入抖音/视频号直播带货的创作者与商家，从直播间搭建、爆品排品节奏、承接话术到投流复盘，由合作专业操盘团队全程陪跑交付。</p>
-              </div>
-              <div class="card-footer">
-                <div class="deliverable-info">
-                  <strong>合作操盘团队全程陪跑</strong>
-                  <span>适合入局带货 或 对接成熟直播后端</span>
-                </div>
-                <button class="btn-card-action" onclick="openCheckoutModal('P02 直播带货陪跑合作项目咨询（备注：直播带货）','wechat')">了解项目与对接 →</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div style="margin-top:24px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div>
-            <strong style="font-size:15.5px;color:var(--dark);display:block;margin-bottom:4px;">📌 合作项目 vs Kanvis 自营陪跑的区别说明</strong>
-            <span style="font-size:13.5px;color:var(--text-secondary);">• <strong>¥6980「AI + 个人 IP 陪跑训练营」</strong>：Kanvis 自营核心服务，亲自带你搭建个人 IP 商业系统与 AI 工作流；<br/>• <strong>合作项目（K12 获客 / 直播带货等）</strong>：由细分领域专业合作团队提供主体教学与陪跑服务，Kanvis 协助对接与 AI 提效。</span>
-          </div>
-          <button class="btn-ghost" onclick="switchPage('membership')">查看部署服务与陪跑 →</button>
-        </div>
-      </div>
     </div>
 
     <!-- ==================== PAGE 3: 课程 (LIVE + TUTORIALS + ARTICLES) ==================== -->
@@ -3629,7 +3538,7 @@
     }
 
     function switchProjectTab(tab) {
-      const target = ['delivered', 'projects', 'skills', 'partner', 'votes'].includes(tab) ? tab : 'delivered';
+      const target = ['delivered', 'projects', 'skills'].includes(tab) ? tab : 'delivered';
       document.querySelectorAll('.course-subtab[data-ptab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ptab === target);
       });
