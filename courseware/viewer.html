@@ -30,7 +30,7 @@
   .kvw-mask{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;
     background:rgba(15,23,42,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
   .kvw-mask.on{display:flex}
-  .kvw-panel{position:relative;width:min(700px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;
+  .kvw-panel{position:relative;width:min(880px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;
     padding:26px 28px 22px;box-shadow:0 30px 80px rgba(2,6,23,.4);text-align:left}
   .kvw-x{position:absolute;top:12px;right:14px;width:30px;height:30px;border:0;border-radius:9px;background:#f1f5f9;
     color:#64748b;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
@@ -39,7 +39,7 @@
   .kvw-h{font-size:21px;font-weight:850;color:#0f172a;line-height:1.35;margin:0 0 8px;letter-spacing:-.3px}
   .kvw-p{font-size:13.5px;line-height:1.75;color:#475569;margin:0 0 18px}
   .kvw-p b{color:#0f172a}
-  .kvw-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kvw-plans{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:10px}
   .kvw-plan{position:relative;border:1.5px solid #e2e8f0;border-radius:14px;padding:16px 16px 14px;
     display:flex;flex-direction:column;gap:10px;background:#fff}
   .kvw-plan-hot{border-color:#2563eb;background:linear-gradient(180deg,#f8fbff,#fff)}
@@ -101,7 +101,7 @@
     <button class="kvw-x" id="kvwX" type="button" aria-label="关闭">×</button>
     <div class="kvw-kick">课件源文件 · 可选</div>
     <h3 class="kvw-h">这一课在线上一直免费，不限次数</h3>
-    <p class="kvw-p">打开就能上课，不用付钱。只有当你想<b>改校名、换数据、调难度</b>，或者把它拷到教室电脑上离线跑，才需要拿走它的 HTML 源文件——那是我一节一节做出来的东西。</p>
+    <p class="kvw-p">打开就能上课，不用付钱。只有当你想<b>改校名、换数据、调难度</b>，或者把它拷到教室电脑上离线跑，才需要拿走它的 HTML 源文件——那是我一节一节做出来的东西。只要这一节选 68，整套要选 198 或 365。</p>
     <div class="kvw-plans">
       <div class="kvw-plan">
         <div class="kvw-pt">单个课件</div>
@@ -113,17 +113,28 @@
         </ul>
         <button class="kvw-buy" type="button" data-plan="68">加微信拿这一课</button>
       </div>
-      <div class="kvw-plan kvw-plan-hot">
-        <div class="kvw-tag">多数老师选这个</div>
-        <div class="kvw-pt">全年会员</div>
-        <div class="kvw-pp">¥198<span> / 一年全部</span></div>
+      <div class="kvw-plan">
+        <div class="kvw-pt">一次买断</div>
+        <div class="kvw-pp">¥198<span> / 十个</span></div>
         <ul>
-          <li>全部 10 个课件源文件</li>
-          <li>全年至少 12 个新增，含跨年级</li>
-          <li>AI 赋能进阶课 + 提需求优先排期</li>
-          <li>单买过的，补 130 元升级</li>
+          <li>现有 10 个课件源文件</li>
+          <li>AI 赋能基础课 4 讲</li>
+          <li>一次付清，不用续</li>
+          <li>后面新增的<b>不含</b></li>
         </ul>
-        <button class="kvw-buy kvw-buy-hot" type="button" data-plan="198">加微信拿全部</button>
+        <button class="kvw-buy" type="button" data-plan="198">加微信买断全部</button>
+      </div>
+      <div class="kvw-plan kvw-plan-hot">
+        <div class="kvw-tag">要更新选这个</div>
+        <div class="kvw-pt">全年会员</div>
+        <div class="kvw-pp">¥365<span> / 一年</span></div>
+        <ul>
+          <li>10 个 + 全年至少 12 个新增</li>
+          <li>AI 赋能进阶课 + 优先排期</li>
+          <li>一对一答疑</li>
+          <li>买过 68 / 198 的<b>补差价</b></li>
+        </ul>
+        <button class="kvw-buy kvw-buy-hot" type="button" data-plan="365">加微信拿全部</button>
       </div>
     </div>
     <div class="kvw-wx">
@@ -169,7 +180,8 @@
   var mask = document.getElementById('kvwMask');
   var toastEl = document.getElementById('kvwToast');
   var RK_SINGLE = '课件68-' + title;
-  var RK_YEAR = '课件年会员198';
+  var RK_YEAR = '课件年会员365';
+  var RK_ONCE = '课件买断198';
 
   var tTimer = null;
   function toast(msg) {
@@ -219,7 +231,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.kvw-buy'), function (btn) {
     btn.addEventListener('click', function () {
       var plan = btn.getAttribute('data-plan');
-      var rk = plan === '198' ? RK_YEAR : RK_SINGLE;
+      var rk = plan === '365' ? RK_YEAR : (plan === '198' ? RK_ONCE : RK_SINGLE);
       setRemark(rk);
       copy(rk);
       toast('备注已复制【' + rk + '】· 加微信 ' + WX + ' 说一声就行');
