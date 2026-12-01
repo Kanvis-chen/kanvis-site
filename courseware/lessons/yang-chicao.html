@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羊吃草 · 圆的面积应用｜六年级上册</title>
+<style>
+:root{
+  --paper:#F7EFDA; --paper2:#FCF7E8; --paper3:#FFFBF0;
+  --ink:#2F2B26; --ink2:#5B5346; --sub:#9C8E72; --weak:#B9AC8E;
+  --line:#DED0B0; --line2:#EBE0C6;
+  --red:#C0392B; --red2:#D8624A;
+  --green:#6D7F48; --greenF:rgba(154,172,110,.42);
+  --lilac:#7A66A6; --lilacF:rgba(160,142,198,.40);
+  --clay:#AE5A34; --clayF:rgba(214,146,112,.40);
+  --ok:#4E7A4E; --bad:#C0392B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+#app{height:100vh;display:flex;flex-direction:column;padding:12px 16px 8px;gap:10px;
+  background:
+    radial-gradient(880px 560px at 4% -14%, #FFF9E6 0%, rgba(255,249,230,0) 60%),
+    radial-gradient(760px 520px at 102% -6%, #F2E8C9 0%, rgba(242,232,201,0) 56%),
+    var(--paper);
+}
+
+/* ---------- 顶栏 ---------- */
+#top{display:flex;align-items:center;gap:14px;flex:0 0 auto;min-height:46px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:44px;height:44px;border-radius:15px;background:var(--ink);color:#FBF5E4;
+  display:grid;place-items:center;font-size:19px;font-weight:800;flex:0 0 auto;
+  box-shadow:0 10px 20px -10px rgba(47,43,38,.7)}
+.btitle h1{margin:0;font-size:21px;font-weight:800;letter-spacing:.6px;line-height:1.15}
+.btitle p{margin:2px 0 0;font-size:11px;color:var(--sub);letter-spacing:1.4px;font-weight:600}
+#tabs{margin-left:auto;display:flex;gap:3px;background:rgba(255,255,255,.55);
+  border:1px solid var(--line2);padding:4px;border-radius:999px;flex-wrap:nowrap}
+.tab{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);
+  padding:8px 15px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,transform .12s;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.85)}
+.tab:active{transform:scale(.97)}
+.tab.is-on{background:var(--ink);color:#FBF5E4}
+.tab.done::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--green);margin-left:6px;vertical-align:2px}
+
+/* ---------- 主体 ---------- */
+main{flex:1 1 auto;min-height:0;display:flex;gap:12px}
+#view{position:relative;flex:1 1 auto;min-width:0;min-height:0;border-radius:24px;overflow:hidden;
+  background:var(--paper2);
+  box-shadow:0 26px 50px -30px rgba(74,58,22,.42), inset 0 0 0 1px rgba(190,170,120,.22)}
+#board{display:block;width:100%;height:100%;touch-action:none}
+#toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+  background:rgba(47,43,38,.92);color:#FBF5E4;font-size:13.5px;font-weight:700;letter-spacing:.4px;
+  padding:9px 18px;border-radius:999px;transition:.24s;white-space:nowrap;max-width:88%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 右侧面板 ---------- */
+#panel{width:352px;flex:0 0 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:24px;background:rgba(255,255,255,.52);border:1px solid var(--line2);
+  padding:16px 15px 18px;box-shadow:0 20px 42px -30px rgba(74,58,22,.35)}
+#panel::-webkit-scrollbar{width:8px}
+#panel::-webkit-scrollbar-thumb{background:rgba(180,160,110,.35);border-radius:8px}
+.pane{display:none}
+.pane.is-on{display:block;animation:fadeUp .26s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;
+  letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+.eyebrow::before{content:"";width:16px;height:2px;background:var(--red);border-radius:2px}
+h2{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.42;letter-spacing:.3px}
+h2 em{font-style:normal;color:var(--red);border-bottom:2.5px solid rgba(192,57,43,.35);padding-bottom:1px}
+p.lead{margin:0 0 12px;font-size:14px;line-height:1.75;color:var(--ink2)}
+.small{font-size:12px;color:var(--sub);line-height:1.7}
+
+.facts{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.facts li{display:flex;gap:9px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.facts li b{color:var(--ink);font-weight:800}
+.facts .dot{width:7px;height:7px;border-radius:50%;background:var(--red);margin-top:7px;flex:0 0 auto}
+.facts li:nth-child(2) .dot{background:var(--green)}
+.facts li:nth-child(3) .dot{background:var(--lilac)}
+
+.qbox{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,251,240,.9);
+  border:1px dashed rgba(192,57,43,.35);font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.qbox b{color:var(--red)}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:14px;
+  font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;transition:.16s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.4px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px -14px rgba(74,58,22,.6);border-color:rgba(180,160,110,.7)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#FFF8EE;
+  box-shadow:0 14px 26px -16px rgba(192,57,43,.9)}
+.btn.primary:hover{background:#B03225}
+.btn.wide{width:100%}
+.btn.mini{font-size:12.5px;padding:8px 13px}
+.btn[disabled]{opacity:.42;pointer-events:none}
+
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+
+/* 条件芯片 */
+.chips{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.75);border:1px solid var(--line2);cursor:pointer;transition:.16s}
+.chip:hover{border-color:rgba(192,57,43,.45);transform:translateX(2px)}
+.chip .k{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--weak);width:34px;flex:0 0 auto}
+.chip .v{font-size:14px;font-weight:800;color:var(--ink)}
+.chip .v small{font-size:11.5px;font-weight:600;color:var(--sub);margin-left:4px}
+
+/* 步骤卡 */
+.steps{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}
+.step{display:flex;gap:10px;padding:10px 11px;border-radius:14px;transition:.2s;border:1px solid transparent}
+.step .idx{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-size:11.5px;font-weight:800;background:rgba(180,160,110,.22);color:var(--ink2);transition:.2s}
+.step .txt{font-size:12.8px;line-height:1.55;color:var(--ink2);font-weight:600}
+.step .txt b{color:var(--ink)}
+.step.is-on{background:rgba(255,255,255,.92);border-color:rgba(192,57,43,.28);
+  box-shadow:0 12px 24px -18px rgba(74,58,22,.6)}
+.step.is-on .idx{background:var(--red);color:#fff}
+.step.done .idx{background:var(--green);color:#fff}
+
+/* 面积账本 */
+.ledger{border-radius:16px;background:rgba(255,251,240,.85);border:1px solid var(--line2);
+  padding:11px 12px;margin-bottom:12px}
+.ln{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.8px;color:var(--ink2);font-weight:600}
+.ln .sw{width:11px;height:11px;border-radius:4px;flex:0 0 auto;opacity:.35;transition:.3s}
+.ln.on .sw{opacity:1}
+.ln .nm{flex:1 1 auto}
+.ln .vv{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);font-size:13px}
+.ln .vv small{font-size:10.5px;color:var(--sub);font-weight:600}
+.ledger .sum{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;
+  display:flex;align-items:baseline;gap:8px}
+.ledger .sum span{font-size:12px;color:var(--sub);font-weight:700}
+.ledger .sum b{font-size:22px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;line-height:1}
+.ledger .sum i{font-style:normal;font-size:12px;color:var(--sub)}
+
+/* 滑块 */
+.slider-wrap{margin:0 0 12px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px}
+.slider-top span{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:.5px}
+.slider-top b{font-size:19px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.slider-top b small{font-size:11px;color:var(--sub);font-weight:700;margin-left:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--red) var(--p,50%),rgba(180,160,110,.3) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--red);margin-top:-7px;box-shadow:0 4px 10px -3px rgba(74,58,22,.6)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(180,160,110,.3)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+
+.seg{display:flex;gap:4px;background:rgba(180,160,110,.16);padding:4px;border-radius:999px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink2);
+  padding:8px 6px;border-radius:999px;cursor:pointer;transition:.16s}
+.seg button.is-on{background:#fff;color:var(--ink);box-shadow:0 6px 14px -10px rgba(74,58,22,.7)}
+
+/* 提示卡 */
+.hints{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.hint{border-radius:16px;background:rgba(255,255,255,.72);border:1px solid var(--line2);overflow:hidden;
+  transition:.2s}
+.hint .hd{display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;user-select:none}
+.hint .hd .n{width:20px;height:20px;border-radius:50%;background:rgba(192,57,43,.12);color:var(--red);
+  display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}
+.hint .hd .t{font-size:13px;font-weight:800;color:var(--ink);flex:1}
+.hint .hd .ar{font-size:10px;color:var(--weak);transition:.24s}
+.hint.open .hd .ar{transform:rotate(90deg)}
+.hint .bd{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.hint.open .bd{max-height:180px}
+.hint .bd p{margin:0;padding:0 13px 12px;font-size:12.8px;line-height:1.72;color:var(--ink2)}
+.hint .bd p b{color:var(--red)}
+.hint.open{border-color:rgba(192,57,43,.3);background:#fff}
+
+/* 算式 */
+.eqcard{border-radius:16px;background:var(--ink);color:#F6EFDB;padding:14px 15px;margin-bottom:12px}
+.eqcard .er{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:5px 0;font-size:12.6px;opacity:0;transform:translateY(4px);transition:.4s}
+.eqcard .er.on{opacity:1;transform:none}
+.eqcard .er span{color:#C9BE9E;font-weight:700}
+.eqcard .er b{font-weight:800;color:#FFF6DF;font-variant-numeric:tabular-nums}
+.eqcard .er.total{border-top:1px dashed rgba(246,239,219,.28);margin-top:5px;padding-top:9px}
+.eqcard .er.total b{font-size:19px;color:#F2C577}
+
+/* 练习 */
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.qhead .no{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--sub)}
+.qhead .bar{flex:1;height:4px;border-radius:99px;background:rgba(180,160,110,.25);overflow:hidden}
+.qhead .bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:.3s;width:25%}
+.qtext{font-size:14px;line-height:1.75;color:var(--ink);font-weight:600;margin:0 0 12px}
+.qtext b{color:var(--red);font-weight:800}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;
+  background:rgba(255,255,255,.8);border:1.5px solid var(--line2);cursor:pointer;
+  font-size:13.5px;font-weight:700;color:var(--ink2);transition:.16s;text-align:left;font-family:inherit}
+.opt .ab{width:22px;height:22px;border-radius:7px;background:rgba(180,160,110,.2);color:var(--ink2);
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:0 0 auto}
+.opt:hover{border-color:rgba(192,57,43,.4);transform:translateX(2px)}
+.opt.right{border-color:var(--ok);background:rgba(120,160,110,.16);color:#33552F}
+.opt.right .ab{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.1);color:#8C2318}
+.opt.wrong .ab{background:var(--bad);color:#fff}
+.opt[disabled]{pointer-events:none}
+.why{font-size:12.5px;line-height:1.72;color:var(--ink2);background:rgba(255,251,240,.9);
+  border-left:3px solid var(--green);border-radius:0 12px 12px 0;padding:10px 12px;margin-bottom:12px;
+  display:none}
+.why.on{display:block;animation:fadeUp .26s ease both}
+.why b{color:var(--ink)}
+
+/* 小结 */
+.sumcard{border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line2);
+  padding:12px 13px;margin-bottom:9px;display:flex;gap:10px}
+.sumcard .n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#FBF5E4;
+  display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}
+.sumcard .c{font-size:13px;line-height:1.7;color:var(--ink2)}
+.sumcard .c b{color:var(--ink);font-weight:800}
+.formula{margin-top:6px;border-radius:16px;background:var(--ink);color:#F6EFDB;padding:14px;
+  text-align:center}
+.formula .f1{font-size:14.5px;font-weight:800;letter-spacing:.3px;color:#FFF6DF;line-height:1.85}
+.formula .f2{font-size:11.5px;color:#C9BE9E;margin-top:6px;font-weight:600;letter-spacing:.5px}
+
+/* 底栏 */
+#foot{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:0 6px;min-height:20px}
+#tip{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.3px}
+#tip b{color:var(--ink2)}
+.keys{margin-left:auto;font-size:11px;color:var(--weak);font-weight:600;letter-spacing:.4px}
+.keys kbd{display:inline-block;min-width:17px;text-align:center;padding:1px 5px;border-radius:5px;
+  background:rgba(180,160,110,.22);color:var(--ink2);font-family:inherit;font-size:10.5px;font-weight:800;margin:0 2px}
+
+@media (min-width:1560px){
+  #panel{width:420px;padding:20px 18px 22px}
+  h2{font-size:21px}
+  .eyebrow{font-size:11px;letter-spacing:2.4px}
+  .facts li{font-size:14.5px}
+  .step .txt{font-size:13.6px}
+  .ln{font-size:13.6px}
+  .btn{font-size:15px;padding:12px 20px}
+  .qtext{font-size:15px}
+  .opt{font-size:14.5px}
+  .sumcard .c{font-size:14px}
+  .qbox{font-size:14px}
+  .hint .bd p{font-size:13.5px}
+  .tab{font-size:15px;padding:9px 17px}
+}
+@media (max-width:1180px){
+  .tab{font-size:12.5px;padding:7px 10px}
+  #panel{width:310px}
+  h2{font-size:17px}
+}
+@media (max-width:980px){
+  main{flex-direction:column}
+  #panel{width:auto;max-height:42%;flex:0 0 auto}
+  #view{min-height:240px}
+  .tab{font-size:12px;padding:6px 8px}
+  #tabs{gap:1px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header id="top">
+    <div class="brand">
+      <div class="logo">羊</div>
+      <div class="btitle">
+        <h1>羊吃草</h1>
+        <p>圆的面积 · 六年级上册</p>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button class="tab is-on" data-mod="scene">情境</button>
+      <button class="tab" data-mod="read">读题</button>
+      <button class="tab" data-mod="demo">演示</button>
+      <button class="tab" data-mod="probe">探究</button>
+      <button class="tab" data-mod="hint">思路</button>
+      <button class="tab" data-mod="quiz">练习</button>
+      <button class="tab" data-mod="sum">小结</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view">
+      <canvas id="board"></canvas>
+      <div id="toast"></div>
+    </section>
+
+    <aside id="panel">
+
+      <!-- 情境 -->
+      <div class="pane is-on" id="pane-scene">
+        <div class="eyebrow">牧场里的小问题</div>
+        <h2>一根绳，一只羊，<br>它能吃到<em>多大一片草</em>？</h2>
+        <ul class="facts">
+          <li><i class="dot"></i><span>羊圈是长方形的，长 <b>12 米</b>、宽 <b>6 米</b></span></li>
+          <li><i class="dot"></i><span>绳子一头拴在羊圈的<b>一个角</b>上，长 <b>18 米</b></span></li>
+          <li><i class="dot"></i><span>绳子够长，能<b>贴着墙绕过角</b>继续吃</span></li>
+        </ul>
+        <div class="qbox">先猜一猜：羊能吃到的地方，是<b>一整个圆</b>吗？</div>
+        <button class="btn primary wide" id="btnSceneGo">开始放羊 →</button>
+      </div>
+
+      <!-- 读题 -->
+      <div class="pane" id="pane-read">
+        <div class="eyebrow">读题 · 找条件</div>
+        <h2>把题目里的<em>三个数</em>找出来</h2>
+        <p class="lead">点一点下面每个条件，图上对应的位置会亮一下。</p>
+        <div class="chips">
+          <div class="chip" data-focus="len"><span class="k">长</span><span class="v">12 <small>米（羊圈的长边）</small></span></div>
+          <div class="chip" data-focus="wid"><span class="k">宽</span><span class="v">6 <small>米（羊圈的短边）</small></span></div>
+          <div class="chip" data-focus="rope"><span class="k">绳</span><span class="v">18 <small>米（能绕圈，1 米不多）</small></span></div>
+        </div>
+        <div class="qbox">
+          关键问题：羊被拴在<b>角上</b>。这个角的两条边，像两堵墙把羊的方向卡住了。<br>
+          所以吃草的地方，一定比一整个圆<b>少一块</b>。
+        </div>
+        <button class="btn wide" id="btnReadGo">去演示看看 →</button>
+      </div>
+
+      <!-- 演示 -->
+      <div class="pane" id="pane-demo">
+        <div class="eyebrow">动态演示</div>
+        <h2>羊绕着圈走，<em>走过的地方就是能吃的</em></h2>
+        <div class="steps">
+          <div class="step" id="st0"><span class="idx">1</span><span class="txt">去掉被羊圈挡住的 <b>90°</b>，先吃到一个 <b>¾ 大圆</b></span></div>
+          <div class="step" id="st1"><span class="idx">2</span><span class="txt">沿<b>长边 12 米</b>绕过角，还剩 <b>6 米</b>，补 <b>¼ 小圆</b></span></div>
+          <div class="step" id="st2"><span class="idx">3</span><span class="txt">沿<b>短边 6 米</b>绕过角，还剩 <b>12 米</b>，补 <b>¼ 大圆</b></span></div>
+        </div>
+        <div class="ledger">
+          <div class="ln" id="lnBig"><i class="sw" style="background:#9AAC6E"></i><span class="nm">¾ 大圆 R=18</span><span class="vv">0 <small>m²</small></span></div>
+          <div class="ln" id="lnSml"><i class="sw" style="background:#D69270"></i><span class="nm">¼ 圆 r=6</span><span class="vv">0 <small>m²</small></span></div>
+          <div class="ln" id="lnMid"><i class="sw" style="background:#A08EC6"></i><span class="nm">¼ 圆 r=12</span><span class="vv">0 <small>m²</small></span></div>
+          <div class="sum"><span>合计</span><b id="sumV">0</b><i>平方米</i></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnPlay">▶ 播放</button>
+          <button class="btn" id="btnReset">↺ 重来</button>
+        </div>
+        <p class="small" style="margin-top:10px">按 <b>空格</b> 也能播放 / 暂停。</p>
+      </div>
+
+      <!-- 探究 -->
+      <div class="pane" id="pane-probe">
+        <div class="eyebrow">动手探究</div>
+        <h2>绳长变一变，<em>面积怎么变</em>？</h2>
+        <div class="seg" id="segSpot">
+          <button class="is-on" data-spot="corner">拴在角上</button>
+          <button data-spot="free">拴在草地中间</button>
+        </div>
+        <div class="slider-wrap">
+          <div class="slider-top"><span>绳长</span><b id="ropeV">18<small>米</small></b></div>
+          <input type="range" id="ropeR" min="4" max="18" step="1" value="18">
+        </div>
+        <div class="ledger" id="probeLedger">
+          <div class="ln" id="plBig"><i class="sw" style="background:#9AAC6E"></i><span class="nm">¾ × π × R²</span><span class="vv">—</span></div>
+          <div class="ln" id="plMid"><i class="sw" style="background:#A08EC6"></i><span class="nm">¼ × π × (R−6)²</span><span class="vv">—</span></div>
+          <div class="ln" id="plSml"><i class="sw" style="background:#D69270"></i><span class="nm">¼ × π × (R−12)²</span><span class="vv">—</span></div>
+          <div class="sum"><span>合计</span><b id="probeSum">—</b><i>平方米</i></div>
+        </div>
+        <div class="qbox" id="probeNote">拖动滑块，看看三块面积分别怎么变。</div>
+      </div>
+
+      <!-- 思路 -->
+      <div class="pane" id="pane-hint">
+        <div class="eyebrow">分步提示</div>
+        <h2>三步想清楚，<em>答案自己就出来了</em></h2>
+        <div class="hints" id="hints">
+          <div class="hint" data-h="0"><div class="hd"><span class="n">1</span><span class="t">先假装没有羊圈</span><span class="ar">▶</span></div>
+            <div class="bd"><p>绳子松着转一圈，羊最远能到 <b>18 米</b>。那就是一个半径 18 的圆，面积 <b>π×18²</b>。</p></div></div>
+          <div class="hint" data-h="1"><div class="hd"><span class="n">2</span><span class="t">羊圈挡住了多少</span><span class="ar">▶</span></div>
+            <div class="bd"><p>拴在<b>角</b>上，两条墙夹住 90°。这 90° 里绳子一拉就撞墙，吃不到——所以先保留 <b>¾</b> 个圆。</p></div></div>
+          <div class="hint" data-h="2"><div class="hd"><span class="n">3</span><span class="t">绳子还能绕过角</span><span class="ar">▶</span></div>
+            <div class="bd"><p>绳子贴着墙滑过去，撞到下一个角还剩多长，就以那个角为圆心再扫 <b>¼ 圆</b>。<br>走短边 6 米 → 剩 <b>12 米</b>；走长边 12 米 → 剩 <b>6 米</b>。</p></div></div>
+        </div>
+        <button class="btn primary wide" id="btnAns">看答案与算式 ↓</button>
+        <div class="eqcard" id="eqcard" hidden style="margin-top:12px">
+          <div class="er"><span>¾ × π × 18²</span><b>= 243π</b></div>
+          <div class="er"><span>¼ × π × 12²</span><b>= 36π</b></div>
+          <div class="er"><span>¼ × π × 6²</span><b>= 9π</b></div>
+          <div class="er total"><span>合计 = 288π</span><b>≈ 904.32 m²</b></div>
+        </div>
+        <p class="small">把 π 取 3.14：288 × 3.14 = <b>904.32</b>（平方米）。</p>
+      </div>
+
+      <!-- 练习 -->
+      <div class="pane" id="pane-quiz">
+        <div class="qhead">
+          <span class="no" id="qNo">第 1 / 4 题</span>
+          <span class="bar"><i id="qBar"></i></span>
+        </div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="why" id="qWhy"></div>
+        <button class="btn primary wide" id="btnNext" hidden>下一题 →</button>
+      </div>
+
+      <!-- 小结 -->
+      <div class="pane" id="pane-sum">
+        <div class="eyebrow">课堂小结</div>
+        <h2>羊吃草，其实<em>就三句话</em></h2>
+        <div class="sumcard"><span class="n">1</span><span class="c">把绳子拉直转一圈，是<b>一个整圆</b>。</span></div>
+        <div class="sumcard"><span class="n">2</span><span class="c">拴在角上，墙挡住 <b>90°</b>，整圆先<b>扣掉 ¼</b>。</span></div>
+        <div class="sumcard"><span class="n">3</span><span class="c">绳子<b>绕过角</b>，剩多长就再画多大一个 <b>¼ 圆</b>，一块一块加上去。</span></div>
+        <div class="formula">
+          <div class="f1">S ＝ ¾πR²<br>＋ ¼π(R−长)² ＋ ¼π(R−宽)²</div>
+          <div class="f2">只要"剩的长度"大于 0，就补一块 ¼ 圆</div>
+        </div>
+        <p class="small" style="margin-top:12px">想一想：如果羊拴在羊圈的<b>一条边中间</b>，吃到的形状会变成什么样？</p>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span id="tip">提示：先让学生猜"是不是一整个圆"，再放演示。</span>
+    <span class="keys"><kbd>←</kbd><kbd>→</kbd> 切换环节 · <kbd>空格</kbd> 播放演示 · 点图上色块可讲解</span>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   羊吃草 · 交互课件
+   单文件离线 / Canvas 2D / 米黄纸风
+   ============================================================ */
+
+const cv = document.getElementById('board');
+const ctx = cv.getContext('2d');
+
+/* ---------- 常数 ---------- */
+const LEN = 12;      // 羊圈长
+const WID = 6;       // 羊圈宽
+const ROPE = 18;     // 绳长
+const PI = Math.PI;
+const PIV = 3.14;    // 小学取 π=3.14，面积数值一律用它
+
+/* 世界坐标（米，y 向上）
+   拴点 O=(0,0)
+   羊圈占 x∈[-12,0], y∈[-6,0]                        */
+const O = { x: 0, y: 0 };
+const B = { x: -LEN, y: 0 };        // 左上角
+const C = { x: 0, y: -WID };        // 右下角
+const D = { x: -LEN, y: -WID };     // 左下角
+
+/* ---------- 状态 ---------- */
+const S = {
+  mod: 'scene',
+  focus: null,            // 读题高亮：len | wid | rope
+  demo: { t: 0, run: false, last: 0 },
+  probe: { R: 18, spot: 'corner' },
+  hint: { open: [false, false, false], ans: false },
+  quiz: { i: 0, picked: -1, done: false },
+  sceneGo: false,
+  pulse: 0
+};
+
+/* ---------- 视图变换 ---------- */
+const V = { ox: 0, oy: 0, k: 18 };
+const VT = { ox: 0, oy: 0, k: 18 };
+let vReady = false;
+const px = x => V.ox + x * V.k;
+const py = y => V.oy - y * V.k;
+const m = v => v * V.k;
+
+function layout() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  const padX = 30, padY = 14;
+  // 默认看满 18 米整圆；情境未开始时镜头推近羊圈；练习页按题目圆的半径取景
+  let spanX = 41, spanY = 38.4, cx = 0, cy = 0;
+  if (S.mod === 'scene' && !S.sceneGo) {
+    spanX = 25; spanY = 21; cx = -4.6; cy = -.6;
+  } else if (S.mod === 'quiz') {
+    const q = QUIZ[S.quiz.i];
+    spanX = spanY = q.R * 2.3 + 3;
+  }
+  VT.k = Math.min((w - padX * 2) / spanX, (h - padY * 2) / spanY);
+  VT.ox = w / 2 - cx * VT.k;
+  VT.oy = h / 2 + cy * VT.k + 2;
+  if (!vReady) {
+    vReady = true;
+    V.k = VT.k; V.ox = VT.ox; V.oy = VT.oy;
+  }
+}
+
+/* 镜头平滑跟随目标，返回是否还在动 */
+function tickView() {
+  const d = Math.abs(V.k - VT.k) + Math.abs(V.ox - VT.ox) + Math.abs(V.oy - VT.oy);
+  if (d < .4) {
+    if (d > 0) { V.k = VT.k; V.ox = VT.ox; V.oy = VT.oy; }
+    return false;
+  }
+  V.k += (VT.k - V.k) * .2;
+  V.ox += (VT.ox - V.ox) * .2;
+  V.oy += (VT.oy - V.oy) * .2;
+  return true;
+}
+
+/* 屏幕坐标胶囊（不随世界缩放） */
+function screenTag(text, sx, sy, opts = {}) {
+  const fs = opts.fs || 13;
+  ctx.save();
+  ctx.font = `800 ${fs}px "PingFang SC","Microsoft YaHei UI",sans-serif`;
+  const w = ctx.measureText(text).width + fs * 1.5;
+  const h = fs * 1.85;
+  ctx.fillStyle = opts.bg || 'rgba(255,253,244,.94)';
+  ctx.strokeStyle = opts.bd || 'rgba(160,142,100,.45)';
+  ctx.lineWidth = 1;
+  roundRect(sx - w / 2, sy - h / 2, w, h, 999);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = opts.fg || COL.ink;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, sx, sy + .5);
+  ctx.restore();
+}
+
+/* ---------- 颜色 ---------- */
+const COL = {
+  paper: '#FCF7E8',
+  ink: '#2F2B26',
+  ink2: '#5B5346',
+  sub: '#9C8E72',
+  green: '#6D7F48', greenF: 'rgba(154,172,110,.40)',
+  lilac: '#7A66A6', lilacF: 'rgba(160,142,198,.38)',
+  clay: '#AE5A34', clayF: 'rgba(214,146,112,.38)',
+  penFill: 'rgba(214,196,152,.55)',
+  penLine: '#8C7B52',
+  penGrid: 'rgba(140,123,82,.22)',
+  rope: '#3E382C'
+};
+
+/* ---------- 草纹（固定种子） ---------- */
+const TUFTS = (() => {
+  let s = 20261201;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const a = [];
+  for (let i = 0; i < 260; i++) {
+    a.push({ x: -20 + r() * 40, y: -20 + r() * 40, s: .55 + r() * .55, a: .1 + r() * .16 });
+  }
+  return a;
+})();
+
+/* ---------- 基础绘制 ---------- */
+function paperBg() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  ctx.fillStyle = COL.paper;
+  ctx.fillRect(0, 0, w, h);
+  const g = ctx.createRadialGradient(w * .46, h * .34, Math.min(w, h) * .1, w * .46, h * .45, Math.max(w, h) * .82);
+  g.addColorStop(0, 'rgba(255,252,240,.72)');
+  g.addColorStop(1, 'rgba(226,212,178,.22)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+function grass(avoidPen) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(150,130,80,1)';
+  ctx.lineCap = 'round';
+  for (const t of TUFTS) {
+    if (t.x > -12.6 && t.x < .6 && t.y > -6.6 && t.y < .6) continue;  // 羊圈里不长草
+    const X = px(t.x), Y = py(t.y);
+    if (X < -20 || X > cv.clientWidth + 20 || Y < -20 || Y > cv.clientHeight + 20) continue;
+    ctx.globalAlpha = t.a;
+    ctx.lineWidth = 1.15;
+    const s = t.s * 6;
+    ctx.beginPath();
+    ctx.moveTo(X, Y);
+    ctx.lineTo(X - s * .38, Y - s);
+    ctx.moveTo(X, Y);
+    ctx.lineTo(X, Y - s * 1.12);
+    ctx.moveTo(X, Y);
+    ctx.lineTo(X + s * .4, Y - s * .86);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* 扇形：数学角（度），a0 < a1 逆时针 */
+function sectorPath(cx, cy, r, a0, a1) {
+  if (!(r > 0.001)) return false;
+  const X = px(cx), Y = py(cy), R = m(r);
+  if (R < .5) return false;
+  ctx.beginPath();
+  ctx.moveTo(X, Y);
+  ctx.arc(X, Y, R, -a0 * PI / 180, -a1 * PI / 180, true);
+  ctx.closePath();
+  return true;
+}
+
+function fillSector(cx, cy, r, a0, a1, fill, stroke, lw) {
+  if (!sectorPath(cx, cy, r, a0, a1)) return;
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw || 1.6;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+}
+
+/* 羊圈 */
+function drawPen(alpha = 1, hi = 0) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const x0 = px(-LEN), y0 = py(0), x1 = px(0), y1 = py(-WID);
+  // 底
+  ctx.fillStyle = COL.penFill;
+  ctx.beginPath();
+  ctx.rect(x0, y0, x1 - x0, y1 - y0);
+  ctx.fill();
+  // 1 米网格
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, y0, x1 - x0, y1 - y0);
+  ctx.clip();
+  ctx.strokeStyle = COL.penGrid;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1; i < LEN; i++) { const X = px(-LEN + i); ctx.moveTo(X, y0); ctx.lineTo(X, y1); }
+  for (let j = 1; j < WID; j++) { const Y = py(-j); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); }
+  ctx.stroke();
+  ctx.restore();
+  // 外框
+  ctx.strokeStyle = COL.penLine;
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'miter';
+  ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  if (hi > 0) {
+    ctx.globalAlpha = alpha * hi;
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+  }
+  ctx.restore();
+}
+
+/* 小羊 */
+function drawSheep(x, y, ang, s = 1, alpha = 1) {
+  const X = px(x), Y = py(y);
+  const u = Math.max(20, m(1.05)) * s;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(X, Y);
+  ctx.rotate(-ang);
+
+  // 影子
+  ctx.fillStyle = 'rgba(90,74,40,.13)';
+  ctx.beginPath();
+  ctx.ellipse(0, u * .52, u * .55, u * .15, 0, 0, PI * 2);
+  ctx.fill();
+
+  // 腿
+  ctx.strokeStyle = '#3A342A';
+  ctx.lineWidth = Math.max(1.5, u * .085);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-u * .26, u * .14); ctx.lineTo(-u * .30, u * .50);
+  ctx.moveTo(u * .06, u * .16); ctx.lineTo(u * .04, u * .52);
+  ctx.stroke();
+
+  // 身体（椭圆 + 描边）
+  ctx.fillStyle = '#FFFDF5';
+  ctx.strokeStyle = '#332F27';
+  ctx.lineWidth = Math.max(1.4, u * .085);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, u * .5, u * .34, 0, 0, PI * 2);
+  ctx.fill(); ctx.stroke();
+  // 头顶绒毛（两个小弧）
+  ctx.beginPath();
+  ctx.arc(-u * .16, -u * .3, u * .16, PI, PI * 2);
+  ctx.arc(u * .12, -u * .32, u * .14, PI, PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  // 头
+  ctx.fillStyle = '#332F27';
+  ctx.beginPath();
+  ctx.ellipse(u * .46, -u * .18, u * .19, u * .15, -.2, 0, PI * 2);
+  ctx.fill();
+  // 耳朵
+  ctx.beginPath();
+  ctx.ellipse(u * .36, -u * .31, u * .09, u * .04, -.9, 0, PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(u * .54, -u * .33, u * .09, u * .04, -.15, 0, PI * 2);
+  ctx.fill();
+  // 眼
+  ctx.fillStyle = '#FFFDF5';
+  ctx.beginPath();
+  ctx.arc(u * .54, -u * .19, u * .04, 0, PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/* 尺寸胶囊 */
+function tag(text, x, y, opts = {}) {
+  const X = px(x), Y = py(y);
+  const fs = opts.fs || Math.max(10.5, Math.min(14, m(.62)));
+  ctx.save();
+  ctx.font = `800 ${fs}px "PingFang SC","Microsoft YaHei UI",sans-serif`;
+  const w = ctx.measureText(text).width + fs * 1.25;
+  const h = fs * 1.7;
+  const rx = X - w / 2 + (opts.dx || 0), ry = Y - h / 2 + (opts.dy || 0);
+  ctx.fillStyle = opts.bg || 'rgba(255,253,244,.96)';
+  ctx.strokeStyle = opts.bd || 'rgba(160,142,100,.4)';
+  ctx.lineWidth = 1;
+  roundRect(rx, ry, w, h, 999);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = opts.fg || COL.ink;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, rx + w / 2, ry + h / 2 + .5);
+  ctx.restore();
+}
+
+function roundRect(x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+/* 绳子 */
+function rope(pts, alpha = 1, dash = null) {
+  if (pts.length < 2) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = COL.rope;
+  ctx.lineWidth = Math.max(2, Math.min(3.4, m(.16)));
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath();
+  ctx.moveTo(px(pts[0].x), py(pts[0].y));
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(px(pts[i].x), py(pts[i].y));
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* 虚线圈 */
+function dashedCircle(cx, cy, r, color, lw = 1.4) {
+  if (!(r > 0.001)) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw;
+  ctx.setLineDash([5, 6]);
+  ctx.beginPath();
+  ctx.arc(px(cx), py(cy), m(r), 0, PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* 拴点 */
+function drawKnot(x, y, hi = 0) {
+  const X = px(x), Y = py(y);
+  const r = Math.max(3.4, m(.18));
+  ctx.save();
+  ctx.fillStyle = hi > 0 ? '#C0392B' : '#2F2B26';
+  ctx.beginPath(); ctx.arc(X, Y, r, 0, PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,253,244,.9)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* 角度弧标记 */
+function angleMark(cx, cy, r, a0, a1, color, text) {
+  const X = px(cx), Y = py(cy), R = m(r);
+  if (R < 12) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.arc(X, Y, R, -a0 * PI / 180, -a1 * PI / 180, true);
+  ctx.stroke();
+  ctx.restore();
+  if (text) {
+    const am = (a0 + a1) / 2 * PI / 180;
+    tag(text, cx + r * Math.cos(am), cy + r * Math.sin(am),
+      { fs: Math.max(9.5, Math.min(12, m(.55))), fg: color, bd: 'rgba(160,142,100,.35)' });
+  }
+}
+
+/* ============================================================
+   几何：可达区域
+   大圆：圆心 O，½ 起 -90°→180°，扫 270°
+   橙  ：圆心 B(-12,0)，r=R-12，180°→270°
+   紫  ：圆心 C(0,-6) ，r=R-6 ，180°→270°
+   ============================================================ */
+const rad = d => d * PI / 180;
+
+function areaBig(R) { return .75 * PIV * R * R; }
+function areaMid(R) { return R > WID ? .25 * PIV * (R - WID) * (R - WID) : 0; }
+function areaSml(R) { return R > LEN ? .25 * PIV * (R - LEN) * (R - LEN) : 0; }
+
+function sheepAt(phase, p, R) {
+  if (phase === 0) {
+    const a = rad(-90 + 270 * p);
+    return { x: R * Math.cos(a), y: R * Math.sin(a), ang: a + PI / 2 };
+  }
+  if (phase === 1) {
+    const r = R - LEN, a = rad(180 + 90 * p);
+    return { x: B.x + r * Math.cos(a), y: B.y + r * Math.sin(a), ang: a + PI / 2 };
+  }
+  const r = R - WID, a = rad(180 + 90 * p);
+  return { x: C.x + r * Math.cos(a), y: C.y + r * Math.sin(a), ang: a + PI / 2 };
+}
+
+/* 演示时间轴 */
+const T_BIG = .46, T_SML = .64, T_MID = .86;
+
+function demoState(t) {
+  const R = ROPE;
+  let big = 0, sml = 0, mid = 0, phase = 0, p = 0;
+  if (t < T_BIG) { phase = 0; p = t / T_BIG; big = p; }
+  else if (t < T_SML) { phase = 1; big = 1; p = (t - T_BIG) / (T_SML - T_BIG); sml = p; }
+  else if (t < T_MID) { phase = 2; big = 1; sml = 1; p = (t - T_SML) / (T_MID - T_SML); mid = p; }
+  else { phase = 3; big = 1; sml = 1; mid = 1; p = 1; }
+
+  const sh = phase === 3 ? { x: 0, y: -R, ang: PI } : sheepAt(phase, p, R);
+  let rp;
+  if (phase === 0 || phase === 3) rp = [O, sh];
+  else if (phase === 1) rp = [O, B, sh];
+  else rp = [O, C, sh];
+
+  return {
+    phase, p, big, sml, mid,
+    sheep: sh, rope: rp,
+    aBig: areaBig(R) * big,
+    aSml: areaSml(R) * sml,
+    aMid: areaMid(R) * mid
+  };
+}
+
+/* ============================================================
+   场景绘制
+   ============================================================ */
+
+/* 三块扇形（带扫过比例） */
+function drawSectors(R, big, mid, sml, opt = {}) {
+  const al = opt.alpha == null ? 1 : opt.alpha;
+  ctx.save();
+  ctx.globalAlpha = al;
+
+  if (big > .001) {
+    fillSector(0, 0, R, -90, -90 + 270 * big,
+      COL.greenF, big > .995 ? 'rgba(109,127,72,.75)' : 'rgba(109,127,72,.45)', 1.8);
+  }
+  if (sml > .001 && R > LEN) {
+    fillSector(B.x, B.y, R - LEN, 180, 180 + 90 * sml,
+      COL.clayF, sml > .995 ? 'rgba(174,90,52,.7)' : 'rgba(174,90,52,.4)', 1.6);
+  }
+  if (mid > .001 && R > WID) {
+    fillSector(C.x, C.y, R - WID, 180, 180 + 90 * mid,
+      COL.lilacF, mid > .995 ? 'rgba(122,102,166,.7)' : 'rgba(122,102,166,.4)', 1.6);
+  }
+  ctx.restore();
+}
+
+/* 羊圈内尺寸（小字） */
+function penDims(alpha = 1) {
+  const fs = Math.max(10, Math.min(14, m(.6)));
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = `700 ${fs}px "PingFang SC","Microsoft YaHei UI",sans-serif`;
+  ctx.fillStyle = '#6B5B38';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (m(LEN) > 104) {
+    ctx.fillText('羊圈', px(-LEN / 2), py(-WID * .30));
+    ctx.fillText('长 12 · 宽 6（米）', px(-LEN / 2), py(-WID * .72));
+  }
+  ctx.restore();
+}
+
+/* 半径虚线 + 标签 */
+function radiusMark(cx, cy, r, ang, text, color) {
+  const a = rad(ang);
+  const ex = cx + r * Math.cos(a), ey = cy + r * Math.sin(a);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.3;
+  ctx.setLineDash([4, 5]);
+  ctx.beginPath();
+  ctx.moveTo(px(cx), py(cy));
+  ctx.lineTo(px(ex), py(ey));
+  ctx.stroke();
+  ctx.restore();
+  if (text) tag(text, (cx + ex) / 2, (cy + ey) / 2, { fs: Math.max(9.5, Math.min(12, m(.52))), fg: color });
+}
+
+/* 面积小标注 */
+function areaTag(text, x, y, color, on = true) {
+  if (!on) return;
+  tag(text, x, y, { fs: Math.max(11.5, Math.min(16.5, m(.66))), fg: color, bg: 'rgba(255,253,244,.9)' });
+}
+
+/* ---------- 情境 / 读题 ---------- */
+let sceneAnim = { t: 0, run: false };
+
+function drawStaticScene() {
+  const R = ROPE;
+  const readMode = S.mod === 'read';
+  let ang, len, sc = 1;
+
+  if (readMode) {
+    ang = 138; len = R * .42; sc = .82;
+  } else if (!S.sceneGo) {
+    ang = 148; len = 2.2; sc = .9;
+  } else {
+    const t = sceneAnim.t;
+    if (t < .20) { ang = -84; len = 2.2 + (R - 2.2) * (t / .20); }
+    else { ang = -84 + 166 * ((t - .20) / .80); len = R; }
+  }
+
+  const a = rad(ang);
+  const sheepP = { x: len * Math.cos(a), y: len * Math.sin(a) };
+  const ropePts = [O, sheepP];
+
+  // 已吃过的区域（情境点开始后）
+  if (!readMode && S.sceneGo && ang > -80) {
+    drawSectors(R, Math.min(1, (ang + 90) / 270), 0, 0, { alpha: .95 });
+  }
+
+  if (readMode) {
+    dashedCircle(0, 0, R, 'rgba(146,122,70,.55)', 1.7);
+  }
+
+  drawPen(1, S.focus === 'len' ? Math.max(0, Math.sin(S.pulse * 8)) : 0);
+  drawKnot(0, 0, S.focus === 'rope' ? 1 : 0);
+
+  // 绳
+  rope(ropePts, 1);
+  if (!readMode && !S.sceneGo) {
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(62,56,44,.35)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(px(O.x), py(O.y), m(3.4), -a - .55, -a + .55, false);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawSheep(sheepP.x * .97, sheepP.y * .97, rad(ang) + PI, sc);
+
+  // 标注
+  penDims(1);
+  if (readMode) {
+    radiusMark(0, 0, R, 128, '18 米', '#8A7B58');
+    if (S.focus === 'len') {
+      tag('12 米', -LEN / 2, 1.4, { fs: 13, fg: '#C0392B', bg: '#FFF3EC', bd: 'rgba(192,57,43,.55)' });
+    }
+    if (S.focus === 'wid') {
+      tag('6 米', 2.3, -WID / 2, { fs: 13, fg: '#C0392B', bg: '#FFF3EC', bd: 'rgba(192,57,43,.55)' });
+    }
+    if (S.focus === 'rope') {
+      tag('18 米', R * .52 * Math.cos(rad(128)), R * .52 * Math.sin(rad(128)),
+        { fs: 13, fg: '#C0392B', bg: '#FFF3EC', bd: 'rgba(192,57,43,.55)' });
+    }
+  }
+  if (!readMode && S.sceneGo && ang > 10) {
+    tag('羊吃过的地方', 8.4, -7.6, { fs: 12, fg: '#5F6E3E', bg: 'rgba(255,253,244,.86)' });
+  }
+  if (!readMode && !S.sceneGo) {
+    tag('绳子还拴在角上', -3.6, 4.6, { fs: 12, fg: '#7A6A46' });
+  }
+}
+
+/* ---------- 演示 ---------- */
+function drawDemoScene() {
+  const st = demoState(S.demo.t);
+  const R = ROPE;
+
+  // 完整圆参考虚线
+  if (S.demo.t > 0) dashedCircle(0, 0, R, 'rgba(146,122,70,.36)', 1.4);
+
+  drawSectors(R, st.big, st.mid, st.sml);
+
+  drawPen(1, 0);
+  drawKnot(0, 0, 0);
+  rope(st.rope, 1);
+  drawSheep(st.sheep.x, st.sheep.y, st.sheep.ang, 1);
+
+  penDims(1);
+
+  // 三块面积标注
+  areaTag('¾ × π × 18²', 10.4, -6.0, '#5F6E3E', st.big > .96);
+  areaTag('= 243π', 10.4, -8.8, '#5F6E3E', st.big > .96);
+  areaTag('¼ × π × 6²', -15.2, -1.6, '#9C4A28', st.sml > .96);
+  areaTag('= 9π', -15.2, -4.2, '#9C4A28', st.sml > .96);
+  areaTag('¼ × π × 12²', -6.2, -11.4, '#5F4C8C', st.mid > .96);
+  areaTag('= 36π', -6.2, -14.0, '#5F4C8C', st.mid > .96);
+
+  // 当前扫过的角度提示（屏幕坐标，不随缩放抖动）
+  const W2 = cv.clientWidth;
+  if (st.phase === 0 && st.big > .02 && st.big < .999) {
+    screenTag('扫过 ' + Math.round(270 * st.big) + '°',
+      W2 / 2, 30, { fs: 13, fg: '#5F6E3E' });
+  }
+  if (st.phase === 1 && st.sml > .1 && st.sml < .98) {
+    tag('绕长边，剩 6 米', -14.2, 2.6, { fs: 11, fg: '#9C4A28' });
+  }
+  if (st.phase === 2 && st.mid > .1 && st.mid < .98) {
+    tag('绕短边，剩 12 米', -3, -15.8, { fs: 11, fg: '#5F4C8C' });
+  }
+  if (st.phase === 3) {
+    screenTag('羊绕了一整圈，还能吃的全吃到了', W2 / 2, 30,
+      { fs: 13, fg: '#2F2B26', bg: 'rgba(255,250,236,.96)', bd: 'rgba(160,142,100,.55)' });
+  }
+}
+
+/* ---------- 探究 ---------- */
+function drawProbeScene() {
+  const R = S.probe.R;
+  const free = S.probe.spot === 'free';
+
+  if (free) {
+    // 整圆
+    ctx.save();
+    ctx.fillStyle = COL.greenF;
+    ctx.strokeStyle = 'rgba(109,127,72,.72)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(px(0), py(0), m(R), 0, PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+    const sh = { x: R * Math.cos(rad(58)) * .99, y: R * Math.sin(rad(58)) * .99, ang: rad(148) };
+    rope([O, sh], 1);
+    drawKnot(0, 0, 0);
+    tag(R + ' 米', sh.x * .5, sh.y * .5, { fs: Math.max(10, Math.min(13, m(.6))), fg: '#6B5B38' });
+    drawSheep(sh.x, sh.y, sh.ang, 1);
+    screenTag('整圆  π × ' + R + '²  =  ' + (R * R) + 'π', cv.clientWidth / 2, 30, { fs: 13.5, fg: '#5F6E3E' });
+    return;
+  }
+
+  drawSectors(R, 1, 1, 1);
+  drawPen(1, 0);
+  drawKnot(0, 0, 0);
+  const sh = { x: 0, y: -R, ang: PI };
+  rope([O, C, sh], 1);
+  drawSheep(sh.x, sh.y, sh.ang, 1);
+  penDims(1);
+
+  if (R > WID) tag('¼ × π × ' + (R - WID) + '²', -5.5, -(R - WID) / 2 - WID - .4, { fs: 10.5, fg: '#5F4C8C' });
+  if (R > LEN) tag('¼ × π × ' + (R - LEN) + '²', -(LEN + (R - LEN) / 2), -2.6, { fs: 10.5, fg: '#9C4A28' });
+  tag('¾ × π × ' + R + '²', 9.4, -5.4, { fs: 11, fg: '#5F6E3E' });
+}
+
+/* ---------- 思路（分层显示） ---------- */
+function drawHintScene() {
+  const R = ROPE;
+  const o = S.hint.open;
+  const ans = S.hint.ans;
+
+  if (!o[0] && !o[1] && !o[2] && !ans) {
+    dashedCircle(0, 0, R, 'rgba(140,118,72,.5)', 1.6);
+    drawPen(1, 0);
+    drawKnot(0, 0, 0);
+    rope([O, { x: R * .7, y: R * .7 }], 1);
+    screenTag('先想一想：没有羊圈会怎样？', cv.clientWidth / 2, 30, { fs: 13.5 });
+    return;
+  }
+
+  if (o[0] && !o[1] && !ans) {
+    // 整圆
+    ctx.save();
+    ctx.fillStyle = 'rgba(154,172,110,.30)';
+    ctx.strokeStyle = 'rgba(109,127,72,.6)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(px(0), py(0), m(R), 0, PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    radiusMark(0, 0, R, 138, '18 米', '#5F6E3E');
+    drawPen(1, 0);
+    drawKnot(0, 0, 0);
+    screenTag('整圆 = π × 18² = 324π', cv.clientWidth / 2, 30, { fs: 13.5, fg: '#5F6E3E' });
+    return;
+  }
+
+  if (o[1] && !o[2] && !ans) {
+    drawSectors(R, 1, 0, 0);
+    // 挖掉的一块用阴影线标出
+    ctx.save();
+    sectorPath(0, 0, R, 180, 270);
+    ctx.fillStyle = 'rgba(192,57,43,.07)';
+    ctx.fill();
+    ctx.globalAlpha = .85;
+    ctx.strokeStyle = 'rgba(192,57,43,.85)';
+    ctx.lineWidth = 1.7;
+    ctx.setLineDash([6, 6]);
+    ctx.stroke();
+    ctx.restore();
+    drawPen(1, 0);
+    drawKnot(0, 0, 0);
+    screenTag('这一整块 90° 被羊圈挡住了', cv.clientWidth / 2, cv.clientHeight - 34,
+      { fs: 13, fg: '#C0392B', bg: '#FFF6EE', bd: 'rgba(192,57,43,.45)' });
+    tag('先有 ¾ × π × 18² = 243π', 10.4, -9.4, { fs: 12.5, fg: '#5F6E3E' });
+    return;
+  }
+
+  drawSectors(R, 1, 1, 1);
+  drawPen(1, 0);
+  drawKnot(0, 0, 0);
+  penDims(1);
+  if (o[2] || ans) {
+    areaTag('¼ × π × 6²', -15.4, -3.0, '#9C4A28', true);
+    areaTag('¼ × π × 12²', -6.2, -13.4, '#5F4C8C', true);
+    areaTag('¾ × π × 18²', 10.2, -6.2, '#5F6E3E', true);
+  }
+  if (ans) {
+    tag('243π + 36π + 9π = 288π ≈ 904.32 平方米', 0, R + 3.6,
+      { fs: 13.5, fg: '#C0392B', bg: '#FFF7EC', bd: 'rgba(192,57,43,.45)' });
+  }
+}
+
+/* ---------- 小结 ---------- */
+function drawSumScene() {
+  const R = ROPE;
+  drawSectors(R, 1, 1, 1);
+  drawPen(1, 0);
+  drawKnot(0, 0, 0);
+  penDims(1);
+  areaTag('243π', 10.4, -7.4, '#5F6E3E', true);
+  areaTag('36π', -6.2, -13.4, '#5F4C8C', true);
+  areaTag('9π', -15.4, -3.0, '#9C4A28', true);
+  screenTag('整圆 324π  −  挡住 81π  +  补两块 45π  =  288π',
+    cv.clientWidth / 2, cv.clientHeight - 30,
+    { fs: 13.5, fg: '#2F2B26', bg: 'rgba(255,250,236,.96)', bd: 'rgba(160,142,100,.55)' });
+}
+
+/* ---------- 练习图 ---------- */
+function drawQuizScene() {
+  const q = QUIZ[S.quiz.i];
+  const R = q.R, L = q.L, W = q.W;
+  // 小羊圈 + 三块
+  ctx.save();
+  // 大圆
+  fillSector(0, 0, R, -90, 180, COL.greenF, 'rgba(109,127,72,.55)', 1.5);
+  if (R > L) fillSector(-L, 0, R - L, 180, 270, COL.clayF, 'rgba(174,90,52,.5)', 1.3);
+  if (R > W) fillSector(0, -W, R - W, 180, 270, COL.lilacF, 'rgba(122,102,166,.5)', 1.3);
+  ctx.restore();
+
+  const x0 = px(-L), y0 = py(0), x1 = px(0), y1 = py(-W);
+  ctx.fillStyle = COL.penFill;
+  ctx.strokeStyle = COL.penLine;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.fill(); ctx.stroke();
+
+  drawKnot(0, 0, 0);
+  tag(L + ' 米', -L / 2, 1.3, { fs: 11.5 });
+  tag(W + ' 米', 1.9, -W / 2, { fs: 11.5 });
+  tag('绳 ' + R + ' 米', R * .72, R * .5, { fs: 11.5, fg: '#C0392B' });
+}
+
+/* ---------- 分发 ---------- */
+function draw() {
+  layout();
+  tickView();
+  ctx.save();
+  paperBg();
+  grass();
+
+  if (S.mod === 'quiz') drawQuizScene();
+  else if (S.mod === 'probe') drawProbeScene();
+  else if (S.mod === 'hint') drawHintScene();
+  else if (S.mod === 'sum') drawSumScene();
+  else if (S.mod === 'demo') drawDemoScene();
+  else drawStaticScene();
+
+  ctx.restore();
+}
+
+/* ============================================================
+   练习题数据
+   ============================================================ */
+const QUIZ = [
+  {
+    L: 8, W: 8, R: 12,
+    text: '羊圈是 <b>8 × 8</b> 米的正方形，羊拴在<b>一个角</b>上，绳长 <b>12</b> 米。它最多能吃到多少平方米的草？',
+    opts: [
+      '¾ × π × 12² = 108π',
+      '¾ × π × 12² + 2 × ¼ × π × 4² = 116π',
+      '¾ × π × 12² + ¼ × π × 4² = 112π',
+      'π × 12² = 144π'
+    ],
+    a: 1,
+    why: '正方形<b>两条邻边都是 8 米</b>，绳子都能绕过去，各剩 12 − 8 = <b>4 米</b>，所以两个角都要各补一块 ¼ 圆（半径 4）。<br>108π + 4π + 4π = <b>116π</b>。'
+  },
+  {
+    L: 10, W: 4, R: 8,
+    text: '长方形羊圈长 <b>10</b> 米、宽 <b>4</b> 米，羊拴在<b>一个角</b>上，绳长 <b>8</b> 米。它能吃到多少平方米的草？',
+    opts: [
+      '¾ × π × 8² = 48π',
+      '¾ × π × 8² + ¼ × π × 2² = 49π',
+      '¾ × π × 8² + ¼ × π × 4² = 52π',
+      'π × 8² = 64π'
+    ],
+    a: 2,
+    why: '绳长 8 米 <b>比长边 10 米短</b>，绕不过长边，那一侧<b>一块也不补</b>；<br>只能绕短边 4 米，剩 8 − 4 = <b>4 米</b>，补一块 ¼ 圆。<br>48π + 4π = <b>52π</b>。'
+  },
+  {
+    L: 12, W: 6, R: 10,
+    text: '还是 <b>12 × 6</b> 米的羊圈，把绳子改成 <b>10</b> 米（拴在角上）。这时能吃多少？',
+    opts: [
+      '¾ × π × 10² + ¼ × π × 4² = 79π',
+      '¾ × π × 10² = 75π',
+      '¾ × π × 10² + ¼ × π × 6² = 84π',
+      'π × 10² = 100π'
+    ],
+    a: 0,
+    why: '10 米 <b>够绕短边 6 米</b>（剩 4 米 → 补 ¼ 圆），但<b>不够绕长边 12 米</b>。<br>75π + 4π = <b>79π</b>。记住：剩多少补多少，<b>不够就一块也不补</b>。'
+  },
+  {
+    L: 12, W: 6, R: 18,
+    text: '回到课上这道题（12 × 6 米，绳长 18 米）。小明这样列式：<br><b>¾ × π × 18² + ¼ × π × 6²</b>。他漏了什么？',
+    opts: [
+      '没漏，这样算就对了',
+      '漏了绕长边那一块：¼ × π × 12²',
+      '应该再减去羊圈自己的面积',
+      '应该把 ¾ 改成 ½'
+    ],
+    a: 1,
+    why: '绳子有<b>两条绕行的路</b>：走短边 6 米剩 12 米、走长边 12 米剩 6 米，<b>两条都要算</b>。<br>小明只算了绕长边剩下的 6 米那一块，漏了绕短边剩下的 12 米那一块（36π）。'
+  }
+];
+
+/* ============================================================
+   交互
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const tabs = $$('.tab');
+const panes = $$('.pane');
+const toastEl = $('#toast');
+let toastTimer = null;
+
+const TIPS = {
+  scene: '提示：先让学生猜"是不是一整个圆"，再点开始放羊。',
+  read: '提示：让学生自己说出"羊被墙角卡住了"，别急着给结论。',
+  demo: '提示：停在羊绕过角的那一刻，问一句"绳子还够长吗"。',
+  probe: '提示：把绳长拉到 6 米以下，看两块小扇形怎么消失。',
+  hint: '提示：三条提示按顺序点开，学生卡在哪步就停在哪步。',
+  quiz: '提示：答错时先问"是哪一块漏了"，再点解析。',
+  sum: '提示：请学生用自己的话说出"扣一块、补两块"。'
+};
+
+function showToast(msg, ms = 2200) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), ms);
+}
+function hideToast() { toastEl.classList.remove('on'); }
+
+function switchModule(name) {
+  if (!TIPS[name]) return;
+  clearTimeout(toastTimer);
+  hideToast();
+  S.mod = name;
+  S.focus = null;
+  S.pulse = 0;
+
+  tabs.forEach(t => {
+    const on = t.dataset.mod === name;
+    t.classList.toggle('is-on', on);
+    if (on) t.classList.add('done');
+  });
+  panes.forEach(p => p.classList.toggle('is-on', p.id === 'pane-' + name));
+  $('#tip').innerHTML = TIPS[name];
+
+  if (name === 'demo') {
+    S.demo.t = 0; S.demo.run = false;
+    $('#btnPlay').textContent = '▶ 播放';
+    updateDemoUI();
+  }
+  if (name === 'probe') syncProbe();
+  if (name === 'quiz') renderQuiz();
+  if (name === 'hint') { S.hint.open = [false, false, false]; S.hint.ans = false; $('#eqcard').hidden = true; syncHints(); }
+  draw();
+
+  // 切模块后兜底重排一次（面板注入会改宽度）
+  requestAnimationFrame(() => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (Math.abs(w - cv._w) > 1 || Math.abs(h - cv._h) > 1) resize();
+    else draw();
+  });
+}
+
+/* ---------- 情境 ---------- */
+$('#btnSceneGo').addEventListener('click', () => {
+  S.sceneGo = true;
+  sceneAnim.t = 0;
+  sceneAnim.run = true;
+  const b = $('#btnSceneGo');
+  b.textContent = '再看一遍 ↺';
+  b.classList.remove('primary');
+  document.querySelector('#pane-scene .qbox').innerHTML =
+    '羊已经吃了一大片——可它<b>贴着墙绕过去的地方</b>还没吃到。<br>这些"缝"该怎么算？';
+  showToast('绳子一绷直，羊就开始吃草了');
+  draw();
+});
+$('#btnReadGo').addEventListener('click', () => switchModule('demo'));
+
+/* ---------- 读题 ---------- */
+$$('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    S.focus = c.dataset.focus;
+    S.pulse = 1.6;
+    draw();
+  });
+});
+
+/* ---------- 演示 ---------- */
+const btnPlay = $('#btnPlay');
+btnPlay.addEventListener('click', () => {
+  if (S.demo.t >= 1) S.demo.t = 0;
+  S.demo.run = !S.demo.run;
+  btnPlay.textContent = S.demo.run ? '❚❚ 暂停' : '▶ 播放';
+  draw();
+});
+$('#btnReset').addEventListener('click', () => {
+  S.demo.t = 0; S.demo.run = false;
+  btnPlay.textContent = '▶ 播放';
+  updateDemoUI();
+  draw();
+});
+
+function fmt(v) { return v <= 0 ? '0' : v.toFixed(2); }
+
+function updateDemoUI() {
+  const st = demoState(S.demo.t);
+  const big = st.aBig, mid = st.aMid, sml = st.aSml;
+  const set = (id, val, on) => {
+    const el = document.getElementById(id);
+    el.querySelector('.vv').innerHTML = fmt(val) + ' <small>m²</small>';
+    el.classList.toggle('on', on);
+  };
+  set('lnBig', big, st.big > .01);
+  set('lnMid', mid, st.mid > .01);
+  set('lnSml', sml, st.sml > .01);
+  $('#sumV').textContent = fmt(big + mid + sml);
+
+  const ph = st.phase;
+  const s0 = $('#st0'), s1 = $('#st1'), s2 = $('#st2');
+  s0.classList.toggle('is-on', ph === 0);
+  s0.classList.toggle('done', ph > 0);
+  s1.classList.toggle('is-on', ph === 1);
+  s1.classList.toggle('done', ph > 1);
+  s2.classList.toggle('is-on', ph === 2);
+  s2.classList.toggle('done', ph >= 3);
+}
+
+/* ---------- 探究 ---------- */
+const ropeR = $('#ropeR');
+const ropeV = $('#ropeV');
+
+function syncProbe() {
+  const free = S.probe.spot === 'free';
+  ropeR.value = S.probe.R;
+  ropeR.style.setProperty('--p', ((S.probe.R - 4) / 14 * 100) + '%');
+  ropeV.innerHTML = S.probe.R + '<small>米</small>';
+
+  const R = S.probe.R;
+  const big = free ? PIV * R * R : .75 * PIV * R * R;
+  const mid = (!free && R > WID) ? .25 * PIV * (R - WID) * (R - WID) : 0;
+  const sml = (!free && R > LEN) ? .25 * PIV * (R - LEN) * (R - LEN) : 0;
+
+  const setLn = (id, val, nameTxt, show) => {
+    const el = document.getElementById(id);
+    el.style.display = show ? '' : 'none';
+    if (!show) return;
+    el.querySelector('.nm').textContent = nameTxt;
+    const coeff = val / PIV;
+    el.querySelector('.vv').innerHTML = (Math.abs(coeff - Math.round(coeff)) < .005
+      ? Math.round(coeff) : coeff.toFixed(2)) + ' π';
+    el.classList.toggle('on', val > .01);
+  };
+
+  if (free) {
+    setLn('plBig', big, '整圆 π × R²', true);
+    setLn('plMid', 0, '—', false);
+    setLn('plSml', 0, '—', false);
+  } else {
+    setLn('plBig', big, '¾ × π × ' + R + '²', true);
+    setLn('plMid', mid, '¼ × π × ' + Math.max(0, R - WID) + '²', R > WID);
+    setLn('plSml', sml, '¼ × π × ' + Math.max(0, R - LEN) + '²', R > LEN);
+    document.getElementById('plMid').querySelector('.nm').textContent =
+      R > WID ? '¼ × π × ' + (R - WID) + '²　(绕短边剩)' : '绕不过短边';
+    document.getElementById('plSml').querySelector('.nm').textContent =
+      R > LEN ? '¼ × π × ' + (R - LEN) + '²　(绕长边剩)' : '绕不过长边';
+  }
+
+  const total = big + mid + sml;
+  $('#probeSum').textContent = total.toFixed(2);
+  $('#probeSum').nextElementSibling.textContent = '平方米';
+
+  let note;
+  if (free) {
+    note = '没有墙挡着，绳子转一圈，就是一个<b>整圆</b>。面积 = π × ' + R + '² 。';
+  } else if (R <= WID) {
+    note = '绳子只有 ' + R + ' 米，<b>比羊圈的宽还短</b>，两个角都绕不过去——只有 ¾ 个圆。';
+  } else if (R <= LEN) {
+    note = '绳长超过<b>短边 6 米</b>了，能绕过那一个角，多出<b>一块 ¼ 小圆</b>；但还绕不过长边 12 米。';
+  } else {
+    note = '绳长<b>同时超过长边和短边</b>了，两个角各补一块 ¼ 圆——这就是课上这道题的形状。';
+  }
+  $('#probeNote').innerHTML = note;
+  draw();
+}
+
+ropeR.addEventListener('input', () => {
+  S.probe.R = +ropeR.value;
+  syncProbe();
+});
+$$('#segSpot button').forEach(b => {
+  b.addEventListener('click', () => {
+    S.probe.spot = b.dataset.spot;
+    $$('#segSpot button').forEach(x => x.classList.toggle('is-on', x === b));
+    syncProbe();
+  });
+});
+
+/* ---------- 思路 ---------- */
+function syncHints() {
+  $$('.hint').forEach((h, i) => h.classList.toggle('open', S.hint.open[i]));
+  $$('#eqcard .er').forEach((r, i) => r.classList.toggle('on', S.hint.ans));
+  draw();
+}
+$$('.hint').forEach((h, i) => {
+  h.addEventListener('click', () => {
+    S.hint.open[i] = !S.hint.open[i];
+    syncHints();
+  });
+});
+$('#btnAns').addEventListener('click', () => {
+  S.hint.ans = true;
+  $('#eqcard').hidden = false;
+  $$('#eqcard .er').forEach((r, i) => {
+    r.classList.remove('on');
+    setTimeout(() => r.classList.add('on'), 120 + i * 340);
+  });
+  draw();
+  showToast('一共 288π ≈ 904.32 平方米');
+});
+
+/* ---------- 练习 ---------- */
+const qOpts = $('#qOpts'), qWhy = $('#qWhy'), btnNext = $('#btnNext');
+
+function renderQuiz() {
+  const q = QUIZ[S.quiz.i];
+  $('#qNo').textContent = '第 ' + (S.quiz.i + 1) + ' / ' + QUIZ.length + ' 题';
+  $('#qBar').style.width = ((S.quiz.i + 1) / QUIZ.length * 100) + '%';
+  $('#qText').innerHTML = q.text;
+  qWhy.classList.remove('on');
+  qWhy.innerHTML = '';
+  btnNext.hidden = true;
+  S.quiz.picked = -1;
+  qOpts.innerHTML = q.opts.map((o, i) =>
+    '<button class="opt" data-i="' + i + '"><span class="ab">' + 'ABCD'[i] + '</span><span>' + o + '</span></button>'
+  ).join('');
+  draw();
+}
+
+qOpts.addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (!b || S.quiz.picked >= 0) return;
+  const q = QUIZ[S.quiz.i];
+  const i = +b.dataset.i;
+  S.quiz.picked = i;
+  [...qOpts.children].forEach((el, k) => {
+    el.disabled = true;
+    if (k === q.a) el.classList.add('right');
+    else if (k === i) el.classList.add('wrong');
+  });
+  qWhy.innerHTML = q.why;
+  qWhy.classList.add('on');
+  btnNext.hidden = false;
+  btnNext.textContent = S.quiz.i >= QUIZ.length - 1 ? '完成，去小结 ✓' : '下一题 →';
+  showToast(i === q.a ? '答对了' : '再看看解析，问题出在哪一块');
+});
+
+btnNext.addEventListener('click', () => {
+  if (S.quiz.i >= QUIZ.length - 1) {
+    switchModule('sum');
+    return;
+  }
+  S.quiz.i++;
+  renderQuiz();
+});
+
+/* ---------- 点图上任意一块，讲这一块 ---------- */
+cv.addEventListener('click', ev => {
+  if (!['demo', 'probe', 'hint', 'sum'].includes(S.mod)) return;
+  const r = cv.getBoundingClientRect();
+  const x = (ev.clientX - r.left - V.ox) / V.k;
+  const y = -(ev.clientY - r.top - V.oy) / V.k;
+  const R = S.mod === 'probe' ? S.probe.R : ROPE;
+  const free = S.mod === 'probe' && S.probe.spot === 'free';
+
+  const num = v => Math.round(v / PIV) + 'π ≈ ' + v.toFixed(2) + ' 平方米';
+
+  if (free) {
+    if (Math.hypot(x, y) <= R) {
+      showToast('整圆：π × ' + R + '² = ' + num(PIV * R * R), 3000);
+    }
+    return;
+  }
+
+  const a = (Math.atan2(y, x) * 180 / PI + 360) % 360;
+  if (a > 180 && a < 270) {
+    if (R > LEN && Math.hypot(x - B.x, y - B.y) <= R - LEN) {
+      showToast('绕长边剩 ' + (R - LEN) + ' 米：¼ × π × ' + (R - LEN) + '² = ' + num(areaSml(R)), 3400);
+      return;
+    }
+    if (R > WID && Math.hypot(x - C.x, y - C.y) <= R - WID) {
+      showToast('绕短边剩 ' + (R - WID) + ' 米：¼ × π × ' + (R - WID) + '² = ' + num(areaMid(R)), 3400);
+      return;
+    }
+    return;
+  }
+  if (Math.hypot(x, y) <= R) {
+    showToast('¾ 大圆：半径 ' + R + '，扫过 270°，¾ × π × ' + R + '² = ' + num(areaBig(R)), 3400);
+  }
+});
+
+/* ---------- 键盘 ---------- */
+const MODS = ['scene', 'read', 'demo', 'probe', 'hint', 'quiz', 'sum'];
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown') {
+    e.preventDefault();
+    const i = MODS.indexOf(S.mod);
+    switchModule(MODS[Math.min(MODS.length - 1, i + 1)]);
+  } else if (k === 'ArrowLeft' || k === 'PageUp') {
+    e.preventDefault();
+    const i = MODS.indexOf(S.mod);
+    switchModule(MODS[Math.max(0, i - 1)]);
+  } else if (k === ' ' || k === 'Spacebar') {
+    if (S.mod === 'demo') {
+      e.preventDefault();
+      btnPlay.click();
+    }
+  }
+});
+
+/* ---------- 尺寸 ---------- */
+let lastW = 0, lastH = 0, lastDpr = 0;
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (w === lastW && h === lastH && dpr === lastDpr) { draw(); return; }
+  lastW = w; lastH = h; lastDpr = dpr;
+  cv._w = w; cv._h = h;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+/* ---------- 主循环 ---------- */
+let lastT = 0;
+function loop(ts) {
+  const dt = lastT ? Math.min(.05, (ts - lastT) / 1000) : 0;
+  lastT = ts;
+
+  let need = false;
+  if (S.demo.run) {
+    S.demo.t = Math.min(1, S.demo.t + dt * .135);
+    if (S.demo.t >= 1) {
+      S.demo.run = false;
+      btnPlay.textContent = '▶ 再看一次';
+    }
+    updateDemoUI();
+    need = true;
+  }
+  if (sceneAnim.run) {
+    sceneAnim.t = Math.min(1, sceneAnim.t + dt * .40);
+    if (sceneAnim.t >= 1) sceneAnim.run = false;
+    need = true;
+  }
+  if (S.pulse > 0) {
+    S.pulse = Math.max(0, S.pulse - dt);
+    need = true;
+  }
+  if (tickView()) need = true;
+  if (need) draw();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 启动 ---------- */
+tabs.forEach(t => t.addEventListener('click', () => switchModule(t.dataset.mod)));
+window.addEventListener('resize', resize);
+if (window.ResizeObserver) {
+  new ResizeObserver(() => resize()).observe($('#view'));
+}
+resize();
+updateDemoUI();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

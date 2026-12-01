@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角的度量 · 互动课件</title>
+<style>
+:root{
+  --bg:#FBF9FF;
+  --card:rgba(255,255,255,.88);
+  --brand:#FF7A59;
+  --brand-deep:#E2653F;
+  --mint:#2EC4B6;
+  --violet:#6A4EF0;
+  --violet-2:#7A63EE;
+  --ink:#2F2A3D;
+  --ink-2:#5F5876;
+  --ink-3:#8B83A2;
+  --ink-4:#A49CB8;
+  --line:#E9E1F5;
+  --bad:#FF5A5A;
+  --r-card:26px;
+  --r-pill:999px;
+  --r-mini:13px;
+  --sh-card:0 30px 60px -30px rgba(60,40,96,.35);
+  --sh-lift:0 34px 66px -30px rgba(60,40,96,.42);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);overflow:hidden;
+  background:
+    radial-gradient(760px 520px at 6% -10%, #FFE7D8 0%, rgba(255,231,216,0) 62%),
+    radial-gradient(720px 520px at 100% 0%, #DDF6EF 0%, rgba(221,246,239,0) 58%),
+    radial-gradient(700px 520px at 48% 112%, #E9E3FF 0%, rgba(233,227,255,0) 60%),
+    var(--bg);
+}
+.app{height:100vh;display:flex;flex-direction:column;gap:10px;padding:13px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto}
+.title{font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1.15}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.4px;margin-top:3px}
+.tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.75);border-radius:var(--r-pill);border:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;
+  padding:8px 12px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(255,122,89,.7)}
+.tab:active{transform:scale(.97)}
+
+/* ---------- 主体 ---------- */
+.main{flex:1 1 auto;min-height:0;display:flex;gap:13px}
+.stage{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-card);overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBF8FF 54%,#F4EFFB 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-card)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ov{position:absolute;inset:0;pointer-events:none;display:none;flex-direction:column;padding:18px 22px;gap:12px}
+.ov.show{display:flex}
+.ov>*{pointer-events:auto}
+
+/* ---------- 面板 ---------- */
+.panel{width:398px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border-radius:var(--r-card);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--sh-card);padding:15px}
+.panel-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.panel-body::-webkit-scrollbar{width:6px}
+.panel-body::-webkit-scrollbar-thumb{background:#E3DCF2;border-radius:99px}
+
+.h{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:.2px}
+.h b{color:var(--brand-deep)}
+.p{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.75}
+.p em{font-style:normal;color:var(--brand-deep);font-weight:800}
+.p .k{color:var(--violet);font-weight:800}
+.tiny{font-size:11.5px;font-weight:600;color:var(--ink-4);line-height:1.6}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:13.5px;
+  font-weight:700;padding:10px 16px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -12px rgba(255,122,89,.8)}
+.btn-main:hover{color:#fff;background:#FF8A6C}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.btn:disabled,.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.grow>.btn{flex:1 1 0}
+
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.card.tint{background:rgba(255,122,89,.07);border-color:#FFD9CB}
+.card.mint{background:rgba(46,196,182,.08);border-color:#BFEDE7}
+.card.vio{background:rgba(122,99,238,.07);border-color:#DCD5FB}
+
+/* 步骤条 */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:14px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);transition:.2s}
+.step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EDE7F8;color:var(--ink-3);
+  font-size:12.5px;font-weight:800;display:grid;place-items:center;transition:.2s}
+.step .tx{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.5;padding-top:2px}
+.step.on{background:#FFF4EF;border-color:#FFD2C2;box-shadow:0 10px 22px -16px rgba(255,122,89,.9)}
+.step.on .n{background:var(--brand);color:#fff}
+.step.on .tx{color:var(--brand-deep)}
+.step.ok{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.step.ok .n{background:var(--mint);color:#fff}
+.step.ok .tx{color:#0E8A7E}
+
+/* 候选读数按钮 */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:18px;padding:14px 8px;cursor:pointer;
+  font:inherit;font-size:26px;font-weight:800;color:var(--ink);transition:.18s;letter-spacing:.5px}
+.opt small{display:block;font-size:11px;font-weight:700;color:var(--ink-4);margin-top:4px;letter-spacing:.3px}
+.opt:hover{border-color:#FFD2C2;transform:translateY(-1px);box-shadow:var(--sh-lift)}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--mint);background:rgba(46,196,182,.1);color:#0E8A7E}
+.opt.wrong{border-color:var(--bad);background:rgba(255,90,90,.08);color:#D63B3B}
+.opt[disabled]{pointer-events:none}
+
+/* 部件列表 */
+.parts{display:flex;flex-direction:column;gap:6px}
+.part{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;
+  border-radius:14px;padding:9px 12px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;
+  color:var(--ink-2);text-align:left;transition:.16s}
+.part i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#DDD4EE;transition:.16s}
+.part:hover{color:var(--ink);border-color:#E0D6F2}
+.part.on{background:#FFF4EF;border-color:#FFD2C2;color:var(--brand-deep)}
+.part.on i{background:var(--brand)}
+
+/* 滑杆 */
+.slider{width:100%;-webkit-appearance:none;height:8px;border-radius:99px;background:#EDE6F8;outline:none;margin:6px 0}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(255,122,89,.9);cursor:pointer}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:pointer}
+
+/* 数字卡 */
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv>div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:9px 8px;text-align:center}
+.kv b{display:block;font-size:20px;font-weight:800;color:var(--brand-deep);letter-spacing:.3px}
+.kv span{display:block;font-size:11px;font-weight:700;color:var(--ink-4);margin-top:3px}
+
+/* 分类筐（DOM） */
+.quizwrap{display:flex;flex-direction:column;gap:10px;height:100%}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qhead b{font-size:16px;font-weight:800}
+.deck{display:flex;gap:10px;flex-wrap:wrap;min-height:108px;align-items:center;
+  background:rgba(255,255,255,.55);border:1px dashed #E2D9F3;border-radius:18px;padding:12px}
+.anglecard{width:112px;height:94px;border-radius:14px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 12px 24px -18px rgba(60,40,96,.5);cursor:grab;display:flex;align-items:center;justify-content:center;
+  transition:.16s;touch-action:none;position:relative}
+.anglecard:hover{transform:translateY(-2px);box-shadow:var(--sh-lift)}
+.anglecard svg{display:block}
+.anglecard.placed{opacity:.45;pointer-events:none;cursor:default;box-shadow:none}
+.anglecard.drag{position:fixed;z-index:99;pointer-events:none;transform:scale(1.06) rotate(-2deg);
+  box-shadow:0 24px 40px -18px rgba(60,40,96,.6);cursor:grabbing}
+.buckets{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;flex:1 1 auto;min-height:0;max-height:280px}
+.bucket{border:2px dashed #E2D9F3;border-radius:16px;background:rgba(255,255,255,.5);
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 5px;transition:.16s}
+.bucket .bt{font-size:12.5px;font-weight:800;color:var(--ink-2);text-align:center;line-height:1.35}
+.bucket .bn{font-size:10.5px;font-weight:700;color:var(--ink-4)}
+.bucket .slot{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.bucket.hot{border-color:var(--brand);background:#FFF4EF}
+.bucket.ok{border-color:var(--mint);border-style:solid;background:rgba(46,196,182,.07)}
+.bucket.no{border-color:var(--bad);border-style:solid;background:rgba(255,90,90,.06)}
+.bucket .mini{width:44px;height:38px;border-radius:8px;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center}
+
+/* 判断题 */
+.tfq{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.tfq .qt{font-size:15.5px;font-weight:800;line-height:1.6;color:var(--ink)}
+.tfq .fb{margin-top:9px;font-size:12.5px;font-weight:700;line-height:1.7;color:var(--ink-2)}
+.tfq .fb.good{color:#0E8A7E}
+.tfq .fb.bad{color:#D63B3B}
+.tfbar{display:flex;gap:9px;margin-top:11px}
+.tfbar .btn{flex:1 1 0;font-size:15px;padding:11px}
+
+/* 口诀卡 */
+.saying{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px}
+.saying .num{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--brand);color:#fff;
+  font-size:13px;font-weight:800;display:grid;place-items:center}
+.saying b{display:block;font-size:15px;font-weight:800;letter-spacing:.2px}
+.saying span{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-top:3px;line-height:1.6}
+
+/* 分类表 */
+.clsrow{display:flex;align-items:center;gap:11px;padding:8px 4px;border-bottom:1px dashed #EDE6F8}
+.clsrow:last-child{border-bottom:0}
+.clsrow svg{flex:0 0 auto}
+.clsrow b{font-size:14px;font-weight:800;min-width:44px}
+.clsrow span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+
+/* 撒花 */
+.spark{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;
+  animation:sparkfly .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+.toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(47,42,61,.94);
+  color:#fff;font-size:14px;font-weight:700;padding:11px 22px;border-radius:999px;z-index:1000;
+  box-shadow:0 18px 40px -16px rgba(47,42,61,.7);animation:toastin .22s ease}
+@keyframes toastin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+
+.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}44%{transform:translateX(6px)}66%{transform:translateX(-4px)}88%{transform:translateX(3px)}}
+
+@media(max-width:1180px){
+  .panel{width:340px}
+  .tab{font-size:12px;padding:7px 9px}
+  .title{font-size:18px}
+}
+@media(max-width:900px){
+  .main{flex-direction:column}
+  .panel{width:auto;flex:0 0 auto;max-height:44%}
+  .tabs{overflow:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="title">角的度量<small>四年级上册 · 用量角器量角</small></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-m="1">① 导入</button>
+      <button class="tab" data-m="2">② 认识1°</button>
+      <button class="tab" data-m="3">③ 量角器</button>
+      <button class="tab" data-m="4">④ 三步法</button>
+      <button class="tab" data-m="5">⑤ 内外圈</button>
+      <button class="tab" data-m="6">⑥ 练习</button>
+      <button class="tab" data-m="7">⑦ 总结</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="ov" id="ov"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   0. 基础工具
+   ========================================================================= */
+var RAD = Math.PI/180;
+function $(id){ return document.getElementById(id); }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function norm360(a){ a%=360; return a<0?a+360:a; }
+/* 返回 -180..180 的差 */
+function angDiff(a,b){ var d=norm360(a-b); return d>180? d-360 : d; }
+function fmt(d){ var v=Math.round(d*10)/10; return (v%1===0? v : v) + '°'; }
+function randInt(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+/* --- 音效（Web Audio 合成，零外链） --- */
+var AC=null;
+function ac(){
+  if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+function tone(freq,dur,type,vol,delay){
+  var c=ac(); if(!c) return;
+  var t0=c.currentTime+(delay||0);
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol==null?0.18:vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,t0+(dur||0.18));
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+(dur||0.18)+0.03);
+}
+function sndOk(){ tone(784,.16,'sine',.16,0); tone(1046,.2,'sine',.14,.09); tone(1318,.26,'sine',.12,.18); }
+function sndNo(){ tone(300,.16,'triangle',.16,0); tone(220,.24,'triangle',.14,.11); }
+function sndTick(){ tone(1150,.05,'sine',.05,0); }
+
+function confetti(x,y){
+  var colors=['#FF7A59','#2EC4B6','#7A63EE','#FFD166','#FF9F1C','#6A4EF0'];
+  var cx=(x==null? CV.w/2 : x), cy=(y==null? CV.h*0.42 : y);
+  var rect = CV.cv.getBoundingClientRect();
+  for(var i=0;i<22;i++){
+    var d=document.createElement('i');
+    d.className='spark';
+    d.style.left=(rect.left+cx)+'px'; d.style.top=(rect.top+cy)+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty('--dx',(Math.random()*2-1)*300+'px');
+    d.style.setProperty('--dy',(Math.random()*-1.15-0.25)*300+'px');
+    d.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(d);
+    (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },1050); })(d);
+  }
+}
+var toastTimer=null;
+function toast(msg){
+  var old=document.querySelector('.toast');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var d=document.createElement('div');
+  d.className='toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },2200);
+}
+function shakeEl(el){
+  if(!el) return;
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  setTimeout(function(){ el.classList.remove('shake'); },480);
+}
+
+/* =========================================================================
+   1. 画布
+   ========================================================================= */
+var CV = { cv:null, ctx:null, w:0, h:0 };
+var prevW = 0, prevH = 0;   /* 上一次画布尺寸，用来判断这次 layout 是「换屏」还是「窗口变了」 */
+
+function initCanvas(){
+  CV.cv = $('cv');
+  CV.ctx = CV.cv.getContext('2d');
+  resizeCanvas();
+  var t=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(t);
+    t=setTimeout(function(){ resizeCanvas(); layout(); },160);
+  });
+}
+function resizeCanvas(){
+  prevW = CV.w; prevH = CV.h;
+  var r = CV.cv.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  CV.w = Math.max(1, Math.round(r.width));
+  CV.h = Math.max(1, Math.round(r.height));
+  CV.cv.width = Math.round(CV.w*dpr);
+  CV.cv.height = Math.round(CV.h*dpr);
+  CV.ctx.setTransform(dpr,0,0,dpr,0,0);
+  S.dirty = true;
+}
+
+/* =========================================================================
+   2. 全局状态
+   ========================================================================= */
+var S = {
+  mod:1,
+  dirty:true,
+  anim:null,
+  m1:{ t:0, overlay:false },
+  m2:{ deg:1 },
+  m3:{ hl:null },
+  m4:null,
+  m5:null,
+  m6:{ sub:'a', qa:null, tf:{i:0,right:0,ans:null}, sort:null, err:{i:0,sel:null} },
+  m7:{}
+};
+
+function animTo(dur,fn){
+  S.anim = { t0:(performance.now?performance.now():Date.now()), dur:dur, fn:fn };
+}
+
+/* =========================================================================
+   3. 绘制原语
+   ========================================================================= */
+function ptOf(cx,cy,deg,r){ var a=deg*RAD; return [cx+Math.cos(a)*r, cy-Math.sin(a)*r]; }
+
+/* ---- 画一个角（顶点 + 两条边 + 可选扇形） ---- */
+function drawAngleShape(ctx,cx,cy,baseDir,deg,len,opt){
+  opt = opt||{};
+  var a1 = ptOf(cx,cy,baseDir,len);
+  var a2 = ptOf(cx,cy,baseDir+deg,len);
+
+  if(opt.fill!==false){
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(a1[0],a1[1]);
+    ctx.arc(cx,cy,len,-baseDir*RAD,-(baseDir+deg)*RAD,true);
+    ctx.closePath();
+    ctx.fillStyle = opt.fillColor || 'rgba(255,122,89,.14)';
+    ctx.fill();
+  }
+
+  ctx.lineCap='round';
+  ctx.strokeStyle = opt.lineColor || '#E2653F';
+  ctx.lineWidth = opt.lineW || 4;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(a1[0],a1[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(a2[0],a2[1]); ctx.stroke();
+
+  if(opt.vertex!==false){
+    ctx.beginPath(); ctx.arc(cx,cy,5.5,0,Math.PI*2);
+    ctx.fillStyle='#fff'; ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle=opt.lineColor||'#E2653F'; ctx.stroke();
+  }
+
+  if(opt.arcText){
+    var mid = baseDir + deg/2;
+    var tp = ptOf(cx,cy,mid,len*(opt.arcTextR||0.42));
+    ctx.save();
+    ctx.font='800 '+(opt.arcTextSize||22)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle = opt.arcTextColor||'#993C1D';
+    ctx.fillText(opt.arcText,tp[0],tp[1]);
+    ctx.restore();
+  }
+}
+
+/* ---- 量角器绘制 ----
+   p = {cx,cy,R,rot}  rot 单位度（数学方向，底边+ x 端所指方向）
+   cfg = {
+     hl: 'center'|'zero'|'outer'|'inner'|'n90'|'tick1'|null,
+     ring: 0|1|'both',   0=外圈高亮 1=内圈高亮
+     alpha, showAll:true
+   }                                                                        */
+function drawProtractor(ctx,p,cfg){
+  cfg = cfg||{};
+  var R = p.R, hl = cfg.hl||null, ring = cfg.ring;
+  var dimAll = !!hl;
+
+  ctx.save();
+  ctx.translate(p.cx,p.cy);
+  ctx.rotate(-p.rot*RAD);
+
+  /* 玻璃底 */
+  var g = ctx.createLinearGradient(0,-R,0,0);
+  g.addColorStop(0,'rgba(255,255,255,.66)');
+  g.addColorStop(.55,'rgba(253,251,255,.50)');
+  g.addColorStop(1,'rgba(250,248,255,.40)');
+  ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI,true); ctx.closePath();
+  ctx.shadowColor='rgba(60,40,96,.18)'; ctx.shadowBlur=R*0.13; ctx.shadowOffsetY=R*0.035;
+  ctx.fillStyle=g; ctx.fill();
+  ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+
+  /* 外轮廓 */
+  ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI,true); ctx.closePath();
+  ctx.strokeStyle = (hl==='all'||hl==='size') ? '#FF7A59' : 'rgba(120,108,150,.55)';
+  ctx.lineWidth = (hl==='all'||hl==='size') ? 3 : 1.6;
+  ctx.stroke();
+
+  /* 内圈淡弧（装饰） */
+  ctx.beginPath(); ctx.arc(0,0,R*0.985,0,Math.PI,true);
+  ctx.strokeStyle='rgba(233,225,245,.95)'; ctx.lineWidth=1; ctx.stroke();
+
+  var outerLit = (ring===0 || ring==='both');
+  var innerLit = (ring===1 || ring==='both');
+
+  /* ---- 刻度线：按档位批量画 ---- */
+  function tickBatch(step, inner, width, color){
+    ctx.beginPath();
+    for(var d=0; d<=180; d+=step){
+      var a=d*RAD, c=Math.cos(a), s=Math.sin(a);
+      ctx.moveTo(c*R, -s*R);
+      ctx.lineTo(c*(R-inner), -s*(R-inner));
+    }
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.lineCap='butt'; ctx.stroke();
+  }
+
+  var darkTick = '#4A4460';
+  /* 1° 细刻度 */
+  tickBatch(1, R*0.030, Math.max(1, R*0.0038), 'rgba(90,82,115,.55)');
+  /* 5° 中刻度 */
+  tickBatch(5, R*0.052, Math.max(1.2, R*0.0055), 'rgba(70,62,96,.75)');
+  /* 10° 长刻度 */
+  tickBatch(10, R*0.078, Math.max(1.6, R*0.0075), darkTick);
+
+  /* ---- 数字 ---- */
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  var fs = R*0.064;
+  ctx.font='700 '+fs.toFixed(1)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+
+  var cOuter='#4F4768', cInner='#938CA8';
+  if(ring===0||ring==='both') cOuter='#FF7A59';
+  if(ring===1||ring==='both') cInner='#0E8A7E';
+  /* 部件高亮优先于圈高亮：亮一处，另一处退下去 */
+  if(hl==='outer'){ cOuter='#FF7A59'; cInner='rgba(90,82,115,.26)'; }
+  else if(hl==='inner'){ cInner='#0E8A7E'; cOuter='rgba(90,82,115,.26)'; }
+  else if(hl){ cOuter='rgba(90,82,115,.24)'; cInner='rgba(90,82,115,.24)'; }
+
+  for(var d2=0; d2<=180; d2+=10){
+    var a2=d2*RAD, c2=Math.cos(a2), s2=Math.sin(a2);
+    /* 外圈：θ 值 */
+    ctx.fillStyle=cOuter;
+    ctx.fillText(String(d2), c2*R*0.893, -s2*R*0.893);
+    /* 内圈：180-θ，90 处重复不画 */
+    if(d2!==90){
+      ctx.fillStyle=cInner;
+      var fsz = fs*0.92;
+      ctx.font='700 '+fsz.toFixed(1)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+      ctx.fillText(String(180-d2), c2*R*0.762, -s2*R*0.762);
+      ctx.font='700 '+fs.toFixed(1)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+    }
+  }
+
+  /* ---- 90° 中线 ---- */
+  var n90on = (hl==='n90');
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-R*0.93);
+  ctx.setLineDash(n90on?[]:[R*0.012,R*0.016]);
+  ctx.strokeStyle = n90on? '#FF7A59' : 'rgba(120,108,150,.42)';
+  ctx.lineWidth = n90on? Math.max(2.4,R*0.009) : 1;
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* ---- 0 刻度线（底边） ---- */
+  var zOn = (hl==='zero');
+  ctx.beginPath(); ctx.moveTo(-R,0); ctx.lineTo(R,0);
+  ctx.strokeStyle = zOn? '#FF7A59' : 'rgba(74,68,96,.85)';
+  ctx.lineWidth = zOn? Math.max(4,R*0.013) : Math.max(1.8,R*0.0055);
+  ctx.stroke();
+
+  /* 两端小标记 */
+  ctx.beginPath(); ctx.moveTo(R,0); ctx.lineTo(R-R*0.036,-R*0.030);
+  ctx.moveTo(R,0); ctx.lineTo(R-R*0.036,R*0.030);
+  ctx.strokeStyle = zOn? '#FF7A59':'rgba(74,68,96,.7)';
+  ctx.lineWidth = Math.max(1.4, R*0.0045); ctx.stroke();
+
+  /* ---- 中心点 ---- */
+  var cOn = (hl==='center');
+  if(cOn){
+    ctx.beginPath(); ctx.arc(0,0,R*0.075,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,122,89,.16)'; ctx.fill();
+  }
+  ctx.beginPath(); ctx.moveTo(-R*0.05,0); ctx.lineTo(R*0.05,0);
+  ctx.moveTo(0,-R*0.05); ctx.lineTo(0,R*0.05);
+  ctx.strokeStyle=cOn?'#FF7A59':'rgba(74,68,96,.8)'; ctx.lineWidth=cOn?3:1.4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,cOn? R*0.020 : R*0.013, 0, Math.PI*2);
+  ctx.fillStyle = cOn? '#FF7A59' : '#4A4460'; ctx.fill();
+
+  ctx.restore();
+}
+
+/* ---- 半透明圆角标签 ---- */
+function tag(ctx,x,y,text,opt){
+  opt=opt||{};
+  ctx.save();
+  ctx.font='700 '+(opt.size||14)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+  var w = ctx.measureText(text).width + 20;
+  var h = (opt.size||14)+16;
+  var rx = Math.min(x, CV.w-w-8);
+  rx = Math.max(8,rx);
+  var ry = Math.max(8,y-h/2);
+  ctx.beginPath();
+  var r=10, x0=rx, y0=ry, x1=rx+w, y1=ry+h;
+  ctx.moveTo(x0+r,y0); ctx.lineTo(x1-r,y0); ctx.quadraticCurveTo(x1,y0,x1,y0+r);
+  ctx.lineTo(x1,y1-r); ctx.quadraticCurveTo(x1,y1,x1-r,y1);
+  ctx.lineTo(x0+r,y1); ctx.quadraticCurveTo(x0,y1,x0,y1-r);
+  ctx.lineTo(x0,y0+r); ctx.quadraticCurveTo(x0,y0,x0+r,y0);
+  ctx.closePath();
+  ctx.fillStyle = opt.fill || 'rgba(47,42,61,.90)';
+  ctx.shadowColor='rgba(47,42,61,.35)'; ctx.shadowBlur=14; ctx.shadowOffsetY=5;
+  ctx.fill();
+  ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+  ctx.fillStyle = opt.color||'#fff';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(text, rx+w/2, ry+h/2+0.5);
+  ctx.restore();
+  return {x:rx,y:ry,w:w,h:h};
+}
+</script>
+<script>
+/* =========================================================================
+   4. 布局（切换模块 / resize 时重置）
+   ========================================================================= */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+function layout(){
+  var w=CV.w,h=CV.h;
+  /* 画布尺寸变了 = 窗口被拖动 / 插拔投影 / 浏览器缩放：
+     此时要保留学生已经摆好的量角器和判定状态，只按比例迁移坐标。
+     尺寸没变 = 正常切屏，按原逻辑重置。 */
+  var resized = (prevW>0 && prevH>0 && (Math.abs(w-prevW)>1 || Math.abs(h-prevH)>1));
+  var sx = prevW>0 ? w/prevW : 1, sy = prevH>0 ? h/prevH : 1;
+  S.dirty=true;
+  if(S.mod===3){
+    S.m3.cx=w*0.50; S.m3.cy=h*0.71; S.m3.R=Math.min(w*0.34,h*0.53);
+  }
+  if(S.mod===4) initM4(resized? S.m4 : null, sx, sy);
+  if(S.mod===5) initM5(resized? S.m5 : null, sx, sy);
+  if(S.mod===6 && S.m6.sub==='a') initM6a(resized? S.m6.qa : null, sx, sy);
+  prevW=w; prevH=h;
+}
+
+function initM4(prev,sx,sy){
+  var w=CV.w,h=CV.h;
+  var R=Math.min(w*0.30,h*0.50);
+  var st={
+    V:{x:w*0.40,y:h*0.685}, base:0, angle:65, len:R*1.16,
+    p:{cx:w*0.685,cy:h*0.585,R:R,rot:-32},
+    okCenter:false, okLine:false, step:1, ring:0, snapEdge:1,
+    answer:null, done:false, tries:0
+  };
+  if(prev){
+    st.base=prev.base; st.angle=prev.angle;
+    st.okCenter=prev.okCenter; st.okLine=prev.okLine; st.step=prev.step;
+    st.ring=prev.ring; st.snapEdge=prev.snapEdge;
+    st.answer=prev.answer; st.done=prev.done; st.tries=prev.tries;
+    st.V.x=prev.V.x*sx; st.V.y=prev.V.y*sy;
+    st.p.cx=prev.p.cx*sx; st.p.cy=prev.p.cy*sy;
+    st.p.rot=prev.p.rot;
+  }
+  S.m4=st;
+}
+
+function initM5(prev,sx,sy){
+  var w=CV.w,h=CV.h;
+  var R=Math.min(w*0.34,h*0.53);
+  var st={
+    V:{x:w*0.50,y:h*0.815}, base:50, angle:130, len:R*1.18,
+    p:{cx:w*0.50,cy:h*0.815,R:R,rot:0},
+    choice:null, showBoth:false
+  };
+  if(prev){
+    st.base=prev.base; st.angle=prev.angle;
+    st.choice=prev.choice; st.showBoth=prev.showBoth;
+    st.V.x=prev.V.x*sx; st.V.y=prev.V.y*sy;
+    st.p.cx=prev.p.cx*sx; st.p.cy=prev.p.cy*sy;
+    st.p.rot=prev.p.rot||0;
+  }
+  S.m5=st;
+}
+
+function initM6a(prev,sx,sy){
+  var w=CV.w,h=CV.h;
+  var R=Math.min(w*0.26,h*0.46);
+  /* resize 时只挪坐标，绝不重新出题——学生正做到一半 */
+  if(prev && prev.opts){
+    prev.V.x*=sx; prev.V.y*=sy;
+    prev.p.cx*=sx; prev.p.cy*=sy;
+    prev.p.R=R; prev.len=R*0.98;
+    S.m6.qa=prev;
+    return;
+  }
+  var ang=randInt(16,171);
+  var flip=Math.random()<0.5;
+  var base= flip ? (180-ang) : 0;
+  S.m6.qa={
+    V:{x:w*(flip?0.40:0.40), y:h*0.79},
+    base:base, angle:ang, len:R*0.98,
+    p:{cx:w*(flip?0.68:0.66),cy:h*0.46,R:R,rot:randInt(-55,55)},
+    opts:makeOptions(ang), sel:null, done:false
+  };
+}
+
+function makeOptions(ans){
+  var arr=[ans];
+  function add(d){
+    if(arr.length>=4) return;
+    if(d<4 || d>176) return;
+    for(var i=0;i<arr.length;i++){ if(Math.abs(arr[i]-d)<5) return; }
+    arr.push(d);
+  }
+  add(180-ans);                        /* 内外圈错读，最强的干扰 */
+  add(ans + pick([-8,8]));             /* 差一小格 */
+  add(ans + pick([-26,-20,20,26]));    /* 拉开距离，防止靠排除法蒙对 */
+  var pool=[];
+  for(var k=6;k<=64;k++){ pool.push(ans+k); pool.push(ans-k); }
+  shuffle(pool).forEach(add);
+  return shuffle(arr);
+}
+
+/* =========================================================================
+   5. 主绘制
+   ========================================================================= */
+function draw(){
+  var ctx=CV.ctx;
+  ctx.clearRect(0,0,CV.w,CV.h);
+  if(S.mod===1) drawM1(ctx);
+  else if(S.mod===2) drawM2(ctx);
+  else if(S.mod===3) drawM3(ctx);
+  else if(S.mod===4) drawM4(ctx);
+  else if(S.mod===5) drawM5(ctx);
+  else if(S.mod===6 && S.m6.sub==='a') drawM6a(ctx);
+  else if(S.mod===6 && S.m6.sub==='b') drawTF(ctx,S.m6.tf.i);
+  else if(S.mod===6 && S.m6.sub==='d') drawErr(ctx);
+  else if(S.mod===7) drawM7(ctx);
+}
+
+/* ---------------- ① 情境导入 ---------------- */
+function drawSlide(ctx,x,baseY,hh,deg,label,col){
+  var run=hh/Math.tan(deg*RAD);
+  ctx.lineCap='round';
+  /* 地面 */
+  ctx.beginPath(); ctx.moveTo(x-34,baseY); ctx.lineTo(x+run+34,baseY);
+  ctx.strokeStyle='#E9E1F5'; ctx.lineWidth=4; ctx.stroke();
+  /* 竖杆 */
+  ctx.beginPath(); ctx.moveTo(x,baseY); ctx.lineTo(x,baseY-hh);
+  ctx.strokeStyle=col; ctx.lineWidth=7; ctx.stroke();
+  /* 顶部平台 */
+  ctx.beginPath(); ctx.moveTo(x-26,baseY-hh); ctx.lineTo(x,baseY-hh);
+  ctx.strokeStyle=col; ctx.lineWidth=7; ctx.stroke();
+  /* 坡面 */
+  ctx.beginPath(); ctx.moveTo(x,baseY-hh); ctx.lineTo(x+run,baseY);
+  ctx.strokeStyle=col; ctx.lineWidth=10; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x,baseY-hh); ctx.lineTo(x+run,baseY);
+  ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=3; ctx.stroke();
+  /* 坡度角扇形：从地面（朝左 180°）顺时针转到坡面 */
+  var ar=Math.min(58,run*0.34);
+  ctx.beginPath();
+  ctx.moveTo(x+run,baseY);
+  ctx.arc(x+run,baseY,ar,Math.PI,Math.PI+deg*RAD,false);
+  ctx.closePath();
+  ctx.fillStyle=col+'1F'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x+run,baseY,ar,Math.PI,Math.PI+deg*RAD,false);
+  ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.stroke();
+  /* 标签 */
+  ctx.font='800 19px "Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle=col;
+  ctx.fillText(label,x+run*0.42,baseY-hh*0.16);
+}
+function drawM1(ctx){
+  var w=CV.w,h=CV.h,m=S.m1;
+  if(!m.overlay){
+    var baseY=h*0.76, hh=h*0.24;
+    drawSlide(ctx,w*0.10,baseY,hh,28,'滑梯 A','#E2653F');
+    drawSlide(ctx,w*0.54,baseY,hh,32,'滑梯 B','#6A4EF0');
+    tag(ctx,w*0.5-120,36,'两个滑梯一样高，哪个更陡？',{size:16,fill:'rgba(47,42,61,.9)'});
+  }else{
+    var t=m.t, cx=w*0.24, cy=h*0.80, r=Math.min(w*0.40,h*0.58);
+    var e=1-Math.pow(1-t,3);
+    ctx.save();
+    ctx.globalAlpha=e;
+    drawAngleShape(ctx,cx,cy,0,28,r,{fill:true,fillColor:'rgba(226,101,63,.16)',lineColor:'#E2653F',lineW:6});
+    drawAngleShape(ctx,cx,cy,0,32,r,{fill:false,lineColor:'#6A4EF0',lineW:6});
+    /* 4° 的差，单独标出来 */
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r*0.975,-28*RAD,-32*RAD,true);
+    ctx.closePath();
+    ctx.fillStyle='rgba(106,78,240,.30)';
+    ctx.fill();
+    ctx.restore();
+
+    if(t>0.55){
+      var pa=ptOf(cx,cy,28,r*1.08), pb=ptOf(cx,cy,32,r*1.08);
+      tag(ctx,pa[0]-14,pa[1]+34,'A = 28°',{size:15,fill:'rgba(226,101,63,.95)'});
+      tag(ctx,pb[0]+26,pb[1]-26,'B = 32°',{size:15,fill:'rgba(106,78,240,.95)'});
+    }
+    if(t>=1){
+      tag(ctx,cx+r*0.52,cy+26,'两个角只差 4°，眼睛分不出来',{size:16,fill:'rgba(47,42,61,.92)'});
+    }
+  }
+}
+
+/* ---------------- ② 认识 1° ---------------- */
+function drawM2(ctx){
+  var w=CV.w,h=CV.h,m=S.m2,deg=m.deg;
+  var cx=w*0.5, cy=h*0.55, R=Math.min(w*0.27,h*0.40);
+
+  /* 整圆虚线 */
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
+  ctx.setLineDash([5,8]); ctx.strokeStyle='#DDD4EE'; ctx.lineWidth=1.8; ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* 扇形 */
+  var rr=R*0.78;
+  if(deg>=359.5){
+    ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,122,89,.20)'; ctx.fill();
+  }else{
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,rr,0,-deg*RAD,true);
+    ctx.closePath();
+    ctx.fillStyle= deg<=12 ? 'rgba(255,122,89,.42)' : 'rgba(255,122,89,.20)';
+    ctx.fill();
+  }
+
+  /* 起始边 */
+  ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*0.84,cy);
+  ctx.strokeStyle='#E2653F'; ctx.lineWidth=4; ctx.stroke();
+
+  /* 终止边 */
+  var p2=ptOf(cx,cy,deg,R*0.84);
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p2[0],p2[1]);
+  ctx.strokeStyle='#E2653F'; ctx.lineWidth=5.5; ctx.stroke();
+
+  /* 顶点 */
+  ctx.beginPath(); ctx.arc(cx,cy,5.5,0,Math.PI*2);
+  ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle='#E2653F'; ctx.stroke();
+
+  /* 90/180/270 刻度短标 */
+  [[90,'直角'],[180,'平角'],[270,''],[360,'周角']].forEach(function(it){
+    if(it[0]===360) return;
+    var q=ptOf(cx,cy,it[0],R*1.05);
+    ctx.beginPath(); ctx.arc(q[0],q[1],3.5,0,Math.PI*2);
+    ctx.fillStyle='#C9BFE0'; ctx.fill();
+    if(it[1]){
+      ctx.font='700 13px "Microsoft YaHei",sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillStyle='#A49CB8';
+      var q2=ptOf(cx,cy,it[0],R*1.18);
+      ctx.fillText(it[0]+'° '+it[1],q2[0],q2[1]);
+    }
+  });
+
+  /* 中心读数胶囊 */
+  var bw=R*0.66, bh=R*0.42;
+  var bx=cx+Math.cos(-35*RAD)*R*0.72, by=cy-Math.sin(-35*RAD)*R*0.72;
+  ctx.save();
+  ctx.beginPath();
+  var x0=bx-bw/2, y0=by-bh/2, x1=bx+bw/2, y1=by+bh/2;
+  var rd=bh/2;
+  ctx.moveTo(x0+rd,y0); ctx.lineTo(x1-rd,y0); ctx.quadraticCurveTo(x1,y0,x1,y0+rd);
+  ctx.lineTo(x1,y1-rd); ctx.quadraticCurveTo(x1,y1,x1-rd,y1);
+  ctx.lineTo(x0+rd,y1); ctx.quadraticCurveTo(x0,y1,x0,y1-rd);
+  ctx.lineTo(x0,y0+rd); ctx.quadraticCurveTo(x0,y0,x0+rd,y0);
+  ctx.closePath();
+  ctx.fillStyle='#fff';
+  ctx.shadowColor='rgba(60,40,96,.22)'; ctx.shadowBlur=24; ctx.shadowOffsetY=8;
+  ctx.fill();
+  ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 '+Math.round(bh*0.52)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.fillStyle='#E2653F';
+  ctx.fillText(Math.round(deg)+'°',bx,by+2);
+  ctx.restore();
+
+  if(deg<=12){
+    tag(ctx, 16, CV.h-58, '就这一小条，是 1°', {size:15});
+  }
+}
+
+/* ---------------- ③ 认识量角器 ---------------- */
+var PARTS=[
+  {k:'size',  t:'半圆外形',   d:'量角器是把半圆平均分成 180 份制成的，所以它最多能量 180° 的角。'},
+  {k:'center',t:'中心点',     d:'半圆的圆心。量角时，中心点必须和角的顶点重合，差一点读数就偏。'},
+  {k:'zero',  t:'0 刻度线',   d:'量角器下面那条直的底边。量角时，它要和角的一条边完全重合。'},
+  {k:'outer', t:'外圈刻度',   d:'从右边 0 开始，逆时针往左数到 180。这条是从右往左读的。'},
+  {k:'inner', t:'内圈刻度',   d:'从左边 0 开始，顺时针往右数到 180。这条是从左往右读的。'},
+  {k:'n90',   t:'90° 刻度线', d:'正中间那条竖线。用它一眼就能分出锐角还是钝角。'},
+  {k:'tick1', t:'1° 小格',    d:'每一小格就是 1°。5 小格一个中刻度，10 小格一个长刻度，并标上数字。'}
+];
+function drawM3(ctx){
+  var m=S.m3, hl=m.hl;
+  drawProtractor(ctx,{cx:m.cx,cy:m.cy,R:m.R,rot:0},{hl:hl});
+
+  if(!hl) return;
+  var R=m.R;
+  var C45=0.7071;
+  var pos={
+    size:  [m.cx+R*0.70, m.cy-R*0.64],
+    center:[m.cx, m.cy],
+    zero:  [m.cx+R*0.52, m.cy],
+    outer: [m.cx+R*0.893*C45, m.cy-R*0.893*C45],
+    inner: [m.cx-R*0.762*C45, m.cy-R*0.762*C45],
+    n90:   [m.cx, m.cy-R*0.80],
+    tick1: ptOf(m.cx,m.cy,14,R*0.97)
+  }[hl];
+
+  if(hl==='tick1'){
+    var a=ptOf(m.cx,m.cy,10,R*0.94), b=ptOf(m.cx,m.cy,11,R*0.94);
+    ctx.beginPath(); ctx.arc(a[0],a[1],3,0,Math.PI*2); ctx.fillStyle='#FF7A59'; ctx.fill();
+    ctx.beginPath(); ctx.arc(b[0],b[1],3,0,Math.PI*2); ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(pos[0],pos[1],5,0,Math.PI*2);
+  ctx.fillStyle='#FF7A59'; ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+
+  var label=(PARTS.filter(function(p){return p.k===hl;})[0]||{}).t||'';
+  var tw=label.length*15+22;
+  var tx = pos[0] > m.cx ? pos[0]+26 : pos[0]-26-tw;
+  tag(ctx, tx, pos[1]-46, label, {size:15,fill:'rgba(226,101,63,.96)'});
+}
+
+/* ---------------- ④ 量角三步法 ---------------- */
+function drawM4(ctx){
+  var m=S.m4;
+
+  drawAngleShape(ctx,m.V.x,m.V.y,m.base,m.angle,m.len,{
+    fill:true,fillColor:'rgba(255,122,89,.11)',lineColor:'#E2653F',lineW:5
+  });
+
+  /* 顶点吸附提示环 */
+  if(m.okCenter){
+    ctx.beginPath(); ctx.arc(m.V.x,m.V.y,m.p.R*0.085,0,Math.PI*2);
+    ctx.strokeStyle='rgba(46,196,182,.6)'; ctx.lineWidth=2.5; ctx.stroke();
+  }
+
+  var rc = m.okLine ? m.ring : undefined;
+  drawProtractor(ctx,m.p,{ring:rc, zeroOn:m.okLine});
+
+  if(m.okLine){
+    var otherDir = (m.snapEdge===1) ? (m.base+m.angle) : m.base;
+    var dot=ptOf(m.V.x,m.V.y,otherDir,m.p.R*0.965);
+    var out=ptOf(m.V.x,m.V.y,otherDir,m.p.R*1.22);
+    ctx.beginPath(); ctx.moveTo(dot[0],dot[1]); ctx.lineTo(out[0],out[1]);
+    ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(255,122,89,.7)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(dot[0],dot[1],7.5,0,Math.PI*2);
+    ctx.fillStyle='#FF7A59'; ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.stroke();
+    tag(ctx, out[0]-30, out[1]-30, m.done? (m.angle+'°') : '读这里', {
+      size:15, fill: m.done? 'rgba(46,196,182,.96)' : 'rgba(226,101,63,.96)'
+    });
+  }else{
+    tag(ctx, 18, 34, '拖动量角器 → 让中心对准顶点', {size:15,fill:'rgba(47,42,61,.86)'});
+  }
+}
+
+/* ---------------- ⑤ 内外圈 ---------------- */
+function drawM5(ctx){
+  var m=S.m5;
+  drawAngleShape(ctx,m.V.x,m.V.y,m.base,m.angle,m.len,{
+    fill:true,fillColor:'rgba(122,99,238,.12)',lineColor:'#6A4EF0',lineW:5
+  });
+  drawProtractor(ctx,m.p,{ring: m.choice? (m.choice===m.angle?1:0) : undefined, zeroOn:true});
+
+  /* 交点：边1（右上方 50°）落点 */
+  var dot=ptOf(m.V.x,m.V.y,m.base,m.p.R*0.965);
+  ctx.beginPath(); ctx.arc(dot[0],dot[1],7.5,0,Math.PI*2);
+  ctx.fillStyle='#FF7A59'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.stroke();
+
+  if(m.showBoth){
+    var po=ptOf(m.V.x,m.V.y,m.base,m.p.R*0.885);
+    var pi2=ptOf(m.V.x,m.V.y,m.base,m.p.R*0.775);
+    tag(ctx,po[0]+22,po[1]-46,'外圈 130',{size:14,fill:'rgba(226,101,63,.95)'});
+    tag(ctx,pi2[0]-130,pi2[1]+30,'内圈 50',{size:14,fill:'rgba(14,138,126,.95)'});
+  }
+}
+
+/* ---------------- ⑥ 练习 A 量一量 ---------------- */
+function drawM6a(ctx){
+  var q=S.m6.qa; if(!q) return;
+  drawAngleShape(ctx,q.V.x,q.V.y,q.base,q.angle,q.len,{
+    fill:true,fillColor:'rgba(255,122,89,.08)',lineColor:'#E2653F',lineW:5,vertex:true
+  });
+  var ring = q.sel!=null ? (q.sel===q.angle?1:0) : undefined;
+  drawProtractor(ctx,q.p,{ring:ring});
+  if(q.done){
+    tag(ctx, CV.w*0.5-110, 32, '量对了：'+q.angle+'°', {size:16,fill:'rgba(46,196,182,.96)'});
+  }
+}
+
+/* ---------------- ⑥ 练习 D 找错 ---------------- */
+var ERRS=[
+  {rot:0, dx:0.19, dy:0,
+   q:'量角器这样摆，错在哪？',
+   opts:['中心点没对准角的顶点','0 刻度线没对准一条边','该读内圈，却读了外圈'],
+   right:0,
+   tip:'底边是贴住了，可中心点偏在顶点的右边。中心点必须压在顶点上——差这一点，读出来就不是这个角的度数了。'},
+  {rot:-24, dx:0, dy:0,
+   q:'中心点明明对好了，为什么还是错的？',
+   opts:['中心点没对准顶点','0 刻度线歪了，没和边重合','量角器放反了方向'],
+   right:1,
+   tip:'中心点确实压在顶点上，但底边歪了 24°，没有和角的边重合。0 刻度线要「完全贴合」一条边，光把中心对准是不够的。'}
+];
+function drawErr(ctx){
+  var e=ERRS[S.m6.err.i];
+  var w=CV.w,h=CV.h;
+  var R=Math.min(w*0.28,h*0.46);
+  var V={x:w*0.36,y:h*0.70};
+
+  drawAngleShape(ctx,V.x,V.y,0,65,R*1.16,{
+    fill:true,fillColor:'rgba(255,122,89,.09)',lineColor:'#E2653F',lineW:5
+  });
+  drawProtractor(ctx,{cx:V.x+e.dx*R,cy:V.y+e.dy*R,R:R,rot:e.rot},{});
+
+  var cx0=V.x+e.dx*R, cy0=V.y+e.dy*R;
+  var apart=(Math.abs(e.dx)+Math.abs(e.dy))>0.02;
+
+  ctx.beginPath(); ctx.arc(V.x,V.y,6,0,Math.PI*2);
+  ctx.fillStyle='#E2653F'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx0,cy0,6,0,Math.PI*2);
+  ctx.fillStyle='#6A4EF0'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.stroke();
+
+  if(apart){
+    tag(ctx, V.x-58, V.y+40, '角的顶点', {size:13,fill:'rgba(226,101,63,.95)'});
+    tag(ctx, cx0+22, cy0+40, '中心点', {size:13,fill:'rgba(106,78,240,.95)'});
+    ctx.beginPath(); ctx.moveTo(V.x,V.y); ctx.lineTo(cx0,cy0);
+    ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(106,78,240,.7)'; ctx.lineWidth=2.5; ctx.stroke();
+    ctx.setLineDash([]);
+  }else{
+    tag(ctx, V.x-96, V.y+40, '顶点＝中心点（这一步对了）', {size:13,fill:'rgba(14,138,126,.95)'});
+  }
+  tag(ctx, 18, 34, '这个摆法有问题，找出来', {size:15,fill:'rgba(47,42,61,.86)'});
+}
+
+/* ---------------- ⑥ 练习 B 判断题配图 ---------------- */
+function miniAngle(ctx,cx,cy,r,deg,col,label,sub){
+  if(deg>=360){
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.88,0,Math.PI*2);
+    ctx.fillStyle=col+'1F'; ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r*0.88,cy);
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.stroke();
+  }else if(deg===180){
+    ctx.beginPath(); ctx.moveTo(cx-r,cy); ctx.lineTo(cx+r,cy);
+    ctx.strokeStyle=col; ctx.lineWidth=4; ctx.lineCap='round'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,4.5,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+  }else{
+    var p2=ptOf(cx,cy,deg,r);
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r*0.74,0,-deg*RAD,true); ctx.closePath();
+    ctx.fillStyle=col+'1F'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r,cy);
+    ctx.strokeStyle=col; ctx.lineWidth=4; ctx.lineCap='round'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p2[0],p2[1]);
+    ctx.strokeStyle=col; ctx.lineWidth=4.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.74,0,-deg*RAD,true);
+    ctx.strokeStyle=col+'99'; ctx.lineWidth=2; ctx.stroke();
+  }
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 18px "Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.fillStyle='#2F2A3D';
+  ctx.fillText(label,cx,cy+r+36);
+  if(sub){
+    ctx.font='700 12px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillStyle='#8B83A2';
+    ctx.fillText(sub,cx,cy+r+56);
+  }
+}
+function drawTF(ctx,i){
+  var w=CV.w,h=CV.h;
+  if(i===0){
+    var R=Math.min(w*0.29,h*0.42);
+    drawProtractor(ctx,{cx:w*0.5,cy:h*0.80,R:R,rot:0},{ring:'both'});
+    tag(ctx,w*0.42,h*0.12,'外圈：从右边 0 数到 180',{size:15,fill:'rgba(226,101,63,.95)'});
+    tag(ctx,w*0.10,h*0.24,'内圈：从左边 0 数起',{size:15,fill:'rgba(14,138,126,.95)'});
+  }else if(i===1){
+    drawAngleShape(ctx,w*0.32,h*0.76,0,52,w*0.10,{fill:true,lineW:5});
+    drawAngleShape(ctx,w*0.56,h*0.76,0,52,w*0.25,{fill:true,lineW:5});
+    tag(ctx,w*0.30-34,h*0.80,'边短',{size:14,fill:'rgba(47,42,61,.86)'});
+    tag(ctx,w*0.58,h*0.90,'边长',{size:14,fill:'rgba(47,42,61,.86)'});
+    tag(ctx,w*0.14,h*0.12,'两个角，谁大？',{size:16,fill:'rgba(47,42,61,.9)'});
+  }else if(i===2){
+    var cy2=h*0.54, r2=Math.min(w*0.10,h*0.19);
+    miniAngle(ctx,w*0.20,cy2,r2,90,'#FF7A59','直角','90°');
+    miniAngle(ctx,w*0.50,cy2,r2,180,'#E2653F','平角','180°');
+    miniAngle(ctx,w*0.80,cy2,r2*0.80,360,'#8B83A2','周角','360°');
+  }else if(i===3){
+    var R3=Math.min(w*0.25,h*0.38);
+    var cy3=h*0.74;
+    drawAngleShape(ctx,w*0.44,cy3,0,62,w*0.30,{fill:true,lineW:5});
+    drawProtractor(ctx,{cx:w*0.44,cy:cy3,R:R3,rot:0},{ring:'both',zeroOn:true});
+    tag(ctx,w*0.44-88,cy3+66,'中心点压在顶点上',{size:15,fill:'rgba(226,101,63,.95)'});
+  }else if(i===4){
+    drawAngleShape(ctx,w*0.30,h*0.80,0,135,w*0.32,{fill:true,lineW:6,arcText:'135°',arcTextSize:26});
+    tag(ctx,w*0.52,h*0.16,'比 90° 大，比 180° 小',{size:16,fill:'rgba(47,42,61,.9)'});
+  }else{
+    var yy=h*0.62;
+    ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(w*0.16,yy); ctx.lineTo(w*0.84,yy);
+    ctx.strokeStyle='#E2653F'; ctx.lineWidth=5.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(w*0.5,yy,68,0,Math.PI,true);
+    ctx.strokeStyle='#FF7A59'; ctx.lineWidth=2.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(w*0.5,yy,6,0,Math.PI*2); ctx.fillStyle='#E2653F'; ctx.fill();
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='800 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillStyle='#E2653F';
+    ctx.fillText('180°',w*0.5,yy-96);
+    tag(ctx,w*0.5-140,yy+70,'两条边正好在一条直线上',{size:15,fill:'rgba(47,42,61,.9)'});
+  }
+}
+
+/* ---------------- ⑦ 总结：角的家族 ---------------- */
+function drawM7(ctx){
+  var w=CV.w,h=CV.h;
+  var items=[
+    {d:50,  n:'锐角',  s:'小于 90°',   c:'#2EC4B6'},
+    {d:90,  n:'直角',  s:'等于 90°',   c:'#FF7A59'},
+    {d:130, n:'钝角',  s:'90°~180°',  c:'#6A4EF0'},
+    {d:180, n:'平角',  s:'等于 180°',  c:'#E2653F'},
+    {d:360, n:'周角',  s:'等于 360°',  c:'#8B83A2'}
+  ];
+  var gap=w/5, cy=h*0.58, r=Math.min(gap*0.36, h*0.26);
+  items.forEach(function(it,i){
+    var cx=gap*(i+0.5);
+    ctx.save();
+    if(it.d>=360){
+      ctx.beginPath(); ctx.arc(cx,cy,r*0.78,0,Math.PI*2);
+      ctx.fillStyle=it.c+'1F'; ctx.fill();
+      ctx.strokeStyle=it.c; ctx.lineWidth=3.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r*0.78,cy);
+      ctx.strokeStyle=it.c; ctx.lineWidth=2.5; ctx.stroke();
+    }else if(it.d===180){
+      ctx.beginPath(); ctx.moveTo(cx-r,cy); ctx.lineTo(cx+r,cy);
+      ctx.strokeStyle=it.c; ctx.lineWidth=5; ctx.lineCap='round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,5,0,Math.PI*2); ctx.fillStyle=it.c; ctx.fill();
+    }else{
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,r*0.74,0,-it.d*RAD,true);
+      ctx.closePath();
+      ctx.fillStyle=it.c+'1F'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r,cy);
+      ctx.strokeStyle=it.c; ctx.lineWidth=4; ctx.lineCap='round'; ctx.stroke();
+      var p2=ptOf(cx,cy,it.d,r);
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p2[0],p2[1]);
+      ctx.strokeStyle=it.c; ctx.lineWidth=4.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,r*0.74,0,-it.d*RAD,true);
+      ctx.strokeStyle=it.c+'99'; ctx.lineWidth=2; ctx.stroke();
+    }
+    ctx.restore();
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='800 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillStyle='#2F2A3D';
+    ctx.fillText(it.n, cx, cy+r+36);
+    ctx.font='700 13px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillStyle='#8B83A2';
+    ctx.fillText(it.s, cx, cy+r+58);
+  });
+  tag(ctx,w*0.5-152,36,'角的家族：从 1° 到 360°',{size:16,fill:'rgba(47,42,61,.9)'});
+}
+</script>
+<script>
+initCanvas();
+
+/* =========================================================================
+   6. 面板内容
+   ========================================================================= */
+function buildPanel(){
+  var el=$('panelBody'), html='';
+  if(S.mod===1) html=panelM1();
+  else if(S.mod===2) html=panelM2();
+  else if(S.mod===3) html=panelM3();
+  else if(S.mod===4) html=panelM4();
+  else if(S.mod===5) html=panelM5();
+  else if(S.mod===6) html=panelM6();
+  else if(S.mod===7) html=panelM7();
+  el.innerHTML=html;
+  syncOverlay();
+  S.dirty=true;
+}
+function syncOverlay(){
+  var ov=$('ov');
+  if(S.mod===6 && S.m6.sub==='c'){
+    ov.innerHTML=ovSort();
+    ov.classList.add('show');
+    bindSort();
+  }else{
+    ov.innerHTML='';
+    ov.classList.remove('show');
+  }
+}
+
+function panelM1(){
+  var o=S.m1.overlay;
+  var h='<div class="h">两个滑梯，哪个更<b>陡</b>？</div>';
+  h+='<div class="p">一样高、看上去差不多。光靠眼睛，你能确定谁更陡吗？</div>';
+  if(!o){
+    h+='<button class="btn btn-main" data-act="m1-overlay">把两个角叠起来看看</button>';
+  }else{
+    h+='<div class="card tint"><div class="p">滑梯 A 的角是 <em>28°</em>，滑梯 B 的角是 <em>32°</em>。<br>只差 4°，叠在一起几乎分不出来。</div></div>';
+    h+='<div class="p">要准确知道一个角有多大，就得用一个<b>标准的小角</b>去数——这就是量角器的来历。</div>';
+    h+='<button class="btn btn-main" data-act="go" data-n="2">继续：认识 1°</button>';
+  }
+  return h;
+}
+
+function panelM2(){
+  var d=Math.round(S.m2.deg);
+  var h='<div class="h">1° 到底有多大？</div>';
+  h+='<div class="p">人们把圆平均分成 <em>360 份</em>，其中 1 份所对的角，大小就是 <em>1 度</em>，记作 <b>1°</b>。</div>';
+  h+='<input type="range" class="slider" min="1" max="360" step="1" value="'+d+'" data-act="m2-range">';
+  h+='<div class="row">';
+  [1,10,45,90,180,360].forEach(function(v){
+    h+='<button class="btn btn-sm'+(d===v?' btn-main':'')+'" data-act="m2-set" data-v="'+v+'">'+v+'°</button>';
+  });
+  h+='</div>';
+  h+='<div class="kv"><div><b>90°</b><span>1 直角</span></div><div><b>180°</b><span>1 平角</span></div><div><b>360°</b><span>1 周角</span></div></div>';
+  h+='<div class="tiny">拖动滑杆，看角是怎么一点点变大的。90° 时两条边正好垂直。</div>';
+  h+='<button class="btn btn-main" data-act="go" data-n="3" style="margin-top:auto">下一步：认识量角器</button>';
+  return h;
+}
+
+function panelM3(){
+  var hl=S.m3.hl;
+  var h='<div class="h">量角器上有<b>七个地方</b>要记住</div>';
+  h+='<div class="parts">';
+  PARTS.forEach(function(p){
+    h+='<button class="part'+(hl===p.k?' on':'')+'" data-act="m3-part" data-k="'+p.k+'"><i></i>'+p.t+'</button>';
+  });
+  h+='</div>';
+  if(hl){
+    var cur=PARTS.filter(function(p){return p.k===hl;})[0];
+    h+='<div class="card tint"><div class="p"><b>'+cur.t+'</b><br>'+cur.d+'</div></div>';
+  }else{
+    h+='<div class="card"><div class="p">点上面任意一项，舞台上量角器对应的位置会亮起来。也可以直接点量角器。</div></div>';
+  }
+  h+='<button class="btn btn-main" data-act="go" data-n="4" style="margin-top:auto">下一步：学怎么量</button>';
+  return h;
+}
+
+function panelM4(){
+  var m=S.m4, s1=m.okCenter, s2=m.okLine, s3=m.done;
+  var h='<div class="h">量角三步法</div>';
+  h+='<div class="steps">';
+  h+='<div class="step '+(s1?'ok':(s1?'':'on'))+'"><div class="n">'+(s1?'✓':'1')+'</div><div class="tx">中心点　对准　角的顶点</div></div>';
+  h+='<div class="step '+(s2?'ok':(s1&&!s2?'on':''))+'"><div class="n">'+(s2?'✓':'2')+'</div><div class="tx">0 刻度线　对准　一条边</div></div>';
+  h+='<div class="step '+(s3?'ok':(s2&&!s3?'on':''))+'"><div class="n">'+(s3?'✓':'3')+'</div><div class="tx">从 0 那一圈开始数，读出度数</div></div>';
+  h+='</div>';
+
+  if(!s2){
+    h+='<div class="tiny">在量角器内部拖动＝移动；按住外圈拖动＝旋转。放手时会自动吸附。</div>';
+    if(!s1) h+='<div class="card"><div class="p">现在量角器还没摆对。先把它拖过去，让<b>中心点</b>压住角的顶点。</div></div>';
+    else h+='<div class="card mint"><div class="p">中心点对好了。接着<b>转动</b>量角器，让下面的 0 刻度线和一条边重叠。</div></div>';
+  }else if(!s3){
+    h+='<div class="card vio"><div class="p">0 刻度线贴住了这条边，所以要读 <b>'+(m.ring===0?'外圈（橙色那排数）':'内圈（绿色那排数）')+'</b>。</div></div>';
+    h+='<div class="opts">';
+    h+='<button class="opt" data-act="m4-pick" data-v="'+m.angle+'">'+m.angle+'°</button>';
+    h+='<button class="opt" data-act="m4-pick" data-v="'+(180-m.angle)+'">'+(180-m.angle)+'°</button>';
+    h+='</div>';
+  }else{
+    h+='<div class="card mint"><div class="p">这个角是 <b>'+m.angle+'°</b>。它比 90° 小，所以是一个 <b>锐角</b>。</div></div>';
+    h+='<button class="btn btn-main" data-act="go" data-n="5">下一关：内外圈怎么选</button>';
+  }
+  h+='<div class="row" style="margin-top:auto"><button class="btn btn-sm" data-act="m4-reset">重新摆</button><button class="btn btn-sm" data-act="m4-auto">自动对准</button></div>';
+  return h;
+}
+
+function panelM5(){
+  var m=S.m5;
+  var h='<div class="h">同一个位置，为什么有<b>两个数</b>？</div>';
+  h+='<div class="p">量角器上每处刻度都印着两个数：外圈一个、内圈一个，加起来正好 180。</div>';
+  if(m.choice==null){
+    h+='<div class="card vio"><div class="p">量角器已经摆好了，0 刻度线贴住了左边这条边。这个角是多少度？</div></div>';
+    h+='<div class="opts">';
+    h+='<button class="opt" data-act="m5-pick" data-v="130">130°</button>';
+    h+='<button class="opt" data-act="m5-pick" data-v="50">50°</button>';
+    h+='</div>';
+    h+='<div class="tiny">提示：读数要和这个角张开的大小对得上——它是钝角，明显比 90° 大。</div>';
+  }else{
+    if(m.choice===130){
+      h+='<div class="card mint"><div class="p">答对了。0 刻度线贴在左边这条边上，那端是<b>内圈</b>的 0，所以要从内圈数到 <b>130</b>。</div></div>';
+    }else{
+      h+='<div class="card tint"><div class="p">看的是外圈。可 0 刻度线贴的是左边这条边，那端是<b>内圈</b>的 0 —— 得从内圈数起，答案是 <b>130°</b>。</div></div>';
+      h+='<div class="p">这个角明显比 90° 大，50° 是锐角，一眼就能排除。</div>';
+    }
+    h+='<div class="row"><button class="btn btn-sm" data-act="m5-both">'+(m.showBoth?'收起':'把两圈读数都标出来')+'</button><button class="btn btn-sm" data-act="m5-again">再试一次</button></div>';
+    h+='<button class="btn btn-main" data-act="go" data-n="6" style="margin-top:auto">去练习</button>';
+  }
+  return h;
+}
+
+function panelM6d(){
+  var st=S.m6.err, e=ERRS[st.i];
+  var h='<div class="h">找错 <span class="tiny">第 '+(st.i+1)+' / '+ERRS.length+' 组</span></div>';
+  h+='<div class="tfq"><div class="qt">'+e.q+'</div>';
+  if(st.sel==null){
+    h+='<div style="display:flex;flex-direction:column;gap:8px;margin-top:11px">';
+    e.opts.forEach(function(o,i){
+      h+='<button class="btn" style="text-align:left;justify-content:flex-start" data-act="err-pick" data-v="'+i+'">'+String.fromCharCode(65+i)+'　'+o+'</button>';
+    });
+    h+='</div>';
+  }else{
+    var ok=(st.sel===e.right);
+    h+='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'找对了。':'不对，再看一眼。')+e.tip+'</div>';
+    h+='<div class="tfbar"><button class="btn btn-main" data-act="err-next">'+(st.i+1<ERRS.length?'下一组':'再来一轮')+'</button></div>';
+  }
+  h+='</div>';
+  h+='<div class="tiny">量角出错，九成出在「中心点」和「0 刻度线」这两步上。</div>';
+  return h;
+}
+
+function panelM6(){
+  var sub=S.m6.sub, h='';
+  h+='<div class="row">';
+  [['a','量一量'],['b','判一判'],['c','分一分'],['d','找错']].forEach(function(x){
+    h+='<button class="btn btn-sm'+(sub===x[0]?' btn-main':'')+'" data-act="m6-sub" data-s="'+x[0]+'">'+x[1]+'</button>';
+  });
+  h+='</div>';
+  if(sub==='a') return h+panelM6a();
+  if(sub==='b') return h+panelM6b();
+  if(sub==='d') return h+panelM6d();
+  return h+'<div class="h">分一分</div><div class="p">把左边的每个角拖进对应的筐里。五个筐：锐角、直角、钝角、平角、周角。</div><div class="tiny">放错了会弹回来，再想想它和 90°、180° 谁大。</div><button class="btn btn-sm" data-act="sort-reset" style="margin-top:auto">重新来一遍</button>';
+}
+
+function panelM6a(){
+  var q=S.m6.qa;
+  var h='<div class="h">量一量：这个角是多少度？</div>';
+  h+='<div class="p">先把量角器摆好——中心对顶点、0 线对一边，再从 0 那圈读。</div>';
+  if(!q) return h;
+  h+='<div class="opts">';
+  q.opts.forEach(function(v){
+    var cls='opt';
+    if(q.sel!=null){
+      if(v===q.angle) cls+=' right';
+      else if(v===q.sel) cls+=' wrong';
+    }
+    h+='<button class="'+cls+'" data-act="m6a-pick" data-v="'+v+'"'+(q.sel!=null?' disabled':'')+'>'+v+'°</button>';
+  });
+  h+='</div>';
+  if(q.sel!=null){
+    if(q.sel===q.angle) h+='<div class="card mint"><div class="p">量对了，这个角是 <b>'+q.angle+'°</b>。</div></div>';
+    else h+='<div class="card tint"><div class="p">再检查一下：中心对准顶点了吗？0 线贴住边了吗？正确答案是 <b>'+q.angle+'°</b>。</div></div>';
+  }
+  h+='<button class="btn btn-main" data-act="m6a-next" style="margin-top:auto">换一个角</button>';
+  return h;
+}
+
+function panelM6b(){
+  var t=S.m6.tf, q=TF[t.i];
+  var h='<div class="h">判一判 <span class="tiny">第 '+(t.i+1)+' / '+TF.length+' 题</span></div>';
+  h+='<div class="tfq"><div class="qt">'+q.q+'</div>';
+  if(t.ans==null){
+    h+='<div class="tfbar"><button class="btn" data-act="tf" data-v="1">✓　对</button><button class="btn" data-act="tf" data-v="0">✗　错</button></div>';
+  }else{
+    var ok=((t.ans===1)===q.a);
+    h+='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'答对了。':'答错了。')+q.e+'</div>';
+    h+='<div class="tfbar"><button class="btn btn-main" data-act="tf-next">'+(t.i+1<TF.length?'下一题':'重新开始')+'</button></div>';
+  }
+  h+='</div>';
+  h+='<div class="tiny">已答对 '+t.right+' 题</div>';
+  return h;
+}
+
+function panelM7(){
+  var h='<div class="h">三句口诀，记住就会量</div>';
+  [['中心对顶点','量角器的中心点，压住角的顶点'],
+   ['0 线对一边','底边和角的一条边完全重合'],
+   ['从 0 那圈数','哪一端的 0 贴着边，就从哪一圈数起']].forEach(function(x,i){
+    h+='<div class="saying"><div class="num">'+(i+1)+'</div><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>';
+  });
+  h+='<div class="card"><div class="clsrow">'+angleSVG(50,42)+'<b>锐角</b><span>小于 90°</span></div>'
+    +'<div class="clsrow">'+angleSVG(90,42)+'<b>直角</b><span>等于 90°</span></div>'
+    +'<div class="clsrow">'+angleSVG(132,42)+'<b>钝角</b><span>大于 90°、小于 180°</span></div>'
+    +'<div class="clsrow">'+angleSVG(180,42)+'<b>平角</b><span>等于 180°</span></div>'
+    +'<div class="clsrow">'+angleSVG(360,42)+'<b>周角</b><span>等于 360°</span></div></div>';
+  h+='<div class="tiny">最容易错的：180° 是平角，不是钝角；角的大小和边的长短无关。</div>';
+  h+='<button class="btn btn-main" data-act="m6-sub" data-s="a" style="margin-top:auto">回去再练一遍</button>';
+  return h;
+}
+
+/* =========================================================================
+   7. 覆盖层（分类）
+   ========================================================================= */
+var BUCKETS=[
+  {k:'锐角', sub:'小于 90°'},
+  {k:'直角', sub:'等于 90°'},
+  {k:'钝角', sub:'90°~180°'},
+  {k:'平角', sub:'等于 180°'},
+  {k:'周角', sub:'等于 360°'}
+];
+function bucketOf(d){
+  if(d<90) return 0;
+  if(d===90) return 1;
+  if(d<180) return 2;
+  if(d===180) return 3;
+  return 4;
+}
+function makeSort(){
+  return { cards: shuffle([45,90,135,180,360,75]).map(function(d){ return {d:d, placed:null}; }) };
+}
+function angleSVG(deg,W){
+  W=W||84;
+  var H=Math.round(W*0.80);
+  var cx=W*0.46, cy=H*0.70, r=Math.min(W*0.42,H*0.56);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  if(deg>=360){
+    s+='<circle cx="'+cx+'" cy="'+(H*0.48)+'" r="'+(r*0.82)+'" fill="rgba(139,131,162,.16)" stroke="#8B83A2" stroke-width="2.2"/>';
+    s+='<line x1="'+cx+'" y1="'+(H*0.48)+'" x2="'+(cx+r*0.82)+'" y2="'+(H*0.48)+'" stroke="#8B83A2" stroke-width="1.6"/>';
+  }else if(deg===180){
+    s+='<line x1="'+(cx-r)+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="#E2653F" stroke-width="2.6" stroke-linecap="round"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.2" fill="#E2653F"/>';
+  }else{
+    var a=deg*RAD;
+    var x2=cx+Math.cos(a)*r, y2=cy-Math.sin(a)*r;
+    var x2b=cx+Math.cos(-a)*r, y2b=cy-Math.sin(-a)*r;
+    /* 扇形：从 deg 到 0 的一段 */
+    var large = deg>180 ? 1:0;
+    s+='<path d="M'+cx+' '+cy+' L'+(cx+r)+' '+cy+' A'+r+' '+r+' 0 '+large+' 0 '+(cx+Math.cos(a)*r)+' '+(cy-Math.sin(a)*r)+' Z" fill="rgba(255,122,89,.16)"/>';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="#E2653F" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y2+'" stroke="#E2653F" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#E2653F"/>';
+  }
+  s+='</svg>';
+  return s;
+}
+function ovSort(){
+  var st=S.m6.sort;
+  var left=st.cards.filter(function(c){return c.placed==null;}).length;
+  var h='<div class="quizwrap">';
+  h+='<div class="qhead"><b>把每个角送进它的家</b><span class="tiny">还剩 '+left+' 个</span></div>';
+  h+='<div class="deck" id="deck">';
+  st.cards.forEach(function(c,i){
+    if(c.placed!=null) return;
+    h+='<div class="anglecard" data-i="'+i+'">'+angleSVG(c.d,100)+'</div>';
+  });
+  h+='</div>';
+  h+='<div class="buckets">';
+  BUCKETS.forEach(function(b,bi){
+    h+='<div class="bucket" data-bi="'+bi+'"><div class="bt">'+b.k+'</div><div class="bn">'+b.sub+'</div><div class="slot">';
+    st.cards.forEach(function(c){ if(c.placed===bi) h+='<div class="mini">'+angleSVG(c.d,44)+'</div>'; });
+    h+='</div></div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+/* =========================================================================
+   8. 交互
+   ========================================================================= */
+var drag=null, sortDrag=null;
+
+function localPt(e){
+  var r=CV.cv.getBoundingClientRect();
+  return {x:e.clientX-r.left, y:e.clientY-r.top};
+}
+
+function setMod(n){
+  S.mod=n;
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.toggle('on', parseInt(t.getAttribute('data-m'),10)===n);
+  });
+  /* 记住当前屏：万一页面被意外刷新（预览面板重载 / 误按 F5），
+     回来还停在原处，而不是被弹回第 ① 屏 */
+  try{ sessionStorage.setItem('jd.mod', n + (n===6 ? '|'+S.m6.sub : '')); }catch(e){}
+  if(n===6 && !S.m6.sort) S.m6.sort=makeSort();
+  layout();
+  buildPanel();
+}
+
+function m1Overlay(){
+  if(S.m1.overlay) return;
+  S.m1.overlay=true;
+  S.m1.t=0;
+  animTo(560,function(t){ S.m1.t=t; });
+  buildPanel();
+}
+
+function trySnapM4(){
+  var m=S.m4, P=m.p;
+  var d=Math.sqrt((P.cx-m.V.x)*(P.cx-m.V.x)+(P.cy-m.V.y)*(P.cy-m.V.y));
+  if(d<34){ P.cx=m.V.x; P.cy=m.V.y; if(!m.okCenter){ sndTick(); } m.okCenter=true; }
+
+  var cands=[
+    {rot:m.base,             edge:1, ring:0},
+    {rot:m.base+180,         edge:1, ring:1},
+    {rot:m.base+m.angle,     edge:2, ring:0},
+    {rot:m.base+m.angle+180, edge:2, ring:1}
+  ];
+  var best=null, bd=999;
+  cands.forEach(function(c){
+    var df=Math.abs(angDiff(P.rot,c.rot));
+    if(df<bd){ bd=df; best=c; }
+  });
+  if(bd<6){
+    P.rot=best.rot; m.snapEdge=best.edge; m.ring=best.ring;
+    if(!m.okLine){ sndTick(); }
+    m.okLine=true;
+  }else{
+    m.okLine=false;
+  }
+  P.rot=norm360(P.rot);
+  if(m.okCenter&&m.okLine){ m.step=3; }
+  buildPanel();
+}
+
+function m4Auto(){
+  var m=S.m4;
+  m.p.cx=m.V.x; m.p.cy=m.V.y; m.p.rot=norm360(m.base);
+  m.okCenter=true; m.okLine=true; m.snapEdge=1; m.ring=0; m.step=3;
+  sndTick(); buildPanel();
+}
+function m4Pick(v){
+  var m=S.m4;
+  if(v===m.angle){ m.done=true; m.step=3; sndOk(); confetti(m.V.x+120,m.V.y-120); }
+  else{ sndNo(); toast('再数一次：从哪个 0 开始数的？'); }
+  buildPanel();
+}
+function m5Pick(v){
+  S.m5.choice=v;
+  if(v===130){ sndOk(); confetti(); } else { sndNo(); }
+  buildPanel();
+}
+function m6aPick(v){
+  var q=S.m6.qa;
+  q.sel=v;
+  if(v===q.angle){ q.done=true; sndOk(); confetti(); } else { sndNo(); }
+  buildPanel();
+}
+function tfAnswer(v){
+  var t=S.m6.tf;
+  if(t.ans!=null) return;
+  t.ans=v;
+  if(((v===1)===TF[t.i].a)){ t.right++; sndOk(); } else { sndNo(); }
+  buildPanel();
+}
+function tfNext(){
+  var t=S.m6.tf;
+  if(t.i+1<TF.length){ t.i++; t.ans=null; }
+  else{ t.i=0; t.ans=null; t.right=0; }
+  buildPanel();
+}
+
+function handleAct(a,el){
+  if(a==='go'){ setMod(parseInt(el.getAttribute('data-n'),10)); return; }
+  if(a==='m1-overlay'){ m1Overlay(); return; }
+  if(a==='m2-set'){ S.m2.deg=parseInt(el.getAttribute('data-v'),10); buildPanel(); return; }
+  if(a==='m3-part'){
+    var k=el.getAttribute('data-k');
+    S.m3.hl = (S.m3.hl===k? null : k);
+    buildPanel(); return;
+  }
+  if(a==='m4-pick'){ m4Pick(parseInt(el.getAttribute('data-v'),10)); return; }
+  if(a==='m4-reset'){ initM4(); buildPanel(); return; }
+  if(a==='m4-auto'){ m4Auto(); return; }
+  if(a==='m5-pick'){ m5Pick(parseInt(el.getAttribute('data-v'),10)); return; }
+  if(a==='m5-both'){ S.m5.showBoth=!S.m5.showBoth; buildPanel(); return; }
+  if(a==='m5-again'){ S.m5.choice=null; S.m5.showBoth=false; buildPanel(); return; }
+  if(a==='m6-sub'){
+    S.m6.sub=el.getAttribute('data-s');
+    if(S.mod!==6){ setMod(6); }
+    else { if(S.m6.sub==='a') initM6a(); buildPanel(); }
+    return;
+  }
+  if(a==='m6a-pick'){ m6aPick(parseInt(el.getAttribute('data-v'),10)); return; }
+  if(a==='m6a-next'){ initM6a(); buildPanel(); return; }
+  if(a==='err-pick'){ S.m6.err.sel=parseInt(el.getAttribute('data-v'),10);
+    if(S.m6.err.sel===ERRS[S.m6.err.i].right){ sndOk(); } else { sndNo(); }
+    buildPanel(); return; }
+  if(a==='err-next'){
+    var st=S.m6.err;
+    if(st.i+1<ERRS.length){ st.i++; st.sel=null; } else { st.i=0; st.sel=null; }
+    buildPanel(); return;
+  }
+  if(a==='tf'){ tfAnswer(parseInt(el.getAttribute('data-v'),10)); return; }
+  if(a==='tf-next'){ tfNext(); return; }
+  if(a==='sort-reset'){ S.m6.sort=makeSort(); buildPanel(); return; }
+}
+
+/* --- 面板事件 --- */
+$('panelBody').addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el) return;
+  handleAct(el.getAttribute('data-act'),el);
+});
+$('panelBody').addEventListener('input',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el) return;
+  if(el.getAttribute('data-act')==='m2-range'){
+    S.m2.deg=parseInt(el.value,10);
+    S.dirty=true;
+  }
+});
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab');
+  if(!b) return;
+  setMod(parseInt(b.getAttribute('data-m'),10));
+});
+
+/* --- 画布拖动 --- */
+CV.cv.addEventListener('pointerdown',function(e){
+  var p=localPt(e);
+
+  if(S.mod===3){ hitM3(p); return; }
+
+  var m=null;
+  if(S.mod===4) m=S.m4;
+  else if(S.mod===6 && S.m6.sub==='a') m=S.m6.qa;
+  if(!m) return;
+
+  var P=m.p;
+  var d=Math.sqrt((p.x-P.cx)*(p.x-P.cx)+(p.y-P.cy)*(p.y-P.cy));
+  if(d<P.R*0.94){
+    drag={kind:'move',m:m,ox:p.x-P.cx,oy:p.y-P.cy};
+  }else if(d<P.R*1.30){
+    drag={kind:'rot',m:m,a0:Math.atan2(-(p.y-P.cy),p.x-P.cx),r0:P.rot};
+  }else return;
+  try{ CV.cv.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+});
+CV.cv.addEventListener('pointermove',function(e){
+  if(!drag) return;
+  var p=localPt(e);
+  var m=drag.m, P=m.p;
+  if(drag.kind==='move'){
+    P.cx=p.x-drag.ox; P.cy=p.y-drag.oy;
+  }else{
+    var a=Math.atan2(-(p.y-P.cy),p.x-P.cx);
+    P.rot=drag.r0+(a-drag.a0)/RAD;
+  }
+  S.dirty=true;
+});
+function endDrag(){
+  if(!drag) return;
+  var m=drag.m;
+  drag=null;
+  if(S.mod===4) trySnapM4();
+  else if(S.mod===6 && S.m6.sub==='a') m.p.rot=norm360(m.p.rot);
+  S.dirty=true;
+}
+CV.cv.addEventListener('pointerup',endDrag);
+CV.cv.addEventListener('pointercancel',endDrag);
+
+/* 点量角器认部件 */
+function hitM3(p){
+  var m=S.m3;
+  var dx=p.x-m.cx, dy=m.cy-p.y;
+  var R=Math.sqrt(dx*dx+dy*dy);
+  var ang=Math.atan2(dy,dx)/RAD;
+  if(ang<0) ang+=360;
+  var k=null;
+  if(R<m.R*0.075) k='center';
+  else if(R<m.R*1.02 && (Math.abs(p.y-m.cy)<12) && Math.abs(dx)>m.R*0.12) k='zero';
+  else if(R>m.R*0.815 && R<m.R*1.02) k=(ang>88&&ang<92)?'n90':'outer';
+  else if(R>m.R*0.70 && R<=m.R*0.815) k='inner';
+  if(k){
+    S.m3.hl=(S.m3.hl===k?null:k);
+    sndTick();
+    buildPanel();
+  }
+}
+
+/* --- 分类拖拽 --- */
+function bindSort(){
+  var deck=$('deck');
+  if(!deck) return;
+  deck.querySelectorAll('.anglecard').forEach(function(card){
+    card.addEventListener('pointerdown',function(e){
+      if(e.button!==0) return;
+      var i=parseInt(card.getAttribute('data-i'),10);
+      var rect=card.getBoundingClientRect();
+      var ghost=card.cloneNode(true);
+      ghost.classList.add('drag');
+      ghost.style.width=rect.width+'px';
+      ghost.style.height=rect.height+'px';
+      ghost.style.left=rect.left+'px';
+      ghost.style.top=rect.top+'px';
+      document.body.appendChild(ghost);
+      sortDrag={i:i,ghost:ghost,ox:e.clientX-rect.left,oy:e.clientY-rect.top};
+      card.style.opacity='.25';
+      e.preventDefault();
+    });
+  });
+}
+function bucketAt(x,y){
+  var bs=document.querySelectorAll('.bucket');
+  for(var i=0;i<bs.length;i++){
+    var r=bs[i].getBoundingClientRect();
+    if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom) return bs[i];
+  }
+  return null;
+}
+window.addEventListener('pointermove',function(e){
+  if(!sortDrag) return;
+  sortDrag.ghost.style.left=(e.clientX-sortDrag.ox)+'px';
+  sortDrag.ghost.style.top=(e.clientY-sortDrag.oy)+'px';
+  var b=bucketAt(e.clientX,e.clientY);
+  document.querySelectorAll('.bucket').forEach(function(el){ el.classList.toggle('hot',el===b); });
+});
+window.addEventListener('pointerup',function(e){
+  if(!sortDrag) return;
+  var b=bucketAt(e.clientX,e.clientY);
+  var idx=b? parseInt(b.getAttribute('data-bi'),10) : -1;
+  var i=sortDrag.i;
+  if(sortDrag.ghost.parentNode) sortDrag.ghost.parentNode.removeChild(sortDrag.ghost);
+  document.querySelectorAll('.bucket').forEach(function(el){ el.classList.remove('hot'); });
+  sortDrag=null;
+
+  if(idx<0){ buildPanel(); return; }
+  var card=S.m6.sort.cards[i];
+  if(idx===bucketOf(card.d)){
+    card.placed=idx;
+    sndTick();
+    var left=S.m6.sort.cards.filter(function(c){return c.placed==null;}).length;
+    if(!left){ setTimeout(function(){ sndOk(); confetti(); toast('全部归位，分对了！'); },80); }
+    buildPanel();
+  }else{
+    sndNo();
+    toast('这个角不属于这一类，再想想');
+    buildPanel();
+  }
+});
+
+/* =========================================================================
+   9. 主循环 & 启动
+   ========================================================================= */
+function loop(ts){
+  ts=ts||0;
+  if(S.anim){
+    var a=S.anim;
+    var t=clamp((ts-a.t0)/a.dur,0,1);
+    a.fn(t);
+    S.dirty=true;
+    if(t>=1) S.anim=null;
+  }
+  if(S.dirty){ S.dirty=false; draw(); }
+  requestAnimationFrame(loop);
+}
+
+/* 判断题数据 */
+var TF=[
+  {q:'量角器上的刻度，都是从左往右读的。',a:false,e:'外圈从右边的 0 数到 180，内圈从左边的 0 数到 180，两圈方向正好相反。'},
+  {q:'一个角的两条边画得越长，这个角就越大。',a:false,e:'角的大小只和两条边张开的程度有关，和边画多长没关系。'},
+  {q:'直角是 90°，平角是 180°，周角是 360°。',a:true,e:'这三个数是本课最重要的三个路标。'},
+  {q:'用量角器量角，角的顶点一定要对准量角器的中心点。',a:true,e:'中心点对不准，读出来的度数就会偏大或偏小。'},
+  {q:'钝角一定大于 90°，小于 180°。',a:true,e:'比直角大、又比平角小的角，就是钝角。'},
+  {q:'一个 180° 的角是钝角。',a:false,e:'180° 是平角。钝角要小于 180°，差一点都不行。'}
+];
+
+/* 预留接口：以后录讲解视频用 */
+window.__A={
+  setMod:setMod,
+  setM2:function(d){ S.m2.deg=d; buildPanel(); },
+  m4Auto:m4Auto,
+  m4Pick:m4Pick,
+  m5Pick:m5Pick,
+  m6Pick:m6aPick,
+  state:S
+};
+
+(function boot(){
+  var n=1;
+  try{
+    var sv=sessionStorage.getItem('jd.mod');
+    if(sv){
+      var a=sv.split('|');
+      var m0=parseInt(a[0],10);
+      if(m0>=1 && m0<=7) n=m0;
+      if(a[1] && 'abcd'.indexOf(a[1])>=0) S.m6.sub=a[1];
+    }
+  }catch(e){}
+  setMod(n);
+})();
+requestAnimationFrame(loop);
+
+/* 翻页笔 / 方向键切屏 */
+window.addEventListener('keydown',function(e){
+  if(e.target && e.target.tagName==='INPUT') return;
+  /* 长按 / 翻页笔按键抖动会连发 keydown，这里只认第一次。
+     否则按住 ← 不放会一路退到第 ① 屏，看起来就是「一直闪退回第一面」。 */
+  if(e.repeat) return;
+  var k=e.key;
+  var fwd = (k==='ArrowRight'||k==='PageDown'||k===' ');
+  var back= (k==='ArrowLeft' ||k==='PageUp');
+  if(!fwd && !back) return;
+  /* 空格同时是「点击当前聚焦按钮」的默认键，必须拦掉，否则一次按键触发两个动作 */
+  e.preventDefault();
+  if(fwd){ if(S.mod<7) setMod(S.mod+1); }
+  else   { if(S.mod>1) setMod(S.mod-1); }
+});
+</script>
+</body>
+</html>

@@ -1625,7 +1625,7 @@
       }
       .nav-links {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         width: 100%;
         order: 3;
         padding-top: 7px;
@@ -1804,6 +1804,7 @@
         <button class="nav-link active" data-page="home" onclick="switchPage('home')">首页</button>
         <button class="nav-link" data-page="projects" onclick="switchPage('projects')">项目</button>
         <button class="nav-link" data-page="courses" onclick="switchPage('courses')">课程</button>
+        <a class="nav-link" href="courseware/" style="text-decoration:none;">互动课件</a>
         <button class="nav-link" data-page="membership" onclick="switchPage('membership')">会员服务</button>
         <button class="nav-link" data-page="about" onclick="switchPage('about')">关于我们</button>
       </nav>
@@ -1881,6 +1882,74 @@
           </div>
         </div>
         <div class="cards-grid" id="homeFeaturedProducts"></div>
+      </section>
+
+      <!-- Home Interactive Courseware -->
+      <section class="home-section">
+        <div class="section-bar">
+          <div>
+            <div class="eyebrow">INTERACTIVE COURSEWARE · 打开即用</div>
+            <h2>小学数学互动课件库（10 个成品 · 在线直接使用）</h2>
+            <p>不用装软件、不用登录，点开就是能投屏演示、能拖能算能出题的课堂工具；电脑、平板、希沃白板都能直接跑。想要源文件自己改，¥68 拿走课件包 + AI 赋能课程。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn-primary-lg" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;">进入课件库 →</a>
+            <a class="btn-ghost" href="courseware/#pricing" style="text-decoration:none;display:inline-flex;align-items:center;">¥68 下载课件包</a>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
+          <a href="courseware/lessons/fenduan-jifei.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:var(--primary);background:var(--primary-light);border:1px solid #dbeafe;padding:3px 9px;border-radius:7px;align-self:flex-start;">五年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">分段计费 3.0 · 出租车计价</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">两段计价可拖车演示，实时计价器 + 进一法对比，参数现场就能改。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+
+          <a href="courseware/lessons/yuan-mianji-tuidao.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe;padding:3px 9px;border-radius:7px;align-self:flex-start;">六年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">圆的面积 · 五种拼法推导</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">平行四边形、梯形、三角形、化曲为直、正多边形逼近，五条路径全可视化。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+
+          <a href="courseware/lessons/kun-yuan-wenti.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe;padding:3px 9px;border-radius:7px;align-self:flex-start;">六年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">捆圆问题 · 一圈绳有多长</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">直的四条直径 + 弯的一整个圆，拆开看、拼成圆，十步讲透易错点。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+
+          <a href="courseware/lessons/yang-chicao.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe;padding:3px 9px;border-radius:7px;align-self:flex-start;">六年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">羊吃草 · 圆的面积应用</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">绳子拴在羊圈角上，动态演示 ¾ 圆 + ¼ 圆的拆解，看清为什么要加。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+
+          <a href="courseware/lessons/shijian-zai-nali.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 9px;border-radius:7px;align-self:flex-start;">二年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">时间在哪里 · 认识时间</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">从起床午饭找时间，到钟面大格小格、读写几时几分，还能自己拨一拨。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+
+          <a href="courseware/lessons/changfangti.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:11.5px;font-weight:800;color:var(--primary);background:var(--primary-light);border:1px solid #dbeafe;padding:3px 9px;border-radius:7px;align-self:flex-start;">五年级</span>
+            <h3 style="font-size:15.5px;font-weight:850;color:var(--dark);">长方体和正方体</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);flex:1;">可拖动旋转的立体图形，面棱顶点、表面积、体积、单位换算九步走完。</p>
+            <span style="font-size:12.5px;font-weight:750;color:var(--primary);">直接使用 →</span>
+          </a>
+        </div>
+
+        <div style="margin-top:14px;background:linear-gradient(135deg,#0f172a,#1e293b 60%,#312e81);border-radius:16px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#fde68a;">COURSEWARE PACK · 两种拿法</div>
+            <div style="font-size:16px;font-weight:850;color:#fff;margin-top:6px;">¥68：10 个课件源文件 + AI 赋能课程（教你自己造课件）｜¥999：全站会员含课件包与 17 款 AI 工作台</div>
+            <p style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">在线使用一直免费；付费只解决「把源文件改成自己班的」和「学会用 AI 自己做」。</p>
+          </div>
+          <a href="courseware/#pricing" style="text-decoration:none;flex-shrink:0;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:11px;">查看价格与获取方式 →</a>
+        </div>
       </section>
 
       <!-- Home Featured Courses & Live -->
@@ -2230,6 +2299,7 @@
           <h2>课程中心（直播回放 · 实操课 · 商业专栏）</h2>
           <p>想听直播、看回放、学软件怎么一步步操作，或者读文字复盘笔记，都直接在下面切换查看。</p>
         </div>
+        <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 互动课件库（10 个课件） →</a>
       </div>
 
       <div class="course-subtabs">
@@ -3818,6 +3888,7 @@
             heading: "【包含权益】",
             bullets: [
               "14+ 一线同款一键成品整合包：含 Kanvis Studio 动效剪辑工作台、数字人中台、全网矩阵分发、小红书封面工厂、电商选品与上架等成品包。",
+              "小学数学互动课件库全套：10 个可上课的互动课件源文件 + AI 赋能课程（教你自己用 AI 产出课件）。",
               "商业 Skill 集合 & 工作流半成品预设库：数字人参数、口播脚本结构、高转化动效模板持续同步。",
               "知识星球专属提问答疑权 + 不定期实战拆解直播与高清回放归档。",
               "直接包含 ¥399《AI 自媒体与创业经验分享》永久专栏与创作者社群全部权益。",

@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时间在哪里 · 二年级下册 认识时间 互动课件</title>
+<style>
+/* ============================================================
+   奶油小红书法 · 定版视觉（照抄 风格规范_课件与讲解视频.md）
+   ============================================================ */
+:root{
+  --bg:#FBF9FF;
+  --card:rgba(255,255,255,.88);
+  --brand:#FF7A59;
+  --brand-deep:#E2653F;
+  --mint:#2EC4B6;
+  --violet:#6A4EF0;
+  --violet-2:#7A63EE;
+  --ink:#2F2A3D;
+  --ink-2:#5F5876;
+  --ink-3:#8B83A2;
+  --ink-4:#A49CB8;
+  --line:#E9E1F5;
+  --bad:#FF5A5A;
+  --r-card:26px;
+  --r-pill:999px;
+  --r-mini:13px;
+  --sh-card:0 30px 60px -30px rgba(60,40,96,.35);
+  --sh-lift:0 34px 66px -30px rgba(60,40,96,.42);
+  --h-time:#FF7A59;
+  --m-time:#6A4EF0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(760px 520px at 6% -10%, #FFE7D8 0%, rgba(255,231,216,0) 62%),
+    radial-gradient(720px 520px at 100% 0%, #DDF6EF 0%, rgba(221,246,239,0) 58%),
+    radial-gradient(700px 520px at 48% 112%, #E9E3FF 0%, rgba(233,227,255,0) 60%),
+    var(--bg);
+}
+button{font-family:inherit}
+
+.app{height:100vh;display:flex;flex-direction:column;gap:10px;padding:14px 18px 16px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:0 0 auto}
+.title{font-size:22px;font-weight:800;letter-spacing:.4px;line-height:1.1;white-space:nowrap}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.5px;margin-top:4px}
+.tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.78);border-radius:var(--r-pill);
+  border:1px solid var(--line);min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:700;
+  padding:8px 14px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap;flex:0 0 auto}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(255,122,89,.75)}
+.tab:active{transform:scale(.97)}
+
+/* ---------- 主体 ---------- */
+.main{flex:1 1 auto;min-height:0;display:flex;gap:14px}
+
+/* 钟面舞台 */
+.stage{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-card);
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBF8FF 52%,#F4EFFB 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-card);overflow:hidden}
+#dialMain{display:block;width:100%;height:100%}
+.stage-badge{position:absolute;left:16px;top:14px;z-index:4;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:7px 14px;font-size:13.5px;font-weight:800;color:var(--ink);box-shadow:0 10px 24px -16px rgba(60,40,96,.6)}
+.stage-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:block}
+.ov{position:absolute;inset:0;z-index:3}
+
+/* 导入：四张生活卡 */
+#introWrap{display:flex;align-items:flex-start;justify-content:center;padding:18px 22px;overflow:auto}
+.introBox{width:100%;max-width:1010px;margin:auto}
+.introTitle{font-size:24px;font-weight:800;letter-spacing:.5px;text-align:center;color:var(--ink)}
+.introSub{font-size:13px;font-weight:600;color:var(--ink-3);text-align:center;margin-top:5px;margin-bottom:16px}
+.introGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+.ic-card{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:22px;box-shadow:var(--sh-card);
+  padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  cursor:pointer;transition:.2s;text-align:center}
+.ic-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift);border-color:#FFD9CB}
+.ic-card:active{transform:scale(.98)}
+.ic-card canvas{width:100%;aspect-ratio:1/1;display:block}
+.ic-emoji{font-size:22px;line-height:1}
+.ic-time{font-size:19px;font-weight:800;color:var(--brand-deep);letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.ic-tx{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.3}
+
+/* 三钟面 */
+.trio{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  gap:min(3vw,30px);padding:10px 16px}
+.mini{flex:0 1 340px;aspect-ratio:1/1;max-height:100%;position:relative;cursor:pointer;
+  border-radius:22px;background:transparent;border:2px solid transparent;padding:4px;transition:.18s}
+.trio[data-n="3"] .mini{flex:0 1 380px}
+.trio[data-n="2"] .mini{flex:0 1 420px}
+.mini canvas{width:100%;height:100%;display:block}
+.mini:hover{border-color:var(--line);background:rgba(255,255,255,.62);box-shadow:var(--sh-card)}
+.mini.ok{border-color:var(--mint);box-shadow:0 0 0 4px rgba(46,196,182,.16),var(--sh-card)}
+.mini.no{border-color:var(--bad);box-shadow:0 0 0 4px rgba(255,90,90,.14),var(--sh-card)}
+.mini-lb{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+  background:var(--ink);color:#fff;font-size:12px;font-weight:800;border-radius:var(--r-pill);padding:2px 12px}
+.mini.static{cursor:default;pointer-events:none}
+.mini.static:hover{border-color:transparent;box-shadow:none;background:transparent}
+
+/* 大字示意卡 */
+#bigviz{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
+.bigviz{font-size:clamp(26px,3.8vw,50px);font-weight:800;color:var(--brand-deep);letter-spacing:2px;
+  background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:26px 40px;box-shadow:var(--sh-card);text-align:center;line-height:1.5}
+.bigvizSub{font-size:15px;font-weight:700;color:var(--ink-3);letter-spacing:.5px}
+
+/* 连线板 */
+#linkBoard{display:flex;flex-direction:column;padding:14px 22px 20px;gap:6px}
+.lk-head{text-align:center;font-size:15px;font-weight:800;color:var(--ink-3);letter-spacing:1.5px}
+.lk-body{position:relative;flex:1;display:flex;justify-content:space-between;gap:min(7vw,80px);
+  padding:4px min(3vw,40px)}
+.lk-col{display:flex;flex-direction:column;justify-content:space-evenly;gap:0;flex:1 1 0;min-width:0}
+.lk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lk-item{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:12px 16px;cursor:pointer;transition:.16s;font-size:15.5px;font-weight:800;
+  color:var(--ink);text-align:left;position:relative}
+.lk-item:hover{border-color:#D8CDEC;transform:translateY(-1px)}
+.lk-item:active{transform:scale(.985)}
+.lk-item.sel{border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,122,89,.14)}
+.lk-item.done{border-color:var(--mint);background:#F1FCFA;pointer-events:none;color:var(--mint)}
+.lk-item.done .dot{background:var(--mint);border-color:var(--mint)}
+.lk-col.left .lk-item{justify-content:space-between}
+.lk-item .dot{width:13px;height:13px;border-radius:50%;border:2px solid #C9BEE4;background:#fff;flex:0 0 auto;transition:.16s}
+.lk-emoji{font-size:19px;line-height:1}
+.lk-tx{flex:1 1 auto;min-width:0}
+
+/* 右上角写法对照卡：贴角放，钟面圆心到角的距离永远大于半径，不会压住数字 */
+.cornerCard{position:absolute;right:16px;top:14px;z-index:4;width:172px;text-align:center;
+  background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 18px 36px -22px rgba(60,40,96,.7);padding:9px 12px 10px}
+.cornerCard .lb{font-size:10px;font-weight:800;color:var(--ink-4);letter-spacing:1.5px}
+.cornerCard .cn{font-size:15px;font-weight:800;color:var(--brand-deep);line-height:1.35;margin-top:1px}
+.cornerCard .dg{font-size:24px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.15}
+.bignum{text-align:center;font-size:34px;font-weight:800;color:var(--brand-deep);letter-spacing:2px;
+  line-height:1.15;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+
+/* ---------- 右栏 ---------- */
+.panel{width:436px;flex:0 0 auto;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border-radius:var(--r-card);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--sh-card);padding:14px}
+.pane{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;overflow:auto;padding-right:2px}
+.pane::-webkit-scrollbar,.loglist::-webkit-scrollbar{width:7px}
+.pane::-webkit-scrollbar-thumb{background:#E3DAF2;border-radius:99px}
+
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:11px 13px;flex:0 0 auto}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.card-h b{font-size:15px;font-weight:800;letter-spacing:.2px}
+.card-h span{font-size:11px;font-weight:600;color:var(--ink-4);white-space:nowrap}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.2px;
+  padding:10px 17px;border-radius:var(--r-pill);cursor:pointer;transition:.16s;
+  box-shadow:0 12px 24px -14px rgba(255,122,89,.95)}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink-2);border:1px solid var(--line);box-shadow:none;font-weight:700}
+.btn.ghost:hover{border-color:#DCD2EE;color:var(--ink)}
+.btn.small{font-size:12px;padding:8px 14px}
+.btn.mint{background:var(--mint);box-shadow:0 12px 24px -14px rgba(46,196,182,.95)}
+.btn.grow{flex:1 1 auto;justify-content:center;text-align:center}
+.btn[disabled],.btn.dim{opacity:.45;pointer-events:none}
+
+.fact{display:flex;gap:8px;margin-top:9px}
+.fact span{flex:1;text-align:center;background:#FBF7FF;border:1px solid var(--line);border-radius:var(--r-mini);
+  padding:6px 4px;font-size:10.5px;font-weight:600;color:var(--ink-2)}
+.fact b{display:block;font-size:18px;font-weight:800;color:var(--brand-deep);line-height:1.2}
+
+.say{font-size:12.5px;font-weight:600;line-height:1.7;color:var(--ink-2);
+  background:rgba(255,255,255,.76);border-left:3px solid var(--mint);border-radius:10px;padding:8px 11px;margin-top:8px}
+.say b{color:var(--brand-deep)}
+.say.bad{border-left-color:var(--bad);background:#FFF6F6}
+.say.good{border-left-color:var(--mint);background:#F2FCFA}
+
+/* 结构清单按钮 */
+.list{display:flex;flex-direction:column;gap:7px}
+.li{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:14px;
+  padding:9px 11px;cursor:pointer;transition:.16s;text-align:left}
+.li:hover{border-color:#DCD2EE;transform:translateX(2px)}
+.li.on{background:#FFF4EF;border-color:#FFD3C4;box-shadow:0 0 0 3px rgba(255,122,89,.1) inset}
+.li .n{width:24px;height:24px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;
+  background:#F5F1FC;color:var(--ink-3);font-size:11px;font-weight:800}
+.li.on .n{background:var(--brand);color:#fff}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+.li .tx small{display:block;font-size:11px;font-weight:600;color:var(--ink-4);margin-top:2px;line-height:1.35}
+.li.on .tx b{color:var(--brand-deep)}
+
+/* 两根针 */
+.handrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.handbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;
+  border-radius:var(--r-mini);padding:9px;cursor:pointer;transition:.16s;text-align:left}
+.handbtn:hover{border-color:#DCD2EE;box-shadow:0 12px 22px -18px rgba(60,40,96,.7)}
+.handbtn:active{transform:scale(.97)}
+.handbtn i{width:11px;height:30px;border-radius:3px;flex:0 0 auto}
+.handbtn .tx{flex:1;min-width:0}
+.handbtn b{font-size:13px;font-weight:800;display:block;line-height:1.25}
+.handbtn small{font-size:10px;font-weight:600;color:var(--ink-4);display:block;margin-top:2px;line-height:1.35}
+.handbtn.on{background:#FFF4EF;border-color:#FFD3C4;box-shadow:0 0 0 3px rgba(255,122,89,.1) inset}
+.handbtn.on b{color:var(--brand-deep)}
+
+/* 读写输入 */
+.ansrow{display:flex;align-items:center;gap:8px;justify-content:center;padding:2px 0}
+.ansbox{display:flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--line);
+  border-radius:15px;padding:5px 12px;transition:.16s}
+.ansbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,122,89,.12)}
+.ansbox input{width:62px;border:0;outline:0;text-align:center;font-size:28px;font-weight:800;color:var(--brand-deep);
+  font-family:inherit;background:transparent;padding:0}
+.ansbox input::placeholder{color:#D6CCE8}
+.ansbox span{font-size:14px;font-weight:800;color:var(--ink-3)}
+
+.seg{display:flex;gap:4px;background:#F6F2FC;border:1px solid var(--line);border-radius:var(--r-pill);padding:3px}
+.seg button{flex:1 1 0;border:0;background:transparent;color:var(--ink-3);font-size:12px;font-weight:800;
+  padding:6px 4px;border-radius:var(--r-pill);cursor:pointer;transition:.16s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--brand-deep);box-shadow:0 6px 14px -8px rgba(60,40,96,.6)}
+
+/* 一字排开的小贴士 */
+.tips{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.tip{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:9px 11px}
+.tip i{width:21px;height:21px;flex:0 0 auto;border-radius:7px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:11px;font-weight:800;font-style:normal}
+.tip div{font-size:12.5px;font-weight:600;line-height:1.65;color:var(--ink-2)}
+.tip div b{color:var(--ink);font-weight:800}
+
+/* 出题 */
+.dots{display:flex;gap:5px;margin-bottom:9px}
+.dots i{width:100%;height:6px;border-radius:99px;background:var(--line);transition:.25s}
+.dots i.done{background:var(--mint)}
+.dots i.cur{background:var(--brand)}
+.qtext{font-size:16.5px;font-weight:800;line-height:1.6;margin-bottom:10px;letter-spacing:.2px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;
+  border-radius:14px;padding:11px 13px;cursor:pointer;transition:.16s;font-size:14.5px;font-weight:700;
+  color:var(--ink);text-align:left;width:100%}
+.opt:hover{border-color:#D8CDEC;transform:translateX(2px)}
+.opt:active{transform:scale(.985)}
+.opt .k{width:23px;height:23px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;
+  background:#F5F1FC;color:var(--ink-3);font-size:11.5px;font-weight:800}
+.opt.ok{border-color:var(--mint);background:#F1FCFA}
+.opt.ok .k{background:var(--mint);color:#fff}
+.opt.no{border-color:var(--bad);background:#FFF7F6}
+.opt.no .k{background:var(--bad);color:#fff}
+.opt[disabled]{pointer-events:none}
+.pick-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:700;
+  color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:14px;
+  padding:20px 12px;text-align:center;line-height:1.7}
+
+/* 练一练子标签 */
+.subtabs{display:flex;gap:5px;margin-bottom:2px}
+.subtab{flex:1 1 0;border:1px solid var(--line);background:#fff;color:var(--ink-3);font-size:12.5px;
+  font-weight:800;padding:8px 4px;border-radius:12px;cursor:pointer;transition:.16s}
+.subtab.on{background:var(--violet-2);border-color:var(--violet-2);color:#fff;box-shadow:0 10px 20px -12px rgba(106,78,240,.9)}
+
+/* ---------- 总结 ---------- */
+.sumview{flex:1 1 auto;min-height:0;display:flex;gap:14px;overflow:auto}
+.sumleft{flex:1 1 62%;min-width:0;display:flex;flex-direction:column;gap:12px}
+.sumright{flex:0 0 350px;display:flex;flex-direction:column;gap:12px}
+.sumcard{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:22px;
+  box-shadow:var(--sh-card);padding:14px 17px}
+.sumcard h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:.3px}
+.sumcard h3 em{font-style:normal;color:var(--brand-deep);margin-right:6px}
+.sumcard p{margin:6px 0 0;font-size:13px;font-weight:600;line-height:1.72;color:var(--ink-2)}
+.sumcard p b{color:var(--brand-deep)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.routine{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:7px 10px;cursor:pointer;transition:.16s;font-size:12.5px;font-weight:700}
+.rt:hover{border-color:#DCD2EE;transform:translateX(2px)}
+.rt .tm{width:50px;flex:0 0 auto;color:var(--brand-deep);font-weight:800;font-variant-numeric:tabular-nums}
+.rt .ic{font-size:15px}
+#dialRoutine{width:100%;flex:1 1 auto;min-height:196px;display:block}
+
+/* 撒花 / 抖动 / toast */
+.spark{position:fixed;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:999;
+  animation:sparkFly .95s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes sparkFly{
+  0%{transform:translate(-50%,-50%) scale(.5) rotate(0deg);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.9) rotate(var(--rot));opacity:0}
+}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}
+  40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.shake{animation:shakeX .42s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.pop{animation:popIn .26s ease}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:1000;
+  background:rgba(47,42,61,.94);color:#fff;font-size:14px;font-weight:700;padding:11px 22px;
+  border-radius:var(--r-pill);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+  animation:toastIn .28s ease;pointer-events:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1400px){
+  .panel{width:400px}
+  .sumright{flex:0 0 300px}
+}
+@media(max-width:1240px){
+  .cornerCard{display:none}
+  .panel{width:376px}
+}
+@media(max-width:1100px){
+  .introGrid{grid-template-columns:repeat(2,190px);justify-content:center;gap:12px}
+  .ic-card{padding:10px 8px 12px}
+  .ic-time{font-size:17px}
+  .ic-tx{font-size:12px}
+}
+@media(max-width:900px){
+  .title{font-size:19px}
+  .tab{font-size:12.5px;padding:7px 11px}
+}
+@media(max-width:820px){
+  html,body{overflow:auto}
+  .app{height:auto;min-height:100vh;padding:10px;gap:9px}
+  .topbar{flex-wrap:wrap;gap:8px}
+  .title{font-size:17px}
+  .title small{font-size:10px}
+  .tabs{width:100%}
+  .main{flex-direction:column}
+  .stage{flex:0 0 auto;height:58vw;min-height:300px}
+  .panel{width:auto;flex:0 0 auto;padding:12px}
+  .pane{overflow:visible}
+  .sumview{flex-direction:column;overflow:visible}
+  .sumright{flex:0 0 auto}
+  .sgrid{grid-template-columns:1fr}
+  .stage-badge{display:none}
+  .trio{gap:10px;padding:14px}
+  .mini{flex:1 1 0;max-width:130px;padding:3px}
+  .mini-lb{font-size:10px;padding:1px 8px}
+  .lk-body{gap:14px;padding:4px 4px}
+  .lk-item{font-size:13px;padding:9px 10px}
+  .introGrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ic-time{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="title">时间在哪里<small>二年级下册 · 认识时间</small></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-mod="intro">① 时间在哪</button>
+      <button class="tab" data-mod="face">② 认识钟面</button>
+      <button class="tab" data-mod="hands">③ 时针分针</button>
+      <button class="tab" data-mod="read">④ 读写时间</button>
+      <button class="tab" data-mod="set">⑤ 拨一拨</button>
+      <button class="tab" data-mod="prac">⑥ 练一练</button>
+      <button class="tab" data-mod="sum">⑦ 总结</button>
+    </div>
+  </div>
+
+  <div class="main" id="main">
+
+    <!-- ================= 舞台 ================= -->
+    <div class="stage" id="dialStage">
+      <canvas id="dialMain"></canvas>
+
+      <div class="stage-badge" id="badge"><i></i><span id="badgeTx">现在：3 时</span></div>
+
+      <!-- 导入：生活里的四个时刻 -->
+      <div class="ov" id="introWrap">
+        <div class="introBox">
+          <div class="introTitle">时间，藏在这些时刻里</div>
+          <div class="introSub">点一张图，我们就去钟面上把这个时间找出来</div>
+          <div class="introGrid" id="introGrid"></div>
+        </div>
+      </div>
+
+      <!-- 三选一钟面 -->
+      <div class="trio" id="trio" hidden></div>
+
+      <!-- 大字示意 -->
+      <div class="ov" id="bigviz" hidden><div class="bigviz" id="bigvizTx">1 时 = ? 分</div><div class="bigvizSub" id="bigvizSub"></div></div>
+
+      <!-- 连线板 -->
+      <div class="ov" id="linkBoard" hidden>
+        <div class="lk-head">把活动和时间连起来</div>
+        <div class="lk-body">
+          <div class="lk-col left" id="lkLeft"></div>
+          <svg class="lk-svg" id="lkSvg"></svg>
+          <div class="lk-col right" id="lkRight"></div>
+        </div>
+      </div>
+
+      <!-- 读写：写法对照（答完才出现） -->
+      <div class="cornerCard" id="readCard" hidden>
+        <div class="lb">写法对照</div>
+        <div class="cn" id="rcCn">7 时 30 分</div>
+        <div class="dg" id="rcDg">7:30</div>
+      </div>
+    </div>
+
+    <!-- ================= 右栏 ================= -->
+    <div class="panel" id="panel">
+
+      <!-- ① 导入 -->
+      <div class="pane" data-pane="intro">
+        <div class="card">
+          <div class="card-h"><b>时间躲在哪儿？</b><span>找一找</span></div>
+          <div class="say" style="margin-top:0">时间看不见，也摸不着。可它天天陪着你：起床、上学、吃饭、睡觉，每一个时刻都藏在<b>钟面</b>上。</div>
+          <div class="fact"><span><b>7</b>时起床</span><span><b>12</b>时午饭</span><span><b>9</b>时睡觉</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>你怎么知道几点啦？</b><span>想一想</span></div>
+          <div class="say" id="sayIntro" style="margin-top:0">看看墙上的钟、手上的表，还有手机右上角——它们都在告诉我们同一件事：<b>现在是什么时候</b>。</div>
+          <div class="btnrow" style="margin-top:9px">
+            <button class="btn ghost small grow" id="btnIntroClock">看看这些钟面</button>
+            <button class="btn small grow" id="btnIntroGo">去认识钟面 →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>今天的任务</b><span>三个小目标</span></div>
+          <div class="tips">
+            <div class="tip"><i>1</i><div>认清钟面上的<b>数字、大格、小格</b>和两根针。</div></div>
+            <div class="tip"><i>2</i><div>会用<b>几时几分</b>说出钟面上的时间，会写 <b>7:30</b>。</div></div>
+            <div class="tip"><i>3</i><div>能在钟面上<b>拨出</b>时间，还能用时间安排自己的一天。</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 认识钟面 -->
+      <div class="pane" data-pane="face" hidden>
+        <div class="card">
+          <div class="card-h"><b>钟面上有什么？</b><span>点一点</span></div>
+          <div class="list" id="faceList">
+            <button class="li" data-f="nums"><span class="n">1</span><span class="tx"><b>12 个数字</b><small>1、2、3……12 围成一圈</small></span></button>
+            <button class="li" data-f="big"><span class="n">2</span><span class="tx"><b>12 个大格</b><small>两个数字之间是一大格</small></span></button>
+            <button class="li" data-f="small"><span class="n">3</span><span class="tx"><b>60 个小格</b><small>一大格里藏着 5 小格</small></span></button>
+            <button class="li" data-f="hands"><span class="n">4</span><span class="tx"><b>两根针</b><small>短的时针，长的分针</small></span></button>
+          </div>
+          <div class="say" id="sayFace">先点上面的按钮，钟面上会亮起一块地方。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>一起数一数</b><span>慢慢数，不着急</span></div>
+          <div class="btnrow">
+            <button class="btn small grow" id="btnCountBig">数 12 个大格</button>
+            <button class="btn ghost small grow" id="btnCountSmall">数 1 大格的 5 小格</button>
+          </div>
+          <div class="fact"><span><b>12</b>个数字</span><span><b>12</b>个大格</span><span><b>60</b>个小格</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>记住这三句话</b><span>小口诀</span></div>
+          <div class="say" style="margin-top:0;border-left-color:var(--brand)">
+            数字一圈十二个，<br>大格十二小格五，<br>五乘十二六十整。
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 时针和分针 -->
+      <div class="pane" data-pane="hands" hidden>
+        <div class="card">
+          <div class="card-h"><b>两根针，分工不同</b><span>点一点认一认</span></div>
+          <div class="handrow" id="handRow">
+            <button class="handbtn on" data-h="h"><i style="background:var(--h-time)"></i><span class="tx"><b>时针</b><small>又短又粗，走得慢</small></span></button>
+            <button class="handbtn" data-h="m"><i style="background:var(--m-time)"></i><span class="tx"><b>分针</b><small>又长又细，走得快</small></span></button>
+          </div>
+          <div class="say" id="sayHand">钟面上最短最粗的那根，就是<b>时针</b>。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>走一走，看清楚</b><span>看动画</span></div>
+          <div class="btnrow">
+            <button class="btn small grow" id="btnRunBig">分针走 1 大格</button>
+            <button class="btn small grow" id="btnRunLap">分针走 1 圈</button>
+            <button class="btn ghost small grow" id="btnRunHour">时针走 1 大格</button>
+          </div>
+          <div class="say" id="sayRun">分针走 1 小格是 1 分，走 1 大格就是 5 分。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>拖一拖，针会跟着走</b><span>动手试试</span></div>
+          <div class="say" style="margin-top:0">按住钟面上的针，顺时针拖一圈——看，<b>时针也在慢慢往前挪</b>。</div>
+          <div class="btnrow" style="margin-top:9px">
+            <button class="btn ghost small grow" id="btnHandsReset">回到 3 时</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 读写时间 -->
+      <div class="pane" data-pane="read" hidden>
+        <div class="card">
+          <div class="card-h"><b>读时间，三步走</b><span>记牢顺序</span></div>
+          <div class="tips">
+            <div class="tip"><i>1</i><div><b>看时针</b>走过几，就是几时；在两数中间，取<b>走过的那一个</b>。</div></div>
+            <div class="tip"><i>2</i><div><b>数分针</b>从 12 起，一大格 5 分：5、10、15……</div></div>
+            <div class="tip"><i>3</i><div><b>写下来</b>7 时 30 分，也能写成 <b>7:30</b>。</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>读一读，写一写</b><span id="readIdx">第 1 题</span></div>
+          <div class="seg" id="readSeg" style="margin-bottom:9px">
+            <button data-rm="whole" class="on">整时</button>
+            <button data-rm="half">半时</button>
+            <button data-rm="five">几分</button>
+            <button data-rm="any">随机</button>
+          </div>
+          <div class="ansrow">
+            <div class="ansbox"><input id="inH" inputmode="numeric" maxlength="2" placeholder="?"><span>时</span></div>
+            <div class="ansbox"><input id="inM" inputmode="numeric" maxlength="2" placeholder="?"><span>分</span></div>
+          </div>
+          <div class="btnrow" style="justify-content:center;margin-top:10px">
+            <button class="btn" id="btnCheckRead">检查一下</button>
+            <button class="btn ghost" id="btnShowAns">看答案</button>
+            <button class="btn ghost" id="btnNewRead">换一题</button>
+          </div>
+          <div class="say" id="sayRead">先看短针走到哪儿，再看长针指着多少分。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>两种写法</b><span>都要会</span></div>
+          <div class="fact" style="margin-top:0">
+            <span><b>8 时 5 分</b>中文写法</span><span><b>8:05</b>电子写法</span>
+          </div>
+          <div class="say" style="margin-top:8px">电子写法里，分钟<b>不满 10 要补 0</b>，所以 8 时 5 分写成 <b>8:05</b>，不能写成 8:5。</div>
+        </div>
+      </div>
+
+      <!-- ⑤ 拨一拨 -->
+      <div class="pane" data-pane="set" hidden>
+        <div class="card">
+          <div class="card-h"><b>请你拨到</b><span id="setProg">第 1 题</span></div>
+          <div class="bignum" id="setBig">7:00</div>
+          <div class="say" style="margin-top:0" id="saySet">看这个时间，把两根针拨到正确的位置。</div>
+          <div class="btnrow" style="margin-top:9px">
+            <button class="btn grow" id="btnCheckSet">检查一下</button>
+            <button class="btn ghost grow" id="btnHelpSet">帮帮我</button>
+            <button class="btn ghost grow" id="btnNewSet">换一题</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>拨钟小窍门</b><span>两步就好</span></div>
+          <div class="tips">
+            <div class="tip"><i>1</i><div>先拖<b>短针</b>到几时的位置，时针到位了，钟的一半就对了。</div></div>
+            <div class="tip"><i>2</i><div>再拖<b>长针</b>到几分。每走一大格是 <b>5 分</b>，钟面上有淡灰色的小字帮你数。</div></div>
+            <div class="tip"><i>3</i><div>看左上角“你拨的是”，随时对照，别急着交。</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>我的星星</b><span id="setStarTx">0 / 5</span></div>
+          <div class="say" style="margin-top:0" id="sayStar">每拨对一个，就点亮一颗星。慢慢来，五颗星都是你的。</div>
+        </div>
+      </div>
+
+      <!-- ⑥ 练一练 -->
+      <div class="pane" data-pane="prac" hidden>
+        <div class="subtabs" id="subTabs">
+          <button class="subtab on" data-sub="link">连一连</button>
+          <button class="subtab" data-sub="judge">判一判</button>
+          <button class="subtab" data-sub="choice">选一选</button>
+        </div>
+
+        <!-- 连线 -->
+        <div class="subpane" data-subpane="link">
+          <div class="card">
+            <div class="card-h"><b>活动连时间</b><span id="lkProg">0 / 4</span></div>
+            <div class="say" style="margin-top:0" id="lkSay">先点左边的活动，再点右边对应的时间，就能连成一条线。</div>
+            <div class="btnrow" style="margin-top:9px">
+              <button class="btn ghost small grow" id="lkReset">重新连</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><b>小提示</b><span>读时间</span></div>
+            <div class="tips">
+              <div class="tip"><i>1</i><div>分针指着 <b>12</b>，就是整时；指着 <b>6</b>，就是半时。</div></div>
+              <div class="tip"><i>2</i><div>连错了没关系，线会变红提醒你，再试一次就好。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 判断 -->
+        <div class="subpane" data-subpane="judge" hidden>
+          <div class="card">
+            <div class="card-h"><b>这句话对不对？</b><span id="jdProg">1 / 8</span></div>
+            <div class="dots" id="jdDots"></div>
+            <div class="qtext" id="jdText">…</div>
+            <div class="btnrow" id="jdBtnRow">
+              <button class="btn mint grow" id="btnJdYes">✔ 对</button>
+              <button class="btn ghost grow" id="btnJdNo">✘ 错</button>
+              <button class="btn grow" id="btnJdNext" hidden>下一题 →</button>
+            </div>
+            <div class="say" id="jdSay"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><b>判断小提示</b><span>两步</span></div>
+            <div class="tips">
+              <div class="tip"><i>1</i><div>先读时针是几时，再读分针是几分，最后和句子对一对。</div></div>
+              <div class="tip"><i>2</i><div>分针指 3 不是 3 分，是 <b>3 大格 = 15 分</b>，这里最容易错。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 选择 -->
+        <div class="subpane" data-subpane="choice" hidden>
+          <div class="card">
+            <div class="card-h"><b>选一选</b><span id="chProg">1 / 7</span></div>
+            <div class="dots" id="chDots"></div>
+            <div class="qtext" id="chText">…</div>
+            <div class="opts" id="chOpts"></div>
+            <div class="say" id="chSay"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><b>选之前想一想</b><span>两步</span></div>
+            <div class="tips">
+              <div class="tip"><i>1</i><div>钟面题：先看<b>时针</b>，时针不对的可以先排除。</div></div>
+              <div class="tip"><i>2</i><div>文字题：把“<b>大格数 × 5</b>”算一遍，再对照选项。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= 总结 ================= -->
+    <div class="sumview" id="sumview" hidden>
+      <div class="sumleft">
+        <div class="sgrid">
+          <div class="sumcard">
+            <h3><em>1</em>钟面上的秘密</h3>
+            <p><b>12 个数字</b>围成一圈，把钟面分成 <b>12 个大格</b>；每个大格里有 <b>5 个小格</b>，一圈正好 <b>60 个小格</b>。</p>
+          </div>
+          <div class="sumcard">
+            <h3><em>2</em>一快一慢两根针</h3>
+            <p><b>时针</b>又短又粗，走 1 大格是 <b>1 时</b>；<b>分针</b>又长又细，走 1 小格是 <b>1 分</b>，走一圈是 <b>60 分</b>。</p>
+            <p style="margin-top:8px;font-size:16px;color:var(--brand-deep);font-weight:800">1 时 ＝ 60 分</p>
+          </div>
+        </div>
+        <div class="sumcard">
+          <h3><em>3</em>读时间，三步走</h3>
+          <div class="tips">
+            <div class="tip"><i>1</i><div><b>看时针：</b>走过几就是几时；在两数中间，取<b>走过的那一个</b>。</div></div>
+            <div class="tip"><i>2</i><div><b>数分针：</b>从 12 起，一大格 5 分，5、10、15……数到分针停的地方。</div></div>
+            <div class="tip"><i>3</i><div><b>写下来：</b>7 时 30 分，也可以写 7:30；不满 10 分要补 0，如 8:05。</div></div>
+          </div>
+        </div>
+        <div class="sumcard">
+          <h3><em>4</em>时间藏在生活里</h3>
+          <p>一天有 <b>24 小时</b>，钟面上的针要转 <b>2 圈</b>。按时起床、按时上学、按时睡觉，做时间的小主人。</p>
+          <p>古时候没有钟表，人们用<b>日晷</b>看影子、用<b>沙漏</b>漏沙、用<b>水钟</b>滴水来计时——它们都是钟表的“老祖宗”。</p>
+        </div>
+        <div class="sumcard">
+          <h3><em>5</em>一分钟有多长</h3>
+          <p>1 分钟里，你能跳绳约 <b>120 下</b>、写 <b>30 个</b>字、深呼吸 <b>20 次</b>、拍手 <b>80 下</b>。时间看不见，但它一直往前走——所以要<b>珍惜每一分钟</b>。</p>
+        </div>
+      </div>
+      <div class="sumright">
+        <div class="sumcard" style="padding:12px 14px">
+          <h3 style="font-size:15px">我的一天</h3>
+          <div class="routine" id="routine"></div>
+        </div>
+        <div class="sumcard" style="padding:12px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column">
+          <canvas id="dialRoutine"></canvas>
+          <div class="say" id="sayRoutine" style="margin-top:6px;font-size:12px">点一个时间，看看那时候的钟面。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   0. 小工具
+   ========================================================================= */
+function $(id){return document.getElementById(id);}
+function pad2(n){return (n<10?'0':'')+n;}
+function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+/* 整时不说“5 时 0 分”，说“5 时”；其余照读 */
+function cnTime(h,m){return h+' 时'+(m?(' '+m+' 分'):'');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var AC=null;
+function ac(){
+  if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function tone(freq,dur,type,vol,delay){
+  var c=ac();if(!c)return;
+  var t0=c.currentTime+(delay||0);
+  var o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol==null?0.18:vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,t0+(dur||0.18));
+  o.connect(g);g.connect(c.destination);
+  o.start(t0);o.stop(t0+(dur||0.18)+0.03);
+}
+function sndOk(){tone(784,0.16,'sine',0.15,0);tone(1046,0.20,'sine',0.13,0.09);tone(1318,0.26,'sine',0.11,0.18);}
+function sndNo(){tone(300,0.16,'triangle',0.15,0);tone(220,0.24,'triangle',0.13,0.11);}
+function sndTick(){tone(1200,0.05,'sine',0.05,0);}
+function sndStar(){tone(1046,0.12,'sine',0.13,0);tone(1318,0.16,'sine',0.12,0.1);tone(1568,0.22,'sine',0.1,0.2);}
+
+function confetti(x,y){
+  var colors=['#FF7A59','#2EC4B6','#7A63EE','#FFD166','#FF9F1C','#6A4EF0'];
+  var cx=(x==null?window.innerWidth/2:x);
+  var cy=(y==null?window.innerHeight*0.42:y);
+  for(var i=0;i<22;i++){
+    var d=document.createElement('i');
+    d.className='spark';
+    d.style.left=cx+'px';d.style.top=cy+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty('--dx',(Math.random()*2-1)*300+'px');
+    d.style.setProperty('--dy',(Math.random()*-1.15-0.25)*300+'px');
+    d.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(d);
+    (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},1050);})(d);
+  }
+}
+var toastTimer=null;
+function toast(msg){
+  var old=document.querySelector('.toast');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var d=document.createElement('div');
+  d.className='toast';d.textContent=msg;
+  document.body.appendChild(d);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},2200);
+}
+function shakeEl(el){
+  if(!el)return;
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  setTimeout(function(){el.classList.remove('shake');},480);
+}
+
+/* =========================================================================
+   1. 刻度盘引擎 ClockDial
+   全部时间收敛成一个 totalSec，指针角度全部由它推。
+   ========================================================================= */
+var FULL=43200;   // 12 小时 = 43200 秒（钟面一圈）
+
+class ClockDial{
+  constructor(canvas,opt){
+    this.cv=canvas;
+    this.ctx=canvas.getContext('2d');
+    this.o=Object.assign({
+      numbers:true,
+      five:false,
+      bigTicks:true,
+      minuteTicks:true,
+      showH:true, showM:true, showS:false,
+      drag:false,
+      dragMode:'both',    // 'both' | 'h' | 'm'
+      snap:1,             // 分钟吸附粒度
+      handTags:false,
+      totalSec:3*3600,
+      face:'#FFFFFF',
+      onChange:null
+    },opt||{});
+
+    this.totalSec=this.o.totalSec;
+    this.running=false;
+    this.dirty=true;
+    this._last=0;
+    this._anim=null;
+    this.dim=null;
+    this.litBig=0;
+    this.litSmall=0;
+    this.litNums=false;
+    this.hotNum=0;
+
+    this.w=0;this.h=0;this.R=0;
+    ClockDial.list.push(this);
+    this._bindEvents();
+    this.resize();
+  }
+
+  resize(){
+    if(!this.cv.isConnected)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var r=this.cv.getBoundingClientRect();
+    var w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+    if(w===this.w&&h===this.h&&this._dpr===dpr)return;
+    this._dpr=dpr;
+    this.cv.width=Math.round(w*dpr);
+    this.cv.height=Math.round(h*dpr);
+    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+    this.w=w;this.h=h;
+    this.R=Math.min(w,h)/2*0.885;
+    this.dirty=true;
+  }
+
+  get hour12(){var v=Math.floor(this.totalSec/3600)%12;return v===0?12:v;}
+  get minute(){return Math.floor(this.totalSec/60)%60;}
+  get text(){return cnTime(this.hour12,this.minute);}
+  get digital(){return this.hour12+':'+pad2(this.minute);}
+
+  /* 12 时映射必须是 hh%12（12 → 0），写成 (hh-1)%12 会让所有针落后一格 */
+  setTime(hh,mm,ss,quiet){
+    var h=((hh%12)+12)%12;
+    this.totalSec=h*3600+(mm||0)*60+(ss||0);
+    this.dirty=true;
+    if(!quiet&&this.o.onChange)this.o.onChange(this);
+    return this;
+  }
+  setTotal(sec,quiet){
+    this.totalSec=((sec%FULL)+FULL)%FULL;
+    this.dirty=true;
+    if(!quiet&&this.o.onChange)this.o.onChange(this);
+    return this;
+  }
+  norm(){this.totalSec=((this.totalSec%FULL)+FULL)%FULL;}
+
+  animateTo(sec,dur,cb){
+    var from=this.totalSec,to=sec;
+    while(to<from)to+=FULL;
+    this._anim={from:from,to:to,t0:(performance.now?performance.now():Date.now()),dur:dur||1200,cb:cb};
+  }
+  animateToTime(hh,mm,dur,cb){
+    var h=((hh%12)+12)%12;
+    this.animateTo(h*3600+(mm||0)*60,dur,cb);
+  }
+  stopAnim(){this._anim=null;}
+
+  angOf(kind){
+    var t=this.totalSec;
+    if(kind==='s')return (t%60)/60*Math.PI*2;
+    if(kind==='m')return (t%3600)/3600*Math.PI*2;
+    return (t%FULL)/FULL*Math.PI*2;
+  }
+  _pt(ang,r){return [this.w/2+Math.sin(ang)*r,this.h/2-Math.cos(ang)*r];}
+
+  draw(){
+    var ctx=this.ctx,w=this.w,h=this.h,R=this.R;
+    if(!w||!h||!R)return;
+    var cx=w/2,cy=h/2,o=this.o;
+
+    ctx.clearRect(0,0,w,h);
+
+    ctx.save();
+    ctx.shadowColor='rgba(60,40,96,.16)';
+    ctx.shadowBlur=R*0.16;
+    ctx.shadowOffsetY=R*0.05;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
+    ctx.fillStyle=o.face;ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
+    ctx.strokeStyle='#E9E1F5';ctx.lineWidth=Math.max(2,R*0.016);ctx.stroke();
+
+    ctx.beginPath();ctx.arc(cx,cy,R*0.955,0,Math.PI*2);
+    ctx.strokeStyle='rgba(233,225,245,.95)';ctx.lineWidth=1;ctx.stroke();
+
+    if(o.minuteTicks){
+      ctx.lineCap='round';
+      for(var i=0;i<60;i++){
+        if(i%5===0)continue;
+        var a=i/60*Math.PI*2;
+        var p1=this._pt(a,R*0.905),p2=this._pt(a,R*0.958);
+        ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
+        var on=this.litSmall>0&&i<this.litSmall;
+        ctx.strokeStyle=on?'rgba(255,122,89,.85)':'#CFC7E0';
+        ctx.lineWidth=Math.max(1,R*(on?0.014:0.008));
+        ctx.stroke();
+      }
+    }
+
+    if(o.bigTicks){
+      ctx.lineCap='round';
+      for(var j=0;j<12;j++){
+        var b=j/12*Math.PI*2;
+        var q1=this._pt(b,R*0.880),q2=this._pt(b,R*0.958);
+        ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);
+        var lit=this.litBig>0&&j<this.litBig;
+        ctx.strokeStyle=lit?'#FF7A59':'#2F2A3D';
+        ctx.lineWidth=Math.max(2,R*(lit?0.030:0.021));
+        ctx.stroke();
+      }
+    }
+
+    if(o.numbers){
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      var smallFace=R<132;
+      var nSize=R*(smallFace?0.176:0.143);
+      var nPos=R*(smallFace?0.735:0.772);
+      ctx.font='800 '+nSize.toFixed(1)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+      for(var k=1;k<=12;k++){
+        var ka=k/12*Math.PI*2;
+        var kp=this._pt(ka,nPos);
+        ctx.fillStyle=(this.litNums||this.hotNum===k)?'#FF7A59':'#2F2A3D';
+        ctx.fillText(String(k),kp[0],kp[1]);
+      }
+    }
+
+    if(o.five){
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='700 '+(R*0.082).toFixed(1)+'px "Microsoft YaHei","PingFang SC",sans-serif';
+      ctx.fillStyle='#A49CB8';
+      for(var m2=1;m2<12;m2++){
+        var ma=m2/12*Math.PI*2;
+        var mp=this._pt(ma,R*0.590);
+        ctx.fillText(String(m2*5),mp[0],mp[1]);
+      }
+    }
+
+    var aw=R*0.062,am=R*0.040;
+    var lh=R*0.580,lm=R*0.700;
+    var self=this;
+    function alphaFor(key){if(!self.dim)return 1;return self.dim===key?1:0.12;}
+
+    if(o.showH){
+      ctx.save();ctx.globalAlpha=alphaFor('h');
+      this._hand(this.angOf('h'),lh,aw,'#FF7A59',R*0.100);
+      ctx.restore();
+    }
+    if(o.showM){
+      ctx.save();ctx.globalAlpha=alphaFor('m');
+      this._hand(this.angOf('m'),lm,am,'#6A4EF0',R*0.110);
+      ctx.restore();
+    }
+    if(o.showS){
+      ctx.save();ctx.globalAlpha=alphaFor('s');
+      this._hand(this.angOf('s'),R*0.755,R*0.012,'#2EC4B6',R*0.150);
+      ctx.restore();
+    }
+
+    ctx.beginPath();ctx.arc(cx,cy,R*0.046,0,Math.PI*2);
+    ctx.fillStyle='#fff';ctx.fill();
+    ctx.strokeStyle='rgba(60,40,96,.10)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,R*0.024,0,Math.PI*2);
+    ctx.fillStyle='#2F2A3D';ctx.fill();
+
+    if(o.handTags){
+      var tags=[];
+      if(o.showH)tags.push(['时',this.angOf('h'),lh*0.74,'#FF7A59']);
+      if(o.showM)tags.push(['分',this.angOf('m'),lm*0.74,'#6A4EF0']);
+      for(var t=0;t<tags.length;t++){
+        var tp=this._pt(tags[t][1],tags[t][2]);
+        this._tag(tags[t][0],tp[0],tp[1],tags[t][3],R*0.075);
+      }
+    }
+  }
+
+  /* 锥形指针：底线略收、中段最宽、尖端收成一点。
+     早期用 lineCap:round 画粗线，出来像根香肠，孩子认不出“针”。 */
+  _hand(ang,len,wid,color,tail){
+    var ctx=this.ctx;
+    var tip=this._pt(ang,len);
+    var back=this._pt(ang+Math.PI,tail);
+    var nx=Math.cos(ang),ny=Math.sin(ang);
+    var hw=wid/2;
+    var sh=this._pt(ang,len*0.87);
+    var sw=hw*0.74,bw=hw*0.68;
+
+    ctx.beginPath();
+    ctx.moveTo(back[0]+nx*bw,back[1]+ny*bw);
+    ctx.lineTo(sh[0]+nx*sw,sh[1]+ny*sw);
+    ctx.lineTo(tip[0],tip[1]);
+    ctx.lineTo(sh[0]-nx*sw,sh[1]-ny*sw);
+    ctx.lineTo(back[0]-nx*bw,back[1]-ny*bw);
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+    ctx.lineJoin='round';
+    ctx.lineWidth=Math.max(1,wid*0.20);
+    ctx.strokeStyle=color;
+    ctx.stroke();
+  }
+
+  _tag(text,x,y,color,size){
+    var ctx=this.ctx;
+    var wd=size*1.75,ht=size*1.62;
+    ctx.save();
+    ctx.beginPath();
+    var r=ht/2;
+    ctx.moveTo(x-wd/2+r,y-ht/2);
+    ctx.arcTo(x+wd/2,y-ht/2,x+wd/2,y+ht/2,r);
+    ctx.arcTo(x+wd/2,y+ht/2,x-wd/2,y+ht/2,r);
+    ctx.arcTo(x-wd/2,y+ht/2,x-wd/2,y-ht/2,r);
+    ctx.arcTo(x-wd/2,y-ht/2,x+wd/2,y-ht/2,r);
+    ctx.closePath();
+    ctx.fillStyle='#fff';ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,size*0.14);ctx.stroke();
+    ctx.fillStyle=color;
+    ctx.font='800 '+(size*0.92).toFixed(1)+'px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(text,x,y+size*0.04);
+    ctx.restore();
+  }
+
+  step(ts){
+    var need=false;
+    if(this._anim){
+      var k=(ts-this._anim.t0)/this._anim.dur;
+      if(k>1)k=1;
+      var e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      this.totalSec=this._anim.from+(this._anim.to-this._anim.from)*e;
+      if(k>=1){
+        var cb=this._anim.cb;
+        this._anim=null;
+        this.norm();
+        if(cb)cb();
+        if(this.o.onChange)this.o.onChange(this);
+      }
+      need=true;
+    }else if(this.running){
+      var dt=this._last?(ts-this._last)/1000:0;
+      if(dt>0.25)dt=0.25;
+      this.totalSec+=dt;
+      if(this.totalSec>=FULL)this.totalSec-=FULL;
+      need=true;
+    }
+    this._last=ts;
+    if(need||this.dirty){this.draw();this.dirty=false;}
+  }
+
+  _local(ev){
+    var r=this.cv.getBoundingClientRect();
+    return {x:ev.clientX-r.left,y:ev.clientY-r.top};
+  }
+  _polar(p){
+    var dx=p.x-this.w/2,dy=p.y-this.h/2;
+    var r=Math.sqrt(dx*dx+dy*dy);
+    var a=Math.atan2(dx,-dy);
+    if(a<0)a+=Math.PI*2;
+    return {r:r,a:a};
+  }
+
+  /* 按指针绝对角度定位（不做累积），好处是跨 12 点不会整圈倒退；
+     teaching 模式：拖时针只改时、拖分针只改分，孩子不用拖着分针转七八圈。 */
+  _setByAngle(a,kind){
+    var snap=this.o.snap||1;
+    if(kind==='m'){
+      var m=Math.round(a/(Math.PI*2)*60/snap)*snap%60;
+      var h=Math.floor(this.totalSec/3600);
+      this.totalSec=h*3600+m*60;
+    }else{
+      var mins=this.minute;
+      var idx=Math.round(a/(Math.PI*2)*12-mins/60);
+      idx=((idx%12)+12)%12;
+      this.totalSec=idx*3600+mins*60;
+    }
+    this.norm();
+    this.dirty=true;
+    if(this.o.onChange)this.o.onChange(this);
+  }
+
+  _bindEvents(){
+    var self=this;
+    this.cv.style.touchAction='none';
+    this.cv.style.cursor='default';
+
+    var dragging=null,downP=null,moved=0;
+
+    this.cv.addEventListener('pointerdown',function(ev){
+      if(!self.o.drag)return;
+      var p=self._local(ev),pol=self._polar(p);
+      if(pol.r>self.R*0.99)return;
+      var mode=self.o.dragMode||'both';
+      dragging=(mode==='both')?(pol.r<self.R*0.42?'h':'m'):mode;
+      downP=p;moved=0;
+      self.cv.setPointerCapture&&self.cv.setPointerCapture(ev.pointerId);
+      self.cv.style.cursor='grabbing';
+      ev.preventDefault();
+    });
+
+    this.cv.addEventListener('pointermove',function(ev){
+      if(!dragging)return;
+      var p=self._local(ev);
+      var d0=Math.abs(p.x-downP.x)+Math.abs(p.y-downP.y);
+      if(d0>moved)moved=d0;
+      if(moved<4)return;
+      var pol=self._polar(p);
+      self._setByAngle(pol.a,dragging);
+    });
+
+    function endDrag(ev){
+      if(!dragging)return;
+      if(moved<4){
+        var pol=self._polar(self._local(ev));
+        self._setByAngle(pol.a,dragging);
+      }
+      dragging=null;
+      if(self.o.drag)self.cv.style.cursor='grab';
+    }
+    this.cv.addEventListener('pointerup',endDrag);
+    this.cv.addEventListener('pointercancel',function(){
+      dragging=null;
+      if(self.o.drag)self.cv.style.cursor='grab';
+    });
+
+    this.cv.addEventListener('pointerenter',function(){if(self.o.drag)self.cv.style.cursor='grab';});
+  }
+}
+ClockDial.list=[];
+
+/* 一个 rAF 驱动所有实例，只有需要时才重绘 */
+(function raf(){
+  function frame(ts){
+    for(var i=0;i<ClockDial.list.length;i++)ClockDial.list[i].step(ts);
+    if(dial&&dial.running&&ts-_lastBadge>200){_lastBadge=ts;updateBadge();}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+var _lastBadge=0;
+
+/* =========================================================================
+   2. 主钟面（必须在所有按钮绑定之前建好）
+   ========================================================================= */
+var dial=new ClockDial($('dialMain'),{
+  numbers:true,five:false,showS:false,
+  drag:true,dragMode:'both',snap:1,
+  totalSec:3*3600,
+  onChange:function(d){
+    if(curMod==='set'){updateBadge();}
+    if(curMod==='read'){updateBadge();}
+    if(curMod==='hands'&&!d._anim){updateBadge();}
+  }
+});
+
+var ro=new ResizeObserver(function(){resizeAll();});
+ro.observe($('dialStage'));
+ro.observe($('sumview'));
+
+function resizeAll(){
+  for(var i=ClockDial.list.length-1;i>=0;i--){
+    var d=ClockDial.list[i];
+    if(!d.cv.isConnected){ClockDial.list.splice(i,1);continue;}
+    d.resize();
+  }
+}
+window.addEventListener('resize',function(){setTimeout(resizeAll,60);});
+
+/* 舞台模式：clock / intro / trio / bigviz / link */
+var stageMode='intro';
+function setStage(mode){
+  stageMode=mode;
+  $('introWrap').hidden=(mode!=='intro');
+  $('trio').hidden=(mode!=='trio');
+  $('bigviz').hidden=(mode!=='bigviz');
+  $('linkBoard').hidden=(mode!=='link');
+  $('dialMain').hidden=(mode!=='clock');
+  if(mode==='link')setTimeout(drawLinks,30);
+  setTimeout(resizeAll,30);
+}
+
+/* 通用：清掉舞台上的临时小钟面（导入页的四张卡是常驻的，不能误删） */
+function clearMinis(){
+  for(var i=ClockDial.list.length-1;i>=0;i--){
+    var d=ClockDial.list[i];
+    if(d._mini&&!d._intro)ClockDial.list.splice(i,1);
+  }
+  $('trio').innerHTML='';
+}
+
+var curMod='intro';
+var badgeOn=true;
+function updateBadge(){
+  var b=$('badge');
+  if(!badgeOn){b.hidden=true;return;}
+  b.hidden=false;
+  var pre=(curMod==='set')?'你拨的是':'现在';
+  $('badgeTx').textContent=pre+'：'+dial.text;
+}
+
+/* =========================================================================
+   3. ① 导入 · 时间在哪里
+   ========================================================================= */
+var SCENES=[
+  {h:7,m:0,  em:'🌅',tx:'起床，刷牙洗脸',lb:'7 时'},
+  {h:7,m:30, em:'🎒',tx:'背上书包去上学',lb:'7 时 30 分'},
+  {h:12,m:0, em:'🍚',tx:'在学校吃午饭',  lb:'12 时'},
+  {h:8,m:30, em:'📖',tx:'睡前读绘本',    lb:'8 时 30 分'}
+];
+
+(function buildIntro(){
+  var host=$('introGrid');
+  SCENES.forEach(function(s){
+    var d=document.createElement('div');
+    d.className='ic-card';
+    var em=document.createElement('div');em.className='ic-emoji';em.textContent=s.em;
+    var cv=document.createElement('canvas');
+    var tm=document.createElement('div');tm.className='ic-time';tm.textContent=s.lb;
+    var tx=document.createElement('div');tx.className='ic-tx';tx.textContent=s.tx;
+    d.appendChild(em);d.appendChild(cv);d.appendChild(tm);d.appendChild(tx);
+    host.appendChild(d);
+
+    var md=new ClockDial(cv,{
+      numbers:true,five:false,showS:false,minuteTicks:false,
+      totalSec:(s.h%12)*3600+s.m*60
+    });
+    md._mini=true;md._intro=true;
+
+    d.addEventListener('click',function(){
+      sndTick();
+      readPending={h:s.h,m:s.m};
+      switchModule('read');
+      startRead(s.h,s.m);
+    });
+  });
+})();
+
+$('btnIntroClock').addEventListener('click',function(){
+  sndTick();
+  setStage('intro');
+  $('sayIntro').innerHTML='这四张图里的时间，都藏在钟面上。点一张图，我们就去钟面上找一找它。';
+});
+$('btnIntroGo').addEventListener('click',function(){sndTick();switchModule('face');});
+
+/* =========================================================================
+   4. ② 认识钟面
+   ========================================================================= */
+var FACE_SAY={
+  nums:'钟面上有 <b>12 个数字</b>：1、2、3 一直到 12，一个接一个围成一圈。最大的 12 在最上面。',
+  big:'两个数字之间就是 <b>1 个大格</b>。从 12 数到 12，一圈正好 <b>12 个大格</b>。',
+  small:'1 个大格里还藏着 <b>5 个小格</b>。12 × 5 = <b>60 个小格</b>，走完一圈就是 60 分。',
+  hands:'短而粗的是<b>时针</b>，走 1 大格是 1 时；长而细的是<b>分针</b>，走 1 小格是 1 分。'
+};
+
+function facePick(kind){
+  document.querySelectorAll('#faceList .li').forEach(function(b){
+    b.classList.toggle('on',b.dataset.f===kind);
+  });
+  dial.litBig=0;dial.litSmall=0;dial.litNums=false;dial.hotNum=0;
+  dial.dim=null;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.o.handTags=false;
+  dial.o.drag=false;
+  dial.cv.style.cursor='default';
+
+  if(kind==='nums'){dial.litNums=true;}
+  if(kind==='big'){dial.litBig=12;}
+  if(kind==='small'){dial.litSmall=60;}
+  if(kind==='hands'){dial.o.handTags=true;}
+  dial.dirty=true;
+  $('sayFace').innerHTML=FACE_SAY[kind];
+  sndTick();
+}
+document.querySelectorAll('#faceList .li').forEach(function(b){
+  b.addEventListener('click',function(){facePick(b.dataset.f);});
+});
+
+$('btnCountBig').addEventListener('click',function(){
+  dial.litBig=0;dial.litSmall=0;dial.litNums=false;dial.dirty=true;
+  $('sayFace').innerHTML='一起来数大格：<b>1、2、3……</b>数字和数字之间就是一个大格。';
+  var n=0;
+  var t=setInterval(function(){
+    n++;
+    dial.litBig=n;
+    dial.dirty=true;
+    sndTick();
+    if(n>=12){
+      clearInterval(t);
+      $('sayFace').innerHTML='数好啦！钟面上一共有 <b>12 个大格</b>，每个大格正对着一个数字。';
+      setTimeout(function(){dial.litBig=0;dial.dirty=true;},1500);
+    }
+  },140);
+});
+
+$('btnCountSmall').addEventListener('click',function(){
+  dial.litSmall=0;dial.litBig=0;dial.dirty=true;
+  $('sayFace').innerHTML='看看 12 和 1 之间，一小格一小格地数——';
+  var n=0;
+  var t=setInterval(function(){
+    n++;
+    dial.litSmall=n;
+    dial.dirty=true;
+    sndTick();
+    if(n>=5){
+      clearInterval(t);
+      $('sayFace').innerHTML='1 个大格里有 <b>5 个小格</b>。12 个 5 就是 <b>60 个小格</b>。';
+      setTimeout(function(){dial.litSmall=0;dial.dirty=true;},1800);
+    }
+  },240);
+});
+
+/* =========================================================================
+   5. ③ 时针和分针
+   ========================================================================= */
+var HAND_SAY={
+  h:'又短又粗的是<b>时针</b>。它走 1 大格，时间就过去 <b>1 小时</b>，走得最慢。',
+  m:'又长又细的是<b>分针</b>。它走 1 小格是 <b>1 分</b>，走一大格是 <b>5 分</b>，走一圈是 <b>60 分</b>。'
+};
+
+function handPick(which){
+  document.querySelectorAll('.handbtn').forEach(function(b){
+    b.classList.toggle('on',b.dataset.h===which);
+  });
+  dial.o.showH=(which==='h');
+  dial.o.showM=(which==='m');
+  dial.o.handTags=true;
+  dial.o.drag=true;
+  dial.cv.style.cursor='grab';
+  dial.dirty=true;
+  $('sayHand').innerHTML=HAND_SAY[which];
+  sndTick();
+}
+document.querySelectorAll('.handbtn').forEach(function(b){
+  b.addEventListener('click',function(){handPick(b.dataset.h);});
+});
+
+function showBothHands(){
+  document.querySelectorAll('.handbtn').forEach(function(b){b.classList.remove('on');});
+  dial.o.showH=true;dial.o.showM=true;dial.o.handTags=true;
+  dial.dirty=true;
+}
+
+$('btnRunBig').addEventListener('click',function(){
+  dial.running=false;dial.stopAnim();
+  showBothHands();
+  var from=Math.floor(dial.totalSec/60)*60;
+  dial.setTotal(from,true);
+  dial.o.drag=false;
+  $('sayRun').innerHTML='分针从 12 走到 1，走了一大格——<b>5 分</b>。';
+  dial.animateTo(from+300,1600,function(){
+    $('sayRun').innerHTML='1 大格 = <b>5 小格 = 5 分</b>。分针指着 1 就是 5 分，指着 2 就是 10 分。';
+    dial.o.drag=true;dial.cv.style.cursor='grab';
+    sndOk();
+  });
+});
+
+$('btnRunLap').addEventListener('click',function(){
+  dial.running=false;dial.stopAnim();
+  showBothHands();
+  var from=Math.floor(dial.totalSec/3600)*3600;
+  dial.setTotal(from,true);
+  dial.o.drag=false;
+  $('sayRun').innerHTML='分针要转一整圈，注意看 <b>时针</b>在做什么。';
+  dial.animateTo(from+3600,4200,function(){
+    $('sayRun').innerHTML='分针走 1 圈 = <b>60 分</b>，时针刚好走 <b>1 大格 = 1 时</b>。所以 <b>1 时 = 60 分</b>。';
+    dial.o.drag=true;dial.cv.style.cursor='grab';
+    sndOk();
+  });
+});
+
+$('btnRunHour').addEventListener('click',function(){
+  dial.running=false;dial.stopAnim();
+  showBothHands();
+  var from=Math.floor(dial.totalSec/3600)*3600;
+  dial.setTotal(from,true);
+  dial.o.drag=false;
+  $('sayRun').innerHTML='时针慢悠悠地走 1 大格，可它走这一格，分针要转一整圈呢。';
+  dial.animateTo(from+3600,2200,function(){
+    $('sayRun').innerHTML='时针走 <b>1 大格 = 1 小时</b>。三根针里它最慢。';
+    dial.o.drag=true;dial.cv.style.cursor='grab';
+    sndOk();
+  });
+});
+
+$('btnHandsReset').addEventListener('click',function(){
+  dial.stopAnim();dial.running=false;
+  dial.setTime(3,0,0,true);
+  dial.o.five=false;
+  dial.o.drag=true;
+  dial.cv.style.cursor='grab';
+  dial.dirty=true;
+  updateBadge();
+  $('sayRun').innerHTML='回到 3 时。拖着长针转一圈，看看短针挪了多少。';
+  sndTick();
+});
+
+/* =========================================================================
+   6. ④ 读写时间
+   ========================================================================= */
+var readMode='whole';
+var readN=0;
+var readLocked=false;
+var readPending=null;
+var readTimer=null;
+var setTimer=null;
+
+function randTime(mode){
+  if(mode==='whole')return {h:randInt(1,12),m:0};
+  if(mode==='half')return {h:randInt(1,12),m:30};
+  if(mode==='five')return {h:randInt(1,12),m:randInt(1,11)*5};
+  var r=Math.random();
+  if(r<0.3)return {h:randInt(1,12),m:0};
+  if(r<0.6)return {h:randInt(1,12),m:30};
+  return {h:randInt(1,12),m:randInt(1,11)*5};
+}
+
+function startRead(h,m){
+  if(curMod!=='read')return;
+  clearTimeout(readTimer);   /* 防止上个环节的“自动下一题”定时器跑到别的模块里改时间 */
+  readN++;
+  readLocked=false;
+  $('readIdx').textContent='第 '+readN+' 题';
+  var t=(h==null)?randTime(readMode):{h:h,m:m};
+
+  dial.stopAnim();dial.running=false;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.o.handTags=false;
+  dial.o.drag=true;
+  dial.o.five=false;
+  dial.cv.style.cursor='grab';
+  dial.dim=null;
+  dial.setTime(t.h,t.m,0,true);
+  dial.dirty=true;
+
+  $('inH').value='';$('inM').value='';
+  $('sayRead').className='say';
+  $('sayRead').innerHTML='先看短针走到哪儿，再看长针指着多少分。';
+  $('btnCheckRead').classList.remove('dim');
+  $('readCard').hidden=true;
+  badgeOn=false;updateBadge();   /* 读写环节绝不能把答案直接印在角标上 */
+}
+
+function checkRead(){
+  if(readLocked)return;
+  var vh=$('inH').value.trim(),vm=$('inM').value.trim();
+  if(vh===''||vm===''){toast('两个空都要填哦～');shakeEl($('inH'));return;}
+  var H=Number(vh),M=Number(vm);
+  if(!isFinite(H)||!isFinite(M)){toast('写数字就好，比如 7 和 30');return;}
+
+  var th=dial.hour12,tm=dial.minute;
+  if(H===th&&M===tm){
+    readLocked=true;
+    $('sayRead').className='say good';
+    $('sayRead').innerHTML='太棒了！就是 <b>'+cnTime(th,tm)+'</b>，也可以写成 <b>'+th+':'+pad2(tm)+'</b>。';
+    showReadCard(th,tm);
+    confetti(window.innerWidth*0.34,window.innerHeight*0.44);
+    sndOk();
+    clearTimeout(readTimer);
+    readTimer=setTimeout(function(){startRead();},1800);
+  }else{
+    sndNo();
+    shakeEl($('sayRead'));
+    $('sayRead').className='say bad';
+    if(H===th&&M!==tm){
+      $('sayRead').innerHTML='时针找对啦，是 <b>'+th+' 时</b>。分针再数数：从 12 开始，一大格 5 分，你数到 '+tm+' 分的位置了吗？';
+    }else if(H!==th&&M===tm){
+      $('sayRead').innerHTML='分钟数对了！再看短针——它正走在 <b>'+th+'</b> 和 '+((th%12)+1)+' 之间，所以是 <b>'+th+' 时</b>。';
+    }else{
+      $('sayRead').innerHTML='别急，两句口诀：<b>短针走过几就是几时</b>，<b>长针一大格是 5 分</b>。再看看？';
+    }
+  }
+}
+
+function showReadCard(h,m){
+  $('rcCn').textContent=cnTime(h,m);
+  $('rcDg').textContent=h+':'+pad2(m);
+  $('readCard').hidden=false;
+  $('readCard').classList.remove('pop');
+  void $('readCard').offsetWidth;
+  $('readCard').classList.add('pop');
+}
+
+$('btnCheckRead').addEventListener('click',checkRead);
+$('btnNewRead').addEventListener('click',function(){sndTick();startRead();});
+$('btnShowAns').addEventListener('click',function(){
+  var th=dial.hour12,tm=dial.minute;
+  $('inH').value=th;$('inM').value=tm;
+  $('sayRead').className='say';
+  $('sayRead').innerHTML='这个钟面是 <b>'+cnTime(th,tm)+'</b>。写法：<b>'+th+':'+pad2(tm)+'</b>。';
+  showReadCard(th,tm);
+  dial.o.five=true;dial.dirty=true;
+  setTimeout(function(){dial.o.five=false;dial.dirty=true;},6000);
+  readLocked=true;
+  sndTick();
+});
+$('inH').addEventListener('keydown',function(e){if(e.key==='Enter')$('inM').focus();});
+$('inM').addEventListener('keydown',function(e){if(e.key==='Enter')checkRead();});
+
+document.querySelectorAll('#readSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#readSeg button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    readMode=b.dataset.rm;
+    sndTick();
+    startRead();
+  });
+});
+
+/* =========================================================================
+   7. ⑤ 拨一拨
+   ========================================================================= */
+var SET_LIST=[{h:7,m:0},{h:7,m:30},{h:9,m:15},{h:3,m:45},{h:11,m:20}];
+var setIdx=0,setStars=0,setLocked=false,curTarget=SET_LIST[0];
+
+function drawStars(){
+  var s='';
+  for(var i=0;i<SET_LIST.length;i++)s+=(i<setStars?'★':'☆');
+  $('setStarTx').textContent=setStars+' / '+SET_LIST.length;
+  $('sayStar').innerHTML='已点亮 <b>'+s+'</b>　每拨对一个，就点亮一颗星。';
+}
+
+function loadSet(i){
+  clearTimeout(setTimer);
+  setIdx=((i%SET_LIST.length)+SET_LIST.length)%SET_LIST.length;
+  curTarget=SET_LIST[setIdx];
+  setLocked=false;
+
+  $('setProg').textContent='第 '+(setIdx+1)+' 题';
+  $('setBig').textContent=curTarget.h+':'+pad2(curTarget.m);
+  drawStars();
+
+  $('saySet').className='say';
+  $('saySet').innerHTML='要拨到 <b>'+cnTime(curTarget.h,curTarget.m)+'</b>。先拖短针，再拖长针。';
+  $('btnCheckSet').classList.remove('dim');
+
+  dial.stopAnim();dial.running=false;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.o.five=true;          // 拨钟时给 5/10/15 的淡灰小字，帮孩子数分
+  dial.o.handTags=false;
+  dial.o.drag=true;dial.o.dragMode='both';
+  dial.dim=null;
+  dial.cv.style.cursor='grab';
+  dial.setTime(12,0,0,true);
+  dial.dirty=true;
+  updateBadge();
+}
+
+function checkSet(){
+  if(setLocked)return;
+  var th=curTarget.h,tm=curTarget.m;
+  var h=dial.hour12,m=dial.minute;
+
+  if(h===th&&m===tm){
+    setLocked=true;
+    setStars=Math.min(SET_LIST.length,setStars+1);
+    drawStars();
+    $('saySet').className='say good';
+    $('saySet').innerHTML='<b>拨对啦！</b>'+cnTime(th,tm)+'，时针在 '+th+' 附近，分针指着 '+tm+' 分。';
+    sndOk();
+    confetti(window.innerWidth*0.34,window.innerHeight*0.44);
+    $('btnCheckSet').classList.add('dim');
+    clearTimeout(setTimer);
+    setTimer=setTimeout(function(){loadSet(setIdx+1);},1500);
+    return;
+  }
+
+  sndNo();
+  shakeEl($('saySet'));
+  $('saySet').className='say bad';
+  var tip='';
+  if(m!==tm){
+    tip='分针现在指着 <b>'+m+' 分</b>，要拨到 <b>'+tm+' 分</b>。';
+    if(tm%5===0&&tm>0)tip+='刚刚好是第 '+(tm/5)+' 大格，看着淡灰小字 '+tm+' 拖过去。';
+  }else{
+    tip='分针没问题了！时针要走到 <b>'+th+'</b>'+(tm>0?' 和 '+((th%12)+1)+' 之间':' 上')+'。';
+  }
+  $('saySet').innerHTML=tip+'再试一次～';
+}
+
+$('btnCheckSet').addEventListener('click',checkSet);
+$('btnNewSet').addEventListener('click',function(){sndTick();loadSet(setIdx+1);});
+$('btnHelpSet').addEventListener('click',function(){
+  if(setLocked)return;
+  sndTick();
+  $('saySet').className='say';
+  $('saySet').innerHTML='看好啦，两根针会自己走到 <b>'+cnTime(curTarget.h,curTarget.m)+'</b>。';
+  dial.animateToTime(curTarget.h,curTarget.m,1100,function(){
+    $('saySet').innerHTML='到了！记住这个位置，下一题自己来一次。';
+  });
+});
+
+/* =========================================================================
+   8. ⑥ 练一练 · 连线
+   ========================================================================= */
+var LINK=[
+  {id:'a',em:'🌅',tx:'起床',       lb:'7 时'},
+  {id:'b',em:'🎒',tx:'背上书包上学',lb:'7 时 30 分'},
+  {id:'c',em:'🍚',tx:'吃午饭',     lb:'12 时'},
+  {id:'d',em:'🌙',tx:'关灯睡觉',   lb:'9 时'}
+];
+var lkSel=null,lkDone=[],lkPairs=[];
+
+function renderLink(){
+  lkSel=null;lkDone=[];lkPairs=[];
+  var L=$('lkLeft'),R=$('lkRight');
+  L.innerHTML='';R.innerHTML='';
+  $('lkSvg').innerHTML='';
+
+  LINK.forEach(function(it){
+    var b=document.createElement('button');
+    b.className='lk-item';
+    b.dataset.id=it.id;
+    b.innerHTML='<span class="lk-emoji">'+it.em+'</span><span class="lk-tx">'+it.tx+'</span><span class="dot"></span>';
+    b.addEventListener('click',function(){
+      if(b.classList.contains('done'))return;
+      document.querySelectorAll('#lkLeft .lk-item').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      lkSel=it.id;
+      sndTick();
+      $('lkSay').className='say';
+      $('lkSay').innerHTML='已选：<b>'+it.tx+'</b>。现在点右边对应的时间。';
+    });
+    L.appendChild(b);
+  });
+
+  shuffle(LINK).forEach(function(it){
+    var b=document.createElement('button');
+    b.className='lk-item';
+    b.dataset.id=it.id;
+    b.innerHTML='<span class="dot"></span><span class="lk-tx">'+it.lb+'</span>';
+    b.addEventListener('click',function(){
+      if(b.classList.contains('done'))return;
+      if(!lkSel){toast('先点左边的活动哦');shakeEl(L);return;}
+      if(lkSel===it.id){
+        var lEl=document.querySelector('#lkLeft .lk-item[data-id="'+it.id+'"]');
+        lEl.classList.remove('sel');
+        lEl.classList.add('done');
+        b.classList.add('done');
+        lkDone.push(it.id);
+        lkPairs.push({id:it.id,bad:false});
+        lkSel=null;
+        drawLinks();
+        sndOk();
+        $('lkSay').className='say good';
+        $('lkSay').innerHTML='连对啦！<b>'+it.tx+'</b> 就是 <b>'+it.lb+'</b>。';
+        updateLinkProg();
+        if(lkDone.length===LINK.length){
+          setTimeout(function(){
+            confetti(window.innerWidth*0.3,window.innerHeight*0.45);
+            $('lkSay').innerHTML='<b>全部连对！</b>时间把一天安排得井井有条——按时做事，才不会手忙脚乱。';
+          },240);
+          sndStar();
+        }
+      }else{
+        sndNo();
+        var lEl2=document.querySelector('#lkLeft .lk-item[data-id="'+lkSel+'"]');
+        drawLinks({from:lkSel,to:it.id});
+        b.classList.add('ok');
+        shakeEl(b);
+        setTimeout(function(){b.classList.remove('ok');drawLinks();},650);
+        $('lkSay').className='say bad';
+        $('lkSay').innerHTML='这条线没连上。再看看时间：分针指着 <b>12</b> 是整时，指着 <b>6</b> 是半时。';
+        if(lEl2)lEl2.classList.remove('sel');
+        lkSel=null;
+      }
+    });
+    R.appendChild(b);
+  });
+  updateLinkProg();
+}
+
+function updateLinkProg(){
+  $('lkProg').textContent=lkDone.length+' / '+LINK.length;
+}
+
+/* 坐标原点必须取 SVG 自己的 rect：它嵌在 .lk-body 里，
+   用 #linkBoard 的 rect 会整体偏掉一个标题行的高度，线会画到卡片外面。 */
+function lkDot(id,side){
+  var el=document.querySelector('#'+(side==='L'?'lkLeft':'lkRight')+' .lk-item[data-id="'+id+'"] .dot');
+  if(!el)return null;
+  var bb=$('lkSvg').getBoundingClientRect();
+  var r=el.getBoundingClientRect();
+  if(!bb.width||!bb.height)return null;
+  return {x:r.left-bb.left+r.width/2,y:r.top-bb.top+r.height/2};
+}
+
+function drawLinks(temp){
+  var svg=$('lkSvg');
+  var bb=svg.getBoundingClientRect();
+  if(!bb.width||!bb.height)return;
+  svg.setAttribute('viewBox','0 0 '+bb.width+' '+bb.height);
+  var html='';
+
+  function curve(a,b,cls){
+    var dx=Math.max(40,Math.abs(b.x-a.x)*0.42);
+    return '<path class="'+cls+'" d="M'+a.x+' '+a.y+' C'+(a.x+dx)+' '+a.y+','+(b.x-dx)+' '+b.y+','+b.x+' '+b.y+
+      '" fill="none" stroke="'+(cls==='ok'?'#2EC4B6':'#FF5A5A')+'" stroke-width="3" stroke-linecap="round"/>';
+  }
+
+  lkPairs.forEach(function(p){
+    var a=lkDot(p.id,'L'),b=lkDot(p.id,'R');
+    if(a&&b)html+=curve(a,b,'ok');
+  });
+
+  if(temp){
+    var a2=lkDot(temp.from,'L'),b2=lkDot(temp.to,'R');
+    if(a2&&b2)html+=curve(a2,b2,'bad');
+  }
+  svg.innerHTML=html;
+}
+$('lkReset').addEventListener('click',function(){
+  sndTick();
+  renderLink();
+  $('lkSay').className='say';
+  $('lkSay').innerHTML='先点左边的活动，再点右边对应的时间，就能连成一条线。';
+});
+
+/* =========================================================================
+   9. ⑥ 练一练 · 判断
+   ========================================================================= */
+var JUDGE=[
+  {h:8,m:30, t:'这个钟面表示 <b>8 时 30 分</b>。', k:1,
+   tip:'时针在 8 和 9 中间，走过的是 8；分针指着 6，6×5=30 分。'},
+  {h:3,m:0,  t:'分针指着 12，说明现在是<b>整时</b>。', k:1,
+   tip:'分针指 12 就是 0 分，这时是整时。'},
+  {h:4,m:15, t:'这个钟面是 <b>4 时 3 分</b>。', k:0,
+   tip:'分针指着 3，不是 3 分，是 3 大格 = 15 分，应该是 4 时 15 分。'},
+  {h:9,m:45, t:'时针走过 9、还没到 10，所以是 <b>9 时 45 分</b>。', k:1,
+   tip:'时针在 9 和 10 之间，取走过的 9，分针指 9 是 45 分。'},
+  {h:12,m:0, t:'12 时整，时针和分针<b>叠在一起</b>，都指着 12。', k:1,
+   tip:'分针指 12 是 0 分，时针也指 12，两根针重合。'},
+  {h:2,m:5,  t:'2 时 5 分可以写成 <b>2:5</b>。', k:0,
+   tip:'电子写法分钟要两位，不满 10 分补 0：2:05。'},
+  {h:11,m:30,t:'时针在 11 和 12 中间，所以是 <b>12 时 30 分</b>。', k:0,
+   tip:'时针还没走到 12，走过的是 11，应该是 11 时 30 分。'},
+  {h:6,m:30, t:'分针从 12 走到 6，走了 <b>30 分</b>。', k:1,
+   tip:'6 个大格，每格 5 分，6×5=30 分，也就是半时。'}
+];
+var jdList=[],jdIdx=0,jdAnswered=false,jdRight=0;
+
+function startJudge(){
+  jdList=shuffle(JUDGE);
+  jdIdx=0;jdRight=0;
+  showJudge();
+}
+
+function showJudge(){
+  var q=jdList[jdIdx];
+  jdAnswered=false;
+  var old=$('btnJdAgain');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  $('jdProg').textContent=(jdIdx+1)+' / '+jdList.length;
+  $('jdDots').innerHTML=jdList.map(function(_,i){
+    return '<i class="'+(i<jdIdx?'done':(i===jdIdx?'cur':''))+'"></i>';
+  }).join('');
+  $('jdText').innerHTML=q.t;
+  $('jdSay').className='say';
+  $('jdSay').innerHTML='看钟面想一想，再点“对”或“错”。';
+  $('btnJdYes').hidden=false;$('btnJdNo').hidden=false;$('btnJdNext').hidden=true;
+  $('btnJdYes').classList.remove('dim');$('btnJdNo').classList.remove('dim');
+
+  setStage('clock');
+  badgeOn=false;updateBadge();
+  dial.stopAnim();dial.running=false;
+  dial.o.drag=false;
+  dial.o.dragMode='both';
+  dial.o.five=false;
+  dial.o.handTags=false;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.dim=null;
+  dial.setTime(q.h,q.m,0,true);
+  dial.dirty=true;
+  dial.cv.style.cursor='default';
+}
+
+function answerJudge(v){
+  if(jdAnswered)return;
+  jdAnswered=true;
+  var q=jdList[jdIdx];
+  $('btnJdYes').hidden=true;$('btnJdNo').hidden=true;$('btnJdNext').hidden=false;
+  if(v===q.k){
+    jdRight++;
+    $('jdSay').className='say good';
+    $('jdSay').innerHTML='<b>答对啦！</b>'+q.tip;
+    sndOk();
+    confetti(window.innerWidth*0.32,window.innerHeight*0.42);
+  }else{
+    $('jdSay').className='say bad';
+    $('jdSay').innerHTML='<b>再想想～</b>'+(q.k?'这句话是对的。':'这句话不对哦。')+q.tip;
+    sndNo();
+    shakeEl($('jdSay'));
+  }
+}
+$('btnJdYes').addEventListener('click',function(){answerJudge(1);});
+$('btnJdNo').addEventListener('click',function(){answerJudge(0);});
+$('btnJdNext').addEventListener('click',function(){
+  sndTick();
+  jdIdx++;
+  if(jdIdx>=jdList.length){
+    $('jdProg').textContent=jdList.length+' / '+jdList.length;
+    $('jdDots').innerHTML=jdList.map(function(){return '<i class="done"></i>';}).join('');
+    $('jdText').innerHTML='判断全部做完啦！答对 <b>'+jdRight+' / '+jdList.length+'</b> 题。';
+    $('jdSay').className='say good';
+    $('jdSay').innerHTML='再来一轮，试试能不能全对。';
+    $('btnJdNext').hidden=true;$('btnJdYes').hidden=true;$('btnJdNo').hidden=true;
+    var again=document.createElement('button');
+    again.id='btnJdAgain';
+    again.className='btn';
+    again.style.marginTop='10px';
+    again.textContent='再练一轮';
+    again.addEventListener('click',function(){startJudge();});
+    $('jdBtnRow').appendChild(again);
+    confetti(window.innerWidth*0.3,window.innerHeight*0.42);
+    sndStar();
+    return;
+  }
+  showJudge();
+});
+
+/* =========================================================================
+   10. ⑥ 练一练 · 选择
+   ========================================================================= */
+var CHOICE=[
+  {type:'clock', q:'哪个钟面是 <b>7 时 30 分</b>？', target:{h:7,m:30},
+   tip:'时针在 7 和 8 中间，分针指着 6（30 分）。'},
+  {type:'text', big:'分针：12 → 4', sub:'从 12 走到 4，一共走过几个大格？', q:'分针从 12 走到 4，走了多少分？',
+   o:['20 分','4 分','24 分','45 分'], k:0,
+   tip:'从 12 到 4 是 4 个大格，4×5=20 分。'},
+  {type:'text', big:'9:05', sub:'冒号前面是时，冒号后面是分', q:'电子表上写着 9:05，表示什么？',
+   o:['9 时 5 分','9 时 50 分','9 时 5 秒'], k:0,
+   tip:'冒号前是时，冒号后是分；05 就是 5 分。'},
+  {type:'text', big:'8:10 + 40 分', sub:'10 分再加 40 分，够不够 1 时？', q:'一节课 40 分钟，8 时 10 分上课，几时几分下课？',
+   o:['8 时 50 分','8 时 40 分','9 时 10 分','8 时 30 分'], k:0,
+   tip:'10 分 + 40 分 = 50 分，所以 8 时 50 分下课。'},
+  {type:'clock', q:'哪个钟面表示 <b>12 时 30 分</b>？', target:{h:12,m:30},
+   tip:'时针在 12 和 1 中间，分针指着 6。'},
+  {type:'text', big:'时针过 6，分针指 9', sub:'时针走过 6，还没到 7', q:'现在是几时几分？',
+   o:['6 时 45 分','9 时 6 分','6 时 9 分','7 时 45 分'], k:0,
+   tip:'时针过 6 是 6 时，分针指 9 是 9×5=45 分。'},
+  {type:'text', big:'7:00 → 7:30', sub:'从 7 时到 7 时 30 分', q:'小明 7 时起床，7 时 30 分出门。准备用了多长时间？',
+   o:['30 分','1 时','20 分','45 分'], k:0,
+   tip:'从 7 时到 7 时 30 分，正好 30 分钟。'}
+];
+var chList=[],chIdx=0,chAnswered=false,chRight=0;
+
+function startChoice(){
+  chList=shuffle(CHOICE);
+  chIdx=0;chRight=0;
+  showChoice();
+}
+
+function showChoice(){
+  var q=chList[chIdx];
+  chAnswered=false;
+  badgeOn=false;updateBadge();
+  $('chProg').textContent=(chIdx+1)+' / '+chList.length;
+  $('chDots').innerHTML=chList.map(function(_,i){
+    return '<i class="'+(i<chIdx?'done':(i===chIdx?'cur':''))+'"></i>';
+  }).join('');
+  $('chText').innerHTML=q.q;
+  $('chSay').className='say';
+  $('chSay').innerHTML='想好了再选，选错也能再来一次。';
+  $('chOpts').innerHTML='';
+  $('btnChNext')&&$('btnChNext').remove();
+
+  dial.stopAnim();dial.running=false;
+  dial.o.drag=false;
+  dial.dim=null;
+  dial.o.handTags=false;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.o.five=false;
+  dial.cv.style.cursor='default';
+
+  if(q.type==='clock'){
+    setStage('trio');
+    buildTrio(q.target,function(ok){
+      if(chAnswered)return;
+      if(ok){
+        chAnswered=true;chRight++;
+        sndOk();
+        confetti(window.innerWidth*0.34,window.innerHeight*0.44);
+        $('chSay').className='say good';
+        $('chSay').innerHTML='<b>答对啦！</b>'+q.tip;
+        addChNext();
+      }else{
+        sndNo();
+        $('chSay').className='say bad';
+        $('chSay').innerHTML='<b>再看看～</b>'+q.tip;
+        shakeEl($('chSay'));
+      }
+    });
+    var ph=document.createElement('div');
+    ph.className='pick-hint';
+    ph.innerHTML='<span>👆</span><span>点一下左边正确的那个钟面</span>';
+    $('chOpts').appendChild(ph);
+  }else{
+    setStage('bigviz');
+    $('bigvizTx').textContent=q.big||'';
+    $('bigvizSub').textContent=q.sub||'';
+    $('bigvizSub').hidden=!q.sub;
+    badgeOn=false;updateBadge();
+    var opts=shuffle(q.o.map(function(t,i){return {t:t,ok:i===q.k};}));
+    var letters=['A','B','C','D'];
+    opts.forEach(function(op,i){
+      var b=document.createElement('button');
+      b.className='opt';
+      b.innerHTML='<span class="k">'+letters[i]+'</span><span>'+op.t+'</span>';
+      b.addEventListener('click',function(){
+        if(chAnswered)return;
+        if(op.ok){
+          chAnswered=true;chRight++;
+          b.classList.add('ok');
+          sndOk();
+          confetti(window.innerWidth*0.3,window.innerHeight*0.42);
+          $('chSay').className='say good';
+          $('chSay').innerHTML='<b>答对啦！</b>'+q.tip;
+          addChNext();
+        }else{
+          b.classList.add('no');
+          b.disabled=true;
+          sndNo();
+          shakeEl($('chSay'));
+          $('chSay').className='say bad';
+          $('chSay').innerHTML='<b>不对哦～</b>再想一想：'+q.tip;
+        }
+      });
+      $('chOpts').appendChild(b);
+    });
+  }
+}
+
+function addChNext(){
+  if($('btnChNext'))return;
+  var b=document.createElement('button');
+  b.id='btnChNext';
+  b.className='btn';
+  b.style.marginTop='10px';
+  b.textContent=(chIdx+1>=chList.length)?'看成绩':'下一题 →';
+  b.addEventListener('click',function(){
+    sndTick();
+    chIdx++;
+    if(chIdx>=chList.length){finishChoice();return;}
+    showChoice();
+  });
+  $('chOpts').appendChild(b);
+}
+
+function finishChoice(){
+  $('chProg').textContent=chList.length+' / '+chList.length;
+  $('chDots').innerHTML=chList.map(function(){return '<i class="done"></i>';}).join('');
+  $('chText').innerHTML='选择题全部完成！答对 <b>'+chRight+' / '+chList.length+'</b> 题。';
+  $('chOpts').innerHTML='';
+  $('chSay').className='say good';
+  $('chSay').innerHTML='换一组题再练练，读时间会越来越快。';
+  var b=document.createElement('button');
+  b.className='btn';
+  b.style.marginTop='10px';
+  b.textContent='再练一轮';
+  b.addEventListener('click',function(){startChoice();});
+  $('chOpts').appendChild(b);
+  setStage('clock');
+  dial.setTime(3,0,0,true);
+  dial.dirty=true;
+  confetti(window.innerWidth*0.3,window.innerHeight*0.42);
+  sndStar();
+}
+
+function buildTrio(tgt,onPick){
+  clearMinis();
+  var host=$('trio');
+  host.dataset.n='3';
+
+  var wrongs=[];
+  var cand=[
+    {h:tgt.h,m:(tgt.m+30)%60},
+    {h:(tgt.h%12)+1,m:tgt.m},
+    {h:tgt.h===1?12:tgt.h-1,m:tgt.m},
+    {h:tgt.h,m:(tgt.m+15)%60},
+    {h:tgt.h,m:(tgt.m+45)%60}
+  ];
+  cand.forEach(function(c){
+    var dup=(c.h===tgt.h&&c.m===tgt.m)||wrongs.some(function(w){return w.h===c.h&&w.m===c.m;});
+    if(!dup&&wrongs.length<2)wrongs.push(c);
+  });
+  while(wrongs.length<2){
+    var r={h:randInt(1,12),m:randInt(0,11)*5};
+    if(!(r.h===tgt.h&&r.m===tgt.m))wrongs.push(r);
+  }
+
+  var items=shuffle([{t:tgt,ok:true},{t:wrongs[0],ok:false},{t:wrongs[1],ok:false}]);
+  items.forEach(function(it,i){
+    var d=document.createElement('div');
+    d.className='mini';
+    var cv=document.createElement('canvas');
+    d.appendChild(cv);
+    var lb=document.createElement('span');
+    lb.className='mini-lb';
+    lb.textContent=['A','B','C'][i];
+    d.appendChild(lb);
+    host.appendChild(d);
+
+    var md=new ClockDial(cv,{
+      numbers:true,five:false,showS:false,minuteTicks:false,
+      totalSec:(it.t.h%12)*3600+it.t.m*60
+    });
+    md._mini=true;
+
+    d.addEventListener('click',function(){
+      if(d.classList.contains('ok'))return;
+      if(chAnswered)return;
+      if(it.ok){
+        d.classList.add('ok');
+        onPick(true);
+      }else{
+        d.classList.add('no');
+        onPick(false);
+      }
+    });
+  });
+}
+
+/* =========================================================================
+   11. ⑦ 总结 · 我的一天
+   ========================================================================= */
+var ROUTINE=[
+  {t:'7:00', ic:'🌅',tx:'起床、刷牙', h:7, m:0},
+  {t:'7:30', ic:'🎒',tx:'背书包上学', h:7, m:30},
+  {t:'12:00',ic:'🍚',tx:'吃午饭',     h:12,m:0},
+  {t:'16:30',ic:'⚽',tx:'户外活动',   h:4, m:30},
+  {t:'20:30',ic:'📖',tx:'读绘本',     h:8, m:30},
+  {t:'21:00',ic:'🌙',tx:'关灯睡觉',   h:9, m:0}
+];
+var dialRoutine=null;
+
+function buildRoutine(){
+  var host=$('routine');
+  host.innerHTML='';
+  if(!dialRoutine){
+    dialRoutine=new ClockDial($('dialRoutine'),{
+      numbers:true,five:false,showS:false,minuteTicks:true,
+      totalSec:7*3600
+    });
+  }
+  ROUTINE.forEach(function(r){
+    var d=document.createElement('div');
+    d.className='rt';
+    d.innerHTML='<span class="tm">'+r.t+'</span><span class="ic">'+r.ic+'</span><span>'+r.tx+'</span>';
+    d.addEventListener('click',function(){
+      sndTick();
+      dialRoutine.setTime(r.h,r.m,0,true);
+      dialRoutine.dirty=true;
+      $('sayRoutine').innerHTML='<b>'+r.t+'</b>　'+r.tx+'　时针在 '+r.h+' 附近，分针指着 '+r.m+' 分。';
+    });
+    host.appendChild(d);
+  });
+}
+
+/* =========================================================================
+   12. 练一练子标签
+   ========================================================================= */
+var curSub='link';
+function setSub(sub){
+  curSub=sub;
+  document.querySelectorAll('#subTabs .subtab').forEach(function(b){
+    b.classList.toggle('on',b.dataset.sub===sub);
+  });
+  document.querySelectorAll('.subpane').forEach(function(p){
+    p.hidden=(p.dataset.subpane!==sub);
+  });
+  if(sub==='link'){
+    setStage('link');
+    badgeOn=false;updateBadge();
+    setTimeout(function(){renderLink();},20);
+  }
+  if(sub==='judge')startJudge();
+  if(sub==='choice')startChoice();
+}
+document.querySelectorAll('#subTabs .subtab').forEach(function(b){
+  b.addEventListener('click',function(){sndTick();setSub(b.dataset.sub);});
+});
+
+/* =========================================================================
+   13. 模块切换
+   ========================================================================= */
+var MODS=['intro','face','hands','read','set','prac','sum'];
+
+function switchModule(mod){
+  if(MODS.indexOf(mod)<0)mod='intro';
+  curMod=mod;
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.toggle('on',t.dataset.mod===mod);
+  });
+  document.querySelectorAll('.pane').forEach(function(p){
+    p.hidden=(p.dataset.pane!==mod);
+  });
+
+  var isSum=(mod==='sum');
+  $('dialStage').hidden=isSum;
+  $('panel').hidden=isSum;
+  $('sumview').hidden=!isSum;
+  $('readCard').hidden=true;
+
+  /* 统一复位，避免上一模块残留：tap 态、dim、拖拽、动画 */
+  clearTimeout(readTimer);clearTimeout(setTimer);
+  dial.stopAnim();dial.running=false;
+  dial.dim=null;
+  dial.o.showH=true;dial.o.showM=true;
+  dial.o.handTags=false;
+  dial.o.five=false;
+  dial.o.drag=false;
+  dial.o.dragMode='both';
+  dial.litBig=0;dial.litSmall=0;dial.litNums=false;dial.hotNum=0;
+  dial.cv.style.cursor='default';
+  dial.dirty=true;
+  clearMinis();
+
+  badgeOn=true;
+
+  if(mod==='intro'){
+    setStage('intro');
+    badgeOn=false;
+  }
+  if(mod==='face'){
+    setStage('clock');
+    dial.setTime(3,0,0,true);
+    document.querySelectorAll('#faceList .li').forEach(function(b){b.classList.remove('on');});
+    $('sayFace').innerHTML='先点上面的按钮，钟面上会亮起一块地方。';
+  }
+  if(mod==='hands'){
+    setStage('clock');
+    dial.setTime(3,0,0,true);
+    dial.o.drag=true;
+    dial.cv.style.cursor='grab';
+    handPick('h');
+    $('sayRun').innerHTML='分针走 1 小格是 1 分，走 1 大格就是 5 分。';
+  }
+  if(mod==='read'){
+    setStage('clock');
+    readN=0;
+    readMode='whole';
+    document.querySelectorAll('#readSeg button').forEach(function(b){
+      b.classList.toggle('on',b.dataset.rm==='whole');
+    });
+    if(!readPending){startRead();}
+    readPending=false;
+  }
+  if(mod==='set'){
+    setStage('clock');
+    if(!setStars)setStars=0;
+    loadSet(setIdx);
+  }
+  if(mod==='prac'){
+    badgeOn=false;
+    setSub(curSub);
+  }
+  if(mod==='sum'){
+    $('badge').hidden=true;
+    buildRoutine();
+    setTimeout(function(){
+      resizeAll();
+      if(dialRoutine)dialRoutine.dirty=true;
+    },50);
+    try{sessionStorage.setItem('tm_mod','sum');}catch(e){}
+    return;
+  }
+
+  updateBadge();
+  setTimeout(resizeAll,40);
+  try{sessionStorage.setItem('tm_mod',mod);}catch(e){}
+}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){sndTick();switchModule(t.dataset.mod);});
+});
+
+/* 方向键翻页：长按会被系统重复触发，必须只认第一次（e.repeat） */
+document.addEventListener('keydown',function(e){
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  if(e.repeat)return;
+  e.preventDefault();
+  var i=MODS.indexOf(curMod);
+  var n=(e.key==='ArrowRight')?i+1:i-1;
+  if(n<0)n=MODS.length-1;
+  if(n>=MODS.length)n=0;
+  switchModule(MODS[n]);
+});
+
+/* =========================================================================
+   14. 启动
+   ========================================================================= */
+(function boot(){
+  var saved=null;
+  try{saved=sessionStorage.getItem('tm_mod');}catch(e){}
+  if(saved&&MODS.indexOf(saved)>=0)switchModule(saved);
+  else switchModule('intro');
+})();
+
+/* 调试出口（验证脚本用） */
+window.__TM={
+  get dial(){return dial},
+  Dial:ClockDial,
+  switchModule:switchModule,
+  setSub:setSub,
+  state:function(){
+    return {
+      mod:curMod,stage:stageMode,sub:curSub,
+      h:dial.hour12,m:dial.minute,
+      setIdx:setIdx,setStars:setStars,jdIdx:jdIdx,jdRight:jdRight,chIdx:chIdx,chRight:chRight,
+      jdK:(jdList[jdIdx]||{}).k, chK:(chList[chIdx]||{}).k, chType:(chList[chIdx]||{}).type,
+      lkDone:lkDone.slice()
+    };
+  },
+  checkSet:checkSet,checkRead:checkRead,loadSet:loadSet,startJudge:startJudge,startChoice:startChoice,
+  renderLink:renderLink
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>捆圆问题 · 一圈绳有多长</title>
+<style>
+/* ============================================================
+   奶油小红书法 · 视觉骨架（沿用定版色板，不重新配色）
+   ============================================================ */
+:root{
+  --bg:#FBF9FF;
+  --card:rgba(255,255,255,.88);
+  --brand:#FF7A59;
+  --brand-deep:#E2653F;
+  --mint:#2EC4B6;
+  --mint-deep:#0E8A7E;
+  --violet:#6A4EF0;
+  --violet-2:#7A63EE;
+  --ink:#2F2A3D;
+  --ink-2:#5F5876;
+  --ink-3:#8B83A2;
+  --ink-4:#A49CB8;
+  --line:#E9E1F5;
+  --bad:#FF5A5A;
+  --r-card:26px;
+  --r-pill:999px;
+  --r-mini:13px;
+  --sh-card:0 30px 60px -30px rgba(60,40,96,.35);
+  --sh-lift:0 34px 66px -30px rgba(60,40,96,.42);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);overflow:hidden;
+  background:
+    radial-gradient(760px 520px at 6% -10%, #FFE7D8 0%, rgba(255,231,216,0) 62%),
+    radial-gradient(720px 520px at 100% 0%, #DDF6EF 0%, rgba(221,246,239,0) 58%),
+    radial-gradient(700px 520px at 48% 112%, #E9E3FF 0%, rgba(233,227,255,0) 60%),
+    var(--bg);
+}
+.app{height:100vh;display:flex;flex-direction:column;gap:10px;padding:13px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:0 0 auto}
+.title{font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1.15;flex:0 0 auto}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.4px;margin-top:3px}
+.tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.75);border-radius:var(--r-pill);
+  border:1px solid var(--line);min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{height:0}
+.tab{position:relative;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;
+  padding:8px 11px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap;flex:0 0 auto}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(255,122,89,.7)}
+.tab:active{transform:scale(.97)}
+.tab.done::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.tab.on.done::after{background:#fff}
+
+/* ---------- 主体 ---------- */
+.main{flex:1 1 auto;min-height:0;display:flex;gap:13px}
+.stage{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-card);overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBF8FF 54%,#F4EFFB 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-card)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stagehint{position:absolute;left:16px;bottom:14px;max-width:72%;font-size:12px;font-weight:700;color:var(--ink-3);
+  background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:7px 14px;pointer-events:none;line-height:1.5}
+.stagehint b{color:var(--brand-deep)}
+
+/* ---------- 面板 ---------- */
+.panel{width:398px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border-radius:var(--r-card);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--sh-card);padding:14px}
+.panel-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.panel-body::-webkit-scrollbar{width:6px}
+.panel-body::-webkit-scrollbar-thumb{background:#E3DCF2;border-radius:99px}
+
+.h{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:.2px;margin:0}
+.h b{color:var(--brand-deep)}
+.p{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.75;margin:0}
+.p em{font-style:normal;color:var(--brand-deep);font-weight:800}
+.p .k{color:var(--violet);font-weight:800}
+.p .m{color:var(--mint-deep);font-weight:800}
+.tiny{font-size:11.5px;font-weight:600;color:var(--ink-4);line-height:1.65;margin:0}
+.teach{border-left:3px solid #E4DCF4;padding-left:9px}
+
+/* 本屏目标 */
+.goal{display:flex;gap:9px;align-items:flex-start;background:rgba(46,196,182,.09);border:1px solid #BFEDE7;
+  border-radius:14px;padding:9px 12px;flex:0 0 auto}
+.goal i{flex:0 0 auto;width:4px;align-self:stretch;border-radius:99px;background:var(--mint)}
+.goal div{font-size:12.5px;font-weight:700;color:var(--mint-deep);line-height:1.55}
+.goal span{display:block;font-size:10.5px;font-weight:800;color:var(--ink-4);letter-spacing:.6px;margin-bottom:2px}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:13.5px;
+  font-weight:700;padding:10px 16px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -12px rgba(255,122,89,.8)}
+.btn-main:hover{color:#fff;background:#FF8A6C}
+.btn-mint{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 12px 24px -12px rgba(46,196,182,.85)}
+.btn-mint:hover{color:#fff;background:#3FD3C4}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.btn:disabled,.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.grow>.btn{flex:1 1 0}
+
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.card.tint{background:rgba(255,122,89,.07);border-color:#FFD9CB}
+.card.mint{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.card.vio{background:rgba(122,99,238,.07);border-color:#DCD5FB}
+
+/* 步骤条 */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:14px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);transition:.2s}
+.step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EDE7F8;color:var(--ink-3);
+  font-size:12.5px;font-weight:800;display:grid;place-items:center;transition:.2s}
+.step .tx{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.5;padding-top:2px}
+.step.on{background:#FFF4EF;border-color:#FFD2C2;box-shadow:0 10px 22px -16px rgba(255,122,89,.9)}
+.step.on .n{background:var(--brand);color:#fff}
+.step.on .tx{color:var(--brand-deep)}
+.step.ok{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.step.ok .n{background:var(--mint);color:#fff}
+.step.ok .tx{color:var(--mint-deep)}
+
+/* 选项 */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 8px;cursor:pointer;
+  font:inherit;font-size:19px;font-weight:800;color:var(--ink);transition:.18s;letter-spacing:.3px;position:relative}
+.opt:hover{border-color:#FFD2C2;transform:translateY(-1px);box-shadow:var(--sh-lift)}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--mint);background:rgba(46,196,182,.1);color:var(--mint-deep)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,90,90,.08);color:#D63B3B}
+.opt.dim{opacity:.5}
+.opt[disabled]{pointer-events:none}
+.opt.txt{grid-column:1/-1;font-size:13px;text-align:left;line-height:1.55;font-weight:700;padding:11px 13px;letter-spacing:0}
+
+/* 数字卡 */
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv>div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:9px 8px;text-align:center}
+.kv b{display:block;font-size:19px;font-weight:800;color:var(--brand-deep);letter-spacing:.3px}
+.kv span{display:block;font-size:11px;font-weight:700;color:var(--ink-4);margin-top:3px}
+
+/* 公式卡 */
+.fx{background:linear-gradient(180deg,#FFF8F4,#FFFDFC);border:1px solid #FFD9CB;border-radius:18px;
+  padding:13px 14px;text-align:center;box-shadow:0 16px 30px -26px rgba(255,122,89,.9)}
+.fx .big{font-size:19px;font-weight:800;color:var(--brand-deep);letter-spacing:.4px;line-height:1.6}
+.fx .big .v{color:var(--violet)}
+.fx .big .g{color:var(--mint-deep)}
+.fx .sml{font-size:12px;font-weight:700;color:var(--ink-3);margin-top:6px;line-height:1.6}
+.fx.hi{box-shadow:0 20px 36px -22px rgba(255,122,89,1);transform:translateY(-1px)}
+
+/* 滑杆 */
+.slider{width:100%;-webkit-appearance:none;height:8px;border-radius:99px;background:#EDE6F8;outline:none;margin:6px 0}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(255,122,89,.9);cursor:pointer}
+.slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:pointer}
+.sldrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sldrow .lb{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-3)}
+.sldrow .vv{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--brand-deep);min-width:52px;text-align:right}
+.sldrow .slider{flex:1 1 auto;margin:0}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:12px}
+.tbl th{font-size:10.5px;font-weight:800;color:var(--ink-4);text-align:left;padding:0 8px;letter-spacing:.4px}
+.tbl td{background:rgba(255,255,255,.8);padding:7px 8px;font-weight:700;color:var(--ink-2);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tbl td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.tbl tr.hot td{background:#FFF4EF;color:var(--brand-deep);border-color:#FFD2C2}
+
+/* 反馈 */
+.fb{border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.65;border:1px solid transparent}
+.fb.ok{background:rgba(46,196,182,.12);border-color:#BFEDE7;color:var(--mint-deep)}
+.fb.no{background:rgba(255,90,90,.09);border-color:#FFD2D2;color:#C93A3A}
+.fb b{font-weight:800}
+.fb .fbh{font-size:13.5px;font-weight:800;margin-bottom:5px;letter-spacing:.2px}
+
+/* 错题本 */
+.wlist{display:flex;flex-direction:column;gap:9px}
+.witem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.witem .q{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.witem .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.2px}
+.chip.no{background:rgba(255,90,90,.12);color:#C93A3A}
+.chip.ok{background:rgba(46,196,182,.14);color:var(--mint-deep)}
+.chip.tag{background:#EFEAFB;color:var(--violet)}
+.witem .why{font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.6;margin-top:7px;
+  padding-top:7px;border-top:1px dashed var(--line)}
+
+.empty{text-align:center;padding:22px 10px;color:var(--ink-4)}
+.empty b{display:block;font-size:13px;color:var(--ink-2);margin-bottom:5px}
+.empty span{font-size:11.5px;font-weight:600;line-height:1.6}
+
+.spark{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;
+  animation:sparkfly .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+.toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);background:rgba(47,42,61,.94);
+  color:#fff;font-size:14px;font-weight:700;padding:11px 22px;border-radius:999px;z-index:1000;
+  box-shadow:0 18px 40px -16px rgba(47,42,61,.7);animation:toastin .22s ease;max-width:80vw;text-align:center}
+@keyframes toastin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+
+.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}44%{transform:translateX(6px)}66%{transform:translateX(-4px)}88%{transform:translateX(3px)}}
+
+
+/* ---------- 演示台（第一屏） ---------- */
+.ctl{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.72);
+  border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.ctlrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ctlrow .lb{flex:0 0 58px;font-size:12px;font-weight:800;color:var(--ink-3)}
+.stepper{display:flex;align-items:center;gap:7px}
+.sqb{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:17px;font-weight:800;line-height:1;cursor:pointer;
+  display:grid;place-items:center;font-family:inherit;transition:.16s}
+.sqb:hover{border-color:#FFD2C2;color:var(--brand-deep);box-shadow:var(--sh-lift)}
+.sqb:active{transform:scale(.94)}
+.sqv{min-width:52px;text-align:center;font-size:16px;font-weight:800;color:var(--brand-deep)}
+.dnum{width:60px;text-align:center;font-size:16px;font-weight:800;color:var(--brand-deep);
+  border:1px solid var(--line);border-radius:10px;padding:5px 4px;font-family:inherit}
+.dnum:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,122,89,.15)}
+.unit{font-size:12px;font-weight:800;color:var(--ink-4)}
+.board{display:flex;flex-direction:column;gap:4px}
+.bd{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);
+  border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.bd svg{flex:0 0 auto}
+.btx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.btx b{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4}
+.btx span{font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.4}
+.bplus{text-align:center;font-size:14px;font-weight:800;color:var(--ink-4);line-height:1.1}
+.res{background:#F4F1FA;border:1px solid #E4DDF4;border-radius:14px;padding:9px 12px;text-align:center;
+  font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.4}
+.res b{display:block;font-size:20px;color:var(--brand-deep);margin-top:1px}
+.dots{display:flex;gap:8px;align-items:center;justify-content:center;padding:3px 0}
+.dot{width:13px;height:13px;border-radius:50%;border:none;background:#E4DDF4;cursor:pointer;
+  padding:0;transition:.16s}
+.dot:hover{background:#CFC4EA}
+.dot.past{background:#FFC3B0}
+.dot.on{background:var(--brand);transform:scale(1.16)}
+.brushbar{position:absolute;right:14px;bottom:14px;display:flex;gap:7px;z-index:6}
+.bbtn{border:1px solid var(--line);background:rgba(255,255,255,.95);color:var(--ink-2);font:inherit;
+  font-size:12px;font-weight:800;padding:7px 13px;border-radius:99px;cursor:pointer;transition:.16s;
+  box-shadow:0 8px 18px -12px rgba(60,40,96,.7)}
+.bbtn:hover{color:var(--ink);box-shadow:var(--sh-lift)}
+.bbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+@media(max-width:1240px){
+  .tab{font-size:11.5px;padding:7px 8px}
+  .tabs{gap:2px;padding:3px}
+  .title{font-size:18px}
+  .title small{font-size:11px}
+}
+@media(max-width:1360px){
+  .panel{width:366px}
+  .tab{font-size:12px;padding:7px 9px}
+  .title{font-size:19px}
+  .goal{display:none}
+}
+@media(max-width:980px){
+  .main{flex-direction:column}
+  .panel{width:auto;flex:0 0 auto;max-height:48%}
+  .stagehint{font-size:11px;padding:6px 11px}
+}
+
+/* ---------- 形态 B 录制模式（?loop=1）：只留标题 + 画布 + 板书 ---------- */
+body.loopmode .tabs,
+body.loopmode .stagehint,
+body.loopmode .brushbar,
+body.loopmode .topbar,
+body.loopmode .panel{display:none!important}
+body.loopmode .app{padding:26px 30px 24px;gap:0}
+body.loopmode .main{gap:22px}
+body.loopmode .stage{background:transparent;border:0;box-shadow:none}
+body.loopmode #loopboard{display:flex}
+
+/* ---------- 形态 B 专用大字号板书（只在 ?loop=1 出现） ---------- */
+#loopboard{display:none;flex:0 0 620px;flex-direction:column;justify-content:flex-start;gap:16px;
+  padding:78px 6px 0 0}
+#loopboard .lb-k{font-size:23px;font-weight:800;color:#B0A7C6;letter-spacing:2.4px}
+#loopboard .lb-t{font-size:52px;font-weight:900;line-height:1.22;letter-spacing:.5px;color:#2F2A3D;
+  margin:-2px 0 8px}
+#loopboard .lb-t b{color:#E2653F}
+#loopboard .lb-c{background:rgba(255,255,255,.92);border:1px solid #EDE6F7;border-radius:22px;
+  padding:18px 22px 18px 24px;position:relative;box-shadow:0 22px 44px -32px rgba(60,40,96,.5)}
+#loopboard .lb-c::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;border-radius:9px;
+  background:linear-gradient(#FFB25C,#FF7A59)}
+#loopboard .lb-c.mint::before{background:linear-gradient(#6FE3D6,#2EC4B6)}
+#loopboard .lb-h{font-size:30px;font-weight:800;color:#2F2A3D;line-height:1.3}
+#loopboard .lb-h em{font-style:normal;color:#E2653F}
+#loopboard .lb-s{font-size:26px;font-weight:700;color:#6E6688;line-height:1.45;margin-top:6px}
+#loopboard .lb-s b{color:#0E8A7E;font-weight:800}
+#loopboard .lb-a{background:linear-gradient(120deg,#FF7A59,#FFA45C);border-radius:24px;
+  padding:20px 24px;color:#fff;box-shadow:0 26px 50px -26px rgba(255,122,89,.85)}
+#loopboard .lb-a .lb-h,#loopboard .lb-a .lb-s{color:#fff}
+#loopboard .lb-a .lb-s{opacity:.94}
+#loopboard .lb-a .big{font-size:44px;font-weight:900;line-height:1.2;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="title">捆圆问题 · 一圈绳有多长<small>六年级上册 · 圆的周长 · 解决问题</small></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-m="0">① 演示台</button>
+      <button class="tab" data-m="1">② 捆木桩</button>
+      <button class="tab" data-m="2">③ 读题意</button>
+      <button class="tab" data-m="3">④ 拆开看</button>
+      <button class="tab" data-m="4">⑤ 拼成圆</button>
+      <button class="tab" data-m="5">⑥ 算一算</button>
+      <button class="tab" data-m="6">⑦ 变一变</button>
+      <button class="tab" data-m="7">⑧ 闯关练</button>
+      <button class="tab" data-m="8">⑨ 易错点</button>
+      <button class="tab" data-m="9">⑩ 小结</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="stagehint" id="stagehint"></div>
+      <div class="brushbar">
+        <button class="bbtn" id="bfs">⛶ 全屏</button>
+        <button class="bbtn" id="bclr">清除笔迹</button>
+        <button class="bbtn" id="bbtn">✎ 画笔</button>
+      </div>
+    </div>
+    <div class="panel"><div class="panel-body" id="panelBody"></div></div>
+    <div id="loopboard">
+      <div class="lb-k">六年级上册 · 圆的周长</div>
+      <div class="lb-t">捆一圈，<br>要用<b>多长</b>的绳？</div>
+      <div class="lb-c" data-card="a">
+        <div class="lb-h">4 根圆木，直径 <em>10 cm</em></div>
+        <div class="lb-s">绳子贴着圆一圈，不留空</div>
+      </div>
+      <div class="lb-c" data-card="b">
+        <div class="lb-h">直的：<em>4 条</em>，每条正好 1 个直径</div>
+        <div class="lb-s">4 × 10 = <b>40 cm</b></div>
+      </div>
+      <div class="lb-c mint" data-card="c">
+        <div class="lb-h">弯的：合起来是 <em>1 个整圆</em></div>
+        <div class="lb-s">πd = 3.14 × 10 = <b>31.4 cm</b></div>
+      </div>
+      <div class="lb-a" data-card="d">
+        <div class="lb-h">一圈绳长</div>
+        <div class="big">31.4 + 40 = 71.4 cm</div>
+        <div class="lb-s">接头不计，至少这么多</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   0. 基础工具
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const TAU = Math.PI*2;
+const PI = 3.14;                      /* 教材口径，一律用 3.14 */
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const fmt=(v,n)=>{ const p=Math.pow(10,n==null?2:n); return String(Math.round(v*p)/p); };
+const deg=d=>d*Math.PI/180;
+
+const PAL={
+  brand:'#FF7A59', brandDeep:'#E2653F',
+  mint:'#2EC4B6', mintDeep:'#0E8A7E',
+  violet:'#7A63EE', violetDeep:'#6A4EF0',
+  ink:'#2F2A3D', ink2:'#5F5876', ink3:'#8B83A2', ink4:'#A49CB8',
+  line:'#E9E1F5', bad:'#FF5A5A',
+  rope:'#D89A5B', ropeDark:'#A9713C', ropeTick:'#B87A3E'
+};
+
+function rr(x,y,w,h,r){
+  const c=CV.ctx;
+  c.beginPath();
+  if(c.roundRect){ c.roundRect(x,y,w,h,r); }
+  else{
+    r=Math.min(r,w/2,h/2);
+    c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+  }
+}
+function txt(s,x,y,o){
+  o=o||{}; const c=CV.ctx;
+  c.save();
+  c.font=(o.w||800)+' '+(o.s||14)+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+  c.textAlign=o.al||'center'; c.textBaseline=o.bl||'middle';
+  if(o.stroke){ c.lineWidth=o.sw||5; c.strokeStyle=o.stroke; c.lineJoin='round'; c.strokeText(s,x,y); }
+  c.fillStyle=o.c||PAL.ink;
+  c.fillText(s,x,y);
+  c.restore();
+}
+function pill(s,x,y,o){
+  o=o||{}; const c=CV.ctx; const fs=o.s||12;
+  c.save();
+  c.font=(o.w||800)+' '+fs+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+  const m=c.measureText(s).width, px=o.px||11, py=o.py||5;
+  const w=m+px*2, h=fs+py*2, r=h/2;
+  let bx = (o.al==='left') ? x : x-w/2;
+  let by = (o.bl==='top') ? y : y-h/2;
+  if(o.shadow!==false){
+    c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=14; c.shadowOffsetY=5;
+  }
+  rr(bx,by,w,h,r);
+  c.fillStyle=o.bg||'#fff'; c.fill();
+  c.shadowColor='transparent';
+  if(o.bd){ c.strokeStyle=o.bd; c.lineWidth=o.lw||1.4; c.stroke(); }
+  c.fillStyle=o.c||PAL.ink; c.textAlign='center'; c.textBaseline='middle';
+  c.fillText(s,bx+w/2,by+h/2+.5);
+  c.restore();
+  return {w:w,h:h,x:bx,y:by,cx:bx+w/2,cy:by+h/2};
+}
+function dot(x,y,r,color){
+  const c=CV.ctx;
+  c.save(); c.beginPath(); c.arc(x,y,r||4.5,0,TAU);
+  c.fillStyle=color||'#fff'; c.fill();
+  c.strokeStyle='rgba(60,40,96,.18)'; c.lineWidth=1.5; c.stroke(); c.restore();
+}
+
+/* --- 音效（Web Audio 合成，零外链） --- */
+let AC=null;
+function ac(){
+  if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+function tone(freq,dur,type,vol,delay){
+  const c=ac(); if(!c) return;
+  const t0=c.currentTime+(delay||0);
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol==null?0.16:vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,t0+(dur||0.18));
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+(dur||0.18)+0.03);
+}
+function sndOk(){ tone(784,.16,'sine',.15,0); tone(1046,.2,'sine',.13,.09); tone(1318,.26,'sine',.11,.18); }
+function sndNo(){ tone(300,.16,'triangle',.15,0); tone(220,.24,'triangle',.12,.11); }
+function sndTick(){ tone(1150,.05,'sine',.05,0); }
+function sndWhoosh(){ tone(320,.22,'sine',.06,0); tone(480,.3,'sine',.05,.06); }
+
+function confetti(x,y){
+  const colors=[PAL.brand,PAL.mint,PAL.violet,'#FFD166','#FF9F1C'];
+  const rect=CV.cv.getBoundingClientRect();
+  const cx=(x==null?CV.w/2:x), cy=(y==null?CV.h*0.42:y);
+  for(let i=0;i<24;i++){
+    const d=document.createElement('i');
+    d.className='spark';
+    d.style.left=(rect.left+cx)+'px'; d.style.top=(rect.top+cy)+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty('--dx',(Math.random()*2-1)*300+'px');
+    d.style.setProperty('--dy',(Math.random()*-1.15-0.3)*300+'px');
+    d.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(d);
+    setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },1050);
+  }
+}
+let toastTimer=null;
+function toast(msg){
+  const old=document.querySelector('.toast');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  const d=document.createElement('div');
+  d.className='toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },2300);
+}
+
+/* =========================================================================
+   1. 画布
+   ========================================================================= */
+const CV={cv:null,ctx:null,w:0,h:0,dpr:1};
+
+function resizeCanvas(){
+  const r=CV.cv.getBoundingClientRect();
+  const w=Math.round(r.width), h=Math.round(r.height);
+  if(w===CV.w && h===CV.h) return;
+  CV.dpr=Math.min(window.devicePixelRatio||1,2);
+  CV.w=w; CV.h=h;
+  CV.cv.width=Math.round(w*CV.dpr);
+  CV.cv.height=Math.round(h*CV.dpr);
+  CV.ctx.setTransform(CV.dpr,0,0,CV.dpr,0,0);
+}
+
+/* =========================================================================
+   2. 绳圈几何（单位坐标：直径 = 1，半径 R = 0.5）
+   ========================================================================= */
+const R=0.5;
+
+/* 一排 n 个：上边 (n-1) 条、下边 (n-1) 条、两端各半个圆 */
+function P_row(n){
+  const s=[];
+  for(let i=0;i<n-1;i++) s.push({t:'L',a:[i,-R],b:[i+1,-R]});
+  s.push({t:'A',c:[n-1,0],r:R,a0:-Math.PI/2,a1:Math.PI/2,ccw:false});
+  for(let i=n-1;i>0;i--) s.push({t:'L',a:[i,R],b:[i-1,R]});
+  s.push({t:'A',c:[0,0],r:R,a0:Math.PI/2,a1:Math.PI*1.5,ccw:false});
+  return s;
+}
+/* w 列 × h 行 的矩形阵列（w,h ≥ 2）：沿外接矩形一圈 */
+function P_grid(w,h){
+  const x1=w-1, y1=h-1, s=[];
+  for(let i=0;i<x1;i++) s.push({t:'L',a:[i,-R],b:[i+1,-R]});
+  s.push({t:'A',c:[x1,0],r:R,a0:-Math.PI/2,a1:0,ccw:false});
+  for(let j=0;j<y1;j++) s.push({t:'L',a:[x1+R,j],b:[x1+R,j+1]});
+  s.push({t:'A',c:[x1,y1],r:R,a0:0,a1:Math.PI/2,ccw:false});
+  for(let i=x1;i>0;i--) s.push({t:'L',a:[i,y1+R],b:[i-1,y1+R]});
+  s.push({t:'A',c:[0,y1],r:R,a0:Math.PI/2,a1:Math.PI,ccw:false});
+  for(let j=y1;j>0;j--) s.push({t:'L',a:[-R,j],b:[-R,j-1]});
+  s.push({t:'A',c:[0,0],r:R,a0:Math.PI,a1:Math.PI*1.5,ccw:false});
+  return s;
+}
+/* 3 个成正三角形：三段 120° 弧 */
+function P_tri(){
+  const s=Math.sqrt(3)/2;
+  const n1=[0,1], n2=[Math.sqrt(3)/2,-0.5], n3=[-Math.sqrt(3)/2,-0.5];
+  return [
+    {t:'L',a:[0+n1[0]*R,0+n1[1]*R],b:[1+n1[0]*R,0+n1[1]*R]},
+    {t:'A',c:[1,0],r:R,a0:deg(90),a1:deg(-30),ccw:true},
+    {t:'L',a:[1+n2[0]*R,0+n2[1]*R],b:[0.5+n2[0]*R,-s+n2[1]*R]},
+    {t:'A',c:[0.5,-s],r:R,a0:deg(-30),a1:deg(-150),ccw:true},
+    {t:'L',a:[0.5+n3[0]*R,-s+n3[1]*R],b:[0+n3[0]*R,0+n3[1]*R]},
+    {t:'A',c:[0,0],r:R,a0:deg(-150),a1:deg(-270),ccw:true}
+  ];
+}
+
+const ARR={
+  pair:{ name:'2 个并排', straight:2,
+         circles:[[0,0],[1,0]], build:()=>P_row(2) },
+  row3:{ name:'3 个一排', straight:4,
+         circles:[[0,0],[1,0],[2,0]], build:()=>P_row(3) },
+  row5:{ name:'5 个一排', straight:8,
+         circles:[[0,0],[1,0],[2,0],[3,0],[4,0]], build:()=>P_row(5) },
+  sq4:{ name:'4 个成方', straight:4,
+        circles:[[0,0],[1,0],[1,1],[0,1]], build:()=>P_grid(2,2) },
+  tri3:{ name:'3 个成三角', straight:3,
+         circles:[[0,0],[1,0],[0.5,-0.866]], build:()=>P_tri() },
+  g23:{ name:'6 个（2×3）', straight:6,
+        circles:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]], build:()=>P_grid(3,2) }
+};
+
+/* --- 通用捆绳引擎：任意数量 · 任意排列（单位坐标，直径 = 1，R = 0.5） --- */
+const DELTA=0.24;                         /* 一排时两条直线段的内缩距离（多边形不内缩，边长 = 1 个直径） */
+
+function makeCenters(n,kind){
+  if(kind==='row'){ const a=[]; for(let i=0;i<n;i++) a.push([i,0]); return a; }
+  if(kind==='sq'){
+    const k=Math.max(2,Math.round(Math.sqrt(n))), a=[];
+    for(let j=0;j<k;j++) for(let i=0;i<k;i++) a.push([i,j]);
+    return a;
+  }
+  if(kind==='rect'){
+    const rows=2, cols=Math.max(2,Math.round(n/2)), a=[];
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) a.push([i,j]);
+    return a;
+  }
+  /* tri：1 + 2 + … + k 的正三角形站法 */
+  let k=1; while(k*(k+1)/2<n) k++;
+  const a=[];
+  for(let r=0;r<k;r++) for(let i=0;i<=r;i++) a.push([(k-1-r)/2+i, -(k-1-r)*Math.sqrt(3)/2]);
+  return a;
+}
+
+function convexHull(pts){
+  const p=pts.map(q=>[q[0],q[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(p.length<3) return p;
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[];
+  for(const q of p){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=1e-9) lo.pop(); lo.push(q); }
+  const up=[];
+  for(let i=p.length-1;i>=0;i--){ const q=p[i]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=1e-9) up.pop(); up.push(q); }
+  lo.pop(); up.pop();
+  const h=lo.concat(up);
+  return h.length>=2?h:p.slice(0,2);
+}
+
+/* 按数量给可用的排列 */
+function arrOptions(n){
+  const out=[{k:'row',name:'一字'}];
+  const k=Math.round(Math.sqrt(n));
+  if(k>=2&&k*k===n) out.push({k:'sq',name:k===2?'正方形':(k+'×'+k+'正方形')});
+  if(n>=6&&n%2===0&&(n/2)!==k) out.push({k:'rect',name:'长方形(2×'+(n/2)+')'});
+  let t=1; while(t*(t+1)/2<n) t++;
+  if(t>=2&&t*(t+1)/2===n){
+    const nm=[]; for(let i=1;i<=t;i++) nm.push(i);
+    out.push({k:'tri',name:'三角形('+nm.join('-')+')'});
+  }
+  return out;
+}
+
+/* 主函数：返回木桩中心 + 绳圈路径（含"拉进来"用的内缩坐标） */
+function bundleGeom(n,kind){
+  const Cs=makeCenters(n,kind);
+  const H=convexHull(Cs);
+  const segs=[], info={circles:Cs, kind:kind, bars:null, insetPts:null};
+  let straights=0;
+
+  if(H.length<=2){
+    /* 一排：两条直边 + 两个半圆 */
+    const A=Cs[0], B=Cs[Cs.length-1];
+    let dx=B[0]-A[0], dy=B[1]-A[1];
+    const L0=Math.hypot(dx,dy)||1; dx/=L0; dy/=L0;
+    const N0=[-dy,dx], N1=[dy,-dx];
+    const k=Math.max(1,Math.round(L0));
+    const push=(p0,p1,nm)=>{
+      segs.push({t:'L', gid:(nm===N0?0:1),
+        a:[p0[0]+nm[0]*R, p0[1]+nm[1]*R],
+        b:[p1[0]+nm[0]*R, p1[1]+nm[1]*R],
+        a2:[p0[0]+nm[0]*(R-DELTA), p0[1]+nm[1]*(R-DELTA)],
+        b2:[p1[0]+nm[0]*(R-DELTA), p1[1]+nm[1]*(R-DELTA)]});
+      straights++;
+    };
+    for(let i=0;i<k;i++){
+      const t0=i/k, t1=(i+1)/k;
+      push([lerp(A[0],B[0],t0), lerp(A[1],B[1],t0)],
+           [lerp(A[0],B[0],t1), lerp(A[1],B[1],t1)], N0);
+    }
+    let a0=Math.atan2(N0[1],N0[0]);
+    const mA=[Math.cos(a0+Math.PI/2), Math.sin(a0+Math.PI/2)];
+    const sA=(mA[0]*dx+mA[1]*dy)>0?1:-1;
+    segs.push({t:'A', c:B.slice(), r:R, a0:a0, a1:a0+sA*Math.PI, ccw:sA<0});
+    for(let i=0;i<k;i++){
+      const t0=i/k, t1=(i+1)/k;
+      push([lerp(B[0],A[0],t0), lerp(B[1],A[1],t0)],
+           [lerp(B[0],A[0],t1), lerp(B[1],A[1],t1)], N1);
+    }
+    a0=Math.atan2(N1[1],N1[0]);
+    const mB=[Math.cos(a0+Math.PI/2), Math.sin(a0+Math.PI/2)];
+    const sB=(mB[0]*(-dx)+mB[1]*(-dy))>0?1:-1;
+    segs.push({t:'A', c:A.slice(), r:R, a0:a0, a1:a0+sB*Math.PI, ccw:sB<0});
+    info.bars=[
+      [[A[0]+N0[0]*(R-DELTA), A[1]+N0[1]*(R-DELTA)],[B[0]+N0[0]*(R-DELTA), B[1]+N0[1]*(R-DELTA)]],
+      [[A[0]+N1[0]*(R-DELTA), A[1]+N1[1]*(R-DELTA)],[B[0]+N1[0]*(R-DELTA), B[1]+N1[1]*(R-DELTA)]]
+    ];
+  }else{
+    /* 多边形：每条外边切成"一截 = 1 个直径"，拐角补圆弧 */
+    const m=H.length;
+    let Cx=0, Cy=0;
+    for(const p of H){ Cx+=p[0]/m; Cy+=p[1]/m; }
+    const N=[];
+    for(let i=0;i<m;i++){
+      const a=H[i], b=H[(i+1)%m];
+      let dx=b[0]-a[0], dy=b[1]-a[1];
+      const L0=Math.hypot(dx,dy)||1; dx/=L0; dy/=L0;
+      let nx=-dy, ny=dx;
+      const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+      if((mx-Cx)*nx+(my-Cy)*ny<0){ nx=-nx; ny=-ny; }
+      N.push([nx,ny]);
+    }
+    /* 顶点不内缩：拼起来的边长正好 = 相邻圆心的距离 = 1 个直径 */
+    const V2=[];
+    for(let i=0;i<m;i++) V2.push([H[i][0], H[i][1]]);
+    info.insetPts=V2;
+    for(let i=0;i<m;i++){
+      const a=H[i], b=H[(i+1)%m], nn=N[i];
+      const len=Math.hypot(b[0]-a[0], b[1]-a[1]);
+      const k=Math.max(1,Math.round(len));
+      for(let j=0;j<k;j++){
+        const t0=j/k, t1=(j+1)/k;
+        segs.push({t:'L', gid:i,
+          a:[lerp(a[0],b[0],t0)+nn[0]*R, lerp(a[1],b[1],t0)+nn[1]*R],
+          b:[lerp(a[0],b[0],t1)+nn[0]*R, lerp(a[1],b[1],t1)+nn[1]*R],
+          a2:[lerp(V2[i][0],V2[(i+1)%m][0],t0), lerp(V2[i][1],V2[(i+1)%m][1],t0)],
+          b2:[lerp(V2[i][0],V2[(i+1)%m][0],t1), lerp(V2[i][1],V2[(i+1)%m][1],t1)]});
+        straights++;
+      }
+      const n2=N[(i+1)%m];
+      let a0=Math.atan2(nn[1],nn[0]), a1=Math.atan2(n2[1],n2[0]);
+      let dd=a1-a0; while(dd>Math.PI) dd-=TAU; while(dd<-Math.PI) dd+=TAU;
+      segs.push({t:'A', c:b.slice(), r:R, a0:a0, a1:a0+dd, ccw:dd<0});
+    }
+  }
+  info.segs=segs; info.straight=straights;
+  info.perimeter=straights*1;
+  return info;
+}
+
+/* 把任意木桩阵列等比放进 box */
+function fitBundle(circles, bx, pad){
+  pad=pad||0;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of circles){
+    if(p[0]-R<x0) x0=p[0]-R;
+    if(p[0]+R>x1) x1=p[0]+R;
+    if(p[1]-R<y0) y0=p[1]-R;
+    if(p[1]+R>y1) y1=p[1]+R;
+  }
+  const uw=x1-x0, uh=y1-y0;
+  const u=Math.max(10,Math.min((bx.w-2*pad)/uw,(bx.h-2*pad)/uh));
+  const ox=bx.x+(bx.w-uw*u)/2-x0*u;
+  const oy=bx.y+(bx.h-uh*u)/2-y0*u;
+  return { u:u, ox:ox, oy:oy, w:uw*u, h:uh*u,
+    top:oy+y0*u, bottom:oy+y1*u, left:ox+x0*u, right:ox+x1*u,
+    cx:bx.x+bx.w/2, cy:bx.y+bx.h/2, bx:bx,
+    M:p=>({x:ox+p[0]*u, y:oy+p[1]*u}) };
+}
+
+function segLen(s){
+  return s.t==='L'
+    ? Math.hypot(s.b[0]-s.a[0], s.b[1]-s.a[1])
+    : Math.abs(s.a1-s.a0)*s.r;
+}
+function pathUnits(segs){ let t=0; for(const s of segs) t+=segLen(s); return t; }
+
+/* 贴合容器：把图形等比放进 box，返回单位→像素的映射 */
+function fitIn(key, bx, pad){
+  pad=pad||0;
+  const arr=ARR[key], pts=arr.circles;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of pts){
+    if(p[0]-R<x0) x0=p[0]-R;
+    if(p[0]+R>x1) x1=p[0]+R;
+    if(p[1]-R<y0) y0=p[1]-R;
+    if(p[1]+R>y1) y1=p[1]+R;
+  }
+  const uw=x1-x0, uh=y1-y0;
+  const u=Math.max(10,Math.min((bx.w-2*pad)/uw,(bx.h-2*pad)/uh));
+  const ox=bx.x+(bx.w-uw*u)/2-x0*u;
+  const oy=bx.y+(bx.h-uh*u)/2-y0*u;
+  return { key:key, u:u, ox:ox, oy:oy, uw:uw, uh:uh, w:uw*u, h:uh*u,
+           top:oy+y0*u, bottom:oy+y1*u, left:ox+x0*u, right:ox+x1*u,
+           cx:bx.x+bx.w/2, cy:bx.y+bx.h/2, bx:bx,
+           M:p=>({x:ox+p[0]*u, y:oy+p[1]*u}),
+           segs:arr.build() };
+}
+
+/* =========================================================================
+   3. 画绳与画木桩
+   ========================================================================= */
+/* 闭合折线一笔描边：内缩方框用斜接，拐角干净 */
+function strokePoly(pts,M,w,color,alpha,dash){
+  if(!pts||pts.length<2) return;
+  const c=CV.ctx;
+  c.save();
+  c.lineJoin='miter'; c.miterLimit=8; c.lineCap=dash?'round':'butt';
+  if(dash) c.setLineDash(dash);
+  c.beginPath();
+  pts.forEach((p,i)=>{ const q=M(p); i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y); });
+  c.closePath();
+  c.strokeStyle=color; c.lineWidth=w;
+  c.globalAlpha=(alpha==null?1:alpha);
+  c.stroke();
+  c.restore();
+}
+
+/* 把一组共线线段整体首尾各延长 ext（单位坐标），用于内缩方框的斜接拐角 */
+function extendGroup(arr,ext){
+  if(!arr.length) return arr;
+  const out=arr.map(q=>({t:'L',a:q.a.slice(),b:q.b.slice()}));
+  const a=arr[0], b=arr[arr.length-1];
+  let dx=a.b[0]-a.a[0], dy=a.b[1]-a.a[1], l=Math.hypot(dx,dy)||1;
+  out[0].a=[a.a[0]-dx/l*ext, a.a[1]-dy/l*ext];
+  dx=b.b[0]-b.a[0]; dy=b.b[1]-b.a[1]; l=Math.hypot(dx,dy)||1;
+  out[out.length-1].b=[b.b[0]+dx/l*ext, b.b[1]+dy/l*ext];
+  return out;
+}
+function strokePath(segs,M,u,frac,st){
+  const c=CV.ctx;
+  let rem=(frac==null?1:clamp(frac,0,1))*pathUnits(segs);
+  if(rem<=1e-6) return;
+  c.save();
+  c.lineCap=st.cap||'round'; c.lineJoin='round';
+  c.strokeStyle=st.color; c.lineWidth=st.w;
+  c.globalAlpha=st.alpha==null?1:st.alpha;
+  if(st.dash) c.setLineDash(st.dash);
+  for(const s of segs){
+    if(rem<=1e-6) break;
+    c.beginPath();
+    if(s.t==='L'){
+      const dx=s.b[0]-s.a[0], dy=s.b[1]-s.a[1], L=Math.hypot(dx,dy)||1e-6;
+      const f=Math.min(1,rem/L); rem-=L*f;
+      const p1=M(s.a), p2=M([s.a[0]+dx*f, s.a[1]+dy*f]);
+      c.moveTo(p1.x,p1.y); c.lineTo(p2.x,p2.y);
+    }else{
+      const span=Math.abs(s.a1-s.a0), L=span*s.r;
+      const f=Math.min(1,rem/L); rem-=L*f;
+      const cp=M(s.c), a1=s.a0+(s.a1-s.a0)*f;
+      c.arc(cp.x,cp.y,s.r*u,s.a0,a1,!!s.ccw);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+/* 三遍描：暗底 → 麻绳主体 → 斜纹 */
+function drawRope(segs,M,u,frac,opt){
+  opt=opt||{};
+  const k=opt.k||1;
+  strokePath(segs,M,u,frac,{color:'#8F5C2C',w:u*0.150*k,alpha:.42});
+  strokePath(segs,M,u,frac,{color:opt.color||'#E9B57C',w:u*0.108*k,alpha:opt.alpha==null?1:opt.alpha});
+  strokePath(segs,M,u,frac,{color:'#C08344',w:u*0.112*k,alpha:.42,dash:[u*0.038,u*0.078]});
+}
+function drawSeams(segs,M,u,frac){
+  const c=CV.ctx, total=pathUnits(segs);
+  let done=(frac==null?1:clamp(frac,0,1))*total;
+  c.save();
+  c.strokeStyle='rgba(255,255,255,.92)'; c.lineWidth=Math.max(2.2,u*0.016); c.lineCap='round';
+  for(let i=0;i<segs.length-1;i++){
+    const a=segs[i], b=segs[i+1];
+    done-=segLen(a);
+    if(a.t!=='L'||b.t!=='L') continue;
+    if(done<=u*0.02) continue;
+    const p=M(a.b), q=M(b.a);
+    const dx=q.x-p.x, dy=q.y-p.y, len=Math.hypot(dx,dy)||1;
+    const nx=-dy/len*u*0.085, ny=dx/len*u*0.085;
+    const mx=(p.x+q.x)/2, my=(p.y+q.y)/2;
+    c.beginPath(); c.moveTo(mx-nx,my-ny); c.lineTo(mx+nx,my+ny); c.stroke();
+  }
+  c.restore();
+}
+function drawPosts(arr,L,alpha){
+  for(const p of arr.circles){
+    const q=L.M(p);
+    drawPost(q.x,q.y,R*L.u,alpha);
+  }
+}
+function drawPost(x,y,r,alpha){
+  const c=CV.ctx;
+  c.save();
+  if(alpha!=null) c.globalAlpha=alpha;
+  c.shadowColor='rgba(60,40,96,.22)'; c.shadowBlur=r*0.7; c.shadowOffsetY=r*0.24;
+  c.beginPath(); c.arc(x,y,r,0,TAU);
+  const g=c.createRadialGradient(x-r*0.34,y-r*0.4,r*0.12,x,y,r);
+  g.addColorStop(0,'#FCE6D2'); g.addColorStop(.55,'#F1C79E'); g.addColorStop(1,'#DEAA75');
+  c.fillStyle=g; c.fill();
+  c.restore();
+
+  c.save();
+  if(alpha!=null) c.globalAlpha=alpha;
+  c.beginPath(); c.arc(x,y,r,0,TAU);
+  c.strokeStyle='#C98F5C'; c.lineWidth=Math.max(1.6,r*0.075); c.stroke();
+  c.globalAlpha=(alpha==null?1:alpha)*0.55;
+  c.strokeStyle='#D9A876'; c.lineWidth=Math.max(1,r*0.05);
+  c.beginPath(); c.arc(x,y,r*0.63,0,TAU); c.stroke();
+  c.beginPath(); c.arc(x,y,r*0.32,0,TAU); c.stroke();
+  /* 年轮点 */
+  c.fillStyle='#CFA071';
+  c.beginPath(); c.arc(x,y,r*0.075,0,TAU); c.fill();
+  c.restore();
+}
+
+/* 尺寸线 */
+function dimLine(p1,p2,label,color,side){
+  const c=CV.ctx; const col=color||PAL.brandDeep;
+  c.save();
+  c.strokeStyle=col; c.lineWidth=1.6; c.fillStyle=col;
+  c.beginPath(); c.moveTo(p1.x,p1.y); c.lineTo(p2.x,p2.y); c.stroke();
+  const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+  const head=(pt,a)=>{
+    c.save(); c.translate(pt.x,pt.y); c.rotate(a);
+    c.beginPath(); c.moveTo(0,0); c.lineTo(9,4); c.lineTo(9,-4); c.closePath(); c.fill();
+    c.restore();
+  };
+  head(p1,ang+Math.PI); head(p2,ang);
+  c.restore();
+  const mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
+  const off=side||0;
+  pill(label, mx + (Math.abs(p2.x-p1.x)<2? 0 : 0), my + off,
+    {bg:'#fff',bd:'#FFD9CB',c:col,s:12.5,px:9,py:4});
+}
+
+/* =========================================================================
+   4. 状态
+   ========================================================================= */
+const ST={
+  0:{n:4, d:10, kind:'sq', step:1, wa:0, fade:0},
+  1:{t:0, target:0},                       /* 绳子绕上的进度 */
+  2:{anno:false},
+  3:{sel:-1, mode:'all'},
+  4:{t:0, target:0},
+  5:{d:10, step:0},
+  6:{key:'sq4'},
+  7:{qi:0, pick:null, done:false, right:0},
+  8:{},
+  9:{}
+};
+const WRONG=[];
+let cur=1;
+const D0=10;                               /* 例题直径 10 cm */
+
+const CFG={
+  q:'把 4 根直径 10 cm 的圆木捆成一捆，接头处不计，至少需要多长的绳子？'
+};
+
+/* =========================================================================
+   5. 九个模块
+   ========================================================================= */
+const MOD={};
+
+/* ------------------------------- ① 捆木桩 ------------------------------- */
+MOD[1]={
+  hint:'点右侧「捆起来」，看绳子是怎么绕上去的',
+  goal:'看懂「捆一圈」到底在量什么',
+  panel(){
+    const s=ST[1], done=s.t>0.98;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">把 4 根圆木捆成一捆，<b>绳子要多长</b>？</h2>
+    <p class="p">木匠要把 <em>4 根</em>一样粗的圆木捆成一捆。圆木横截面的直径是 <em>10 cm</em>，绳子绕横截面整整<b>一圈</b>，接头处不算。</p>
+    <div class="card tint"><p class="p">${CFG.q}</p></div>
+    <div class="steps">
+      <div class="step ${s.t>0.02?'ok':'on'}"><div class="n">${s.t>0.02?'✓':'1'}</div><div class="tx">绳子紧贴着圆木走，不能松</div></div>
+      <div class="step ${s.t>0.7?'ok':(s.t>0.02?'on':'')}"><div class="n">${s.t>0.7?'✓':'2'}</div><div class="tx">找出绳子走过的整条路线</div></div>
+      <div class="step ${done?'on':''}"><div class="n">3</div><div class="tx">把这条路线拆开来量</div></div>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-main" id="b1a">${done?'再绕一次':'捆起来'}</button>
+      <button class="btn" id="b1b">松一松</button>
+    </div>
+    ${done?`<div class="card mint"><p class="p"><b>看清楚了：</b>绳子的路线<b>不是圆</b>，也<b>不是正方形</b>。它贴着圆木外沿走，一会儿直、一会儿弯，是条<b>封闭曲线</b>。</p></div>
+      <p class="tiny teach">讲解：让学生用手在屏幕上"绕一圈"。追问——这条路上有没有直的地方？拐弯的地方是什么形状？</p>`
+      :`<p class="tiny teach">讲解：先别急着算。把"绕一圈"这个动作看明白，比套公式重要。</p>`}
+    `;
+  },
+  bind(){
+    const a=$('b1a'), b=$('b1b');
+    if(a) a.onclick=()=>{ sndWhoosh(); ST[1].target=1; if(ST[1].t>=0.98) ST[1].t=0; markDone(1); render(1); };
+    if(b) b.onclick=()=>{ sndTick(); ST[1].target=0; render(1); };
+  },
+  tick(dt){
+    const s=ST[1];
+    if(s.t<s.target) s.t=Math.min(s.target, s.t+dt*0.85);
+    else if(s.t>s.target) s.t=Math.max(s.target, s.t-dt*1.6);
+  },
+  draw(){
+    const s=ST[1], arr=ARR.sq4;
+    const L=fitIn('sq4',{x:CV.w*0.10,y:CV.h*0.14,w:CV.w*0.80,h:CV.h*0.62},10);
+    drawPosts(arr,L);
+    const e=easeOut(s.t);
+    drawRope(L.segs,L.M,L.u,e);
+    if(e>0.999) drawSeams(L.segs,L.M,L.u,e);
+
+    /* 绳头标记 */
+    if(s.t>0.01 && s.t<0.99){
+      const segs=L.segs; let rem=pathUnits(segs)*e, pos=null;
+      for(const g of segs){
+        const len=segLen(g);
+        if(rem<=len){
+          if(g.t==='L'){
+            const f=rem/len;
+            const p=L.M([g.a[0]+(g.b[0]-g.a[0])*f, g.a[1]+(g.b[1]-g.a[1])*f]);
+            pos=p;
+          }else{
+            const f=rem/len, a=g.a0+(g.a1-g.a0)*f, cp=L.M(g.c);
+            pos={x:cp.x+Math.cos(a)*g.r*L.u, y:cp.y+Math.sin(a)*g.r*L.u};
+          }
+          break;
+        }
+        rem-=len;
+      }
+      if(pos) dot(pos.x,pos.y,7,'#fff');
+    }
+
+    /* 直径标注 */
+    const c0=L.M([0,0]);
+    dimLine({x:c0.x-R*L.u,y:c0.y},{x:c0.x+R*L.u,y:c0.y},'10 cm',PAL.brandDeep, 26);
+
+    if(e>0.98){
+      pill('这一圈长多少？', L.cx, L.bottom+46, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:14,px:14,py:6});
+    }else if(e<0.02){
+      pill('绳子还没绕上', L.cx, L.bottom+46, {bg:'#fff',bd:PAL.line,c:PAL.ink3,s:13,px:14,py:6});
+    }
+  }
+};
+
+/* ------------------------------- ② 读题意 ------------------------------- */
+MOD[2]={
+  hint:'题目里每个词都不是白写的 —— 点「标出关键」',
+  goal:'三个关键词，决定这题怎么算',
+  panel(){
+    const s=ST[2];
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">读题：<b>捆一圈</b>、<b>接头不计</b>、<b>至少</b></h2>
+    <div class="card tint"><p class="p">把 4 根直径 10 cm 的圆木捆成一捆，<em>接头处不计</em>，<em>至少</em>需要多长的绳子？</p></div>
+    <div class="card">
+      <p class="p"><b>① 捆一圈</b><br>只绕<b>一周</b>。不是绕 2 圈、3 圈 —— 若绕 3 圈，最后要 <span class="k">×3</span>。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>② 接头不计</b><br>打结、系扣多出来的那一小段，题目<b>不要你算</b>。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>③ 至少</b><br>绳子要<b>拉紧</b>、贴着圆木。松了绕，长度当然更长。</p>
+    </div>
+    <div class="card mint">
+      <p class="p"><b>已知</b>：4 根圆木，直径 <span class="k">d = 10 cm</span>，捆成正方形。<br>
+      <b>求</b>：绳子一圈的<b>长度</b>（单位 cm，不是面积）。</p>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-main" id="b2a">${s.anno?'收起标注':'标出关键'}</button>
+      <button class="btn btn-sm" id="b2b">下一步：拆开看</button>
+    </div>
+    ${s.anno?`<div class="card vio"><p class="p">绳子的长度 = 圆木<b>最外圈轮廓</b>的长度。这条轮廓由「直的」和「弯的」接起来 —— 这正是下一步要拆的。</p></div>`:''}
+    <p class="tiny teach">讲解：请学生把题目里的"一圈""不计""至少"圈出来。再问一句：求的是长度还是面积？单位该写什么？</p>`;
+  },
+  bind(){
+    const a=$('b2a'), b=$('b2b');
+    if(a) a.onclick=()=>{ sndTick(); ST[2].anno=!ST[2].anno; if(ST[2].anno) markDone(2); render(2); };
+    if(b) b.onclick=()=>{ sndTick(); go(3); };
+  },
+  draw(){
+    const s=ST[2];
+    const L=fitIn('sq4',{x:CV.w*0.12,y:CV.h*0.13,w:CV.w*0.76,h:CV.h*0.60},10);
+    drawPosts(ARR.sq4,L);
+    drawRope(L.segs,L.M,L.u,1);
+    drawSeams(L.segs,L.M,L.u,1);
+
+    if(!s.anno){
+      pill('绳子绕一圈 = ?', L.cx, L.bottom+48, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:15,px:16,py:7});
+      return;
+    }
+    /* 标注：直径、一圈箭头、接头不计 */
+    const c0=L.M([0,0]);
+    dimLine({x:c0.x-R*L.u,y:c0.y},{x:c0.x+R*L.u,y:c0.y},'d = 10 cm',PAL.brandDeep, 26);
+
+    /* 一圈：在绳圈外侧画一段带箭头的弧 */
+    const rr0=Math.max(L.w,L.h)/2+58;
+    const c=CV.ctx;
+    c.save();
+    c.strokeStyle=PAL.mint; c.lineWidth=2.6; c.setLineDash([8,7]);
+    c.beginPath(); c.arc(L.cx, L.cy, rr0, deg(-56), deg(-8)); c.stroke();
+    c.restore();
+    const ax=L.cx+Math.cos(deg(-8))*rr0, ay=L.cy+Math.sin(deg(-8))*rr0;
+    const c2=CV.ctx;
+    c2.save(); c2.fillStyle=PAL.mint;
+    c2.translate(ax,ay); c2.rotate(deg(-8)+Math.PI/2);
+    c2.beginPath(); c2.moveTo(0,0); c2.lineTo(10,5.5); c2.lineTo(10,-5.5); c2.closePath(); c2.fill();
+    c2.restore();
+    const la=deg(-36);
+    pill('绳子绕一圈', L.cx+Math.cos(la)*(rr0+6), L.cy+Math.sin(la)*(rr0+6),
+      {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:12.5,px:11,py:4});
+
+    /* 接头：右下角拉一条引线 */
+    const pR=L.M([1+R, 1]);
+    const lx=pR.x+34, ly=pR.y+44;
+    const c3=CV.ctx;
+    c3.save(); c3.strokeStyle='#C9BFF2'; c3.lineWidth=1.6; c3.setLineDash([4,4]);
+    c3.beginPath(); c3.moveTo(pR.x+8,pR.y+4); c3.lineTo(lx-44,ly); c3.stroke();
+    c3.restore();
+    pill('接头不计', lx, ly, {bg:'#fff',bd:'#DCD5FB',c:PAL.violet,s:12.5,px:11,py:4});
+
+    pill('求这条线的长度', L.cx, L.bottom+52, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13.5,px:14,py:6});
+  }
+};
+
+/* ------------------------------- ③ 拆开看 ------------------------------- */
+const SEGS3=()=>ARR.sq4.build();      /* 8 段：L,A,L,A,L,A,L,A */
+
+MOD[3]={
+  hint:'点任意一段，看看它有多长',
+  goal:'把绳圈拆成 8 段，一段一段看',
+  panel(){
+    const s=ST[3];
+    const arcLen=PI*D0/4;
+    let info='';
+    if(s.sel>=0){
+      const isL=(s.sel%2===0);
+      info = isL
+        ? `<div class="card mint"><p class="p"><b>直线段 ${s.sel/2+1} / 4</b><br>长度 = 直径 = <em>10 cm</em>。两根圆木外切，这段正好等于圆心距。</p></div>`
+        : `<div class="card vio"><p class="p"><b>第 ${(s.sel-1)/2+1} 段弧</b><br>圆心角 <em>90°</em>，是整个圆的 <em>1/4</em>，长 ${fmt(arcLen)} cm。</p></div>`;
+    }
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">一圈绳子 = <b>4 条直线段</b> + <b>4 段弧</b></h2>
+    <p class="p">绳子每走到两根圆木中间就<b>直</b>一段，到了拐角又<b>弯</b>一段。拆开数一数：一共 <em>8 段</em>，只有两种。</p>
+    <div class="kv">
+      <div><b>4</b><span>条直线段</span></div>
+      <div><b>4</b><span>段弧（90°）</span></div>
+      <div><b>8</b><span>一共几段</span></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-sm ${s.mode==='all'?'btn-main':''}" data-seg="all">全部</button>
+      <button class="btn btn-sm ${s.mode==='L'?'btn-main':''}" data-seg="L">只看直的</button>
+      <button class="btn btn-sm ${s.mode==='A'?'btn-main':''}" data-seg="A">只看弯的</button>
+    </div>
+    ${info || `<div class="card"><p class="p">${s.mode==='L'?'剩下 4 条<b>橙色</b>的：每条都等于直径 <em>10 cm</em>。':(s.mode==='A'?'剩下 4 段<b>绿色</b>的弧：每段 90°，是圆的 <em>1/4</em>。':'点画面上任意一段，看看它的长度。')}</p></div>`}
+    <div class="card tint">
+      <p class="p"><b>为什么直线段等于直径？</b><br>两根圆木<b>外切</b>，绳子贴着它们的同一侧走过，两个切点之间的距离，正好等于两个圆心之间的距离 —— 也就是<em>直径</em>。</p>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b3clr">取消选择</button>
+      <button class="btn btn-main btn-sm" id="b3next">下一步：拼成圆</button>
+    </div>
+    <p class="tiny teach">讲解：先只显示直的（4 条），再只显示弯的（4 段）。让学生自己数出来 —— 分类是这题最关键的一步。</p>`;
+  },
+  bind(){
+    const s=ST[3];
+    const clr=$('b3clr'), nx=$('b3next');
+    document.querySelectorAll('[data-seg]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); s.mode=b.dataset.seg; s.sel=-1; render(3); };
+    });
+    if(clr) clr.onclick=()=>{ sndTick(); s.sel=-1; render(3); };
+    if(nx) nx.onclick=()=>{ sndTick(); go(4); };
+  },
+  draw(){
+    const s=ST[3];
+    const L=L3();
+    drawPosts(ARR.sq4,L,0.95);
+    const segs=L.segs;
+    segs.forEach((g,i)=>{
+      const isL=(g.t==='L');
+      const dim=(s.mode==='L'&&!isL)||(s.mode==='A'&&isL);
+      const sel=(s.sel===i);
+      const col=isL?PAL.brand:PAL.mint;
+      if(sel) strokePath([g],L.M,L.u,1,{color:'#fff',w:L.u*0.21,alpha:1});
+      strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:(sel?L.u*0.19:L.u*0.15),alpha:dim?0.10:(sel?0.38:0.30)});
+      strokePath([g],L.M,L.u,1,{color:col,w:sel?L.u*0.145:L.u*0.105,alpha:dim?0.16:1});
+    });
+
+    /* 编号（选中那一段用长度标签代替） */
+    let li=0, ai=0;
+    segs.forEach((g,i)=>{
+      const isL=(g.t==='L');
+      if(isL) li++; else ai++;
+      if((s.mode==='L'&&!isL)||(s.mode==='A'&&isL)) return;
+      if(s.sel===i) return;
+      const p=midOf(g,L);
+      if(isL){ dot(p.x,p.y,11,'#fff'); txt(''+li,p.x,p.y+0.5,{s:11.5,c:PAL.brandDeep}); }
+      else{ txt('①②③④'[ai-1],p.x,p.y+0.5,{s:20,c:PAL.mintDeep,stroke:'#fff',sw:6,w:700}); }
+    });
+
+    /* 选中段的长度标注 */
+    if(s.sel>=0){
+      const g=segs[s.sel], p=midOf(g,L);
+      const isL=(g.t==='L');
+      pill(isL?'= 10 cm':('1/4 圆 = '+fmt(PI*D0/4)+' cm'),
+        p.x, p.y, {bg:'#fff',bd:isL?'#FFD9CB':'#BFEDE7',c:isL?PAL.brandDeep:PAL.mintDeep,s:13,px:12,py:5});
+    }
+
+    /* 两色说明 */
+    pill('直的 4 条', CV.w/2-92, CV.h-34, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:12.5,px:11,py:4});
+    pill('弯的 4 段', CV.w/2+92, CV.h-34, {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:12.5,px:11,py:4});
+  }
+};
+function midOf(g,L){
+  if(g.t==='L'){
+    return L.M([(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2]);
+  }
+  const am=(g.a0+g.a1)/2, cp=L.M(g.c);
+  return {x:cp.x+Math.cos(am)*g.r*L.u*0.86, y:cp.y+Math.sin(am)*g.r*L.u*0.86};
+}
+
+/* ------------------------------- ④ 拼成圆 ------------------------------- */
+MOD[4]={
+  hint:'点「拼一拼」，把 4 段弧拼到一起',
+  goal:'看清 4 段弧为什么能拼成一个整圆',
+  panel(){
+    const s=ST[4], done=s.t>0.99;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">4 段 90° 的弧，拼起来正好是<b>一个整圆</b></h2>
+    <p class="p">绳子每拐一个弯，就画出一段<b>四分之一圆</b>。四个角都是直角，所以每段弧的圆心角都是 <em>90°</em>。</p>
+    <div class="steps">
+      <div class="step ${done?'ok':'on'}"><div class="n">${done?'✓':'1'}</div><div class="tx">每段弧：圆心角 90°，是圆的 1/4</div></div>
+      <div class="step ${done?'ok':''}"><div class="n">${done?'✓':'2'}</div><div class="tx">90° × 4 = 360°，正好一整圈</div></div>
+      <div class="step ${done?'on':''}"><div class="n">3</div><div class="tx">所以弯的部分 = 一个圆的周长</div></div>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-main" id="b4a">${done?'再拼一次':'拼一拼'}</button>
+      <button class="btn" id="b4b">复原</button>
+    </div>
+    ${done?`<div class="fx hi"><div class="big">弯的部分 = 3.14 × 10 = <span class="g">31.4</span> cm</div>
+      <div class="sml">4 段弧合起来 = 1 个整圆，只算一次</div></div>
+      <div class="card vio"><p class="p"><b>为什么不加 4 次？</b><br>每段弧只占圆的 <b>1/4</b>，4 段才是 1 个圆。如果把 4 段都当成整圆算，就把圆算了 <em>4 遍</em>，答案会大得离谱。</p></div>
+      <div class="card"><p class="p"><b>别忘了直的：</b>4 条直线段，每条 10 cm，一共 <span class="k">40 cm</span>。下一步就把两样加起来。</p></div>`:''}
+    <p class="tiny teach">讲解：拼的时候问一句"这 4 段弧合起来转了几度？"360° 一出口，学生自己就明白为什么只算一个圆。</p>`;
+  },
+  bind(){
+    const a=$('b4a'), b=$('b4b');
+    if(a) a.onclick=()=>{ sndWhoosh(); if(ST[4].t>0.99) ST[4].t=0; ST[4].target=1; markDone(4); render(4); };
+    if(b) b.onclick=()=>{ sndTick(); ST[4].target=0; render(4); };
+  },
+  tick(dt){
+    const s=ST[4];
+    if(s.t<s.target) s.t=Math.min(s.target,s.t+dt*0.75);
+    else if(s.t>s.target) s.t=Math.max(s.target,s.t-dt*1.8);
+  },
+  draw(){
+    const s=ST[4];
+    const L=fitIn('sq4',{x:CV.w*0.03,y:CV.h*0.16,w:CV.w*0.46,h:CV.h*0.56},8);
+    const Tc={x:CV.w*0.795, y:CV.h*0.40}, Tr=R*L.u;
+    drawPosts(ARR.sq4,L,0.9);
+
+    /* 直线段（留在这里，标 d） */
+    const segs=L.segs;
+    segs.forEach((g,i)=>{
+      if(g.t!=='L') return;
+      strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.16,alpha:.30});
+      strokePath([g],L.M,L.u,1,{color:PAL.brand,w:L.u*0.105,alpha:0.95});
+    });
+    /* 4 条直线段的 d 标注 */
+    const Ls=segs.filter(g=>g.t==='L');
+    Ls.forEach((g,i)=>{
+      const p=midOf(g,L);
+      pill('d', p.x, p.y, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:12,px:7,py:2});
+    });
+
+    /* 弧：飞过去拼圆 */
+    const arcs=segs.filter(g=>g.t==='A');
+    const cols=[PAL.mint,PAL.mint,PAL.mint,PAL.mint];
+    const tgtA=[0, Math.PI/2, Math.PI, Math.PI*1.5];
+    arcs.forEach((g,i)=>{
+      const ti=clamp((s.t-i*0.055)/0.80,0,1);
+      const e=easeIO(ti);
+      const cp0=L.M(g.c);
+      const cx=lerp(cp0.x,Tc.x,e), cy=lerp(cp0.y,Tc.y,e);
+      const a0=lerp(g.a0, tgtA[i], e);
+      const c=CV.ctx;
+      c.save();
+      c.lineCap='round';
+      c.strokeStyle=PAL.ropeDark; c.lineWidth=L.u*0.17; c.globalAlpha=.30;
+      c.beginPath(); c.arc(cx,cy,Tr,a0,a0+Math.PI/2,false); c.stroke();
+      c.strokeStyle=cols[i]; c.lineWidth=L.u*0.115; c.globalAlpha=1;
+      c.beginPath(); c.arc(cx,cy,Tr,a0,a0+Math.PI/2,false); c.stroke();
+      c.restore();
+    });
+
+    /* 目标虚线圈 */
+    if(s.t<0.05){
+      const c=CV.ctx;
+      c.save(); c.setLineDash([8,8]); c.strokeStyle='#DCD5FB'; c.lineWidth=2;
+      c.beginPath(); c.arc(Tc.x,Tc.y,Tr,0,TAU); c.stroke(); c.restore();
+      txt('拼到这里', Tc.x, Tc.y+Tr+30, {s:13,c:PAL.ink4});
+    }
+
+    if(s.t>0.9){
+      /* 接缝：让人看出这是 4 段拼的 */
+      const c=CV.ctx;
+      c.save(); c.strokeStyle='rgba(255,255,255,.95)'; c.lineWidth=2.4;
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2;
+        c.beginPath();
+        c.moveTo(Tc.x+Math.cos(a)*(Tr-L.u*0.06), Tc.y+Math.sin(a)*(Tr-L.u*0.06));
+        c.lineTo(Tc.x+Math.cos(a)*(Tr+L.u*0.06), Tc.y+Math.sin(a)*(Tr+L.u*0.06));
+        c.stroke();
+      }
+      c.restore();
+    }
+    if(s.t>0.6){
+      txt('4 段 90° = 360°', Tc.x, Tc.y-Tr-34, {s:15,c:PAL.brandDeep});
+      pill('= 一个整圆 = 3.14 × 10 = 31.4 cm', Tc.x, Tc.y+Tr+34,
+        {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13,px:12,py:5});
+    }
+    pill('4 条直线段：4 × 10 = 40 cm', L.cx, Math.max(26, L.top-30),
+      {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13,px:12,py:5});
+  }
+};
+/* ------------------------------- ⑤ 算一算 ------------------------------- */
+MOD[5]={
+  hint:'先算弯的，再算直的，最后相加',
+  goal:'完整写出这道题的解法',
+  panel(){
+    const s=ST[5], d=s.d;
+    const arc=PI*d, lin=4*d, tot=arc+lin;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">${s.step>=3?('直径 '+d+' cm，至少需要 <b>'+fmt(tot)+' cm</b>'):('4 根直径 '+d+' cm 的圆木，一圈<b>绳长是多少</b>？')}</h2>
+    <div class="steps">
+      <div class="step ${s.step>=1?'ok':'on'}"><div class="n">${s.step>=1?'✓':'1'}</div><div class="tx">弯的：4 段弧合起来是一个整圆</div></div>
+      <div class="step ${s.step>=2?'ok':(s.step>=1?'on':'')}"><div class="n">${s.step>=2?'✓':'2'}</div><div class="tx">直的：4 条直线段，每条等于直径</div></div>
+      <div class="step ${s.step>=3?'ok':(s.step>=2?'on':'')}"><div class="n">${s.step>=3?'✓':'3'}</div><div class="tx">把两部分相加，写答句</div></div>
+    </div>
+    ${s.step>=1?`<div class="card mint"><p class="p"><b>① 弯的</b>：3.14 × <span id="v5d2">${d}</span> = <em><span id="v5arc">${fmt(arc)}</span></em>（cm）</p></div>`:''}
+    ${s.step>=2?`<div class="card"><p class="p"><b>② 直的</b>：<span id="v5d3">${d}</span> × 4 = <em><span id="v5lin">${fmt(lin)}</span></em>（cm）</p></div>`:''}
+    ${s.step>=3?`<div class="fx hi">
+        <div class="big">3.14×${d} + ${d}×4 = <span class="v">${fmt(tot)}</span></div>
+        <div class="sml">答：至少需要 <b>${fmt(tot)} cm</b> 长的绳子。</div>
+      </div>`:''}
+    <div class="row grow">
+      ${s.step<3?`<button class="btn btn-main" id="b5n">下一步</button>
+        <button class="btn btn-sm" id="b5a">全部展开</button>`
+       :`<button class="btn btn-mint" id="b5r">重新讲一遍</button>
+         <button class="btn btn-sm" id="b5q">去变式</button>`}
+    </div>
+    <div class="card">
+      <p class="p" style="margin-bottom:6px"><b>换个直径试试</b>：结构不变，两个数一起变。</p>
+      <div class="sldrow">
+        <span class="lb">d</span>
+        <input class="slider" type="range" id="s5d" min="4" max="20" step="1" value="${d}">
+        <span class="vv" id="v5d">${d} cm</span>
+      </div>
+      <div class="kv" style="margin-top:9px">
+        <div><b id="v5arc2">${fmt(arc)}</b><span>弯的部分</span></div>
+        <div><b id="v5lin2">${fmt(lin)}</b><span>直的 4 条</span></div>
+        <div><b id="v5tot">${fmt(tot)}</b><span>一圈总长</span></div>
+      </div>
+    </div>
+    <div class="card tint">
+      <p class="p"><b>发现一条捷径</b><br>4 个捆成正方形，绳长 = 3.14d + 4d = <em>7.14d</em>。所以直径翻倍，绳长也翻倍。</p>
+    </div>
+    <p class="tiny teach">讲解：板书分两行写 —— 先弯后直，最后相加。提醒两件事：单位写 cm；答句别漏"至少"。</p>`;
+  },
+  bind(){
+    const s=ST[5];
+    const n=$('b5n'), a=$('b5a'), r=$('b5r'), q=$('b5q'), sl=$('s5d');
+    if(n) n.onclick=()=>{ sndTick(); s.step=Math.min(3,s.step+1); if(s.step===3) markDone(5); render(5); };
+    if(a) a.onclick=()=>{ sndOk(); s.step=3; markDone(5); render(5); };
+    if(r) r.onclick=()=>{ sndTick(); s.step=0; render(5); };
+    if(q) q.onclick=()=>{ sndTick(); go(6); };
+    if(sl) sl.oninput=()=>{ s.d=+sl.value; sync5(); };
+    sync5();
+  },
+  draw(){
+    const s=ST[5], d=s.d;
+    const L=fitIn('sq4',{x:CV.w*0.12,y:CV.h*0.14,w:CV.w*0.76,h:CV.h*0.54},10);
+    drawPosts(ARR.sq4,L);
+    const segs=L.segs;
+    if(s.step===0){
+      drawRope(segs,L.M,L.u,1);
+      drawSeams(segs,L.M,L.u,1);
+    }else{
+      /* 弧（弯） */
+      segs.forEach(g=>{
+        if(g.t!=='A') return;
+        strokePath([g],L.M,L.u,1,{color:'#8F5C2C',w:L.u*0.16,alpha:.34});
+        strokePath([g],L.M,L.u,1,{color:PAL.mint,w:L.u*0.115});
+      });
+      /* 直线段 */
+      segs.forEach(g=>{
+        if(g.t!=='L') return;
+        strokePath([g],L.M,L.u,1,{color:'#8F5C2C',w:L.u*0.16,alpha:.34});
+        strokePath([g],L.M,L.u,1,{color:s.step>=2?PAL.brand:'#E9B57C',w:L.u*0.115});
+      });
+    }
+    /* 直径标注 */
+    const c0=L.M([0,0]);
+    dimLine({x:c0.x-R*L.u,y:c0.y},{x:c0.x+R*L.u,y:c0.y},'d = '+d, PAL.brandDeep, 24);
+
+    const arcMid=midOf(segs[1],L), linMid=midOf(segs[0],L);
+    if(s.step>=1) pill('一个整圆 ' + fmt(PI*d), arcMid.x+6, arcMid.y-4,
+      {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13,px:12,py:5});
+    if(s.step>=2) pill('4 × ' + d + ' = ' + fmt(4*d), linMid.x, linMid.y-4,
+      {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13,px:12,py:5});
+
+    if(s.step>=3){
+      txt('3.14×'+d+' + '+d+'×4 = '+fmt(PI*d+4*d)+'（cm）', CV.w/2, CV.h-72, {s:24,c:PAL.brandDeep});
+      txt('弯的 + 直的 = 一圈', CV.w/2, CV.h-40, {s:13,c:PAL.ink3});
+    }else{
+      txt('先算弯的，再算直的', CV.w/2, CV.h-52, {s:14,c:PAL.ink3});
+    }
+  }
+};
+function sync5(){
+  const s=ST[5], d=s.d;
+  const arc=PI*d, lin=4*d, tot=arc+lin;
+  const set=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
+  set('v5d', d+' cm'); set('v5d2', d); set('v5d3', d);
+  set('v5arc', fmt(arc)); set('v5arc2', fmt(arc));
+  set('v5lin', fmt(lin)); set('v5lin2', fmt(tot===lin?lin:lin));
+  set('v5tot', fmt(tot));
+  const h=document.querySelector('.panel-body .h');
+  if(h) h.innerHTML = s.step>=3
+    ? ('直径 '+d+' cm，至少需要 <b>'+fmt(tot)+' cm</b>')
+    : ('4 根直径 '+d+' cm 的圆木，一圈<b>绳长是多少</b>？');
+  const fx=document.querySelector('.fx.hi .big');
+  if(fx) fx.innerHTML='3.14×'+d+' + '+d+'×4 = <span class="v">'+fmt(tot)+'</span>';
+  const fs=document.querySelector('.fx.hi .sml');
+  if(fs) fs.innerHTML='答：至少需要 <b>'+fmt(tot)+' cm</b> 长的绳子。';
+}
+
+/* ------------------------------- ⑥ 变一变 ------------------------------- */
+const ARR_LIST=['pair','row3','tri3','sq4','g23','row5'];
+
+MOD[6]={
+  hint:'换一种捆法，看什么变了、什么没变',
+  goal:'换个捆法，看看什么变了、什么没变',
+  panel(){
+    const s=ST[6], k=s.key, arr=ARR[k], d=D0;
+    const arc=PI*d, lin=arr.straight*d, tot=arc+lin;
+    const rows=ARR_LIST.map(key=>{
+      const a=ARR[key], t=PI*d+a.straight*d;
+      return `<tr class="${key===k?'hot':''}"><td>${a.name}</td><td>${a.straight} 条</td><td>${fmt(t)}</td></tr>`;
+    }).join('');
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">怎么捆，<b>弯的部分都是一个整圆</b></h2>
+    <p class="p">直径都是 10 cm。不管几个圆、摆成什么形状，<b>弯的合起来永远是 360°</b>；变的只有直线段的<em>条数</em>。</p>
+    <div class="row">
+      ${ARR_LIST.map(key=>`<button class="btn btn-sm ${key===k?'btn-main':''}" data-arr="${key}">${ARR[key].name}</button>`).join('')}
+    </div>
+    <div class="kv">
+      <div><b>${fmt(arc)}</b><span>弯的 = 一个圆</span></div>
+      <div><b>${arr.straight}</b><span>直线段条数</span></div>
+      <div><b>${fmt(tot)}</b><span>一圈总长</span></div>
+    </div>
+    <div class="fx">
+      <div class="big">${fmt(arc)} + ${arr.straight}×10 = <span class="v">${fmt(tot)}</span></div>
+      <div class="sml">${arr.name} · 直径 10 cm</div>
+    </div>
+    <table class="tbl">
+      <tr><th>摆法</th><th>直线段</th><th>一圈绳长</th></tr>
+      ${rows}
+    </table>
+    <div class="card mint">
+      <p class="p"><b>看两行并列的：</b>"3 个一排"和"4 个成方"直线都是 <em>4 条</em>，绳长都是 <em>71.4 cm</em>。<br>形状不一样，长度可以一样 —— 只要直线段总长一样。</p>
+    </div>
+    <div class="card tint">
+      <p class="p"><b>排成一排的规律</b><br><em>n</em> 个排一排：直线段 <span class="k">2(n−1)</span> 条，绳长 = 3.14d + 2(n−1)d。</p>
+    </div>
+    <p class="tiny teach">讲解：让学生先猜"6 个一定比 4 个长很多吗"，再点开对照。核心是——<b>弯的不变，只数直的</b>。</p>`;
+  },
+  bind(){
+    document.querySelectorAll('[data-arr]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); ST[6].key=b.dataset.arr; markDone(6); render(6); };
+    });
+  },
+  draw(){
+    const s=ST[6], arr=ARR[s.key];
+    const L=fitIn(s.key,{x:CV.w*0.10,y:CV.h*0.14,w:CV.w*0.80,h:CV.h*0.56},10);
+    drawPosts(arr,L);
+    const segs=L.segs;
+
+    /* 弯的：薄荷高亮 */
+    segs.forEach(g=>{
+      if(g.t!=='A') return;
+      strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.17,alpha:.24});
+      strokePath([g],L.M,L.u,1,{color:PAL.mint,w:L.u*0.115});
+    });
+    /* 直的：橙色 */
+    segs.forEach(g=>{
+      if(g.t!=='L') return;
+      strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.17,alpha:.24});
+      strokePath([g],L.M,L.u,1,{color:PAL.brand,w:L.u*0.115});
+    });
+
+    drawSeams(segs,L.M,L.u,1);
+
+    /* 直线段逐条标 d */
+    const Ls=segs.filter(g=>g.t==='L');
+    Ls.forEach(g=>{
+      const p=midOf(g,L);
+      pill('d',p.x,p.y,{bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:12.5,px:8,py:3,shadow:false});
+    });
+
+    const tot=PI*D0+arr.straight*D0;
+    pill('弯的 31.4　+　直的 ' + arr.straight + '×10 = ' + arr.straight*10 + '　→　' + fmt(tot) + ' cm',
+      CV.w/2, CV.h-38, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:15,px:16,py:7});
+  }
+};
+
+/* ------------------------------- ⑦ 闯关练 ------------------------------- */
+const QS=[
+  { q:'4 根圆木，横截面直径 10 cm，捆成一捆（成正方形），接头不计。绳子至少要多长？',
+    opts:['31.4 cm','40 cm','51.4 cm','71.4 cm'], a:3, tag:'漏直线段', arr:'sq4',
+    hints:['这是只算了一个整圆 —— 4 条直线段忘了加。',
+           '这是只算了 4 条直线段 —— 弯的部分忘了加。',
+           '只加了 2 条直径。4 个圆捆成方，外面有 4 条直线段。',
+           '对：3.14×10 = 31.4，10×4 = 40，31.4 + 40 = 71.4 cm。'] },
+  { q:'3 个直径 8 cm 的圆柱排成一排捆一圈，接头不计。绳长是多少？',
+    opts:['25.12 cm','32 cm','41.12 cm','57.12 cm'], a:3, tag:'条数算错', arr:'row3',
+    hints:['只算了弯的（一个整圆）：3.14×8 = 25.12。',
+           '只算了 4 条直线段：8×4 = 32。',
+           '弯的 25.12 加 2 条直径 16 —— 一排 3 个有 4 条直线段，少加了 2 条。',
+           '对：3.14×8 = 25.12，8×4 = 32，合起来 57.12 cm。'] },
+  { q:'一根 71.4 cm 的绳子，正好绕 4 根同样的圆木一圈（成正方形），接头不计。每根圆木的直径是多少？',
+    opts:['2 cm','10 cm','20 cm','71.4 cm'], a:1, tag:'逆向求解', arr:'sq4',
+    hints:['太小了。代回去绳长只有 2×7.14 = 14.28 cm。',
+           '对：πd + 4d = 7.14d = 71.4，所以 d = 10 cm。',
+           '把直径当成半径了，会差一半。',
+           '71.4 是绳长，不是直径。要除以 7.14。'] },
+  { q:'下面哪句话是对的？', opts:[
+      '捆在一起时，弯的部分合起来总是 1 个整圆',
+      '圆的个数越多，弯的部分就越长',
+      '直线段的条数总等于圆的个数',
+      '直径变大，直线段的条数也会变多'], a:0, tag:'概念不清', arr:'sq4', txt:true,
+    hints:['对：不管几个、怎么摆，弯的圆心角合起来都是 360°。',
+           '圆的个数变多，弯的仍然是一个整圆，变的只是直线段。',
+           '2 个圆只有 2 条直线段；6 个（2×3）有 6 条，并不相等。',
+           '条数由摆法决定，和直径大小无关。'] }
+];
+
+MOD[7]={
+  hint:'一道一道来，选错了会告诉你错在哪',
+  goal:'四道题，把方法用熟',
+  panel(){
+    const s=ST[7];
+    if(s.qi>=QS.length) return this.donePanel();
+    const q=QS[s.qi];
+    const optHtml=q.opts.map((o,k)=>{
+      let cls='opt'+(q.txt?' txt':'');
+      if(s.pick!=null){
+        if(k===q.a) cls+=' right';
+        else if(k===s.pick) cls+=' wrong';
+        else cls+=' dim';
+      }
+      const label=q.txt ? (String.fromCharCode(65+k)+'. '+o) : o;
+      return `<button class="${cls}" data-opt="${k}" ${s.pick!=null?'disabled':''}>${label}</button>`;
+    }).join('');
+    const ok=s.pick===q.a;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="chip tag">第 ${s.qi+1} / ${QS.length} 题</span>
+      <span class="chip ok">已答对 ${s.right}</span>
+    </div>
+    <h2 class="h">${q.q}</h2>
+    <div class="opts">${optHtml}</div>
+    ${s.pick!=null?`<div class="fb ${ok?'ok':'no'}">
+        <div class="fbh">${ok?'答对了 ✓':'这题要再想想'}</div>
+        ${q.hints[s.pick]}
+      </div>`:`<p class="tiny">先想清楚：弯的几段？直的几条？再选。</p>`}
+    <div class="row">
+      ${s.pick!=null?`<button class="btn btn-main" style="flex:1 1 0" id="b7n">${s.qi+1===QS.length?'看结果':'下一题'}</button>`:`<button class="btn btn-sm" id="b7skip">先跳过这题</button>`}
+    </div>
+    ${WRONG.length?`<div class="card"><p class="p" style="margin-bottom:8px"><b>错题本</b>（${WRONG.length}）</p>
+      <div class="wlist">${WRONG.map(w=>`<div class="witem"><div class="q">${w.q}</div>
+        <div class="meta"><span class="chip no">${w.tag}</span></div>
+        <div class="why">${w.why}</div></div>`).join('')}</div></div>`:''}
+    <p class="tiny teach">讲解：每题都追问"你数的是弯的还是直的"。错在条数上的，回到「变一变」的对照表。</p>`;
+  },
+  donePanel(){
+    const s=ST[7];
+    const all=s.right===QS.length;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">闯关结束：答对 <b>${s.right} / ${QS.length}</b></h2>
+    <div class="fx ${all?'hi':''}">
+      <div class="big">${all?'全对，方法掌握了':'再来一轮更稳'}</div>
+      <div class="sml">一圈绳长 = πd + 直线段总长</div>
+    </div>
+    ${WRONG.length?`<div class="card"><p class="p" style="margin-bottom:8px"><b>错题回顾</b></p>
+      <div class="wlist">${WRONG.map(w=>`<div class="witem"><div class="q">${w.q}</div>
+        <div class="meta"><span class="chip no">${w.tag}</span></div>
+        <div class="why">${w.why}</div></div>`).join('')}</div></div>`
+      :`<div class="card mint"><p class="p"><b>一道没错。</b>说明你已经能自己拆绳圈、数直线段了。</p></div>`}
+    <div class="row grow">
+      <button class="btn btn-main" id="b7r">再闯一次</button>
+      <button class="btn btn-sm" id="b7e">看易错点</button>
+    </div>
+    <p class="tiny teach">讲解：错题里最多的是"条数"，说明数直线的功夫还没练够 —— 回「变一变」再点几遍各种摆法。</p>`;
+  },
+  bind(){
+    const s=ST[7];
+    document.querySelectorAll('[data-opt]').forEach(b=>{
+      b.onclick=()=>{
+        if(s.pick!=null) return;
+        const k=+b.dataset.opt, q=QS[s.qi];
+        s.pick=k;
+        if(k===q.a){ s.right++; sndOk(); confetti(); }
+        else{ sndNo(); WRONG.push({q:q.q, tag:q.tag, why:q.hints[q.a]}); }
+        render(7);
+      };
+    });
+    const n=$('b7n'), sk=$('b7skip'), r=$('b7r'), e=$('b7e');
+    if(n) n.onclick=()=>{ sndTick(); s.qi++; s.pick=null; if(s.qi>=QS.length) markDone(7); render(7); };
+    if(sk) sk.onclick=()=>{ sndTick(); WRONG.push({q:QS[s.qi].q, tag:QS[s.qi].tag, why:QS[s.qi].hints[QS[s.qi].a]}); s.qi++; s.pick=null; if(s.qi>=QS.length) markDone(7); render(7); };
+    if(r) r.onclick=()=>{ sndTick(); s.qi=0; s.pick=null; s.right=0; WRONG.length=0; render(7); };
+    if(e) e.onclick=()=>go(8);
+  },
+  draw(){
+    const s=ST[7];
+    if(s.qi>=QS.length) return this.drawEnd();
+    const q=QS[s.qi];
+    const L=fitIn(q.arr,{x:CV.w*0.14,y:CV.h*0.13,w:CV.w*0.72,h:CV.h*0.56},10);
+    drawPosts(ARR[q.arr],L);
+    drawRope(L.segs,L.M,L.u,1);
+    drawSeams(L.segs,L.M,L.u,1);
+
+    if(s.qi===2){
+      pill('这一段 = 71.4 cm', L.cx, L.bottom+46,
+        {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13.5,px:13,py:6});
+      pill('直径 = ?', L.cx, L.top-30, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:14,px:14,py:6});
+    }else if(s.qi===3){
+      pill('弯的合起来 = 1 个整圆', L.cx, L.bottom+46,
+        {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13.5,px:13,py:6});
+      /* 把 4 段弧用指针连到右侧一个整圆上 */
+      const Tc={x:CV.w*0.85, y:L.cy}, Tr=Math.min(52,CV.w*0.055);
+      const c=CV.ctx;
+      c.save(); c.setLineDash([6,6]); c.strokeStyle=PAL.mint; c.lineWidth=2;
+      c.beginPath(); c.arc(Tc.x,Tc.y,Tr,0,TAU); c.stroke(); c.restore();
+      txt('1 个圆', Tc.x, Tc.y+Tr+22, {s:12,c:PAL.mintDeep});
+    }else{
+      pill(s.qi<2?'这一圈 = ?':'想一想：绳子由几部分组成？', L.cx, L.top-30,
+        {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:14,px:14,py:6});
+
+    }
+  },
+  drawEnd(){
+    const c=CV.ctx;
+    const cx=CV.w/2, cy=CV.h*0.46, r=Math.min(152,CV.w*0.145);
+    c.save();
+    c.shadowColor='rgba(60,40,96,.16)'; c.shadowBlur=30; c.shadowOffsetY=14;
+    c.beginPath(); c.arc(cx,cy,r,0,TAU); c.fillStyle='#fff'; c.fill();
+    c.restore();
+    const p=clamp(ST[7].right/QS.length,0,1);
+    c.save();
+    c.beginPath(); c.arc(cx,cy,r,0,TAU); c.strokeStyle='#EFEAFB'; c.lineWidth=18; c.stroke();
+    c.beginPath(); c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+TAU*p);
+    c.strokeStyle=PAL.brand; c.lineCap='round'; c.lineWidth=18; c.stroke();
+    c.restore();
+    txt(ST[7].right+' / '+QS.length, cx, cy-6, {s:40,c:PAL.brandDeep});
+    txt('答对题数', cx, cy+34, {s:13,c:PAL.ink3});
+  }
+};
+
+/* ------------------------------- ⑧ 易错点 ------------------------------- */
+MOD[8]={
+  hint:'三个最常见的错，你踩过哪个？',
+  goal:'把三种坑认出来',
+  panel(){
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">三个最常错的答案，你踩过哪个？</h2>
+    <div class="card">
+      <p class="p"><b>① 只算 31.4</b><br>只算了一个整圆，<b>漏掉 4 条直线段</b>。绳圈有一半是"直"的，不能只算弯的。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>② 算成 165.6</b><br>把 4 段弧<b>各当成一个整圆</b>：125.6 + 40。弧只是 <em>1/4 圆</em>，这样把圆算了 4 遍。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>③ 直径当半径</b><br>3.14 乘错数、或用 r 去算直线段。记住：直线段每条 = <b>直径 d</b>，弯的一整圈 = <b>πd</b>。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>还有两个小坑</b><br>· 单位不统一：cm 和 dm 混着算。<br>· 接头：题目说"不计"就别加，说"打结用 5 cm"就得加。</p>
+    </div>
+    <div class="card tint">
+      <p class="p"><b>一句口诀</b><br>弯的合成<b>一个圆</b>（πd），直的数<b>几条直径</b>（nd），两样相加就是一圈。</p>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-main btn-sm" id="b8q">去闯关</button>
+      <button class="btn btn-sm" id="b8b">回看拆解</button>
+    </div>
+    <p class="tiny teach">讲解：把 165.6 现场算一遍给学生看，让他们自己发现"圆被算了 4 次"。错得越具体，记得越牢。</p>`;
+  },
+  bind(){
+    const q=$('b8q'), b=$('b8b');
+    if(q) q.onclick=()=>go(7);
+    if(b) b.onclick=()=>go(3);
+  },
+  draw(){
+    const cw=CV.w/3;
+    const u=Math.min((cw-86)/2.0, (CV.h*0.40)/2.0);
+    const cy=CV.h*0.40;
+    const cols=[
+      {title:'只算弯的', num:'31.4', ok:false, mode:'arc'},
+      {title:'4 段弧算 4 个圆', num:'165.6', ok:false, mode:'four'},
+      {title:'弯 + 直', num:'71.4', ok:true, mode:'full'}
+    ];
+    cols.forEach((col,i)=>{
+      const cx=cw*(i+0.5);
+      const L=fitAt('sq4',cx,cy,u);
+      drawPosts(ARR.sq4,L,col.mode==='four'?0.45:0.9);
+      if(col.mode==='arc'){
+        L.segs.forEach(g=>{
+          if(g.t!=='A') return;
+          strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.18,alpha:.22});
+          strokePath([g],L.M,L.u,1,{color:PAL.mint,w:L.u*0.12});
+        });
+        L.segs.forEach(g=>{ if(g.t==='L') strokePath([g],L.M,L.u,1,{color:PAL.line,w:L.u*0.10,alpha:.9,dash:[7,7]}); });
+      }else if(col.mode==='four'){
+        /* 先画"被当成整圆"的四个虚圆，再把 4 条直线画在上面，才看得出是 4 段弧被放大成 4 个圆 */
+        const c=CV.ctx;
+        c.save();
+        for(const p of ARR.sq4.circles){
+          const q=L.M(p);
+          c.beginPath(); c.arc(q.x,q.y,R*L.u*0.99,0,TAU);
+          c.fillStyle='rgba(46,196,182,.14)'; c.fill();
+          c.setLineDash([9,7]); c.strokeStyle=PAL.mint; c.lineWidth=3; c.stroke();
+        }
+        c.restore();
+        L.segs.forEach(g=>{
+          if(g.t!=='L') return;
+          strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.155,alpha:.30});
+          strokePath([g],L.M,L.u,1,{color:PAL.brand,w:L.u*0.105});
+        });
+      }else{
+        L.segs.forEach(g=>{
+          const isL=g.t==='L';
+          strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.18,alpha:.24});
+          strokePath([g],L.M,L.u,1,{color:isL?PAL.brand:PAL.mint,w:L.u*0.12});
+        });
+      }
+      pill(col.title, cx, cy-L.h/2-30, {bg:'#fff',bd:col.ok?'#BFEDE7':'#FFD2D2',c:col.ok?PAL.mintDeep:'#C93A3A',s:12.5,px:12,py:4});
+      /* 结论 */
+      const by=cy+L.h/2+30;
+      pill(col.num+' cm', cx, by, {bg:col.ok?'#EAFBF7':'#FFF1F1',bd:col.ok?'#BFEDE7':'#FFD2D2',
+        c:col.ok?PAL.mintDeep:'#C93A3A',s:19,px:14,py:7,shadow:false});
+      txt(col.ok?'✓ 正确':'✗ 错在这里', cx, by+36, {s:12.5,c:col.ok?PAL.mintDeep:'#C93A3A'});
+    });
+    txt('同一个绳圈，三种算法 —— 差的不是计算，是有没有看清"弯 + 直"',
+      CV.w/2, CV.h-20, {s:12.5,c:PAL.ink3});
+  }
+};
+function fitAt(key,cx,cy,u){
+  const arr=ARR[key]; let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of arr.circles){
+    if(p[0]-R<x0) x0=p[0]-R;
+    if(p[0]+R>x1) x1=p[0]+R;
+    if(p[1]-R<y0) y0=p[1]-R;
+    if(p[1]+R>y1) y1=p[1]+R;
+  }
+  const ox=cx-((x0+x1)/2)*u, oy=cy-((y0+y1)/2)*u;
+  return { u:u, ox:ox, oy:oy, cx:cx, cy:cy, w:(x1-x0)*u, h:(y1-y0)*u,
+           M:p=>({x:ox+p[0]*u,y:oy+p[1]*u}), segs:arr.build() };
+}
+
+/* ------------------------------- ⑨ 小结 ------------------------------- */
+MOD[9]={
+  hint:'这四句话可以直接抄进笔记',
+  goal:'把这一节的方法收进口袋',
+  panel(){
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">捆圆问题，<b>就三件事</b></h2>
+    <div class="fx hi">
+      <div class="big">一圈绳长 = <span class="g">πd</span> + <span class="v">直线段总长</span></div>
+      <div class="sml">弯的合成一个整圆，直的数几条直径</div>
+    </div>
+    <div class="card">
+      <p class="p"><b>① 弯的部分：永远是一个圆</b><br>不管几个圆、怎么摆，弧的圆心角合起来都是 360°，长度 = <em>πd</em>。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>② 4 个捆成正方形</b><br>直线段 4 条：πd + 4d = <em>7.14d</em>。<br>d = 10 cm 时，绳长 = 71.4 cm。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>③ n 个排成一排</b><br>直线段 2(n−1) 条：绳长 = πd + 2(n−1)d。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>④ 解题三步</b><br>拆开看（分直的、弯的）→ 拼成圆（4 段弧 = 1 个圆）→ 算长度（相加）。</p>
+    </div>
+    <div class="card tint">
+      <p class="p"><b>带走一句口诀</b><br>弯的合一圆，直的数直径；<br>先拆再拼最后加，单位别忘写。</p>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b9a">回看拆解</button>
+      <button class="btn btn-main btn-sm" id="b9b">再闯一次</button>
+    </div>
+    <p class="tiny teach">讲解：留一道作业 —— 把 6 根直径 4 cm 的圆木捆成一排，绳长多少？（3.14×4 + 4×10 = 52.56 cm）</p>`;
+  },
+  bind(){
+    const a=$('b9a'), b=$('b9b');
+    if(a) a.onclick=()=>go(3);
+    if(b) b.onclick=()=>{ ST[7].qi=0; ST[7].pick=null; ST[7].right=0; WRONG.length=0; go(7); };
+  },
+  draw(){
+    const L=fitIn('sq4',{x:CV.w*0.04,y:CV.h*0.15,w:CV.w*0.50,h:CV.h*0.58},10);
+    drawPosts(ARR.sq4,L);
+    const segs=L.segs;
+    segs.forEach(g=>{
+      const isL=g.t==='L';
+      strokePath([g],L.M,L.u,1,{color:PAL.ropeDark,w:L.u*0.18,alpha:.24});
+      strokePath([g],L.M,L.u,1,{color:isL?PAL.brand:PAL.mint,w:L.u*0.12});
+    });
+    drawSeams(segs,L.M,L.u,1);
+    const arcMid=midOf(segs[1],L), linMid=midOf(segs[0],L);
+    pill('πd = 31.4', arcMid.x+10, arcMid.y-6, {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13,px:12,py:5});
+    pill('4d = 40', linMid.x, linMid.y-6, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13,px:12,py:5});
+
+    /* 右侧：算式竖排 */
+    const x=CV.w*0.68;
+    txt('一圈绳长', x, CV.h*0.30, {s:15,c:PAL.ink3});
+    txt('πd + 4d', x, CV.h*0.40, {s:30,c:PAL.brandDeep});
+    txt('31.4 + 40', x, CV.h*0.50, {s:20,c:PAL.ink2});
+    txt('= 71.4 cm', x, CV.h*0.60, {s:30,c:PAL.brandDeep});
+    pill('4 个 · 直径 10 cm', x, CV.h*0.70, {bg:'#fff',bd:'#FFD9CB',c:PAL.ink3,s:12,px:12,py:4});
+  }
+};
+/* 第 4 步"把方框搬进板书"的飞行动画（DOM 覆盖层，与画布方框无缝衔接） */
+let FLY=null;
+function stopShapeFly(){
+  if(!FLY) return;
+  const el=FLY.el, tg=FLY.target;
+  FLY=null;
+  if(tg){ try{ tg.style.opacity=''; }catch(e){} }
+  if(!el) return;
+  try{ el.getAnimations().forEach(a=>a.cancel()); }catch(e){}
+  if(el.parentNode) el.parentNode.removeChild(el);
+}
+function playShapeFly(info, target, done){
+  stopShapeFly();
+  if(!info||!target) { if(done) done(); return; }
+  const r1=target.getBoundingClientRect();
+  if(!r1.width) { if(done) done(); return; }
+
+  const W=info.w, H=info.h, lw=info.lw;
+  /* 飞行体 = 整捆图形：4 个圆木 + 黄色直线段，一起缩小搬过去 */
+  let inner='<defs><radialGradient id="flypg" cx="50%" cy="50%" r="50%" fx="33%" fy="29%">'+
+    '<stop offset="0" stop-color="#FCE6D2"/><stop offset=".55" stop-color="#F1C79E"/>'+
+    '<stop offset="1" stop-color="#DEAA75"/></radialGradient>'+
+    /* 起飞时带一层柔和投影，读成"整捆被拎起来搬走" */
+    '<filter id="flysh" x="-25%" y="-25%" width="150%" height="150%">'+
+    '<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3C2860" flood-opacity=".18"/>'+
+    '</filter></defs><g filter="url(#flysh)">';
+  (info.circles||[]).forEach(c=>{
+    const r=c.r, sw=Math.max(1.6,r*0.075), rw=Math.max(1,r*0.05);
+    const cx=fmt(c.cx,1), cy=fmt(c.cy,1);
+    inner+='<circle cx="'+cx+'" cy="'+cy+'" r="'+fmt(r,1)+'" fill="url(#flypg)" stroke="#C98F5C" stroke-width="'+fmt(sw,2)+'"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+fmt(r*0.63,1)+'" fill="none" stroke="#D9A876" stroke-width="'+fmt(rw,2)+'" opacity=".55"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+fmt(r*0.32,1)+'" fill="none" stroke="#D9A876" stroke-width="'+fmt(rw,2)+'" opacity=".55"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+fmt(r*0.075,2)+'" fill="#CFA071"/>';
+  });
+  if(info.pts){
+    inner+='<polygon points="'+info.pts.map(q=>fmt(q[0],1)+','+fmt(q[1],1)).join(' ')+
+      '" fill="none" stroke="#F5B23F" stroke-width="'+fmt(lw,2)+'" stroke-linejoin="miter"/>';
+  }else if(info.bars){
+    inner+=info.bars.map(b=>'<line x1="'+fmt(b[0][0],1)+'" y1="'+fmt(b[0][1],1)+'" x2="'+fmt(b[1][0],1)+
+      '" y2="'+fmt(b[1][1],1)+'" stroke="#F5B23F" stroke-width="'+fmt(lw,2)+'" stroke-linecap="butt"/>').join('');
+  }
+  inner+='</g>';
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;left:'+fmt(info.x,1)+'px;top:'+fmt(info.y,1)+'px;width:'+W+'px;height:'+H+
+    'px;pointer-events:none;z-index:9999;transform-origin:50% 50%;will-change:transform,opacity';
+  box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+
+    '" style="display:block;overflow:visible">'+inner+'</svg>';
+  document.body.appendChild(box);
+
+  /* 目标图标先隐身，等方框落位后再点亮 */
+  try{ target.style.opacity='0'; }catch(e){}
+
+  const cx0=info.x+W/2, cy0=info.y+H/2;
+  const dx=(r1.left+r1.width/2)-cx0, dy=(r1.top+r1.height/2)-cy0;
+  const k=clamp(r1.width/Math.max(W,H),0.10,0.92);
+
+  FLY={el:box, target:target};
+  let anim;
+  try{
+    anim=box.animate([
+      {transform:'translate(0px,0px) scale(1)', opacity:1},
+      /* 先轻轻提起来（3%），避免直接"贴地滑走" */
+      {transform:'translate('+fmt(dx*0.16,1)+'px,'+fmt(dy*0.10,1)+'px) scale(1.03)',
+        opacity:1, offset:0.16},
+      {transform:'translate('+fmt(dx*0.5,1)+'px,'+fmt(dy*0.42,1)+'px) scale('+fmt(0.56+0.18*k,3)+')', offset:0.5},
+      {transform:'translate('+fmt(dx,1)+'px,'+fmt(dy,1)+'px) scale('+fmt(k,3)+')', opacity:1, offset:0.86},
+      /* 落位后被目标图标"吸进去"，不再硬切 */
+      {transform:'translate('+fmt(dx,1)+'px,'+fmt(dy,1)+'px) scale('+fmt(k,3)+')', opacity:0}
+    ],{duration:700, easing:'cubic-bezier(.46,.03,.26,1)', fill:'forwards'});
+  }catch(e){
+    stopShapeFly(); if(done) done(); return;
+  }
+  anim.onfinish=()=>{
+    stopShapeFly();
+    try{ target.style.opacity=''; }catch(e){}
+    try{
+      target.animate([
+        {transform:'scale(.5)', opacity:.2},
+        {transform:'scale(1.16)', opacity:1, offset:.62},
+        {transform:'scale(1)', opacity:1}
+      ],{duration:430, easing:'cubic-bezier(.2,.8,.28,1)'});
+    }catch(e){}
+    if(done) done();
+  };
+}
+
+/* ------------------------------- ① 演示台 ------------------------------- */
+function shapeSVG(g,col){
+  col=col||'#F0A93A';
+  if(g.insetPts){
+    const p=g.insetPts;
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const q of p){ if(q[0]<x0)x0=q[0]; if(q[0]>x1)x1=q[0]; if(q[1]<y0)y0=q[1]; if(q[1]>y1)y1=q[1]; }
+    const s=22/Math.max(x1-x0,y1-y0,1e-3);
+    const w=(x1-x0)*s, h=(y1-y0)*s;
+    const ox=20-w/2-x0*s, oy=20-h/2-y0*s;
+    const pts=p.map(q=>fmt(ox+q[0]*s,1)+','+fmt(oy+q[1]*s,1)).join(' ');
+    return '<svg class="bsvg" width="40" height="40" viewBox="0 0 40 40"><polygon points="'+pts+
+      '" fill="none" stroke="'+col+'" stroke-width="3.2" stroke-linejoin="round"/></svg>';
+  }
+  return '<svg class="bsvg" width="40" height="40" viewBox="0 0 40 40">'+
+    '<line x1="7" y1="15" x2="33" y2="15" stroke="'+col+'" stroke-width="3.4" stroke-linecap="round"/>'+
+    '<line x1="7" y1="25" x2="33" y2="25" stroke="'+col+'" stroke-width="3.4" stroke-linecap="round"/></svg>';
+}
+const CIR_SVG='<svg width="40" height="40" viewBox="0 0 40 40">'+
+  '<circle cx="20" cy="20" r="14.5" fill="none" stroke="#FF7A59" stroke-width="3"/>'+
+  '<line x1="5.5" y1="20" x2="34.5" y2="20" stroke="#FF7A59" stroke-width="2.4"/></svg>';
+
+MOD[0]={
+  hint:'改数量 / 直径 / 摆法，再点圆点一步步看',
+  goal:'一条规律看穿所有捆法：弯的合成 1 个圆，直的正好几条直径',
+  enter(){
+    const s=ST[0];
+    if(!s.n) s.n=4;
+    if(!s.d) s.d=10;
+    if(!s.kind) s.kind='sq';
+    if(!s.step) s.step=1;
+    this.fitKind();
+  },
+  fitKind(){
+    const s=ST[0], ks=arrOptions(s.n).map(o=>o.k);
+    if(ks.indexOf(s.kind)<0) s.kind=ks[0];
+  },
+  geom(){ const s=ST[0]; return bundleGeom(s.n, s.kind); },
+  stageBox(){ return {x:CV.w*0.06, y:CV.h*0.13, w:CV.w*0.88, h:CV.h*0.70}; },
+  /* 第 4 步搬运：整捆图形（4 个圆木 + 直线段）的屏幕位置与尺寸 */
+  flyInfo(){
+    const g=this.geom();
+    const L=fitBundle(g.circles,this.stageBox(),16);
+    const rr=R*L.u;
+    const cir=g.circles.map(p=>{ const q=L.M(p); return {cx:q.x, cy:q.y, r:rr}; });
+    let pts=null, bars=null;
+    if(g.insetPts) pts=g.insetPts.map(p=>L.M(p));
+    else if(g.bars) bars=[[L.M(g.bars[0][0]),L.M(g.bars[0][1])],[L.M(g.bars[1][0]),L.M(g.bars[1][1])]];
+    /* 包围盒 = 所有圆 + 方框（整体起飞，大小与画布上看到的一致） */
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    const grow=(x,y,pad)=>{
+      if(x-pad<x0) x0=x-pad; if(x+pad>x1) x1=x+pad;
+      if(y-pad<y0) y0=y-pad; if(y+pad>y1) y1=y+pad;
+    };
+    cir.forEach(c=>grow(c.cx,c.cy,c.r+3));
+    const lin=pts? pts.slice() : (bars? [bars[0][0],bars[0][1],bars[1][0],bars[1][1]] : []);
+    lin.forEach(q=>grow(q.x,q.y,2));
+    if(!(x1>x0)) return null;
+    const cr=CV.cv.getBoundingClientRect();
+    return { x:cr.left+x0, y:cr.top+y0, w:Math.max(8,x1-x0), h:Math.max(8,y1-y0), lw:L.u*0.116,
+      circles:cir.map(c=>({cx:c.cx-x0, cy:c.cy-y0, r:c.r})),
+      pts:pts? pts.map(q=>[q.x-x0, q.y-y0]) : null,
+      bars:bars? bars.map(b=>b.map(q=>[q.x-x0, q.y-y0])) : null };
+  },
+  jump(n){
+    const s=ST[0], self=this;
+    const from=s.step, to=clamp(Math.round(n),1,6);
+    if(to===from) return;
+    s.step=to;
+    if(to<4){ s.flew=false; stopShapeFly(); }
+    render(0);
+    if(to===4&&from<4){
+      /* 等面板重排、画布露出方框后再起飞 */
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        const tgt=document.querySelector('#panelBody .bsvg');
+        const info=self.flyInfo();
+        if(!tgt||!info) return;
+        s.flew=true;
+        playShapeFly(info, tgt);
+      }));
+    }
+  },
+  panel(){
+    const s=ST[0], d=s.d, g=this.geom();
+    const arc=PI*d, lin=g.straight*d, tot=arc+lin, step=s.step;
+    const opts=arrOptions(s.n);
+    const T={
+      1:'<b>'+s.n+'</b> 根直径 <b>'+d+' cm</b> 的圆木捆成一捆，一圈绳有多长？',
+      2:'把这一圈拆开：<b>弯的</b> + <b>直的</b>',
+      3:'把直线段<b>拉进图形里</b>，跟直径比一比',
+      4:'每条直线段正好 = <b>1 个直径</b>',
+      5:'弯的合起来 = <b>1 个整圆</b>',
+      6:'两样加起来，就是一圈的绳长'
+    };
+    const N={
+      1:'先不急着算，让学生指一指：绳子绕的这一圈，由哪几段组成？',
+      2:'弧 = 红，直线 = 黄。弯的都在圆的"肩上"，直的都在两圆之间。',
+      3:'直线段整体往里平移，长度一点没变——它正好等于 1 个直径。',
+      4:'直线段合体后正好嵌进方框——把它搬到右边公式板：一共 '+g.straight+' 条，每条 '+d+' cm。',
+      5:'不管几个圆怎么摆，这些弧的圆心角加起来永远是 360°——正好 1 个整圆。',
+      6:'πd + '+g.straight+'×'+d+' = '+fmt(tot)+' cm。题目问"至少"，接头不计。'
+    };
+    const dots=[1,2,3,4,5,6].map(i=>
+      '<button class="dot '+(i===step?'on':(i<step?'past':''))+'" data-st="'+i+'" aria-label="第 '+i+' 步"></button>').join('');
+    const board=`
+      ${step>=5?`<div class="bd">${CIR_SVG}<div class="btx"><b>1 个圆周长</b><span>πd = 3.14 × ${d} = ${fmt(arc)} cm</span></div></div><div class="bplus">+</div>`:''}
+      ${step>=4?`<div class="bd">${shapeSVG(g)}<div class="btx"><b>${g.straight} 条直径</b><span>${g.straight} × ${d} = ${fmt(lin)} cm</span></div></div>`:''}
+      ${step>=6?`<div class="bplus">=</div><div class="res">捆一圈至少需要<b>${fmt(tot)} cm</b></div>`:''}
+      ${step<4?`<div class="bd" style="border-style:dashed;color:#A49CB8"><div class="btx"><b>拆开来看</b><span>弯的几段？直的几条？</span></div></div>`:''}
+    `;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">${T[step]}</h2>
+    <div class="ctl">
+      <div class="ctlrow"><span class="lb">木柱数量</span>
+        <div class="stepper">
+          <button class="sqb" data-n="-1" aria-label="减少数量">−</button>
+          <span class="sqv">${s.n} 根</span>
+          <button class="sqb" data-n="1" aria-label="增加数量">+</button>
+        </div>
+      </div>
+      <div class="ctlrow"><span class="lb">直径 d</span>
+        <div class="stepper">
+          <button class="sqb" data-d="-1" aria-label="减少直径">−</button>
+          <input class="dnum" id="din" type="number" value="${d}" min="2" max="30" step="1" aria-label="直径">
+          <button class="sqb" data-d="1" aria-label="增加直径">+</button>
+          <span class="unit">cm</span>
+        </div>
+      </div>
+      <div class="ctlrow"><span class="lb">排列方式</span>
+        <div class="row">${opts.map(o=>`<button class="btn btn-sm ${o.k===s.kind?'btn-main':''}" data-k="${o.k}">${o.name}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="board">${board}</div>
+    <div class="dots">${dots}</div>
+    <div class="row">
+      <button class="btn btn-sm" id="sprev" ${step<=1?'disabled':''} style="flex:1 1 0">上一步</button>
+      <button class="btn btn-main btn-sm" id="snext" ${step>=6?'disabled':''} style="flex:1 1 0">下一步</button>
+      <button class="btn btn-sm" id="sreset">重置</button>
+    </div>
+    <p class="tiny teach">讲解：${N[step]}</p>
+    `;
+  },
+  bind(){
+    const s=ST[0], body=$('panelBody');
+    body.querySelectorAll('[data-n]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); s.n=clamp(s.n+(+b.dataset.n),2,12); this.fitKind(); s.step=1; render(0); };
+    });
+    body.querySelectorAll('[data-d]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); s.d=clamp(s.d+(+b.dataset.d),2,30); render(0); };
+    });
+    const din=body.querySelector('#din');
+    if(din){
+      din.onchange=()=>{ const v=Math.round(+din.value); s.d=clamp(isFinite(v)&&v>0?v:10,2,30); render(0); };
+      din.onkeydown=e=>{ if(e.key==='Enter') din.blur(); e.stopPropagation(); };
+    }
+    body.querySelectorAll('[data-k]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); s.kind=b.dataset.k; s.step=1; render(0); };
+    });
+    body.querySelectorAll('[data-st]').forEach(b=>{
+      b.onclick=()=>{ sndTick(); this.jump(+b.dataset.st); };
+    });
+    const pv=body.querySelector('#sprev'), nx=body.querySelector('#snext'), rs=body.querySelector('#sreset');
+    if(pv) pv.onclick=()=>{ sndTick(); this.jump(s.step-1); };
+    if(nx) nx.onclick=()=>{ sndTick(); this.jump(s.step+1); };
+    if(rs) rs.onclick=()=>{ sndTick(); s.flew=false; stopShapeFly(); if(s.step===1) render(0); else this.jump(1); };
+  },
+  tick(dt){
+    const s=ST[0];
+    const want=(s.step>=3&&s.step<=4)?1:0;
+    s.wa=lerp(s.wa||0, want, Math.min(1,dt*8));
+    s.fade=lerp(s.fade||0, s.step===5?1:0, Math.min(1,dt*4.5));
+    /* 方框被"搬"到右栏后，画布上只留一道虚线残影 */
+    s.ghost=lerp(s.ghost||0, (s.flew&&s.step>=4)?1:0, Math.min(1,dt*9));
+  },
+  draw(){
+    const s=ST[0], g=this.geom();
+    const L=fitBundle(g.circles,this.stageBox(),16);
+    const step=s.step, wa=s.wa||0, fd=s.fade||0, gh=s.ghost||0;
+    const fdL=(s.fadeLin!=null)?s.fadeLin:fd;
+    const arcA=1-fd, linA=(1-fdL)*(1-gh);
+    /* 循环录制模式下圆木透明度可被动画驱动（s.circA 由 __loop 写），课堂里仍按步骤硬切 */
+    const circA=(s.circA!=null)?s.circA:((step>=4&&step<6)?0.32:1);
+    const segs=g.segs.map(q=>{
+      if(q.t!=='L') return q;
+      return {t:'L',
+        a:[lerp(q.a[0],q.a2[0],wa), lerp(q.a[1],q.a2[1],wa)],
+        b:[lerp(q.b[0],q.b2[0],wa), lerp(q.b[1],q.b2[1],wa)]};
+    });
+    drawPosts({circles:g.circles}, L, circA);
+
+    if(step<=1){
+      strokePath(segs,L.M,L.u,1,{color:'#3F63D8',w:L.u*0.150,alpha:.95});
+      strokePath(segs,L.M,L.u,1,{color:'#7E9BF0',w:L.u*0.096});
+    }else{
+      /* 绳子展开态也用 butt：直线段停在切点，正好接上弧，圆头会顶出去形成台阶 */
+      const capW='butt';
+      const byG={};
+      segs.forEach(q=>{ if(q.t==='L'){ (byG[q.gid]=byG[q.gid]||[]).push(q); } });
+      const full=(wa>0.985&&g.insetPts);
+      /* 暗底：整圈铺一层，弧与直的接缝不会露白；完全内缩后按"一笔闭合方框"铺 */
+      if(full){
+        segs.forEach(q=>{ if(q.t==='A') strokePath([q],L.M,L.u,1,{color:'#8F5C2C',w:L.u*0.150,alpha:.30*arcA}); });
+        strokePoly(g.insetPts,L.M,L.u*0.150,'#8F5C2C',.30*linA);
+      }else{
+        strokePath(segs,L.M,L.u,1,{color:'#8F5C2C',w:L.u*0.150,alpha:.30*(1-fd)*(1-gh),cap:'round'});
+      }
+      segs.forEach(q=>{
+        if(q.t!=='A') return;
+        strokePath([q],L.M,L.u,1,{color:PAL.brand,w:L.u*0.116,alpha:arcA});
+      });
+      if(full){
+        strokePoly(g.insetPts,L.M,L.u*0.116,'#F5B23F',linA);
+      }else{
+        Object.keys(byG).forEach(k=>{
+          strokePath(byG[k],L.M,L.u,1,{color:'#F5B23F',w:L.u*0.116,alpha:linA,cap:capW});
+        });
+      }
+    }
+
+    if(step===1&&!LOOP.on){
+      pill('这一圈 = 弯的 + 直的', L.cx, L.bottom+40,
+        {bg:'#fff',bd:'#C9D3F5',c:'#3550A8',s:13,px:14,py:5});
+    }
+    if(step===2&&!LOOP.on){
+      const bx=L.left, by=L.bottom+40;
+      pill('弯的', bx+22, by, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13,px:12,py:5});
+      pill('直的', bx+86, by, {bg:'#fff',bd:'#FBE3B0',c:'#B4761B',s:13,px:12,py:5});
+    }
+    if(step===3&&!LOOP.on){
+      pill(g.straight+' 条直线段，平移进来拼一拼', L.cx, L.top-26,
+        {bg:'#fff',bd:'#FBE3B0',c:'#B4761B',s:13.5,px:14,py:5});
+    }
+    if(step===4&&!LOOP.on){
+      pill('一共 '+g.straight+' 条，每条都是 1 个直径', L.cx, L.top-26,
+        {bg:'#fff',bd:'#FBE3B0',c:'#B4761B',s:13.5,px:14,py:5});
+    }
+    if(gh>0.02&&step===4){
+      if(g.insetPts){
+        strokePoly(g.insetPts,L.M,L.u*0.055,'#F0A93A',.36*gh,[L.u*0.078,L.u*0.062]);
+      }else if(g.bars){
+        const c=CV.ctx;
+        c.save();
+        c.setLineDash([L.u*0.078,L.u*0.062]); c.lineCap='round';
+        c.strokeStyle='#F0A93A'; c.globalAlpha=.36*gh; c.lineWidth=L.u*0.055;
+        g.bars.forEach(b=>{
+          const p=L.M(b[0]), q=L.M(b[1]);
+          c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(q.x,q.y); c.stroke();
+        });
+        c.restore();
+      }
+    }
+    if(step===6&&!LOOP.on){
+      pill('πd + '+g.straight+' × '+s.d+' = '+fmt(PI*s.d+g.straight*s.d)+' cm',
+        L.cx, L.bottom+40, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:14,px:15,py:6});
+    }
+  }
+};
+
+/* =========================================================================
+   6. 渲染与切屏
+   ========================================================================= */
+function render(n){
+  if(n!==cur) return;
+  const m=MOD[n];
+  if(!m) return;
+  $('panelBody').innerHTML=m.panel();
+  $('stagehint').innerHTML=m.hint||'';
+  if(m.bind) m.bind();
+}
+const ORDER=[0,1,2,3,4,5,6,7,8,9];
+function stepMod(n,dir){
+  const i=ORDER.indexOf(n);
+  return ORDER[clamp(i+dir,0,ORDER.length-1)];
+}
+function go(n){
+  if(!MOD[n]) return;
+  stopShapeFly();
+  cur=n;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.m===n));
+  if(MOD[n].enter) MOD[n].enter();
+  $('panelBody').innerHTML=MOD[n].panel();
+  $('stagehint').innerHTML=MOD[n].hint||'';
+  if(MOD[n].bind) MOD[n].bind();
+  $('panelBody').scrollTop=0;
+  resizeCanvas();
+  try{ sessionStorage.setItem('ky_mod',String(n)); }catch(e){}
+}
+function markDone(n){
+  const t=document.querySelector('.tab[data-m="'+n+'"]');
+  if(t) t.classList.add('done');
+}
+
+/* =========================================================================
+   7. 指针（第三屏：点一段看长度）
+   ========================================================================= */
+function pt(e){
+  const r=CV.cv.getBoundingClientRect();
+  return {x:e.clientX-r.left, y:e.clientY-r.top};
+}
+function L3(){ return fitIn('sq4',{x:CV.w*0.14,y:CV.h*0.14,w:CV.w*0.72,h:CV.h*0.58},10); }
+function distSeg(p,a,b){
+  const dx=b.x-a.x, dy=b.y-a.y;
+  const L2=dx*dx+dy*dy;
+  let t=L2>0?((p.x-a.x)*dx+(p.y-a.y)*dy)/L2:0;
+  t=clamp(t,0,1);
+  return Math.hypot(p.x-(a.x+dx*t), p.y-(a.y+dy*t));
+}
+function hitSeg(p,segs,M,u){
+  for(let i=segs.length-1;i>=0;i--){
+    const s=segs[i];
+    if(s.t==='L'){
+      if(distSeg(p,M(s.a),M(s.b))<18) return i;
+    }else{
+      const c0=M(s.c), d=Math.hypot(p.x-c0.x,p.y-c0.y);
+      if(Math.abs(d-s.r*u)<18){
+        let t=Math.atan2(p.y-c0.y,p.x-c0.x);
+        while(t<s.a0-1e-9) t+=TAU;
+        while(t>s.a0+TAU) t-=TAU;
+        if(t<=s.a1+1e-6) return i;
+      }
+    }
+  }
+  return -1;
+}
+function initPointer(){
+  const cv=CV.cv;
+  cv.addEventListener('pointerdown',e=>{
+    if(cur!==3) return;
+    const p=pt(e), L=L3();
+    const i=hitSeg(p,L.segs,L.M,L.u);
+    if(i>=0){ sndTick(); ST[3].sel=i; render(3); }
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(cur!==3){ CV.cv.style.cursor='default'; return; }
+    const p=pt(e), L=L3();
+    CV.cv.style.cursor = hitSeg(p,L.segs,L.M,L.u)>=0 ? 'pointer' : 'default';
+  });
+  cv.addEventListener('pointerleave',()=>{ CV.cv.style.cursor='default'; });
+}
+
+/* 画笔批注（全课件通用） */
+const BR={on:false, store:{}};
+function brushList(n){ return BR.store[n]||(BR.store[n]=[]); }
+function drawBrushLayer(){
+  const list=BR.store[cur];
+  if(!list||!list.length) return;
+  const c=CV.ctx;
+  c.save();
+  c.lineCap='round'; c.lineJoin='round';
+  c.strokeStyle='#E2653F'; c.lineWidth=3.4;
+  for(const st of list){
+    if(!st.pts||!st.pts.length) continue;
+    c.beginPath();
+    st.pts.forEach((p,i)=>{
+      const x=p[0]*CV.w, y=p[1]*CV.h;
+      if(i===0) c.moveTo(x,y); else c.lineTo(x,y);
+    });
+    if(st.pts.length===1){
+      const p=st.pts[0];
+      c.lineTo(p[0]*CV.w+0.1, p[1]*CV.h+0.1);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+function initBrush(){
+  const cv=CV.cv;
+  const norm=e=>{
+    const r=cv.getBoundingClientRect();
+    return [clamp((e.clientX-r.left)/r.width,0,1), clamp((e.clientY-r.top)/r.height,0,1)];
+  };
+  cv.addEventListener('pointerdown',e=>{
+    if(!BR.on) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    brushList(cur).push({pts:[norm(e)]});
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  },true);
+  cv.addEventListener('pointermove',e=>{
+    if(!BR.on) return;
+    const list=brushList(cur), st=list[list.length-1];
+    if(!st||!e.buttons) return;
+    e.stopImmediatePropagation();
+    st.pts.push(norm(e));
+  },true);
+  const bb=$('bbtn'), bc=$('bclr');
+  if(bb) bb.onclick=()=>{
+    BR.on=!BR.on;
+    bb.classList.toggle('on',BR.on);
+    bb.textContent=BR.on?'✎ 画笔开':'✎ 画笔';
+  };
+  if(bc) bc.onclick=()=>{ BR.store[cur]=[]; sndTick(); };
+  const bf=$('bfs');
+  if(bf){
+    bf.onclick=()=>{
+      const el=document.documentElement;
+      if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+        const fn=el.requestFullscreen||el.webkitRequestFullscreen;
+        if(fn) fn.call(el);
+      }else{
+        const fn=document.exitFullscreen||document.webkitExitFullscreen;
+        if(fn) fn.call(document);
+      }
+    };
+    document.addEventListener('fullscreenchange',()=>{
+      bf.textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏';
+      setTimeout(()=>resizeCanvas(),120);
+    });
+  }
+}
+
+/* =========================================================================
+   8. 键盘（repeat 拦截 + preventDefault）
+   ========================================================================= */
+function initKeys(){
+  document.addEventListener('keydown',e=>{
+    if(e.repeat) return;
+    if(e.key>='0'&&e.key<='9'&&!e.ctrlKey&&!e.metaKey){
+      e.preventDefault();
+      const idx=(e.key==='0')?9:(+e.key-1);
+      if(ORDER[idx]!=null) go(ORDER[idx]);
+      return;
+    }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(stepMod(cur,1)); return; }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(stepMod(cur,-1)); return; }
+  });
+}
+
+/* =========================================================================
+   9. 启动
+   ========================================================================= */
+function boot(){
+  CV.cv=$('cv');
+  CV.ctx=CV.cv.getContext('2d');
+  resizeCanvas();
+  initBrush();
+  initPointer();
+  initKeys();
+
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{ resizeCanvas(); }).observe($('stage'));
+  }
+  window.addEventListener('resize',()=>resizeCanvas());
+
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.onclick=()=>{ sndTick(); go(+t.dataset.m); };
+  });
+
+  let start=0;
+  try{ start=+(sessionStorage.getItem('ky_mod')||0); }catch(e){ start=0; }
+  if(!MOD[start]) start=0;
+  go(start);
+
+  let last=performance.now();
+  function loop(ts){
+    const dt=Math.min((ts-last)/1000,.05); last=ts;
+    const m=MOD[cur];
+    if(m&&m.tick&&!LOOP.on) m.tick(dt);
+    CV.ctx.clearRect(0,0,CV.w,CV.h);
+    if(m&&m.draw) m.draw();
+    drawBrushLayer();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  window.setMod=go;
+  window.__A={go:go, ST:ST};
+}
+/* =========================================================================
+   10. 形态 B · 15s 循环录制（URL 带 ?loop=1 才启用，课堂使用完全不受影响）
+   整条时间轴只由 4 个连续量驱动：wa（直线段平移）、fade（弧淡出）、
+   circA（圆木淡出）、step（板书翻页）。首尾状态完全一致 → 真无缝。
+   ========================================================================= */
+const LOOP={on:false};
+(function(){
+  if(!/[?&]loop=1/.test(location.search)) return;
+  document.body.classList.add('loopmode');
+  LOOP.on=true;
+  const E=(a,b,t)=>clamp((t-a)/(b-a),0,1);
+  const ez=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  const eo=p=>1-Math.pow(1-p,3);
+  let lastStep=-1;
+  window.renderAt=function(t){
+    const s=ST[0];
+    let step=2, wa=0, fade=0, circ=1;
+    if(t<2.4){ step=2; }                                   /* ② 弧红直黄整圈 */
+    else if(t<5.0){ step=3; wa=ez(E(2.4,5.0,t)); }          /* 直线段平移合体 */
+    else if(t<7.6){ step=4; wa=1; circ=lerp(1,.32,ez(E(5.0,5.7,t))); }
+    else if(t<9.6){ step=5; wa=1; circ=.32; fade=ez(E(7.6,9.6,t)); }  /* 弧合成整圆 */
+    else if(t<12.0){ step=6; wa=1; circ=.32; fade=1; }      /* 结果 71.4cm */
+    else if(t<13.2){ step=5; wa=1; circ=.32; fade=1-ez(E(12.0,13.2,t)); }
+    else if(t<13.8){ step=2; wa=1; circ=lerp(.32,1,ez(E(13.2,13.8,t))); }
+    else { step=2; wa=1-ez(E(13.8,14.9,t)); circ=1; }        /* 直线段滑回 → 回到 t=0 */
+    s.step=step; s.wa=wa; s.fade=fade; s.circA=circ; s.fadeLin=0;
+    s.ghost=0; s.flew=false;
+    if(step!==lastStep){ lastStep=step; render(0); }
+    CV.ctx.clearRect(0,0,CV.w,CV.h);
+    MOD[0].draw();
+    /* 右侧大字号板书：全部由 t 直接算，和帧号严格对应 */
+    if(!LB) initBoard();
+    const seg=(a,d)=>clamp((t-a)/d,0,1);
+    const out=eo(seg(12.0,.5));
+    setCard(LB.a, 1);      /* 首尾都要在，保证 t=0 与 t=15 完全同帧 */
+    setCard(LB.b, eo(seg(2.4,.5))*(1-out));
+    setCard(LB.c, eo(seg(7.6,.5))*(1-out));
+    setCard(LB.d, eo(seg(9.6,.5))*(1-out));
+  };
+  let LB=null;
+  function initBoard(){
+    const q=k=>document.querySelector('#loopboard [data-card="'+k+'"]');
+    LB={a:q('a'),b:q('b'),c:q('c'),d:q('d')};
+  }
+  function setCard(el,p){
+    if(!el) return;
+    if(p<=0.002){ el.style.display='none'; return; }
+    el.style.display='';
+    el.style.opacity=p;
+    el.style.transform='translateY('+((1-p)*24).toFixed(1)+'px)';
+  }
+  /* 等 boot() 跑完再把画面钉在 ① 演示台，避免 sessionStorage 记着别的屏 */
+  setTimeout(function(){ go(0); renderAt(0); window.__ready=true; },0);
+})();
+
+boot();
+</script>
+</body>
+</html>

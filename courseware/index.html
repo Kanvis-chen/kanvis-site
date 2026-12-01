@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KANVIS 小学数学互动课件库 · 打开就能上课</title>
+<meta name="description" content="10 个可直接使用的互动课件：分段计费、圆的面积推导、圆的认识、捆圆问题、羊吃草、角的度量、铺地毯、长方体正方体、认识时间、多巴计算。无需安装，打开浏览器即可上课；¥68 可下载源文件 + AI 赋能课程，¥999 全站会员。" />
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --surface-soft:#f8fafd;
+    --dark:#0f172a;
+    --dark-2:#1e293b;
+    --text:#0f172a;
+    --text-secondary:#475569;
+    --text-muted:#94a3b8;
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+    --primary-light:#eff6ff;
+    --gold:#f59e0b;
+    --green:#10b981;
+    --purple:#7c3aed;
+    --border:#e2e8f0;
+    --radius-lg:18px;
+    --radius-md:12px;
+    --shadow-sm:0 2px 10px rgba(15,23,42,.05);
+    --shadow-md:0 12px 32px rgba(15,23,42,.09);
+    --shadow-lg:0 28px 70px rgba(15,23,42,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  img{max-width:100%;display:block}
+
+  /* ---------- Navbar ---------- */
+  .navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1240px;margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+  .brand-text h1{font-size:15px;font-weight:850;letter-spacing:.3px;color:var(--dark);line-height:1.2}
+  .brand-text p{font-size:11px;color:var(--text-muted);letter-spacing:.4px}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-secondary);padding:8px 12px;border-radius:9px;transition:.18s}
+  .nav-links a:hover{background:var(--surface-soft);color:var(--primary)}
+  .nav-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+  .btn-ghost{font-size:13px;font-weight:650;color:var(--text-secondary);border:1px solid var(--border);background:#fff;padding:8px 14px;border-radius:10px;transition:.18s}
+  .btn-ghost:hover{border-color:#c7d2fe;color:var(--primary);background:var(--primary-light)}
+  .btn-vip{font-size:13px;font-weight:750;color:#1f1300;background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:8px 16px;border-radius:10px;box-shadow:0 6px 16px rgba(245,158,11,.3);transition:.18s}
+  .btn-vip:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(245,158,11,.38)}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:34px 0 6px}
+  .hero-card{
+    position:relative;overflow:hidden;border-radius:24px;padding:34px 32px;
+    background:
+      radial-gradient(720px 380px at 88% -20%,rgba(37,99,235,.16),rgba(37,99,235,0) 62%),
+      radial-gradient(560px 340px at 6% 120%,rgba(124,58,237,.14),rgba(124,58,237,0) 60%),
+      #fff;
+    border:1px solid var(--border);box-shadow:var(--shadow-md);
+    display:grid;grid-template-columns:1.32fr .68fr;gap:26px;align-items:center;
+  }
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--primary);background:var(--primary-light);border:1px solid #dbeafe;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+  .hero h1{font-size:36px;line-height:1.24;font-weight:900;letter-spacing:-.5px;margin:14px 0 12px;color:var(--dark)}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:14.5px;color:var(--text-secondary);max-width:600px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero-tag{font-size:12px;font-weight:650;color:var(--dark-2);background:var(--surface-soft);border:1px solid var(--border);padding:5px 11px;border-radius:999px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn-primary{font-size:14px;font-weight:750;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);padding:12px 22px;border-radius:12px;box-shadow:0 10px 24px rgba(37,99,235,.28);transition:.18s}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(37,99,235,.36)}
+  .btn-outline{font-size:14px;font-weight:700;color:var(--dark);background:#fff;border:1.5px solid var(--border);padding:11px 20px;border-radius:12px;transition:.18s}
+  .btn-outline:hover{border-color:#c7d2fe;color:var(--primary);background:var(--primary-light)}
+  .hero-side{background:linear-gradient(160deg,#0f172a,#1e293b 55%,#312e81);border-radius:18px;padding:20px;color:#fff;box-shadow:var(--shadow-md)}
+  .hero-side .kicker{font-size:11px;font-weight:800;letter-spacing:1px;color:#fde68a}
+  .hero-side h3{font-size:16.5px;font-weight:850;margin:7px 0 10px;line-height:1.35}
+  .hero-side ul{list-style:none;display:grid;gap:7px;font-size:12.5px;color:#cbd5e1}
+  .hero-side li::before{content:"✓";color:#4ade80;font-weight:900;margin-right:6px}
+  .hero-side .side-cta{margin-top:14px;display:flex;gap:8px}
+  .hero-side .side-cta button{flex:1;font-size:12.5px;font-weight:750;padding:9px 0;border-radius:9px}
+  .side-buy{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300}
+  .side-more{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.18)!important}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px}
+  .stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .stat strong{display:block;font-size:22px;font-weight:900;color:var(--dark);letter-spacing:-.5px}
+  .stat span{font-size:12px;color:var(--text-muted);font-weight:600}
+
+  /* ---------- Section ---------- */
+  section.block{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--primary);text-transform:uppercase}
+  .sec-head h2{font-size:24px;font-weight:900;letter-spacing:-.3px;margin-top:5px;color:var(--dark)}
+  .sec-head p{font-size:13.5px;color:var(--text-secondary);margin-top:6px;max-width:640px}
+
+  /* ---------- Filter bar ---------- */
+  .filter-bar{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
+  .grade-pills{display:flex;flex-wrap:wrap;gap:7px}
+  .gpill{font-size:13px;font-weight:700;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);padding:7px 14px;border-radius:999px;transition:.16s}
+  .gpill:hover{border-color:#c7d2fe;color:var(--primary)}
+  .gpill.active{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:0 6px 16px rgba(15,23,42,.2)}
+  .gpill .num{opacity:.55;font-size:11.5px;margin-left:4px}
+  .search-box{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:7px 12px;background:var(--surface-soft);min-width:230px}
+  .search-box input{border:none;background:none;outline:none;font-size:13px;width:100%;color:var(--text)}
+  .result-meta{font-size:12.5px;color:var(--text-muted);font-weight:600;margin-bottom:12px}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm);transition:.2s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#c7d2fe}
+  .card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#2563eb,#7c3aed);opacity:0;transition:.2s}
+  .card:hover::before{opacity:1}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .grade-badge{font-size:11.5px;font-weight:800;color:var(--primary);background:var(--primary-light);border:1px solid #dbeafe;padding:3px 9px;border-radius:7px;white-space:nowrap}
+  .grade-badge.mid{color:#0f766e;background:#ecfdf5;border-color:#a7f3d0}
+  .grade-badge.high{color:#6d28d9;background:#f5f3ff;border-color:#ddd6fe}
+  .tool-badge{font-size:11px;font-weight:750;color:#b45309;background:#fffbeb;border:1px solid #fde68a;padding:3px 9px;border-radius:7px}
+  .card h3{font-size:16.5px;font-weight:850;color:var(--dark);line-height:1.35;letter-spacing:-.2px}
+  .card .unit{font-size:11.5px;color:var(--text-muted);font-weight:650;margin-top:-6px}
+  .card .desc{font-size:13px;color:var(--text-secondary);flex:1}
+  .feat-list{display:flex;flex-wrap:wrap;gap:6px}
+  .feat{font-size:11.5px;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);padding:3px 8px;border-radius:6px;font-weight:600}
+  .card-actions{display:flex;gap:8px;padding-top:4px}
+  .btn-use{flex:1.1;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);padding:10px 0;border-radius:10px;text-align:center;transition:.16s;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+  .btn-use:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-dl{flex:1;font-size:13px;font-weight:700;color:var(--dark);background:#fff;border:1.5px solid var(--border);padding:9px 0;border-radius:10px;text-align:center;transition:.16s}
+  .btn-dl:hover{border-color:#fcd34d;background:#fffbeb;color:#b45309}
+
+  /* ---------- Pricing ---------- */
+  .pricing{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;align-items:stretch}
+  .price-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .price-card.hot{border:2px solid #312e81;box-shadow:0 24px 60px rgba(49,46,129,.18)}
+  .hot-flag{position:absolute;top:-13px;left:24px;font-size:11.5px;font-weight:800;color:#1f1300;background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:4px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(245,158,11,.3)}
+  .price-card .tier{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase}
+  .price-card h3{font-size:20px;font-weight:900;margin:7px 0 4px;color:var(--dark)}
+  .price-card .tagline{font-size:13px;color:var(--text-secondary);min-height:40px}
+  .amount{display:flex;align-items:flex-end;gap:7px;margin:16px 0 4px}
+  .amount .cur{font-size:17px;font-weight:800;color:var(--dark);margin-bottom:8px}
+  .amount .num{font-size:46px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--dark)}
+  .amount .unit{font-size:13px;color:var(--text-muted);font-weight:650;margin-bottom:8px}
+  .old-price{font-size:12.5px;color:var(--text-muted);text-decoration:line-through;margin-bottom:14px}
+  .price-card ul{list-style:none;display:grid;gap:9px;font-size:13px;color:var(--text-secondary);margin:12px 0 18px;flex:1}
+  .price-card li{display:flex;gap:8px;align-items:flex-start}
+  .price-card li b{color:var(--dark)}
+  .tick{color:var(--green);font-weight:900;flex-shrink:0}
+  .tick.gold{color:var(--gold)}
+  .price-btn{width:100%;font-size:14.5px;font-weight:800;padding:13px 0;border-radius:12px;transition:.18s}
+  .pb-cw{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.2)}
+  .pb-cw:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,23,42,.26)}
+  .pb-vip{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 10px 26px rgba(245,158,11,.32)}
+  .pb-vip:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,158,11,.4)}
+  .pay-note{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:9px}
+
+  /* ---------- AI course ---------- */
+  .ai-band{background:linear-gradient(140deg,#0f172a,#1e293b 58%,#312e81);border-radius:22px;padding:30px;color:#fff;box-shadow:var(--shadow-lg)}
+  .ai-band .kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#fde68a}
+  .ai-band h2{font-size:24px;font-weight:900;margin:8px 0 10px;letter-spacing:-.3px}
+  .ai-band .lead{font-size:13.5px;color:#cbd5e1;max-width:720px}
+  .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+  .ai-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:15px}
+  .ai-item .n{font-size:11px;font-weight:800;color:#93c5fd;letter-spacing:1px}
+  .ai-item h4{font-size:14.5px;font-weight:800;margin:6px 0 6px}
+  .ai-item p{font-size:12.5px;color:#a9b6c9;line-height:1.55}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:10px}
+  .faq-item{background:#fff;border:1px solid var(--border);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .faq-item h4{font-size:14px;font-weight:800;color:var(--dark);margin-bottom:6px}
+  .faq-item p{font-size:13px;color:var(--text-secondary)}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:48px;border-top:1px solid var(--border);background:#fff;padding:28px 0 40px}
+  .foot-inner{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--text-muted)}
+  .foot-inner a{color:var(--text-secondary);font-weight:600}
+  .foot-inner a:hover{color:var(--primary)}
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .modal-backdrop.open{display:flex}
+  .modal-box{background:#fff;border-radius:20px;max-width:430px;width:100%;padding:24px;box-shadow:var(--shadow-lg);position:relative;text-align:center;max-height:90vh;overflow:auto}
+  .modal-close{position:absolute;top:12px;right:14px;font-size:20px;color:var(--text-muted);line-height:1}
+  .modal-close:hover{color:var(--dark)}
+  .modal-box h3{font-size:18px;font-weight:900;color:var(--dark);padding-right:20px}
+  .modal-box .m-sub{font-size:13px;color:var(--text-secondary);margin:8px 0 14px}
+  .qr-wrap{margin:6px auto 12px;width:206px;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+  .copy-btn{width:100%;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);padding:11px 0;border-radius:11px;margin-top:6px}
+  .m-tip{font-size:11.5px;color:var(--text-muted);margin-top:10px;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--dark);color:#fff;font-size:13px;font-weight:600;padding:11px 20px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:300;box-shadow:var(--shadow-md)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:920px){
+    .hero-card{grid-template-columns:1fr;padding:26px 20px}
+    .hero h1{font-size:28px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:520px){
+    .hero h1{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .filter-bar{padding:10px}
+    .search-box{min-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html#home" class="brand">
+      <div class="brand-logo">K</div>
+      <div class="brand-text">
+        <h1>KANVIS 课件库</h1>
+        <p>小学数学 · 互动课件</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#library">课件库</a>
+      <a href="#pricing">课件下载</a>
+      <a href="#ai-course">AI 赋能课程</a>
+      <a href="#faq">常见问题</a>
+      <a href="../index.html#home">返回官网</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openBuy('cw')">¥68 下载课件</button>
+      <button class="btn-vip" onclick="openBuy('vip')">¥999 全站会员</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-eyebrow">Interactive Courseware · 打开即用</span>
+        <h1>小学数学互动课件，<br/><em>打开浏览器就能上课</em></h1>
+        <p class="hero-sub">不用装软件、不用连网盘、不用等上课前十分钟折腾电脑。点开就是能投屏演示、能拖能算能出题的课堂工具，电脑、平板、希沃白板都能直接跑。</p>
+        <div class="hero-tags">
+          <span class="hero-tag">10 个成品课件</span>
+          <span class="hero-tag">覆盖 1~6 年级</span>
+          <span class="hero-tag">0 安装 · 单文件</span>
+          <span class="hero-tag">可投屏 / 可触屏</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#library">先看课件，直接使用 →</a>
+          <button class="btn-outline" onclick="openBuy('cw')">¥68 下载全部源文件</button>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="kicker">👑 全站会员 · ¥999</div>
+        <h3>课件只是其中一项权益</h3>
+        <ul>
+          <li>全部课件源文件 + 后续新增</li>
+          <li>¥68 课件包与 AI 赋能课程</li>
+          <li>17 款自研 AI 工作台成品</li>
+          <li>会员直播回放与实操课</li>
+        </ul>
+        <div class="side-cta">
+          <button class="side-buy" onclick="openBuy('vip')">开通会员</button>
+          <button class="side-more" onclick="location.href='../index.html#membership'">看全部权益</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>成品互动课件</span></div>
+      <div class="stat"><strong>1~6</strong><span>年级全覆盖</span></div>
+      <div class="stat"><strong>0</strong><span>安装 / 注册 / 登录</span></div>
+      <div class="stat"><strong>¥68</strong><span>源文件 + AI 课程</span></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="block" id="library">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">COURSEWARE LIBRARY</div>
+        <h2>课件库 · 点开就能用</h2>
+        <p>全部课件在线直接使用、免费开放。想拿到 HTML 源文件自己改、放到自己电脑或学校平台离线用，走下面的 ¥68 下载包。</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="grade-pills" id="gradePills"></div>
+      <div class="search-box">
+        <span style="color:#94a3b8;font-size:13px;">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜课件名 / 知识点，如 圆、面积、计算" oninput="renderCards()" />
+      </div>
+    </div>
+
+    <div class="result-meta" id="resultMeta"></div>
+    <div class="grid" id="cardGrid"></div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">PRICING</div>
+        <h2>两种拿法：只要课件，还是把整套 AI 系统一起拿走</h2>
+        <p>在线使用一直免费。付费只解决两件事：把源文件拿走改成自己的，以及学会用 AI 自己造课件。</p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <article class="price-card">
+        <div class="tier">Option 01 · 课件包</div>
+        <h3>课件下载 + AI 赋能课程</h3>
+        <p class="tagline">拿到源文件，还能学会自己做一套——下次缺课件不用等别人更新。</p>
+        <div class="amount">
+          <span class="cur">¥</span><span class="num">68</span><span class="unit">/ 一次性买断</span>
+        </div>
+        <div class="old-price">一次买断 · 不是订阅 · 文件长期可用</div>
+        <ul>
+          <li><span class="tick">✓</span><span>当前 <b>10 个课件 HTML 源文件</b>，单个文件可直接双击打开</span></li>
+          <li><span class="tick">✓</span><span>离线可用：拷到 U 盘、教室电脑、班级平板都能跑</span></li>
+          <li><span class="tick">✓</span><span>可二次修改：改题目、改数字、改校名、换配色</span></li>
+          <li><span class="tick">✓</span><span><b>AI 赋能课程</b>（4 讲）：从提需求到出成品课件全流程</span></li>
+          <li><span class="tick">✓</span><span>后续同系列新增课件，按老用户价补差价</span></li>
+          <li><span class="tick">✓</span><span>专属答疑：改不动的地方发微信，帮你定位</span></li>
+        </ul>
+        <button class="price-btn pb-cw" onclick="openBuy('cw')">¥68 立即获取课件包 →</button>
+        <div class="pay-note">扫码付款 → 备注暗号 → 拉群发文件与课程</div>
+      </article>
+
+      <article class="price-card hot">
+        <div class="hot-flag">👑 推荐 · 已含 ¥68 课件包</div>
+        <div class="tier">Option 02 · 全站会员</div>
+        <h3>KANVIS 全站会员</h3>
+        <p class="tagline">不只课件：全部自研 AI 工具、课程、直播回放与知识库一次性解锁。</p>
+        <div class="amount">
+          <span class="cur">¥</span><span class="num">999</span><span class="unit">/ 年</span>
+        </div>
+        <div class="old-price">后续调整至 ¥1980</div>
+        <ul>
+          <li><span class="tick gold">✓</span><span><b>包含 ¥68 课件包全部内容</b>（源文件 + AI 赋能课程）</span></li>
+          <li><span class="tick gold">✓</span><span><b>17 款自研 AI 工作台成品</b>：剪辑、数字人、封面、矩阵分发、选品采集</span></li>
+          <li><span class="tick gold">✓</span><span>会员直播回放（6 期+）与 AI 工具实操课</span></li>
+          <li><span class="tick gold">✓</span><span>AI Skill 技能库（电商 245+ / 自媒体 / 教师）</span></li>
+          <li><span class="tick gold">✓</span><span>后续新增课件与工具<b>全部免费更新</b></span></li>
+          <li><span class="tick gold">✓</span><span>专属答疑群 + 50% 分销权</span></li>
+        </ul>
+        <button class="price-btn pb-vip" onclick="openBuy('vip')">¥999 开通全站会员 →</button>
+        <div class="pay-note">含一年权益，到期不自动续费</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- AI COURSE -->
+  <section class="block" id="ai-course">
+    <div class="ai-band">
+      <div class="kicker">AI EMPOWERMENT COURSE · 含在 ¥68 里</div>
+      <h2>AI 赋能课程：让你自己就能造课件</h2>
+      <p class="lead">这 10 个课件不是终点，是样品。课程讲的是「怎么让 AI 按你的教案产出一个能上课的互动课件」——教哪个年级、哪个知识点、要什么交互，说清楚就能出，改两句话就能变成本班版本。</p>
+      <div class="ai-grid">
+        <div class="ai-item">
+          <div class="n">LESSON 01</div>
+          <h4>拆课件：好课件长什么样</h4>
+          <p>一节课件的结构公式：情境导入 → 演示探究 → 变式练习 → 小结。看懂这 10 个成品的设计逻辑。</p>
+        </div>
+        <div class="ai-item">
+          <div class="n">LESSON 02</div>
+          <h4>提需求：把教案写成 AI 听得懂的话</h4>
+          <p>知识点、交互动作、数据范围、易错点、课堂节奏，五段式提示词模板，直接套。</p>
+        </div>
+        <div class="ai-item">
+          <div class="n">LESSON 03</div>
+          <h4>出成品：一次生成可用的单文件课件</h4>
+          <p>从零生成 HTML 交互课件，含拖拽、计时、出题、判分，打开浏览器即用。</p>
+        </div>
+        <div class="ai-item">
+          <div class="n">LESSON 04</div>
+          <h4>改与发：改成自己班、放到自己平台</h4>
+          <p>改题目换数字、加校徽、调难度；上传到学校平台或直接本地投影播放。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <h4>在线使用要付费吗？要登录吗？</h4>
+        <p>不要。点「直接使用」就在浏览器里打开，不用注册、不用登录、不用装插件。断网也能用（课件是单文件，已缓存即可离线打开）。</p>
+      </div>
+      <div class="faq-item">
+        <h4>¥68 买到的是什么？</h4>
+        <p>10 个课件的 HTML 源文件（可直接双击打开、可自己改）+ AI 赋能课程 4 讲 + 使用答疑。付款后加微信备注暗号，拉群发文件。</p>
+      </div>
+      <div class="faq-item">
+        <h4>¥999 会员和 ¥68 有什么区别？</h4>
+        <p>¥68 只有课件与 AI 赋能课程；¥999 是全站会员，除课件外还包括 17 款自研 AI 工作台成品、直播回放、实操课、Skill 库与后续全部更新。</p>
+      </div>
+      <div class="faq-item">
+        <h4>能在希沃白板 / 班级一体机上用吗？</h4>
+        <p>能。课件是标准网页，在希沃、鸿合等一体机的浏览器里打开即可，支持触屏拖动与全屏演示；建议课前先打开一次让浏览器缓存。</p>
+      </div>
+      <div class="faq-item">
+        <h4>可以改成我们学校/自己班的版本吗？</h4>
+        <p>可以，源文件就是给你改的。改题目数字、换情境、加校名都在课程第 04 讲里讲了做法；改不动可以发微信帮你定位。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>© 2026 KANVIS · 小学数学互动课件库</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="../index.html#home">返回官网首页</a>
+      <a href="../index.html#membership">会员权益</a>
+      <a href="../index.html#courses">课程中心</a>
+      <a href="javascript:void(0)" onclick="openBuy('contact')">联系官方微信</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Purchase modal -->
+<div class="modal-backdrop" id="buyModal" onclick="if(event.target===this)closeBuy()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBuy()">✕</button>
+    <h3 id="buyTitle">获取课件包</h3>
+    <p class="m-sub" id="buySub"></p>
+    <div class="qr-wrap">
+      <img src="../assets/wechat_qr.jpg" alt="KANVIS 官方微信二维码" />
+    </div>
+    <p style="font-size:13px;color:#475569;margin-bottom:12px;" id="buyRemarkTip"></p>
+    <button class="copy-btn" id="copyRemarkBtn" onclick="copyRemark()">一键复制暗号</button>
+    <p class="m-tip">付款后把订单截图发给微信，核对后立刻拉群发课件文件与课程入口。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const COURSEWARE = [
+    {
+      id: "cw01", file: "fenduan-jifei.html", grade: "五年级", gradeKey: "g5",
+      title: "分段计费 3.0 · 出租车计价",
+      unit: "人教版五上 · 小数乘法 · 解决问题",
+      desc: "起步价 + 超出部分两段计价，可拖车演示、实时计价器、进一法对比，计价标准还能现场改参数。",
+      feats: ["实时计价器", "进一法对比", "参数可改", "课堂画笔"]
+    },
+    {
+      id: "cw02", file: "yuan-mianji-tuidao.html", grade: "六年级", gradeKey: "g6",
+      title: "圆的面积 · 五种拼法推导演示台",
+      unit: "六年级上册 · 圆的面积公式推导",
+      desc: "同一个圆，五种切拼路径全部可视化：平行四边形、梯形、三角形、化曲为直、正多边形逼近。",
+      feats: ["五种拼法", "可拖动切分", "化曲为直", "极限思想"]
+    },
+    {
+      id: "cw03", file: "yuan-de-renshi.html", grade: "六年级", gradeKey: "g6",
+      title: "圆的认识",
+      unit: "六年级上册 · 圆心 / 半径 / 直径 / 画圆",
+      desc: "七步教学流：情境导入 → 圆心半径直径 → 特征归纳 → 动手画圆 → 判断题 → 算一算 → 小结。",
+      feats: ["七步流程", "画圆演示", "判断题", "课堂小结"]
+    },
+    {
+      id: "cw04", file: "duoba-jisuan.html", grade: "一~六年级", gradeKey: "g1",
+      title: "多巴计算 · 课堂版（口算 + 笔算）",
+      unit: "1~6 年级 · 58 项计算技能",
+      desc: "游戏化计算练习：加减乘除、竖式、小数分数、百分数全都在内，角色随答题变热闹，每次 10 分钟。",
+      feats: ["58 项技能", "技能树", "奖杯收藏", "单双册切换"], tool: true
+    },
+    {
+      id: "cw05", file: "kun-yuan-wenti.html", grade: "六年级", gradeKey: "g6",
+      title: "捆圆问题 · 一圈绳有多长",
+      unit: "六年级上册 · 圆的周长 · 解决问题",
+      desc: "4 根圆木捆一圈：直的 4 条直径 + 弯的 1 个整圆，拆开看、拼成圆、闯关练，十步讲透易错点。",
+      feats: ["十步教学", "拆解演示", "闯关练习", "易错点"]
+    },
+    {
+      id: "cw06", file: "shijian-zai-nali.html", grade: "二年级", gradeKey: "g2",
+      title: "时间在哪里 · 认识时间",
+      unit: "二年级下册 · 认识时间",
+      desc: "从起床、午饭、睡觉找时间，到认识钟面大格小格、读写几时几分，还能自己拨一拨。",
+      feats: ["情境导入", "钟面拆解", "读写对照", "拨一拨"]
+    },
+    {
+      id: "cw07", file: "yang-chicao.html", grade: "六年级", gradeKey: "g6",
+      title: "羊吃草 · 圆的面积应用",
+      unit: "六年级上册 · 圆的面积应用",
+      desc: "绳子拴在羊圈角上，羊贴着墙绕过去吃草——动态演示 ¾ 圆 + ¼ 圆的拆解，看清为什么要加。",
+      feats: ["动态放羊", "条件点亮", "图形拆解", "变式练习"]
+    },
+    {
+      id: "cw08", file: "jiao-de-duliang.html", grade: "四年级", gradeKey: "g4",
+      title: "角的度量",
+      unit: "四年级上册 · 用量角器量角",
+      desc: "认识 1° 有多小、量角器怎么读、三步法怎么摆，内外圈读错的坑一次讲明白。",
+      feats: ["认识 1°", "三步法", "内外圈辨析", "当堂练习"]
+    },
+    {
+      id: "cw09", file: "pu-ditan.html", grade: "三年级", gradeKey: "g3",
+      title: "铺地毯 · 认识面积",
+      unit: "三年级下册 · 面积的意义与长方形面积",
+      desc: "谁的地大？铺满它、数出面积、换种砖再数一遍，从数格子自然过渡到长 × 宽。",
+      feats: ["铺满演示", "数格子", "换砖对比", "错题本"]
+    },
+    {
+      id: "cw10", file: "changfangti.html", grade: "五年级", gradeKey: "g5",
+      title: "长方体和正方体",
+      unit: "五年级下册 · 面棱顶点 / 表面积 / 体积",
+      desc: "可拖动旋转的立体图形，面棱顶点、棱长总和、表面积、体积、单位换算九步走完。",
+      feats: ["3D 拖动旋转", "九步教学", "例题精讲", "闯关练习"]
+    }
+  ];
+
+  const GRADES = [
+    { key: "all", label: "全部" },
+    { key: "g1", label: "一年级" },
+    { key: "g2", label: "二年级" },
+    { key: "g3", label: "三年级" },
+    { key: "g4", label: "四年级" },
+    { key: "g5", label: "五年级" },
+    { key: "g6", label: "六年级" }
+  ];
+
+  // 一年级 ~ 六年级 各自归入的筛选桶（跨年级课件同时命中多桶）
+  const GRADE_BUCKETS = {
+    cw01: ["g5"], cw02: ["g6"], cw03: ["g6"], cw04: ["g1", "g2", "g3", "g4", "g5", "g6"],
+    cw05: ["g6"], cw06: ["g2"], cw07: ["g6"], cw08: ["g4"], cw09: ["g3"], cw10: ["g5"]
+  };
+
+  let currentGrade = "all";
+
+  function gradeClass(key) {
+    if (["g5", "g6"].includes(key)) return "high";
+    if (["g1", "g2"].includes(key)) return "";
+    return "mid";
+  }
+
+  function renderPills() {
+    const el = document.getElementById("gradePills");
+    el.innerHTML = GRADES.map(g => {
+      const n = g.key === "all"
+        ? COURSEWARE.length
+        : COURSEWARE.filter(c => GRADE_BUCKETS[c.id].includes(g.key)).length;
+      return `<button class="gpill ${currentGrade === g.key ? "active" : ""}" onclick="setGrade('${g.key}')">${g.label}<span class="num">${n}</span></button>`;
+    }).join("");
+  }
+
+  function setGrade(key) {
+    currentGrade = key;
+    renderPills();
+    renderCards();
+  }
+
+  function renderCards() {
+    const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const list = COURSEWARE.filter(c => {
+      if (currentGrade !== "all" && !GRADE_BUCKETS[c.id].includes(currentGrade)) return false;
+      if (kw) {
+        const hay = (c.title + " " + c.unit + " " + c.desc + " " + c.feats.join(" ") + " " + c.grade).toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("resultMeta").textContent =
+      `共 ${list.length} 个课件 · 全部可在线上直接使用`;
+
+    const grid = document.getElementById("cardGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:44px;text-align:center;color:#64748b;font-size:13.5px;">没有匹配的课件，换个关键词或点「全部」试试。</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(c => `
+      <article class="card">
+        <div class="card-top">
+          <span class="grade-badge ${gradeClass(c.gradeKey)}">${c.grade}</span>
+          ${c.tool ? '<span class="tool-badge">通用工具</span>' : ''}
+        </div>
+        <h3>${c.title}</h3>
+        <div class="unit">${c.unit}</div>
+        <p class="desc">${c.desc}</p>
+        <div class="feat-list">${c.feats.map(f => `<span class="feat">${f}</span>`).join("")}</div>
+        <div class="card-actions">
+          <a class="btn-use" href="./lessons/${c.file}" target="_blank" rel="noopener">直接使用 →</a>
+          <button class="btn-dl" onclick="openBuy('cw')">下载课件</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  /* ---------- Purchase ---------- */
+  let currentRemark = "课件68";
+
+  const BUY_CONFIG = {
+    cw: {
+      title: "获取 ¥68 课件包",
+      sub: "10 个课件源文件 + AI 赋能课程 4 讲",
+      remark: "课件68",
+      tip: "扫码加官方微信，付款后把截图发过去，备注暗号快速通过："
+    },
+    vip: {
+      title: "开通 ¥999 全站会员",
+      sub: "含课件包 + 17 款 AI 工作台 + 课程与直播回放",
+      remark: "会员999",
+      tip: "扫码加官方微信，备注暗号快速通过，核对后开通全站权益："
+    },
+    contact: {
+      title: "联系 KANVIS 官方微信",
+      sub: "课件修改、批量采购、学校/机构合作都可以聊",
+      remark: "课件咨询",
+      tip: "扫码加官方微信，备注暗号快速通过："
+    }
+  };
+
+  function openBuy(type) {
+    const cfg = BUY_CONFIG[type] || BUY_CONFIG.contact;
+    currentRemark = cfg.remark;
+    document.getElementById("buyTitle").textContent = cfg.title;
+    document.getElementById("buySub").textContent = cfg.sub;
+    document.getElementById("buyRemarkTip").innerHTML = cfg.tip + ` <strong>【${cfg.remark}】</strong>`;
+    document.getElementById("copyRemarkBtn").textContent = `一键复制暗号：【${cfg.remark}】`;
+    document.getElementById("buyModal").classList.add("open");
+  }
+
+  function closeBuy() {
+    document.getElementById("buyModal").classList.remove("open");
+  }
+
+  function copyRemark() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(currentRemark).then(() => {
+        showToast(`已复制暗号【${currentRemark}】，加微信粘贴即可`);
+      }).catch(() => showToast(`暗号：【${currentRemark}】`));
+    } else {
+      showToast(`暗号：【${currentRemark}】`);
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+  }
+
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeBuy(); });
+
+  renderPills();
+  renderCards();
+</script>
+</body>
+</html>

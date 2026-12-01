@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圆的认识 · 互动课件</title>
+<style>
+:root{
+  --bg:#FBF9FF;
+  --card:rgba(255,255,255,.88);
+  --brand:#FF7A59;
+  --brand-deep:#E2653F;
+  --mint:#2EC4B6;
+  --mint-deep:#0E8A7E;
+  --violet:#6A4EF0;
+  --violet-2:#7A63EE;
+  --ink:#2F2A3D;
+  --ink-2:#5F5876;
+  --ink-3:#8B83A2;
+  --ink-4:#A49CB8;
+  --line:#E9E1F5;
+  --bad:#FF5A5A;
+  --r-card:26px;
+  --r-pill:999px;
+  --r-mini:13px;
+  --sh-card:0 30px 60px -30px rgba(60,40,96,.35);
+  --sh-lift:0 34px 66px -30px rgba(60,40,96,.42);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);overflow:hidden;
+  background:
+    radial-gradient(760px 520px at 6% -10%, #FFE7D8 0%, rgba(255,231,216,0) 62%),
+    radial-gradient(720px 520px at 100% 0%, #DDF6EF 0%, rgba(221,246,239,0) 58%),
+    radial-gradient(700px 520px at 48% 112%, #E9E3FF 0%, rgba(233,227,255,0) 60%),
+    var(--bg);
+}
+.app{height:100vh;display:flex;flex-direction:column;gap:10px;padding:13px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto}
+.title{font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1.15;flex:0 0 auto}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.4px;margin-top:3px}
+.tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.75);border-radius:var(--r-pill);border:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;
+  padding:8px 11px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(255,122,89,.7)}
+.tab:active{transform:scale(.97)}
+
+/* ---------- 主体 ---------- */
+.main{flex:1 1 auto;min-height:0;display:flex;gap:13px}
+.stage{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-card);overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBF8FF 54%,#F4EFFB 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-card)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+
+/* ---------- 面板 ---------- */
+.panel{width:398px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border-radius:var(--r-card);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--sh-card);padding:15px}
+.panel-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;
+  padding-right:2px}
+.panel-body::-webkit-scrollbar{width:6px}
+.panel-body::-webkit-scrollbar-thumb{background:#E3DCF2;border-radius:99px}
+
+.h{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:.2px;margin:0}
+.h b{color:var(--brand-deep)}
+.p{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.75;margin:0}
+.p em{font-style:normal;color:var(--brand-deep);font-weight:800}
+.p .k{color:var(--violet);font-weight:800}
+.p .m{color:var(--mint-deep);font-weight:800}
+.tiny{font-size:11.5px;font-weight:600;color:var(--ink-4);line-height:1.7;margin:0}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:13.5px;
+  font-weight:700;padding:10px 16px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -12px rgba(255,122,89,.8)}
+.btn-main:hover{color:#fff;background:#FF8A6C}
+.btn-mint{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 12px 24px -12px rgba(46,196,182,.85)}
+.btn-mint:hover{color:#fff;background:#3FD3C4}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.btn:disabled,.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.grow>.btn{flex:1 1 0}
+
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
+.card.tint{background:rgba(255,122,89,.07);border-color:#FFD9CB}
+.card.mint{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.card.vio{background:rgba(122,99,238,.07);border-color:#DCD5FB}
+
+/* 步骤条 */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:14px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);transition:.2s}
+.step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EDE7F8;color:var(--ink-3);
+  font-size:12.5px;font-weight:800;display:grid;place-items:center;transition:.2s}
+.step .tx{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.5;padding-top:2px}
+.step.on{background:#FFF4EF;border-color:#FFD2C2;box-shadow:0 10px 22px -16px rgba(255,122,89,.9)}
+.step.on .n{background:var(--brand);color:#fff}
+.step.on .tx{color:var(--brand-deep)}
+.step.ok{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.step.ok .n{background:var(--mint);color:#fff}
+.step.ok .tx{color:var(--mint-deep)}
+
+/* 判断按钮 */
+.choice{flex:1 1 0;border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 8px;
+  cursor:pointer;font:inherit;font-size:17px;font-weight:800;color:var(--ink);transition:.18s;letter-spacing:.5px}
+.choice:hover{border-color:#FFD2C2;transform:translateY(-1px);box-shadow:var(--sh-lift)}
+.choice:active{transform:scale(.97)}
+.choice.yes{border-color:var(--mint);background:rgba(46,196,182,.12);color:var(--mint-deep)}
+.choice.no{border-color:var(--bad);background:rgba(255,90,90,.09);color:#D63B3B}
+.choice.ans{border-color:var(--mint);background:rgba(46,196,182,.08);color:var(--mint-deep)}
+.choice[disabled]{pointer-events:none;opacity:.92}
+
+/* 输入框 */
+.inp{flex:1 1 0;min-width:0;font:inherit;font-size:22px;font-weight:800;text-align:center;color:var(--ink);
+  border:2px solid var(--line);border-radius:16px;padding:9px 12px;background:#fff;outline:none;
+  transition:.18s;letter-spacing:1px}
+.inp::placeholder{font-size:14px;font-weight:600;color:var(--ink-4);letter-spacing:0}
+.inp:focus{border-color:#FFD2C2;box-shadow:0 0 0 4px rgba(255,122,89,.1)}
+.inp.ok{border-color:var(--mint);background:rgba(46,196,182,.08);color:var(--mint-deep)}
+.inp.bad{border-color:var(--bad);background:rgba(255,90,90,.06);color:#D63B3B}
+
+.qcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px;
+  font-size:15.5px;font-weight:800;line-height:1.72;color:var(--ink);
+  box-shadow:0 14px 30px -26px rgba(60,40,96,.6)}
+.qcard b{color:var(--brand-deep)}
+
+.legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:20px;height:4px;border-radius:9px;display:block}
+
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv>div{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:14px;padding:9px 8px;text-align:center}
+.kv b{display:block;font-size:19px;font-weight:800;letter-spacing:.3px}
+.kv span{display:block;font-size:11px;font-weight:700;color:var(--ink-4);margin-top:3px}
+
+.board{background:linear-gradient(180deg,#FFFDFB,#FFF8F4);border:1px solid #FFE0D2;border-radius:18px;
+  padding:13px 15px;box-shadow:0 18px 34px -28px rgba(226,101,63,.9)}
+.board .bt{font-size:15px;font-weight:800;letter-spacing:1px;border-bottom:2px solid #FFD9CB;
+  padding-bottom:8px;margin-bottom:9px;color:var(--ink)}
+.board ul{margin:0;padding-left:17px}
+.board li{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.95;margin-bottom:2px}
+.board li b{color:var(--brand-deep)}
+.board li .k{color:var(--violet);font-weight:800}
+.board li .m{color:var(--mint-deep);font-weight:800}
+
+.slider{width:100%;-webkit-appearance:none;height:8px;border-radius:99px;background:#EDE6F8;outline:none;margin:6px 0 2px}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(255,122,89,.9);cursor:pointer}
+.slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:pointer}
+
+.spark{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;
+  animation:sparkfly .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+.toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(47,42,61,.94);
+  color:#fff;font-size:14px;font-weight:700;padding:11px 22px;border-radius:999px;z-index:1000;
+  box-shadow:0 18px 40px -16px rgba(47,42,61,.7);animation:toastin .22s ease}
+@keyframes toastin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:5px;border-radius:9px;background:#EDE7F8;display:block;transition:.25s}
+.dots i.done{background:#BFEDE7}
+.dots i.cur{background:var(--brand);box-shadow:0 4px 10px -4px rgba(255,122,89,.9)}
+
+.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}44%{transform:translateX(6px)}66%{transform:translateX(-4px)}88%{transform:translateX(3px)}}
+
+@media(max-width:1420px){
+  .tab{font-size:12px;padding:7px 8px}
+  .title{font-size:19px}
+}
+@media(max-width:1180px){
+  .panel{width:348px}
+  .tab{font-size:11.5px;padding:6px 6px}
+  .title{font-size:17px}
+}
+@media(max-width:900px){
+  .main{flex-direction:column}
+  .panel{width:auto;flex:0 0 auto;max-height:48%}
+  .tabs{overflow:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="title">圆的认识<small>六年级上册 · 圆心 / 半径 / 直径 / 画圆</small></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-m="1">① 导入</button>
+      <button class="tab" data-m="2">② 圆心·半径·直径</button>
+      <button class="tab" data-m="3">③ 圆的特征</button>
+      <button class="tab" data-m="4">④ 画圆</button>
+      <button class="tab" data-m="5">⑤ 判断题</button>
+      <button class="tab" data-m="6">⑥ 算一算</button>
+      <button class="tab" data-m="7">⑦ 总结</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+    <div class="panel"><div class="panel-body" id="panelBody"></div></div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   0. 工具
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const TAU = Math.PI*2;
+const D2R = Math.PI/180;
+const R2D = 180/Math.PI;
+const clamp = (v,a,b) => v<a?a:(v>b?b:v);
+const easeOut = t => 1-Math.pow(1-t,3);
+
+/* --- 音效（Web Audio 合成，零外链） --- */
+let AC=null;
+function ac(){
+  if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+function tone(freq,dur,type,vol,delay){
+  const c=ac(); if(!c) return;
+  const t0=c.currentTime+(delay||0);
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol==null?0.18:vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,t0+(dur||0.18));
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+(dur||0.18)+0.03);
+}
+function sndOk(){ tone(784,.16,'sine',.16,0); tone(1046,.2,'sine',.14,.09); tone(1318,.26,'sine',.12,.18); }
+function sndNo(){ tone(300,.16,'triangle',.16,0); tone(220,.24,'triangle',.14,.11); }
+function sndTick(){ tone(1150,.05,'sine',.05,0); }
+
+function confetti(x,y){
+  const colors=['#FF7A59','#2EC4B6','#7A63EE','#FFD166','#FF9F1C','#6A4EF0'];
+  const cx=(x==null? CV.w/2 : x), cy=(y==null? CV.h*0.4 : y);
+  const rect = CV.cv.getBoundingClientRect();
+  for(let i=0;i<22;i++){
+    const d=document.createElement('i');
+    d.className='spark';
+    d.style.left=(rect.left+cx)+'px'; d.style.top=(rect.top+cy)+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty('--dx',(Math.random()*2-1)*300+'px');
+    d.style.setProperty('--dy',(Math.random()*-1.15-0.25)*300+'px');
+    d.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(d);
+    setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },1050);
+  }
+}
+let toastTimer=null;
+function toast(msg){
+  const old=document.querySelector('.toast');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  const d=document.createElement('div');
+  d.className='toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },2200);
+}
+
+/* =========================================================================
+   1. 画布与坐标
+   ========================================================================= */
+const CV = { cv:null, ctx:null, w:0, h:0, dpr:1 };
+
+function initCanvas(){
+  CV.cv = $('cv');
+  CV.ctx = CV.cv.getContext('2d');
+  resizeCanvas();
+  let t=null;
+  window.addEventListener('resize',()=>{
+    clearTimeout(t);
+    t=setTimeout(()=>{ resizeCanvas(); if(MOD[cur]&&MOD[cur].layout) MOD[cur].layout(); },150);
+  });
+}
+function resizeCanvas(){
+  const r = CV.cv.getBoundingClientRect();
+  CV.dpr = Math.min(window.devicePixelRatio||1, 2);
+  CV.w = r.width; CV.h = r.height;
+  CV.cv.width = Math.round(r.width*CV.dpr);
+  CV.cv.height = Math.round(r.height*CV.dpr);
+  CV.ctx.setTransform(CV.dpr,0,0,CV.dpr,0,0);
+}
+
+/* 世界坐标：x 向右、y 向上，单位 1 = 1cm */
+function fitBox(x0,x1,y0,y1,padX,padY){
+  const pw=(padX==null?44:padX), ph=(padY==null?44:padY);
+  const aw=Math.max(120,CV.w-pw*2), ah=Math.max(120,CV.h-ph*2);
+  const k=Math.min(aw/(x1-x0), ah/(y1-y0));
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  return {k:k, ox:CV.w/2-cx*k, oy:CV.h/2+cy*k, x0:x0,x1:x1,y0:y0,y1:y1};
+}
+const SX = (x,V) => V.ox + x*V.k;
+const SY = (y,V) => V.oy - y*V.k;
+
+function toWorld(e,V){
+  V = V || (MOD[cur]&&MOD[cur].V);
+  if(!V) return null;
+  const r=CV.cv.getBoundingClientRect();
+  const px=e.clientX-r.left, py=e.clientY-r.top;
+  return {x:(px-V.ox)/V.k, y:(V.oy-py)/V.k, px:px, py:py};
+}
+
+/* ---------- 绘图基元 ---------- */
+function seg(V,a,b,o){
+  o=o||{}; const ctx=CV.ctx;
+  ctx.save();
+  ctx.setLineDash(o.dash||[]);
+  ctx.lineWidth=o.lw||2;
+  ctx.lineCap=o.cap||'round';
+  ctx.strokeStyle=o.c||'#8B83A2';
+  ctx.beginPath();
+  ctx.moveTo(SX(a.x,V),SY(a.y,V));
+  ctx.lineTo(SX(b.x,V),SY(b.y,V));
+  ctx.stroke();
+  ctx.restore();
+}
+function circ(V,cx,cy,r,o){
+  o=o||{}; const ctx=CV.ctx;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(SX(cx,V),SY(cy,V),Math.max(0.5,r*V.k),o.a0||0,o.a1==null?TAU:o.a1);
+  if(o.fill){ ctx.fillStyle=o.fill; ctx.fill(); }
+  if(o.stroke||o.lw){
+    ctx.setLineDash(o.dash||[]);
+    ctx.lineWidth=o.lw||2.4;
+    ctx.strokeStyle=o.stroke||'#6A4EF0';
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function dot(V,x,y,rad,color,ring){
+  const ctx=CV.ctx, px=SX(x,V), py=SY(y,V);
+  ctx.beginPath(); ctx.arc(px,py,rad,0,TAU);
+  ctx.fillStyle=color||'#2F2A3D'; ctx.fill();
+  if(ring){ ctx.lineWidth=ring; ctx.strokeStyle='#fff'; ctx.stroke(); }
+}
+function handle(V,x,y,color){
+  const ctx=CV.ctx, px=SX(x,V), py=SY(y,V);
+  ctx.beginPath(); ctx.arc(px,py,9,0,TAU);
+  ctx.fillStyle='#fff'; ctx.fill();
+  ctx.lineWidth=3; ctx.strokeStyle=color; ctx.stroke();
+  ctx.beginPath(); ctx.arc(px,py,3.2,0,TAU);
+  ctx.fillStyle=color; ctx.fill();
+}
+function wtext(str,x,y,V,o){ o=o||{}; drawText(str,SX(x,V)+(o.dx||0),SY(y,V)+(o.dy||0),o); }
+function stext(str,x,y,o){ drawText(str,x,y,o||{}); }
+function drawText(str,x,y,o){
+  o=o||{}; const ctx=CV.ctx;
+  ctx.save();
+  ctx.font=(o.w||800)+' '+(o.s||14)+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+  ctx.textAlign=o.al||'center'; ctx.textBaseline=o.bl||'middle';
+  if(o.bg){
+    const m=ctx.measureText(str).width, padx=o.px||7, pady=o.py||4;
+    let bx=x-m/2-padx;
+    if(ctx.textAlign==='left') bx=x-padx;
+    if(ctx.textAlign==='right') bx=x-m-padx;
+    const by=y-(o.s||14)/2-pady;
+    const w=m+padx*2, h=(o.s||14)+pady*2, r=Math.min(9,h/2);
+    rr(bx,by,w,h,r);
+    ctx.fillStyle=o.bg; ctx.fill();
+    if(o.bd){ ctx.strokeStyle=o.bd; ctx.lineWidth=1; ctx.stroke(); }
+  }
+  ctx.fillStyle=o.c||'#2F2A3D';
+  ctx.fillText(str,x,y);
+  ctx.restore();
+}
+function rr(x,y,w,h,r){
+  const ctx=CV.ctx;
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+/* 1cm 网格 */
+function gridCm(V){
+  const ctx=CV.ctx;
+  const x0=Math.ceil((0-V.ox)/V.k), x1=Math.floor((CV.w-V.ox)/V.k);
+  const y0=Math.ceil((V.oy-CV.h)/V.k), y1=Math.floor(V.oy/V.k);
+  ctx.save();
+  ctx.strokeStyle='#F1ECFA'; ctx.lineWidth=1;
+  ctx.beginPath();
+  for(let x=x0;x<=x1;x++){ const px=SX(x,V); ctx.moveTo(px,0); ctx.lineTo(px,CV.h); }
+  for(let y=y0;y<=y1;y++){ const py=SY(y,V); ctx.moveTo(0,py); ctx.lineTo(CV.w,py); }
+  ctx.stroke();
+  ctx.restore();
+}
+/* 尺寸线（两端带短竖线） */
+function dimSeg(V,a,b,label,o){
+  o=o||{}; const ctx=CV.ctx;
+  const x1=SX(a.x,V), y1=SY(a.y,V), x2=SX(b.x,V), y2=SY(b.y,V);
+  const nx=(y2-y1), ny=-(x2-x1), L=Math.hypot(nx,ny)||1;
+  const ux=nx/L*6, uy=ny/L*6;
+  ctx.save();
+  ctx.strokeStyle=o.c||'#8B83A2'; ctx.lineWidth=1.5; ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+  ctx.moveTo(x1-ux,y1-uy); ctx.lineTo(x1+ux,y1+uy);
+  ctx.moveTo(x2-ux,y2-uy); ctx.lineTo(x2+ux,y2+uy);
+  ctx.stroke();
+  ctx.restore();
+  if(label){
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    wtext(label,mx,my,V,{s:13,c:o.tc||'#5F5876',bg:'rgba(255,255,255,.94)',dx:o.dx||0,dy:o.dy||0});
+  }
+}
+/* 小信息卡（屏幕坐标，圆角白底） */
+function infoCard(x,y,lines,pad){
+  pad=pad||10;
+  const ctx=CV.ctx;
+  let w=0,h=0;
+  lines.forEach(l=>{
+    ctx.font='800 '+(l.s||14)+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+    w=Math.max(w,ctx.measureText(l.t).width);
+    h+=(l.s||14)*1.42;
+  });
+  w+=pad*2; h+=pad*1.4;
+  ctx.save();
+  ctx.shadowColor='rgba(60,40,96,.13)'; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+  rr(x,y,w,h,13);
+  ctx.fillStyle='rgba(255,255,255,.94)'; ctx.fill();
+  ctx.restore();
+  ctx.save();
+  rr(x,y,w,h,13);
+  ctx.strokeStyle='#EFE8FA'; ctx.lineWidth=1; ctx.stroke();
+  ctx.restore();
+  let cy=y+pad*0.72;
+  lines.forEach(l=>{
+    const s=l.s||14;
+    cy+=s*0.71;
+    ctx.font='800 '+s+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillStyle=l.c||'#5F5876';
+    ctx.fillText(l.t,x+pad,cy);
+    cy+=s*0.71;
+  });
+  return {w:w,h:h};
+}
+/* 半径/直径标注 */
+function markR(V,cx,cy,r,o){
+  o=o||{};
+  const A={x:cx,y:cy+r};
+  seg(V,{x:cx,y:cy},A,{c:'#FF7A59',lw:o.lw||3});
+  dot(V,cx,cy+r,4.5,'#FF7A59');
+  wtext(o.label||('r = '+r.toFixed(1)+' cm'),cx,(A.y+cy)/2,V,
+    {s:o.s||13.5,c:'#E2653F',bg:'rgba(255,255,255,.95)',al:o.al||'center',
+     dx:o.dx==null?0:o.dx,dy:o.dy==null?0:o.dy});
+}
+function markD(V,cx,cy,r,o){
+  o=o||{};
+  seg(V,{x:cx-r,y:cy},{x:cx+r,y:cy},{c:'#2EC4B6',lw:o.lw||2.8});
+  dot(V,cx-r,cy,4.5,'#2EC4B6'); dot(V,cx+r,cy,4.5,'#2EC4B6');
+  wtext(o.label||('d = '+(2*r).toFixed(1)+' cm'),cx,cy,V,
+    {s:o.s||13.5,c:'#0E8A7E',bg:'rgba(255,255,255,.95)',al:o.al||'center',
+     dy:o.dy==null?22:o.dy,dx:o.dx||0});
+}
+
+/* =========================================================================
+   2. 状态与模块框架
+   ========================================================================= */
+const ST = {};
+const MOD = {};
+let cur = 1;
+const DRAG = { mode:null, mod:0, ox:0, oy:0 };
+
+function go(n){
+  cur = n;
+  DRAG.mode=null;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', +t.dataset.m===n));
+  $('panelBody').innerHTML = MOD[n].panel();
+  MOD[n].layout();
+  if(MOD[n].bind) MOD[n].bind();
+  if(MOD[n].enter) MOD[n].enter();
+  $('panelBody').scrollTop = 0;
+  try{ sessionStorage.setItem('yuan_mod', n); }catch(e){}
+}
+window.setMod = go;
+function rePanel(n){
+  $('panelBody').innerHTML = MOD[n].panel();
+  if(MOD[n].bind) MOD[n].bind();
+}
+
+/* =========================================================================
+   3. 模块 ①：生活里的圆
+   ========================================================================= */
+const OBJ = [
+  {x:-10.6, y:0.4, r:4.8, kind:'manhole', name:'井盖'},
+  {x:0,     y:0.4, r:4.8, kind:'wheel',   name:'车轮'},
+  {x:10.6,  y:0.4, r:4.8, kind:'ripple',  name:'水花'}
+];
+ST[1] = { sel:null, t:0 };
+
+function drawManhole(V,o){
+  const {x,y,r}=o;
+  circ(V,x,y,r,{fill:'#EFEAF7',stroke:'#9C93B8',lw:2.6});
+  circ(V,x,y,r*0.84,{stroke:'#C3BBD8',lw:1.4,dash:[6,5]});
+  circ(V,x,y,r*0.26,{stroke:'#9C93B8',lw:1.6});
+  for(let i=0;i<8;i++){
+    const a=i*45*D2R;
+    seg(V,{x:x+r*0.3*Math.cos(a),y:y+r*0.3*Math.sin(a)},
+          {x:x+r*0.78*Math.cos(a),y:y+r*0.78*Math.sin(a)},{c:'#C3BBD8',lw:1.4});
+  }
+}
+function drawWheel(V,o){
+  const {x,y,r}=o;
+  circ(V,x,y,r,{stroke:'#4A4458',lw:9});
+  circ(V,x,y,r*0.72,{stroke:'#B9B0CE',lw:2});
+  for(let i=0;i<6;i++){
+    const a=i*60*D2R;
+    seg(V,{x:x,y:y},{x:x+r*0.7*Math.cos(a),y:y+r*0.7*Math.sin(a)},{c:'#9C93B8',lw:1.6});
+  }
+  dot(V,x,y,r*0.13,'#FF7A59');
+}
+function drawRipple(V,o){
+  const {x,y,r}=o;
+  circ(V,x,y,r*0.35,{fill:'rgba(46,196,182,.16)',stroke:'#2EC4B6',lw:2.4});
+  circ(V,x,y,r*0.68,{stroke:'rgba(46,196,182,.62)',lw:2});
+  circ(V,x,y,r,{stroke:'rgba(46,196,182,.34)',lw:1.8});
+}
+
+MOD[1] = {
+  layout(){ MOD[1].V = fitBox(-16.4, 16.4, -6.9, 6.9, 42, 62); },
+  tick(dt){ ST[1].t += dt; },
+  draw(){
+    const V=MOD[1].V, st=ST[1];
+    OBJ.forEach((o,i)=>{
+      if(o.kind==='manhole') drawManhole(V,o);
+      if(o.kind==='wheel')   drawWheel(V,o);
+      if(o.kind==='ripple')  drawRipple(V,o);
+      wtext(o.name,o.x,o.y-o.r-1.4,V,{s:15,c:'#5F5876',w:700});
+
+      if(st.sel===i){
+        const pulse=1+0.03*Math.sin(st.t*4);
+        circ(V,o.x,o.y,o.r*1.1*pulse,{stroke:'rgba(255,122,89,.5)',lw:2,dash:[7,7]});
+        for(let k=0;k<8;k++){
+          const a=(k*45+st.t*12)*D2R;
+          seg(V,{x:o.x,y:o.y},{x:o.x+o.r*Math.cos(a),y:o.y+o.r*Math.sin(a)},
+              {c:'rgba(255,122,89,.55)',lw:1.4,dash:[5,5]});
+        }
+        dot(V,o.x,o.y,6,'#FF7A59',3);
+        stext('圆心到圆上每一点，距离都一样长',CV.w/2,26,
+          {s:14.5,c:'#E2653F',w:800});
+      }
+    });
+    if(st.sel==null){
+      stext('点一下井盖、车轮或水花，看它们的"骨架"',CV.w/2,26,
+        {s:14,c:'#A49CB8',w:700});
+    }
+  },
+  panel(){
+    const st=ST[1];
+    const names=['① 井盖','② 车轮','③ 水花'];
+    return `
+      <h2 class="h">圆，藏在生活里</h2>
+      <p class="p">井盖、车轮、石头落进水里的波纹……形状都不一样大，可它们都是<b>圆</b>。点一点，看看有什么共同点。</p>
+      <div class="row grow">
+        ${names.map((n,i)=>`<button class="btn ${st.sel===i?'btn-main':''}" data-o="${i}">${n}</button>`).join('')}
+      </div>
+      <div id="m1fb">
+        ${st.sel==null
+          ? `<p class="tiny">提示：先让学生自己说"为什么都是圆的"。</p>`
+          : `<div class="card mint"><p class="p">不管从<em>中心</em>往哪个方向量，到边上的距离<b>都一样长</b>。这个中心点，数学上叫<em>圆心</b>。</p></div>`}
+      </div>
+      <div class="card tint">
+        <p class="p">留一个问题：<b>车轮为什么要做成圆的？</b>方的、椭圆的为什么不行？学完这节课，你自己就能答上来。</p>
+      </div>`;
+  },
+  bind(){
+    document.querySelectorAll('#panelBody [data-o]').forEach(b=>{
+      b.onclick=()=>{
+        ST[1].sel = +b.dataset.o;
+        sndTick();
+        rePanel(1);
+      };
+    });
+  }
+};
+
+/* =========================================================================
+   4. 模块 ②：圆心 · 半径 · 直径（可拖动模型）
+   ========================================================================= */
+ST[2] = { cx:0, cy:0, r:5, showR:true, showD:true };
+
+function hitM2(w){
+  const st=ST[2], V=MOD[2].V;
+  const ctx0={x:SX(w.x,V), y:SY(w.y,V)};
+  const pO={x:SX(st.cx,V), y:SY(st.cy,V)};
+  const pA={x:SX(st.cx,V), y:SY(st.cy+st.r,V)};
+  const pL={x:SX(st.cx-st.r,V), y:SY(st.cy,V)};
+  const pR={x:SX(st.cx+st.r,V), y:SY(st.cy,V)};
+  if(Math.hypot(ctx0.x-pA.x,ctx0.y-pA.y)<15) return 'rad';
+  if(st.showD && Math.hypot(ctx0.x-pL.x,ctx0.y-pL.y)<15) return 'rad';
+  if(st.showD && Math.hypot(ctx0.x-pR.x,ctx0.y-pR.y)<15) return 'rad';
+  if(Math.hypot(ctx0.x-pO.x,ctx0.y-pO.y)<16) return 'center';
+  return null;
+}
+
+MOD[2] = {
+  layout(){ MOD[2].V = fitBox(-9.2, 9.2, -7.2, 7.2, 40, 62); },
+  draw(){
+    const V=MOD[2].V, st=ST[2];
+    gridCm(V);
+
+    circ(V,st.cx,st.cy,st.r,{fill:'rgba(122,99,238,.055)',stroke:'#6A4EF0',lw:3});
+    circ(V,st.cx,st.cy,st.r,{stroke:'rgba(106,78,240,.14)',lw:10});
+
+    if(st.showD){
+      markD(V,st.cx,st.cy,st.r,{label:'d = '+(2*st.r).toFixed(1)+' cm',dy:19,dx:30,al:'left'});
+      dot(V,st.cx-st.r,st.cy,5,'#2EC4B6');
+      dot(V,st.cx+st.r,st.cy,5,'#2EC4B6');
+      handle(V,st.cx-st.r,st.cy,'#2EC4B6');
+      handle(V,st.cx+st.r,st.cy,'#2EC4B6');
+      wtext('D',st.cx-st.r-0.55,st.cy+0.42,V,{s:13,c:'#0E8A7E'});
+      wtext('E',st.cx+st.r+0.55,st.cy+0.42,V,{s:13,c:'#0E8A7E'});
+    }
+    if(st.showR){
+      markR(V,st.cx,st.cy,st.r,{label:'r = '+st.r.toFixed(1)+' cm',dx:13,al:'left'});
+      handle(V,st.cx,st.cy+st.r,'#FF7A59');
+      wtext('A',st.cx-0.55,st.cy+st.r+0.42,V,{s:13,c:'#E2653F'});
+    }
+
+    dot(V,st.cx,st.cy,6.5,'#6A4EF0',3);
+    wtext('O',st.cx-0.55,st.cy+0.5,V,{s:16,c:'#5B45D6',w:800});
+
+    stext('拖动橙色点变半径 · 拖圆心搬家 · 拖两端薄荷点变直径',CV.w/2,CV.h-16,
+      {s:13,c:'#A49CB8',w:700});
+  },
+  panel(){
+    return `
+      <h2 class="h">圆里的三个名字</h2>
+      <div class="legend">
+        <span><i style="background:#6A4EF0"></i>圆</span>
+        <span><i style="background:#FF7A59"></i>半径 r</span>
+        <span><i style="background:#2EC4B6"></i>直径 d</span>
+      </div>
+      <div class="card">
+        <p class="p"><b style="color:#5B45D6">圆心 O</b>：圆的中心点。圆心挪到哪儿，圆就跟到哪儿 —— 决定<b>位置</b>。</p>
+      </div>
+      <div class="card tint">
+        <p class="p"><b style="color:#E2653F">半径 r</b>：连接<em>圆心</em>和<em>圆上任意一点</em>的线段。半径越长，圆越大 —— 决定<b>大小</b>。</p>
+      </div>
+      <div class="card mint">
+        <p class="p"><b style="color:#0E8A7E">直径 d</b>：<em>通过圆心</em>，并且<em>两端都在圆上</em>的线段。两个条件缺一不可。</p>
+      </div>
+      <div class="row grow">
+        <button class="btn btn-sm" data-t="r">${ST[2].showR?'隐藏半径':'显示半径'}</button>
+        <button class="btn btn-sm" data-t="d">${ST[2].showD?'隐藏直径':'显示直径'}</button>
+        <button class="btn btn-sm" data-t="reset">重置</button>
+      </div>
+      <p class="tiny">动手试试：把半径拖长，圆就变大；把圆心挪一挪，圆的大小一点没变。</p>`;
+  },
+  bind(){
+    document.querySelectorAll('#panelBody [data-t]').forEach(b=>{
+      b.onclick=()=>{
+        const k=b.dataset.t;
+        if(k==='r') ST[2].showR=!ST[2].showR;
+        if(k==='d') ST[2].showD=!ST[2].showD;
+        if(k==='reset'){ ST[2].cx=0; ST[2].cy=0; ST[2].r=5; ST[2].showR=true; ST[2].showD=true; }
+        sndTick(); rePanel(2);
+      };
+    });
+  }
+};
+
+/* =========================================================================
+   5. 模块 ③：圆的特征
+   ========================================================================= */
+const N_RAD = 72;
+ST[3] = { r:4, sweep:0, sweeping:false, sym:false, symT:0 };
+
+MOD[3] = {
+  layout(){ MOD[3].V = fitBox(-9.4, 9.4, -7.4, 7.4, 40, 62); },
+  tick(dt){
+    const st=ST[3];
+    if(st.sweeping && st.sweep<1){
+      st.sweep = Math.min(1, st.sweep + dt*0.55);
+      if(st.sweep>=1){ st.sweeping=false; sndOk(); confetti(); }
+    }
+    if(st.sym) st.symT += dt*7;
+  },
+  draw(){
+    const V=MOD[3].V, st=ST[3];
+    gridCm(V);
+
+    /* 对称轴 */
+    if(st.sym){
+      for(let i=0;i<4;i++){
+        const a=(st.symT+i*45)*D2R;
+        seg(V,{x:-st.r*1.24*Math.cos(a),y:-st.r*1.24*Math.sin(a)},
+              {x:st.r*1.24*Math.cos(a),y:st.r*1.24*Math.sin(a)},
+              {c:'rgba(164,156,184,.85)',lw:1.5,dash:[8,7]});
+      }
+      wtext('对称轴（每条直径所在的直线）',0,-st.r-1.5,V,{s:12.5,c:'#8B83A2'});
+    }
+
+    circ(V,0,0,st.r,{fill:'rgba(122,99,238,.055)',stroke:'#6A4EF0',lw:3});
+
+    /* 扫描半径 */
+    const n = Math.round(st.sweep*N_RAD);
+    for(let i=0;i<n;i++){
+      const a=(i*(360/N_RAD))*D2R;
+      seg(V,{x:0,y:0},{x:st.r*Math.cos(a),y:st.r*Math.sin(a)},
+          {c:'rgba(255,122,89,'+(0.2+0.28*(1-i/N_RAD))+')',lw:1.5});
+    }
+    /* 三条高亮半径 */
+    if(n>=20){
+      [0,120,240].forEach(a0=>{
+        const a=a0*D2R;
+        seg(V,{x:0,y:0},{x:st.r*Math.cos(a),y:st.r*Math.sin(a)},{c:'#FF7A59',lw:3.4});
+        dot(V,st.r*Math.cos(a),st.r*Math.sin(a),4,'#FF7A59');
+      });
+      wtext(st.r.toFixed(1)+' cm',st.r*0.66,-0.62,V,{s:12.5,c:'#E2653F',bg:'rgba(255,255,255,.95)'});
+      wtext(st.r.toFixed(1)+' cm',-st.r*0.4,st.r*0.62,V,{s:12.5,c:'#E2653F',bg:'rgba(255,255,255,.95)'});
+      wtext(st.r.toFixed(1)+' cm',-st.r*0.42,-st.r*0.66,V,{s:12.5,c:'#E2653F',bg:'rgba(255,255,255,.95)'});
+    }
+    dot(V,0,0,6,'#6A4EF0',3);
+
+    /* 直径（薄荷） */
+    seg(V,{x:-st.r,y:0},{x:st.r,y:0},{c:'#2EC4B6',lw:2.6});
+    wtext('d',st.r*0.55,0,V,{s:14,c:'#0E8A7E',bg:'rgba(255,255,255,.9)',dy:-15});
+
+    /* 数值卡 */
+    infoCard(18,18,[
+      {t:'r = '+st.r.toFixed(1)+' cm', s:15, c:'#E2653F'},
+      {t:'d = '+(2*st.r).toFixed(1)+' cm', s:15, c:'#0E8A7E'},
+      {t: n<N_RAD ? ('已画 '+n+' 条半径') : '半径：无数条', s:12.5, c:'#8B83A2'}
+    ]);
+
+    if(!st.sweeping && st.sweep<1){
+      stext('点"扫描半径"，看看能画多少条',CV.w/2,CV.h-16,{s:13,c:'#A49CB8',w:700});
+    }
+  },
+  panel(){
+    const st=ST[3];
+    return `
+      <h2 class="h">同一个圆里，有什么规律？</h2>
+      <div class="card">
+        <p class="p"><b>① 半径</b>：从圆心往各个方向画，<em>画不完</em> —— 有无数条，而且每条<em>都一样长</em>。</p>
+      </div>
+      <div class="card mint">
+        <p class="p"><b>② 直径</b>：同样有无数条，每条也都<em>一样长</em>。<br>而且 <b>d = 2r</b>，<b>r = d ÷ 2</b>。</p>
+      </div>
+      <div class="card vio">
+        <p class="p"><b>③ 对称</b>：圆是<em>轴对称图形</em>。每条直径所在的直线都是对称轴，也有无数条。</p>
+      </div>
+      <div class="row grow">
+        <button class="btn btn-main" data-a="scan">${st.sweep>=1?'再扫一次':'扫描半径'}</button>
+        <button class="btn" data-a="sym">${st.sym?'隐藏对称轴':'显示对称轴'}</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <span class="tiny" style="flex:0 0 auto">半径</span>
+        <input class="slider" type="range" min="2" max="6" step="0.1" value="${st.r}" id="r3">
+        <span class="tiny" style="flex:0 0 auto;font-weight:800;color:#E2653F;min-width:52px;text-align:right">${st.r.toFixed(1)} cm</span>
+      </div>
+      <p class="tiny">拖滑杆改半径：半径一变，直径跟着变，但 d ÷ r <b>永远等于 2</b>。</p>`;
+  },
+  bind(){
+    const st=ST[3];
+    document.querySelectorAll('#panelBody [data-a]').forEach(b=>{
+      b.onclick=()=>{
+        const a=b.dataset.a;
+        if(a==='scan'){ st.sweep=0; st.sweeping=true; sndTick(); }
+        if(a==='sym'){ st.sym=!st.sym; sndTick(); rePanel(3); }
+      };
+    });
+    const sl=$('r3');
+    if(sl){
+      sl.oninput=()=>{
+        st.r = +sl.value;
+        const lab=sl.parentNode.querySelector('span:last-child');
+        if(lab) lab.textContent = st.r.toFixed(1)+' cm';
+      };
+    }
+  }
+};
+
+/* =========================================================================
+   6. 模块 ④：用圆规画圆
+   ========================================================================= */
+ST[4] = { step:1, r:4, cx:0, cy:-0.4, p:0, playing:false };
+
+function drawCompass(V,cx,cy,r,penAng,opt){
+  opt=opt||{};
+  const ctx=CV.ctx;
+  /* penAng 用「画布角度」：0 在 3 点钟方向，逆时针为正（与 ctx.arc 一致） */
+  const bx=cx+r*Math.cos(penAng), by=cy-r*Math.sin(penAng);
+  const h=Math.max(3.4, r*0.95);
+  /* 铰链跟着一起转，整副圆规是刚体，绕针尖旋转 */
+  const P0={x:cx+h*Math.sin(penAng), y:cy+h*Math.cos(penAng)};
+
+  /* 身体（两条腿之间淡淡的三角面，让圆规读起来是"一个工具"） */
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(SX(P0.x,V),SY(P0.y,V));
+  ctx.lineTo(SX(cx,V),SY(cy,V));
+  ctx.lineTo(SX(bx,V),SY(by,V));
+  ctx.closePath();
+  ctx.fillStyle='rgba(110,102,132,.075)';
+  ctx.fill();
+  ctx.restore();
+
+  /* 两条腿 */
+  ctx.save();
+  ctx.lineCap='round';
+  ctx.lineWidth=4.6; ctx.strokeStyle='#6E6684';
+  ctx.beginPath();
+  ctx.moveTo(SX(P0.x,V),SY(P0.y,V)); ctx.lineTo(SX(cx,V),SY(cy,V));
+  ctx.moveTo(SX(P0.x,V),SY(P0.y,V)); ctx.lineTo(SX(bx,V),SY(by,V));
+  ctx.stroke();
+  ctx.lineWidth=1.4; ctx.strokeStyle='rgba(255,255,255,.75)';
+  ctx.beginPath();
+  ctx.moveTo(SX(P0.x,V),SY(P0.y,V)); ctx.lineTo(SX(cx,V),SY(cy,V));
+  ctx.moveTo(SX(P0.x,V),SY(P0.y,V)); ctx.lineTo(SX(bx,V),SY(by,V));
+  ctx.stroke();
+  ctx.restore();
+
+  /* 顶部铰链 */
+  dot(V,P0.x,P0.y,5.4,'#6E6684');
+  dot(V,P0.x,P0.y,2.6,'#fff');
+
+  /* 针尖 */
+  const nx=SX(cx,V), ny=SY(cy,V);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(nx-3.6,ny-9); ctx.lineTo(nx+3.6,ny-9); ctx.lineTo(nx,ny+3);
+  ctx.closePath(); ctx.fillStyle='#2F2A3D'; ctx.fill();
+  ctx.restore();
+
+  /* 铅笔尖 */
+  const px=SX(bx,V), py=SY(by,V);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(px-3.4,py-8); ctx.lineTo(px+3.4,py-8); ctx.lineTo(px,py+2.5);
+  ctx.closePath(); ctx.fillStyle='#FF7A59'; ctx.fill();
+  ctx.restore();
+
+  return {bx:bx, by:by, P0:P0};
+}
+
+MOD[4] = {
+  layout(){ MOD[4].V = fitBox(-9.6, 9.6, -8.6, 7.6, 40, 58); },
+  enter(){ /* 保留状态，避免 resize 后重播 */ },
+  tick(dt){
+    const st=ST[4];
+    if(st.playing && st.step===3 && st.p<1){
+      st.p = Math.min(1, st.p + dt*0.42);
+      if(st.p>=1){ st.playing=false; sndOk(); confetti(); rePanel(4); }
+    }
+  },
+  draw(){
+    const V=MOD[4].V, st=ST[4];
+    gridCm(V);
+    const cx=st.cx, cy=st.cy, r=st.r;
+
+    /* 将要画出的圆（虚线预览，告诉学生"圆会画在这儿"） */
+    if(st.p<1){
+      circ(V,cx,cy,r,{stroke:'rgba(122,99,238,.26)',lw:1.8,dash:[8,7]});
+    }
+
+    /* 已画的弧 */
+    if(st.step>=3 && st.p>0){
+      circ(V,cx,cy,r,{stroke:'#6A4EF0',lw:3.2,a0:0,a1:TAU*st.p});
+    }
+    /* 完整圆（完成后） */
+    if(st.p>=1){
+      circ(V,cx,cy,r,{fill:'rgba(122,99,238,.05)'});
+    }
+
+    /* 圆心 */
+    dot(V,cx,cy,6,'#6A4EF0',3);
+    wtext('O',cx-0.6,cy+0.55,V,{s:16,c:'#5B45D6'});
+
+    const penAng = TAU*(st.step>=3?st.p:0);
+    const cp = drawCompass(V,cx,cy,r,penAng);
+
+    /* 步骤②：两脚距离标注 */
+    if(st.step===2){
+      const A={x:cx,y:cy};
+      const B={x:cx+r,y:cy};
+      dimSeg(V,{x:A.x,y:A.y-0.95},{x:B.x,y:B.y-0.95},'',{c:'#8B83A2'});
+      seg(V,{x:A.x,y:A.y},{x:A.x,y:A.y-1.15},{c:'#C9C2DC',lw:1.2,dash:[4,4]});
+      seg(V,{x:B.x,y:B.y},{x:B.x,y:B.y-1.15},{c:'#C9C2DC',lw:1.2,dash:[4,4]});
+      wtext('两脚距离 = '+r.toFixed(1)+' cm',cx+r/2,cy-1.55,V,
+        {s:13.5,c:'#E2653F',bg:'rgba(255,255,255,.96)',bd:'#FFD9CB',px:9,py:6});
+      seg(V,{x:cx,y:cy},{x:cx+r,y:cy},{c:'rgba(255,122,89,.5)',lw:1.6,dash:[6,5]});
+    }
+
+    /* 步骤③：半径 + 圆心角提示 */
+    if(st.step>=3){
+      seg(V,{x:cx,y:cy},{x:cp.bx,y:cp.by},{c:'rgba(255,122,89,.75)',lw:2,dash:[6,5]});
+      /* 标签沿半径的法线方向让开，别被圆规腿压住 */
+      const q1x=SX(cx,V), q1y=SY(cy,V), q2x=SX(cp.bx,V), q2y=SY(cp.by,V);
+      const nx=-(q2y-q1y), ny=(q2x-q1x), nl=Math.hypot(nx,ny)||1;
+      wtext('r = '+r.toFixed(1)+' cm',(cx+cp.bx)/2,(cy+cp.by)/2,V,
+        {s:12.5,c:'#E2653F',bg:'rgba(255,255,255,.95)',
+         dx:nx/nl*17, dy:ny/nl*17});
+    }
+
+    /* 顶部说明 */
+    const tips={
+      1:'① 针尖扎在一点 —— 这就是圆心',
+      2:'② 两脚张开，距离就是半径',
+      3:(st.p>=1?'③ 转满一圈，圆就画好了':'③ 捏住手柄，转一圈……')
+    };
+    stext(tips[st.step],CV.w/2,26,{s:14.5,c:'#8B83A2',w:700});
+  },
+  panel(){
+    const st=ST[4], step=st.step;
+    const done = step===3 && st.p>=1;
+    return `
+      <h2 class="h">用圆规画一个圆</h2>
+      <div class="steps">
+        <div class="step ${step===1?'on':(step>1?'ok':'')}"><i class="n">1</i><div class="tx">针尖定圆心 —— 圆就画在这个点上</div></div>
+        <div class="step ${step===2?'on':(step>2?'ok':'')}"><i class="n">2</i><div class="tx">两脚张开定半径 —— 距离多长，圆就多大</div></div>
+        <div class="step ${done?'ok':(step===3?'on':'')}"><i class="n">3</i><div class="tx">铅笔尖绕一周 —— 手不要抖，圆才圆</div></div>
+      </div>
+      <div class="kv">
+        <div><b style="color:#E2653F">${st.r.toFixed(1)} cm</b><span>半径 r</span></div>
+        <div><b style="color:#0E8A7E">${(2*st.r).toFixed(1)} cm</b><span>直径 d</span></div>
+      </div>
+      <div class="row grow">
+        <button class="btn btn-sm" data-a="reset">重来</button>
+        <button class="btn btn-main" data-a="next" ${(step===3&&st.p<1)?'disabled':''}>
+          ${step===1?'下一步：张开两脚':step===2?'下一步：转一圈':(done?'再画一个':'正在画…')}
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <span class="tiny" style="flex:0 0 auto">半径</span>
+        <input class="slider" type="range" min="2" max="6" step="0.5" value="${st.r}" id="r4">
+        <span class="tiny" style="flex:0 0 auto;font-weight:800;color:#E2653F;min-width:46px;text-align:right">${st.r.toFixed(1)} cm</span>
+      </div>
+      <p class="tiny">${step===1?'第 1 步时，直接点左边画布，可以给圆换个位置。':''}圆心定位置，半径定大小 —— 这就是画圆的两件事。</p>`;
+  },
+  bind(){
+    const st=ST[4];
+    document.querySelectorAll('#panelBody [data-a]').forEach(b=>{
+      b.onclick=()=>{
+        const a=b.dataset.a;
+        if(a==='reset'){ st.step=1; st.p=0; st.playing=false; sndTick(); rePanel(4); }
+        if(a==='next'){
+          if(st.step===1){ st.step=2; sndTick(); rePanel(4); }
+          else if(st.step===2){ st.step=3; st.p=0; st.playing=true; sndTick(); rePanel(4); }
+          else { st.p=0; st.playing=true; sndTick(); rePanel(4); }
+        }
+      };
+    });
+    const sl=$('r4');
+    if(sl){
+      sl.oninput=()=>{
+        st.r=+sl.value;
+        const lab=sl.parentNode.querySelector('span:last-child');
+        if(lab) lab.textContent=st.r.toFixed(1)+' cm';
+        const kv=document.querySelectorAll('#panelBody .kv b');
+        if(kv.length===2){
+          kv[0].textContent=st.r.toFixed(1)+' cm';
+          kv[1].textContent=(2*st.r).toFixed(1)+' cm';
+        }
+      };
+    }
+  }
+};
+
+/* =========================================================================
+   7. 模块 ⑤：判断题
+   ========================================================================= */
+const QUES = [
+  {t:'圆有无数条对称轴。', a:true, stage:'sym',
+   why:'任何一条过圆心的直线，把圆对折都能完全重合。这样的直线有无数条，所以对称轴也有无数条。'},
+  {t:'直径是半径的 2 倍。', a:false, stage:'rd',
+   why:'必须加上"在同一个圆里"。两个大小不同的圆放在一起，大圆的半径完全可能比小圆的直径还长，就不能笼统地说 2 倍。'},
+  {t:'圆心决定圆的大小，半径决定圆的位置。', a:false, stage:'pos',
+   why:'说反了。圆心一动，圆就搬家 —— 圆心定位置；半径一变，圆就变大变小 —— 半径定大小。'},
+  {t:'画圆时，圆规两脚间的距离就是圆的半径。', a:true, stage:'compass',
+   why:'针尖扎在圆心，铅笔尖落在圆上，两脚间的距离正是"圆心到圆上一点"的距离，也就是半径。'},
+  {t:'半径 2 cm 的圆，比直径 3 cm 的圆小。', a:false, stage:'two',
+   why:'直径 3 cm 的圆，半径只有 1.5 cm。1.5 < 2，所以它是更小的那一个。比较之前，先把直径换成半径。'}
+];
+ST[5] = { i:0, pick:null, t:0 };
+
+function drawQStage(V,kind){
+  const st=ST[5];
+  if(kind==='sym'){
+    circ(V,0,0,4.4,{fill:'rgba(122,99,238,.05)',stroke:'#6A4EF0',lw:2.8});
+    const a=st.t*7;
+    for(let i=0;i<4;i++){
+      const ang=(a+i*45)*D2R;
+      seg(V,{x:-4.7*Math.cos(ang),y:-4.7*Math.sin(ang)},
+            {x:4.7*Math.cos(ang),y:4.7*Math.sin(ang)},
+            {c:'rgba(164,156,184,.9)',lw:1.5,dash:[8,7]});
+    }
+    dot(V,0,0,5.5,'#6A4EF0',3);
+    wtext('每条折痕都过圆心',0,-5.9,V,{s:13,c:'#8B83A2'});
+  }
+  else if(kind==='rd'){
+    circ(V,0,0,4.2,{fill:'rgba(122,99,238,.05)',stroke:'#6A4EF0',lw:2.8});
+    markR(V,0,0,4.2,{label:'r',dx:12,al:'left',s:15});
+    markD(V,0,0,4.2,{label:'d',dy:24,s:15});
+    dot(V,0,0,5.5,'#6A4EF0',3);
+    wtext('在这个圆里：d = 2r',0,-5.7,V,{s:13.5,c:'#5F5876',bg:'rgba(255,255,255,.9)'});
+  }
+  else if(kind==='pos'){
+    circ(V,-4.4,0,3.9,{fill:'rgba(122,99,238,.05)',stroke:'#6A4EF0',lw:2.8});
+    circ(V,4.4,0,3.9,{fill:'rgba(122,99,238,.03)',stroke:'#B9B0CE',lw:2.4,dash:[8,6]});
+    dot(V,-4.4,0,5.5,'#6A4EF0',3); dot(V,4.4,0,5.5,'#B9B0CE',3);
+    const ctx=CV.ctx;
+    const ax=SX(-0.2,V), ay=SY(0,V), bx=SX(0.9,V);
+    ctx.save();
+    ctx.strokeStyle='#FF7A59'; ctx.lineWidth=2; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,ay); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx,ay); ctx.lineTo(bx-8,ay-5); ctx.lineTo(bx-8,ay+5); ctx.closePath();
+    ctx.fillStyle='#FF7A59'; ctx.fill(); ctx.restore();
+    wtext('圆心一动，圆就搬家（大小不变）',0,-5.3,V,{s:13,c:'#E2653F',bg:'rgba(255,255,255,.92)'});
+  }
+  else if(kind==='compass'){
+    circ(V,0,0,3.8,{stroke:'#6A4EF0',lw:2.8});
+    drawCompass(V,0,0,3.8,-Math.PI/2);
+    dot(V,0,0,5.5,'#6A4EF0',3);
+    wtext('针尖 → 圆心　笔尖 → 圆上',0,-6.4,V,{s:13,c:'#8B83A2'});
+  }
+  else if(kind==='two'){
+    circ(V,-4.6,0,2.6,{fill:'rgba(255,122,89,.09)',stroke:'#FF7A59',lw:2.8});
+    circ(V,3.4,0,1.95,{fill:'rgba(46,196,182,.1)',stroke:'#2EC4B6',lw:2.8});
+    seg(V,{x:-4.6,y:0},{x:-2.0,y:0},{c:'#FF7A59',lw:2.4});
+    seg(V,{x:3.4,y:0},{x:5.35,y:0},{c:'#2EC4B6',lw:2.4});
+    wtext('r = 2 cm',-4.6,-3.6,V,{s:13.5,c:'#E2653F',bg:'rgba(255,255,255,.94)'});
+    wtext('d = 3 cm',3.4,-3.0,V,{s:13.5,c:'#0E8A7E',bg:'rgba(255,255,255,.94)'});
+    wtext('→ r = 1.5 cm',3.4,3.05,V,{s:12.5,c:'#8B83A2',bg:'rgba(255,255,255,.94)'});
+  }
+}
+
+MOD[5] = {
+  layout(){ MOD[5].V = fitBox(-9.8, 9.8, -7.4, 7.0, 40, 58); },
+  tick(dt){ ST[5].t += dt; },
+  draw(){
+    const V=MOD[5].V;
+    drawQStage(V,QUES[ST[5].i].stage);
+    stext('第 '+(ST[5].i+1)+' / '+QUES.length+' 题',CV.w/2,CV.h-18,{s:13,c:'#A49CB8',w:700});
+  },
+  panel(){
+    const st=ST[5], q=QUES[st.i];
+    const pk=st.pick;
+    const right = pk!=null && (pk===q.a);
+    let cls1='choice', cls0='choice';
+    if(pk!=null){
+      if(pk===true) cls1 += q.a?' yes':' no';
+      if(pk===false) cls0 += q.a?' no':' yes';
+      if(!q.a) cls0 += ' ans';
+      if(q.a) cls1 += ' ans';
+    }
+    return `
+      <h2 class="h">判断：第 ${st.i+1} / ${QUES.length} 题</h2>
+      <div class="dots">${QUES.map((x,k)=>`<i class="${k<st.i?'done':(k===st.i?'cur':'')}"></i>`).join('')}</div>
+      <div class="qcard">${q.t}</div>
+      <div class="row grow" style="gap:10px">
+        <button class="${cls1}" data-y="1" ${pk!=null?'disabled':''}>✓ 对</button>
+        <button class="${cls0}" data-y="0" ${pk!=null?'disabled':''}>✗ 错</button>
+      </div>
+      <div id="qfb">
+        ${pk==null
+          ? `<p class="tiny">先自己想，再点。答错不要紧，看懂"为什么"才算学会。</p>`
+          : `<div class="card ${right?'mint':'tint'}">
+               <p class="p"><b>${right?'答对了！':'这题是「'+(q.a?'对':'错')+'」'}</b><br>${q.why}</p>
+             </div>
+             <div class="row grow">
+               <button class="btn" data-q="prev" ${st.i===0?'disabled':''}>上一题</button>
+               <button class="btn btn-main" data-q="next" ${st.i===QUES.length-1?'disabled':''}>下一题 →</button>
+             </div>`}
+      </div>
+      <p class="tiny">键盘 ← → 也能翻题。</p>`;
+  },
+  bind(){
+    const st=ST[5];
+    document.querySelectorAll('#panelBody [data-y]').forEach(b=>{
+      b.onclick=()=>{
+        st.pick = b.dataset.y==='1';
+        if(st.pick===QUES[st.i].a){ sndOk(); confetti(); } else { sndNo(); }
+        rePanel(5);
+      };
+    });
+    document.querySelectorAll('#panelBody [data-q]').forEach(b=>{
+      b.onclick=()=>{
+        const d=b.dataset.q==='next'?1:-1;
+        st.i = clamp(st.i+d, 0, QUES.length-1);
+        st.pick=null; sndTick(); rePanel(5);
+      };
+    });
+  }
+};
+
+/* =========================================================================
+   8. 模块 ⑥：填一填、算一算
+   ========================================================================= */
+const FILL = [
+  {q:'一个圆的直径是 <b>8 cm</b>，它的半径是（　）cm。', ans:4, unit:'cm', stage:'d',
+   hint:'r = d ÷ 2 = 8 ÷ 2', why:'直径是半径的 2 倍，反过来半径就是直径的一半：8 ÷ 2 = 4（cm）。'},
+  {q:'一个圆的半径是 <b>3.5 cm</b>，它的直径是（　）cm。', ans:7, unit:'cm', stage:'r',
+   hint:'d = 2r = 3.5 × 2', why:'半径乘 2 就是直径：3.5 × 2 = 7（cm）。'},
+  {q:'圆规两脚间的距离是 <b>2.5 cm</b>，画出的圆的直径是（　）cm。', ans:5, unit:'cm', stage:'compass',
+   hint:'两脚距离 = 半径，再求直径', why:'两脚间的距离就是半径 2.5 cm，直径 = 2.5 × 2 = 5（cm）。'},
+  {q:'在长 <b>6 cm</b>、宽 <b>4 cm</b> 的长方形里画一个最大的圆，半径是（　）cm。', ans:2, unit:'cm', stage:'rect',
+   hint:'圆的直径不能超过长方形的宽', why:'最大的圆，直径只能等于长方形的宽 4 cm（再大就出框了），所以半径是 4 ÷ 2 = 2（cm）。'}
+];
+ST[6] = { i:0, state:null, last:'' };   // state: null | 'ok' | 'bad'
+
+function drawFillStage(V,kind){
+  if(kind==='d'){
+    circ(V,0,0,4.2,{fill:'rgba(122,99,238,.05)',stroke:'#6A4EF0',lw:2.8});
+    markD(V,0,0,4.2,{label:'d = 8 cm',dy:21,dx:28,al:'left'});
+    seg(V,{x:0,y:0},{x:0,y:4.2},{c:'#FF7A59',lw:2.6,dash:[7,5]});
+    wtext('r = ?',0,2.1,V,{s:14,c:'#E2653F',bg:'rgba(255,255,255,.95)',dx:14,al:'left'});
+    dot(V,0,0,5.5,'#6A4EF0',3);
+  }
+  else if(kind==='r'){
+    circ(V,0,0,4.0,{fill:'rgba(122,99,238,.05)',stroke:'#6A4EF0',lw:2.8});
+    markR(V,0,0,4.0,{label:'r = 3.5 cm',dx:13,al:'left'});
+    seg(V,{x:-4,y:0},{x:4,y:0},{c:'rgba(46,196,182,.45)',lw:2,dash:[7,6]});
+    wtext('d = ?',0,0,V,{s:14,c:'#0E8A7E',bg:'rgba(255,255,255,.95)',dy:20,dx:20,al:'left'});
+    dot(V,0,0,5.5,'#6A4EF0',3);
+  }
+  else if(kind==='compass'){
+    circ(V,0,0,3.6,{stroke:'#6A4EF0',lw:2.8});
+    drawCompass(V,0,0,3.6,-Math.PI/2);
+    dot(V,0,0,5.5,'#6A4EF0',3);
+    wtext('两脚距离 2.5 cm',0,-6.4,V,{s:13.5,c:'#E2653F',bg:'rgba(255,255,255,.94)'});
+    wtext('直径 d = ?',0,3.9,V,{s:13.5,c:'#0E8A7E',bg:'rgba(255,255,255,.94)'});
+  }
+  else if(kind==='rect'){
+    const x0=-3, x1=3, y0=-2, y1=2;
+    const ctx=CV.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(SX(x0,V),SY(y0,V)); ctx.lineTo(SX(x1,V),SY(y0,V));
+    ctx.lineTo(SX(x1,V),SY(y1,V)); ctx.lineTo(SX(x0,V),SY(y1,V));
+    ctx.closePath();
+    ctx.fillStyle='rgba(122,99,238,.05)'; ctx.fill();
+    ctx.strokeStyle='#6A4EF0'; ctx.lineWidth=2.8; ctx.stroke();
+    ctx.restore();
+    circ(V,0,0,2,{stroke:'#FF7A59',lw:2.8,dash:[8,6]});
+    seg(V,{x:0,y:0},{x:2,y:0},{c:'#FF7A59',lw:2.6});
+    wtext('r = ?',1.0,0,V,{s:13.5,c:'#E2653F',bg:'rgba(255,255,255,.95)',dy:-16});
+    dimSeg(V,{x:x0,y:y0-0.7},{x:x1,y:y0-0.7},'6 cm',{c:'#B9B0CE'});
+    dimSeg(V,{x:x1+0.75,y:y0},{x:x1+0.75,y:y1},'4 cm',{c:'#B9B0CE'});
+    wtext('最大的圆，直径受谁限制？',0,-3.6,V,{s:13,c:'#8B83A2'});
+  }
+}
+
+MOD[6] = {
+  layout(){ MOD[6].V = fitBox(-9.8, 9.8, -7.6, 7.2, 40, 58); },
+  draw(){
+    const V=MOD[6].V;
+    drawFillStage(V,FILL[ST[6].i].stage);
+    stext('第 '+(ST[6].i+1)+' / '+FILL.length+' 题',CV.w/2,CV.h-18,{s:13,c:'#A49CB8',w:700});
+  },
+  panel(){
+    const st=ST[6], q=FILL[st.i];
+    const ok=st.state==='ok';
+    return `
+      <h2 class="h">算一算：第 ${st.i+1} / ${FILL.length} 题</h2>
+      <div class="dots">${FILL.map((x,k)=>`<i class="${k<st.i?'done':(k===st.i?'cur':'')}"></i>`).join('')}</div>
+      <div class="qcard">${q.q}</div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap">
+        <input class="inp ${ok?'ok':(st.state==='bad'?'bad':'')}" id="fi" type="text" inputmode="decimal"
+          placeholder="填数字" value="${st.last||''}" autocomplete="off">
+        <span class="tiny" style="flex:0 0 auto;font-weight:800;font-size:14px">${q.unit}</span>
+      </div>
+      <div class="row grow">
+        <button class="btn btn-main" data-f="check">检查</button>
+        <button class="btn" data-f="hint">提示</button>
+      </div>
+      <div id="ffb">
+        ${ok
+          ? `<div class="card mint"><p class="p"><b>答对了！</b>${q.why}</p></div>`
+          : (st.state==='bad'
+            ? `<div class="card tint"><p class="p"><b>再想想。</b>提示：${q.hint}。<br>先想清楚是求半径还是求直径。</p></div>`
+            : `<p class="tiny">填完按"检查"，或者直接按回车。</p>`)}
+      </div>
+      <div class="row grow">
+        <button class="btn" data-f="prev" ${st.i===0?'disabled':''}>上一题</button>
+        <button class="btn" data-f="next" ${st.i===FILL.length-1?'disabled':''}>下一题 →</button>
+      </div>`;
+  },
+  bind(){
+    const st=ST[6], q=FILL[st.i];
+    const inp=$('fi');
+    function check(){
+      if(!inp) return;
+      st.last = String(inp.value).trim();
+      const v=parseFloat(st.last.replace(/[^\d.\-]/g,''));
+      if(isNaN(v)){ toast('先填一个数字'); return; }
+      if(Math.abs(v-q.ans)<1e-6){
+        st.state='ok'; sndOk(); confetti(); rePanel(6);
+      }else{
+        st.state='bad'; sndNo(); rePanel(6);
+        const el=$('fi'); if(el){ el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),480); el.focus(); }
+      }
+    }
+    document.querySelectorAll('#panelBody [data-f]').forEach(b=>{
+      b.onclick=()=>{
+        const a=b.dataset.f;
+        if(a==='check') check();
+        if(a==='hint'){ toast('提示：'+q.hint); sndTick(); }
+        if(a==='prev'||a==='next'){
+          st.i = clamp(st.i + (a==='next'?1:-1), 0, FILL.length-1);
+          st.state=null; st.last=''; sndTick(); rePanel(6);
+        }
+      };
+    });
+    if(inp){
+      inp.onkeydown=e=>{
+        if(e.key==='Enter'){ e.preventDefault(); check(); }
+        e.stopPropagation();
+      };
+      inp.oninput=()=>{ if(st.state){ st.state=null; inp.classList.remove('ok','bad'); } };
+    }
+  }
+};
+
+/* =========================================================================
+   9. 模块 ⑦：板书式总结
+   ========================================================================= */
+MOD[7] = {
+  layout(){ MOD[7].V = fitBox(-8.6, 8.6, -7.6, 7.4, 44, 58); },
+  draw(){
+    const V=MOD[7].V;
+    const r=4.4;
+    circ(V,0,0.4,r,{fill:'rgba(122,99,238,.055)',stroke:'#6A4EF0',lw:3});
+    /* 对称轴 */
+    seg(V,{x:-r*0.78,y:0.4-r*0.78},{x:r*0.78,y:0.4+r*0.78},{c:'rgba(164,156,184,.8)',lw:1.4,dash:[8,7]});
+    seg(V,{x:-r*0.78,y:0.4+r*0.78},{x:r*0.78,y:0.4-r*0.78},{c:'rgba(164,156,184,.8)',lw:1.4,dash:[8,7]});
+    /* 半径 */
+    seg(V,{x:0,y:0.4},{x:0,y:0.4+r},{c:'#FF7A59',lw:3.4});
+    wtext('r',0.42,2.6,V,{s:16,c:'#E2653F'});
+    /* 直径 */
+    seg(V,{x:-r,y:0.4},{x:r,y:0.4},{c:'#2EC4B6',lw:2.8});
+    wtext('d',1.5,0.4,V,{s:16,c:'#0E8A7E',bg:'rgba(255,255,255,.92)',dy:-19});
+    /* 圆心 */
+    dot(V,0,0.4,7,'#6A4EF0',3);
+    wtext('O',-0.62,0.95,V,{s:16,c:'#5B45D6'});
+    /* 圆上点 */
+    const ax=r*Math.cos(-32*D2R), ay=0.4+r*Math.sin(-32*D2R);
+    dot(V,ax,ay,5,'#FF7A59');
+    wtext('圆上一点',ax+1.55,ay-0.1,V,{s:12,c:'#8B83A2',bg:'rgba(255,255,255,.92)'});
+
+    wtext('圆，一中同长也。',0,-6.2,V,
+      {s:20,c:'#2F2A3D',w:700});
+    stext('《墨经》—— 一个中心，到边上的距离都相同',CV.w/2,CV.h-18,
+      {s:12.5,c:'#A49CB8',w:600});
+  },
+  panel(){
+    return `
+      <h2 class="h">板书 · 这节课的四句话</h2>
+      <div class="board">
+        <div class="bt">圆　的　认　识</div>
+        <ul>
+          <li><b>圆心 O</b> —— 定<span class="k">位置</span>：圆心在哪，圆就在哪。</li>
+          <li><b>半径 r</b> —— 定<span class="k">大小</span>：半径越长，圆越大。</li>
+          <li><b>直径 d</b> —— 过圆心、两端在圆上；<b>d = 2r</b>，<b>r = d ÷ 2</b>。</li>
+          <li><b>同一个圆里</b>：半径、直径都有<span class="m">无数条</span>，各自<span class="m">都相等</span>。</li>
+          <li><b>圆是轴对称图形</b>，每条直径所在的直线都是对称轴，有无数条。</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <p class="p"><b>画圆三步：</b>针尖<span class="k">定点</span> → 两脚<span class="k">定长</span> → 捏柄<span class="k">转一周</span>。</p>
+      </div>
+      <div class="card mint">
+        <p class="p"><b>回头看导入的问题：</b>车轮做成圆的，是因为车轴装在圆心，车轴到轮边的距离<em>处处相等</em> —— 所以车子走起来才平平稳稳。</p>
+      </div>
+      <p class="tiny">课后想一想：为什么井盖做成圆的，就不会掉进井里？</p>`;
+  },
+  bind(){}
+};
+
+/* =========================================================================
+   10. 指针交互
+   ========================================================================= */
+function initPointer(){
+  const cv=CV.cv;
+
+  cv.addEventListener('pointerdown', e=>{
+    const w=toWorld(e); if(!w) return;
+
+    if(cur===1){
+      for(let i=0;i<OBJ.length;i++){
+        const o=OBJ[i];
+        if(Math.hypot(w.x-o.x, w.y-o.y) < o.r*1.05){
+          ST[1].sel=i; sndTick(); rePanel(1); return;
+        }
+      }
+    }
+
+    if(cur===2){
+      const hit=hitM2(w);
+      if(!hit) return;
+      DRAG.mod=2;
+      if(hit==='center'){
+        DRAG.mode='center';
+        DRAG.ox = ST[2].cx - w.x;
+        DRAG.oy = ST[2].cy - w.y;
+      }else{
+        DRAG.mode='rad';
+      }
+      cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
+      return;
+    }
+
+    if(cur===4){
+      if(ST[4].step===1){
+        ST[4].cx = clamp(w.x, -3.2, 3.2);
+        ST[4].cy = clamp(w.y, -3.0, 0.6);
+        sndTick();
+      }
+      return;
+    }
+  });
+
+  window.addEventListener('pointermove', e=>{
+    const V = (MOD[DRAG.mod]&&MOD[DRAG.mod].V) || (MOD[cur]&&MOD[cur].V);
+    if(!V) return;
+
+    if(DRAG.mode && DRAG.mod===2){
+      const w=toWorld(e,V); if(!w) return;
+      const st=ST[2];
+      if(DRAG.mode==='center'){
+        st.cx=clamp(w.x+DRAG.ox, -1.6, 1.6);
+        st.cy=clamp(w.y+DRAG.oy, -1.3, 1.3);
+      }else{
+        const d=Math.hypot(w.x-st.cx, w.y-st.cy);
+        st.r=clamp(d, 2, 6);
+      }
+      cv.style.cursor='grabbing';
+      return;
+    }
+    if(DRAG.mode) return;
+
+    if(cur===2){
+      const w=toWorld(e,V); if(!w) return;
+      const h=hitM2(w);
+      cv.style.cursor = h ? 'grab' : 'default';
+    }
+    else if(cur===4 && ST[4].step===1){ cv.style.cursor='crosshair'; }
+    else if(cur===1){
+      const w=toWorld(e,V); if(!w) return;
+      let on=false;
+      for(let i=0;i<OBJ.length;i++){
+        if(Math.hypot(w.x-OBJ[i].x, w.y-OBJ[i].y) < OBJ[i].r*1.05) on=true;
+      }
+      cv.style.cursor = on?'pointer':'default';
+    }
+    else { cv.style.cursor='default'; }
+  });
+
+  window.addEventListener('pointerup', ()=>{
+    if(DRAG.mode){ cv.style.cursor='default'; }
+    DRAG.mode=null;
+  });
+  cv.addEventListener('pointerleave', ()=>{
+    if(!DRAG.mode) cv.style.cursor='default';
+  });
+}
+
+/* =========================================================================
+   11. 启动
+   ========================================================================= */
+let lastT=0, clockT=0;
+function loop(ts){
+  const dt=Math.min((ts-lastT)/1000, .05); lastT=ts;
+  clockT += dt;
+  const m=MOD[cur];
+  if(m && m.tick) m.tick(dt);
+  CV.ctx.clearRect(0,0,CV.w,CV.h);
+  if(m && m.draw) m.draw();
+  requestAnimationFrame(loop);
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{ sndTick(); go(+t.dataset.m); };
+});
+
+/* 铁律：initCanvas 必须在任何 canvas 监听之前 */
+initCanvas();
+initPointer();
+
+document.addEventListener('keydown', e=>{
+  /* 铁律：长按/翻页笔抖动会连发 keydown，只认第一次 */
+  if(e.repeat) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea') return;
+  /* 铁律：空格既翻页又"点击聚焦按钮"，必须拦掉 */
+  if(e.key===' '||e.key==='Spacebar'){ e.preventDefault(); return; }
+
+  if(e.key>='1'&&e.key<='7'){ go(+e.key); return; }
+  if(e.key==='ArrowRight'||e.key==='PageDown'){
+    e.preventDefault();
+    if(cur===5){ const b=document.querySelector('#panelBody [data-q="next"]'); if(b&&!b.disabled) b.click(); }
+    else if(cur===6){ const b=document.querySelector('#panelBody [data-f="next"]'); if(b&&!b.disabled) b.click(); }
+    else if(cur<7) go(cur+1);
+  }
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){
+    e.preventDefault();
+    if(cur===5){ const b=document.querySelector('#panelBody [data-q="prev"]'); if(b&&!b.disabled) b.click(); }
+    else if(cur===6){ const b=document.querySelector('#panelBody [data-f="prev"]'); if(b&&!b.disabled) b.click(); }
+    else if(cur>1) go(cur-1);
+  }
+});
+
+/* 记住当前屏：预览面板重载/误按 F5 不会闪回第一屏 */
+let saved=1;
+try{ saved = +sessionStorage.getItem('yuan_mod') || 1; }catch(e){}
+go(clamp(saved,1,7));
+requestAnimationFrame(loop);
+
+/* 供 CDP 断言用 */
+window.__dbg = {
+  ST:ST, MOD:MOD, QUES:QUES, FILL:FILL,
+  get mod(){ return cur; },
+  get V(){ return MOD[cur]&&MOD[cur].V; },
+  setMod:go
+};
+</script>
+</body>
+</html>
