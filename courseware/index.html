@@ -349,7 +349,7 @@
       <div>
         <div class="eyebrow">COURSEWARE LIBRARY</div>
         <h2>课件库 · 点开就能用</h2>
-        <p>全部课件在线直接使用、免费开放，但<b>改不了</b>——换校名、改数据、调难度都做不到，也不能离线。想拿走源文件自己改、放到教室电脑或班级平板，每节课打开后底部都有「下载源文件」的入口。</p>
+        <p>全部课件在线直接使用、免费开放，但<b>改不了</b>——换校名、改数据、调难度都做不到，也不能离线。想拿走源文件自己改、放到教室电脑或班级平板，每节课打开后顶部都有「下载源文件」的入口。</p>
       </div>
     </div>
 
@@ -731,7 +731,7 @@
         <p class="desc">${c.desc}</p>
         <div class="feat-list">${c.feats.map(f => `<span class="feat">${f}</span>`).join("")}</div>
         <div class="card-actions">
-          <a class="btn-use" href="./lessons/${c.file}" target="_blank" rel="noopener">直接使用 →</a>
+          <a class="btn-use" href="./viewer.html?l=${c.file}&t=${encodeURIComponent(c.title)}" target="_blank" rel="noopener">直接使用 →</a>
         </div>
         <div class="card-hint">在线用免费 · 想改的话，进去后点「下载源文件」</div>
       </article>
