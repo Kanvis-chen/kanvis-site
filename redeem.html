@@ -265,6 +265,50 @@
   .ok-title { font-size: 16.5px; font-weight: 800; color: var(--dark); line-height: 1.4; }
   .ok-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
+  /* 「这个码对应哪份资料」 */
+  .item-card {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 100%);
+    border: 1px solid #cfe0f7;
+  }
+  .ic-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #64748b;
+  }
+  .ic-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+  .ic-acts { display: flex; gap: 8px; margin-top: 12px; }
+  .ic-link, .dl-src {
+    flex: 1 1 0;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .ic-link {
+    background: #fff;
+    border: 1px solid var(--border-2);
+    color: var(--text-2);
+  }
+  .dl-src { background: var(--primary); color: #fff; }
+  .dl-src:active { opacity: .88; }
+  .dl-src.ok { background: var(--green); }
+  .dl-src:disabled { opacity: .7; cursor: default; }
+
   .block { margin-top: 18px; }
   .block-t {
     font-size: 11px;
@@ -703,6 +747,18 @@
     h += '<div class="ok-sub">NO.' + esc(p.sn) + ' · ' + esc(p.name) + '</div></div>';
     h += '</div>';
 
+    // 一码一资料：把这个码绑定的具体资料摆在最显眼的位置
+    if (p.item && p.item.title) {
+      var it = p.item;
+      h += '<div class="item-card">';
+      h += '<div class="ic-lbl">这个码对应的资料</div>';
+      h += '<div class="ic-title">《' + esc(it.title) + '》</div>';
+      h += '<div class="ic-acts">';
+      if (it.viewUrl) h += '<a class="ic-link" href="' + esc(it.viewUrl) + '" target="_blank" rel="noopener">在线演示 →</a>';
+      if (it.srcUrl) h += '<button class="dl-src" data-url="' + esc(it.srcUrl) + '" data-name="' + esc(it.srcName || '课件.html') + '">↓ 下载源文件</button>';
+      h += '</div></div>';
+    }
+
     if (p.grant && p.grant.length) {
       h += '<div class="block"><div class="block-t">你拿到的</div><ul class="grant">';
       p.grant.forEach(function (g) { h += '<li>' + esc(g) + '</li>'; });
@@ -739,6 +795,9 @@
     $done.querySelectorAll('.copy, .copy-mini').forEach(function (b) {
       b.addEventListener('click', function () { copy(b.getAttribute('data-v'), b); });
     });
+    $done.querySelectorAll('.dl-src').forEach(function (b) {
+      b.addEventListener('click', function () { downloadSource(b); });
+    });
     var again = document.getElementById('again');
     if (again) {
       again.addEventListener('click', function () {
@@ -753,6 +812,36 @@
         $code.focus();
       });
     }
+  }
+
+  /* ---------- 下载这一课源文件 ---------- */
+  async function downloadSource(btn) {
+    var url = btn.getAttribute('data-url');
+    var name = btn.getAttribute('data-name');
+    var orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '下载中…';
+    try {
+      var r = await fetch(new URL(url, location.href), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var blob = await r.blob();
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      btn.textContent = '已开始下载 ✓';
+      btn.classList.add('ok');
+    } catch (e) {
+      btn.textContent = '下不动？微信找我';
+    }
+    setTimeout(function () {
+      btn.textContent = orig;
+      btn.classList.remove('ok');
+      btn.disabled = false;
+    }, 2600);
   }
 
   /* ---------- 复制 ---------- */
