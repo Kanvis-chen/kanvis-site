@@ -38,7 +38,7 @@ body {
   height: 540px;
   overflow: hidden;
   border-radius: 10px;
-  background: #ffffff;
+  background: radial-gradient(ellipse 92% 84% at 50% 42%, #ffffff 0%, #f6f8fb 68%, #ebeff5 100%);
   color: #1d1d1f;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
   flex-shrink: 0;
@@ -149,7 +149,7 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: #ffffff;
+  background: transparent;
 }
 .host-placeholder::after {
   content: "";
@@ -163,14 +163,23 @@ video.dh-host {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: 88%;
+  height: 90%;
   width: auto;
-  /* 人物不许被左右画框截断、不许贴边（2026-08-25 用户定版）：
-     修法是**把人物整体往画面中间挪**（调容器/视频的定位），不是缩小人物；
-     挪进来之后人物也不能压住其他内容（文字/卡片/图表），空间不够时调整版面。
-     刻意特写/裁剪的容器标 data-crop-ok 豁免。 */
+  filter: drop-shadow(0 16px 26px rgba(15, 23, 42, 0.14));
   pointer-events: none;
 }
+/* 圆形角标内人像居中构图，避免切掉下巴或额头 */
+.host-badge video.dh-host,
+.host-chip video.dh-host,
+.chip-avatar video.dh-host,
+[style*="border-radius: 50%"] video.dh-host,
+[style*="border-radius:50%"] video.dh-host {
+  height: 112% !important;
+  bottom: auto !important;
+  top: 2% !important;
+  filter: none;
+}
+.host-placeholder.dh-live { background: transparent !important; }
 .host-placeholder.dh-live::after { display: none; }
 
 /* 字幕安全区 */
