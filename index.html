@@ -2910,16 +2910,41 @@
           </div>
         </div>
 
-        <!-- 1v1 Voice Consultation Bar -->
-        <div class="community-bar" style="cursor:pointer;" onclick="openServiceDetail('srv-consult')">
-          <div>
-            <div class="cb-kicker">想先私下聊透再决定？</div>
-            <h3>1对1 商业与 AI 深度咨询 · ¥800 / 小时（7 天内升单全额抵扣）</h3>
-            <p>如果你现在方向模糊、或者手头有具体业务卡点想私下直接问清楚，可以单独约 1 小时语音/腾讯会议深度拆解，聊完给行动清单。<strong>直播间公开连麦面向社群免费开放</strong>；私下 1对1 统一 ¥800/小时，<strong>7 天内决定升级部署或 60 天陪跑，这 ¥800 直接全额抵扣</strong>，零试错成本。</p>
+        <!-- Minimalist 3-Card Consultation Block (Plan A) -->
+        <div style="margin-top:26px;background:linear-gradient(135deg,#eef5f9,#e4eff5);border:1px solid #d2e2ec;border-radius:20px;padding:30px 28px;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;">
+            <div>
+              <div style="font-size:12px;color:#475569;font-weight:600;letter-spacing:0.6px;margin-bottom:4px;">合作方式</div>
+              <h3 style="font-size:26px;font-weight:850;color:#0f172a;line-height:1.2;">咨询服务</h3>
+              <p style="font-size:13.5px;color:#334155;margin-top:6px;">精力有限，不提供免费咨询，敬请谅解。直播间公开连麦面向社群免费开放。</p>
+            </div>
+            <button class="btn-ghost" style="border-radius:999px;background:#fff;border:1px solid #0f172a;color:#0f172a;padding:9px 20px;font-weight:700;" onclick="openServiceDetail('srv-consult')">查看服务方案</button>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;">
-            <button class="btn-ghost" style="padding:11px 18px;white-space:nowrap;" onclick="event.stopPropagation();openServiceDetail('srv-consult')">查看咨询说明</button>
-            <button class="btn-price" style="width:auto;padding:11px 20px;white-space:nowrap;background:var(--primary);color:#fff;" onclick="event.stopPropagation();openCheckoutModal('1对1 商业与 AI 实战咨询')">预约 1对1 咨询 →</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥498）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+              <div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:10px;">01</span>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（30 分钟）</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">快速排查业务卡点与工具选型</div>
+              </div>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥498</div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+              <div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:10px;">02</span>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（60 分钟）</div>
+                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">深度拆解 · 7 天内升单全额抵扣</div>
+              </div>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥800</div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业陪跑咨询（¥5,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+              <div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:10px;">03</span>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">企业陪跑咨询</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">每月累计咨询时长不超过 5 小时</div>
+              </div>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥5,000 / 月</div>
+            </div>
           </div>
         </div>
 
@@ -4445,18 +4470,18 @@
       "srv-consult": {
         badge: "1对1 深度咨询",
         title: "1对1 帮你理清方向与 AI 落地",
-        price: "¥800",
-        unit: "/ 60 分钟（7 天内升单全额抵扣）",
-        sub: "不用办卡不用包月 · 1 小时把你最卡的问题彻底聊透",
+        price: "¥498 / ¥800 / ¥5,000",
+        unit: "（30分钟 / 60分钟 / 企业月度陪跑）",
+        sub: "精力有限，不提供免费咨询，敬请谅解 · 60 分钟咨询 7 天内升单全额抵扣",
         checkoutKey: "1对1 商业与 AI 实战咨询",
         ctaText: "扫码预约 1对1 咨询 →",
         sections: [
           {
-            heading: "【怎么收费？零试错抵扣】",
+            heading: "【三档收费方案】",
             bullets: [
-              "<b>私下 1对1 深度交流（60 分钟）· ¥800</b>：围绕你的业务卡点、账号定位或 AI 提效方案深度拆解，聊完直接给你一份可照着做的行动清单。",
-              "<b>7 天内升单全额抵扣</b>：如果聊完你决定升级 ¥1,980 部署课或 ¥6,980 60 天陪跑，这 ¥800 咨询费直接全额抵扣，相当于免费聊。",
-              "<b>想先免费问问？</b>加入 ¥99 直播课或 ¥399 专栏后，可以在直播间免费公开连麦提问（私下 1对1 咨询单独预约）。"
+              "<b>01 · 单次咨询（30 分钟）· ¥498</b>：适合有明确单点卡点、想快速问清方向与工具选型。",
+              "<b>02 · 单次咨询（60 分钟）· ¥800</b>：深度拆解商业模式、账号定位与 AI 落地路径，会后附行动清单；<b>7 天内升级 ¥1,980 部署或 ¥6,980 60 天陪跑全额抵扣</b>。",
+              "<b>03 · 企业陪跑咨询 · ¥5,000 / 月</b>：面向企业团队长期顾问支持，每月累计咨询时长不超过 5 小时。"
             ]
           },
           {
