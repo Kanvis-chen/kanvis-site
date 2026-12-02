@@ -5,13 +5,23 @@
 <title>keyword-pop-highlight · 关键词弹出强调</title>
 <link rel="stylesheet" href="../_lib/demo-shell.css">
 <style>
-  /* 演示语境（不属于动效）：主持人剪影 + 底部字幕。白底 + 黑字，零风格化 */
+  /* 人物画中画上移留出底部字幕带，彻底零遮挡 */
+  .host-placeholder video.dh-host-real {
+    bottom: 20% !important;
+    height: 70% !important;
+    width: min(86%, 320px) !important;
+  }
   .caption {
-    font-size: 34px;
-    font-weight: 600;
-    color: #1d1d1f;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
     letter-spacing: 1px;
     white-space: nowrap;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 26px;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    border: 1px solid rgba(15, 23, 42, 0.08);
   }
   /* —— 动效本体 —— 关键词 + 色块底（色块红/词黄是语义高亮对，只用在动效本体上） */
   .caption .kw {
