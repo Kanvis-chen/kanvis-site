@@ -45,13 +45,17 @@
   .brand-text h1{font-size:15px;font-weight:850;letter-spacing:.3px;color:var(--dark);line-height:1.2}
   .brand-text p{font-size:11px;color:var(--text-muted);letter-spacing:.4px}
   .nav-links{display:flex;align-items:center;gap:4px}
-  .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-secondary);padding:8px 12px;border-radius:9px;transition:.18s}
+  .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-secondary);padding:8px 12px;border-radius:9px;transition:.18s;white-space:nowrap}
   .nav-links a:hover{background:var(--surface-soft);color:var(--primary)}
-  .nav-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
-  .btn-ghost{font-size:13px;font-weight:650;color:var(--text-secondary);border:1px solid var(--border);background:#fff;padding:8px 14px;border-radius:10px;transition:.18s}
-  .btn-ghost:hover{border-color:#c7d2fe;color:var(--primary);background:var(--primary-light)}
-  .btn-vip{font-size:13px;font-weight:750;color:#1f1300;background:linear-gradient(135deg,#fbbf24,#f59e0b);padding:8px 16px;border-radius:10px;box-shadow:0 6px 16px rgba(245,158,11,.3);transition:.18s}
-  .btn-vip:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(245,158,11,.38)}
+  .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .nav-actions b{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+  .nav-actions i{font-style:normal;font-weight:600;opacity:.66}
+  .btn-ghost,.btn-vip{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 13px;border-radius:9px;font-size:13px;line-height:1;white-space:nowrap;transition:background .18s,color .18s,box-shadow .18s}
+  .btn-ghost{color:var(--text-secondary);background:#fff;box-shadow:inset 0 0 0 1px var(--border)}
+  .btn-ghost:hover{color:var(--primary);background:var(--primary-light);box-shadow:inset 0 0 0 1px #c7d2fe}
+  .btn-vip{color:#1f1300;font-weight:750;background:linear-gradient(135deg,#fbbf24,#f59e0b);box-shadow:0 2px 8px rgba(245,158,11,.26)}
+  .btn-vip:hover{box-shadow:0 5px 14px rgba(245,158,11,.34);background:linear-gradient(135deg,#fcc63a,#f59e0b)}
+  .btn-ghost:active,.btn-vip:active{transform:translateY(1px)}
 
   .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 
@@ -246,15 +250,24 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--dark);color:#fff;font-size:13px;font-weight:600;padding:11px 20px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:300;box-shadow:var(--shadow-md)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  @media (max-width:1180px){
+    .nav-links{gap:0}
+    .nav-links a{font-size:12.5px;padding:8px 8px}
+  }
+  @media (max-width:1060px){
+    .nav-links a:last-child{display:none}
+  }
+  @media (max-width:940px){
+    .nav-links{display:none}
+    .nav-actions{gap:6px}
+    .nav-actions .btn-ghost,.nav-actions .btn-vip{height:30px;padding:0 10px;font-size:12px}
+  }
   @media (max-width:920px){
     .hero-card{grid-template-columns:1fr;padding:26px 20px}
     .hero h1{font-size:28px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .pricing{grid-template-columns:1fr}
     .custom-wrap{grid-template-columns:1fr}
-    .nav-links{display:none}
-    .nav-actions{gap:6px}
-    .nav-actions .btn-ghost,.nav-actions .btn-vip{padding:7px 11px;font-size:12px}
   }
   @media (max-width:520px){
     .hero h1{font-size:24px}
@@ -286,8 +299,8 @@
       <a href="../index.html#projects">← 返回 KANVIS</a>
     </nav>
     <div class="nav-actions">
-      <button class="btn-ghost" onclick="openBuy('cw')">¥68 单课</button>
-      <button class="btn-vip" onclick="openBuy('year')">¥365 年会员</button>
+      <button class="btn-ghost" onclick="openBuy('cw')"><b>¥68</b><i>单课</i></button>
+      <button class="btn-vip" onclick="openBuy('year')"><b>¥365</b><i>年度会员</i></button>
     </div>
   </div>
 </header>
@@ -425,7 +438,7 @@
         <div class="amount">
           <span class="cur">¥</span><span class="num">365</span><span class="unit">/ 年</span>
         </div>
-        <div class="old-price" style="text-decoration:none;">同样拿一年：季度 198×4＝792 · 年会员 365</div>
+        <div class="old-price" style="text-decoration:none;">同样拿一年：季度 198×4＝792 · 年度会员 365</div>
         <ul>
           <li><span class="tick gold">✓</span><span><b>现有 62 个课件全部源文件</b>，可改可离线</span></li>
           <li><span class="tick gold">✓</span><span><b>全年至少 12 个新增课件</b>，上新直接发你</span></li>
