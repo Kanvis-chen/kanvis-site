@@ -301,12 +301,18 @@
     var hosts = document.querySelectorAll(".host-placeholder, [data-dh-host]");
     if (!hosts.length) return;
     hosts.forEach(function (h) {
+      var isAlphaDepth = h.hasAttribute("data-dh-host");
       var v = document.createElement("video");
-      v.className = "dh-host";
+      v.className = isAlphaDepth ? "dh-host dh-host-alpha" : "dh-host dh-host-real";
       v.muted = true; v.loop = true; v.autoplay = true;
       v.setAttribute("playsinline", "");
-      var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-      v.poster = "../_lib/dh-host.png"; v.src = "../_lib/dh-host.webm";
+      if (isAlphaDepth) {
+        v.poster = "../_lib/dh-host.png";
+        v.src = "../_lib/dh-host.webm";
+      } else {
+        v.poster = "../_lib/dh-host-real.jpg";
+        v.src = "../_lib/dh-host-real.webm";
+      }
       v.addEventListener("loadeddata", function () { h.classList.add("dh-live"); v.play().catch(function () {}); });
       v.addEventListener("error", function () { v.remove(); h.classList.remove("dh-live"); });
       h.appendChild(v);

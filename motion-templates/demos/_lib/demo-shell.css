@@ -187,3 +187,38 @@ video.dh-host {
 /* 圆形角标内人像居中构图 */
 .host-badge video.dh-host, .host-chip video.dh-host, .chip-avatar video.dh-host, [style*="border-radius: 50%"] video.dh-host, [style*="border-radius:50%"] video.dh-host { height: 112% !important; bottom: auto !important; top: 2% !important; filter: none; }
 .host-placeholder.dh-live { background: transparent !important; }
+
+/* ===== Kanvis Studio 实拍原背景画中画升级 ===== */
+.host-placeholder { background: transparent !important; }
+video.dh-host-alpha { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.38)); }
+video.dh-host-real {
+  bottom: 7% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(86%, 340px) !important;
+  height: 82% !important;
+  object-fit: cover !important;
+  object-position: 50% 20% !important;
+  border-radius: 20px !important;
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.24), 0 0 0 1.5px rgba(255, 255, 255, 0.35) !important;
+}
+.host-badge video.dh-host-real,
+.host-chip video.dh-host-real,
+.chip-avatar video.dh-host-real,
+.host-card video.dh-host-real,
+.hc-left video.dh-host-real,
+.cb-host video.dh-host-real,
+.host-clip video.dh-host-real,
+[style*="border-radius: 50%"] video.dh-host-real,
+[style*="border-radius:50%"] video.dh-host-real {
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: inherit !important;
+  object-fit: cover !important;
+  object-position: 50% 22% !important;
+  box-shadow: none !important;
+}

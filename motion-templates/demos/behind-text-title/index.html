@@ -12,29 +12,33 @@
      ::after（同文案，data-text）盖在上面扛"渐变字面"。
      注意画序：background-clip:text 的字面属于背景层，会被任何伪元素盖住，
      所以渐变面必须放在"上层伪元素"而不是本体 */
+  #stage {
+    background: linear-gradient(180deg, rgba(10, 12, 24, 0.22) 0%, rgba(10, 12, 24, 0.48) 100%),
+                url("../_lib/dh-host-bg.jpg") center/cover no-repeat !important;
+  }
   .bt-title {
     position: absolute; z-index: 1;
     left: 0; right: 0; top: 7%;
     text-align: center;
-    font-size: 235px;                 /* 屏高 40%+：下缘要被人物吃掉 25%+ 才读得出"在身后" */
+    font-size: 235px;
     font-weight: 900;
     letter-spacing: 0.06em;
     line-height: 1;
     opacity: 0;
     white-space: nowrap;
-    color: #b9b9bf;
+    color: #94a3b8;
     text-shadow:
-      1px 1px 0 #b2b2b8, 2px 2px 0 #ababb1, 3px 3px 0 #a4a4aa,
-      4px 4px 0 #9d9da3, 5px 5px 0 #96969c, 6px 6px 0 #8f8f95,
-      7px 7px 0 #88888e, 8px 8px 0 #818187, 9px 9px 0 #7a7a80,
-      10px 10px 0 #737379, 11px 11px 0 #6c6c72, 12px 12px 0 #65656b,
-      20px 26px 38px rgba(0, 0, 0, 0.32);
+      1px 1px 0 #64748b, 2px 2px 0 #5b6980, 3px 3px 0 #525f75,
+      4px 4px 0 #49556a, 5px 5px 0 #404b5f, 6px 6px 0 #374154,
+      7px 7px 0 #2e3749, 8px 8px 0 #252d3e, 9px 9px 0 #1e2534,
+      10px 10px 0 #171d2a, 11px 11px 0 #111621, 12px 12px 0 #0b0f18,
+      20px 26px 42px rgba(0, 0, 0, 0.58);
   }
   .bt-title::after {
     content: attr(data-text);
     position: absolute;
     left: 0; right: 0; top: 0;
-    background: linear-gradient(180deg, #4a4a50 0%, #1d1d1f 58%, #0c0c0d 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -47,7 +51,7 @@
     text-align: center;
     font-size: 16px;
     letter-spacing: 10px;
-    color: #8a8a8a;
+    color: rgba(226, 232, 240, 0.85);
     opacity: 0;
   }
   .bt-host {                          /* 前景人物（实拍中来自抠像）——shell 注入数字人视频，失败退灰阶剪影 */
