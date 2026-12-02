@@ -2727,9 +2727,9 @@
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 社群直播与回放（6期）</button>
-        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操课（1980 部署用户）</button>
-        <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 AI 自媒体实战专栏（¥399 永久）</button>
+        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 社群直播与回放（¥99/年 交流群）</button>
+        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操录播课（¥1980 买断含）</button>
+        <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 AI 自媒体与商业实战社群（¥399 永久）</button>
       </div>
 
       <!-- Sub-tab 1: 会员直播与回放 -->
@@ -2740,13 +2740,13 @@
             <div class="live-player-screen">
               <span class="preview-limit-badge">▶ 6 期完整回放 · 共 320 分钟</span>
               <div style="font-size:12px;letter-spacing:2px;color:#fb923c;font-weight:700;">KANVIS LIVE REPLAY · NO LOGIN NEEDED</div>
-              <h4 id="liveCurrentTitle" style="font-size:24px;font-weight:900;margin-top:10px;max-width:520px;">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h4>
+              <h4 id="liveCurrentTitle" style="font-size:24px;font-weight:900;margin-top:10px;max-width:520px;">第 01 期｜AI 剪辑工作台 + 50 套高质感口播镜头实战</h4>
               <button class="live-play-btn" onclick="playLivePreview()">▶</button>
               <p id="liveCurrentSub" style="font-size:13px;color:#cbd5e1;max-width:460px;">完整演示从长文拆解脚本、自动对齐口播字幕到叠加上大V级动效的实战全过程（完整时长 58 分钟）。</p>
             </div>
             <div class="live-player-bar">
-              <span>🎧 本期完整 58 分钟 · 前 3 分钟免费试看（全部 6 期回放入 ¥99 交流群）</span>
-              <button class="btn-gold" style="flex:0 0 auto;padding:7px 14px;font-size:12px;" onclick="openCheckoutModal('tier99')">🔓 99 进群解锁全部回放</button>
+              <span>🎧 本期完整 58 分钟 · 前 3 分钟免费试看（全部 6 期回放归属 ¥99/年 AI 交流群）</span>
+              <button class="btn-gold" style="flex:0 0 auto;padding:7px 14px;font-size:12px;" onclick="openCheckoutModal('tier99')">🔓 ¥99 进群解锁全部回放</button>
             </div>
           </div>
 
@@ -2761,7 +2761,7 @@
                 <div class="live-stat-cell"><strong>1 年畅看</strong><span>99 群成员专享</span></div>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f0;font-size:11.5px;line-height:1.65;color:#64748b;">
-                99 群含：<strong style="color:#0f172a;">每月 AI 直播 + 全部回放 + 交流</strong>，一年有效，到期可续。
+                ¥99/年 Kanvis AI 交流群专享：<strong style="color:#0f172a;">每月至少 1 次 1 小时实战直播 + 全部回放 + 直播间公开连麦</strong>，一年有效，到期可续。
               </div>
             </div>
 
@@ -2781,6 +2781,17 @@
 
       <!-- Sub-tab 2: AI 工具实操课 -->
       <div class="course-pane" id="cpane-tutorials">
+        <div style="background:linear-gradient(135deg,#f8fbff,#eef5ff);border:1px solid #bfdbfe;border-radius:16px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:#2563eb;letter-spacing:0.6px;margin-bottom:4px;">¥1980 AI 工作流部署 · 专属配套实操课</div>
+            <h3 style="font-size:17px;font-weight:850;color:#0f172a;margin-bottom:4px;">专门录制的工具手把手操作课（区别于 ¥99 直播回放与 ¥399 商业专栏）</h3>
+            <p style="font-size:13px;color:#475569;">买 ¥1,980 一次买断即含：我亲自远程帮你装好环境 + 全套工具实操录播课 + 专属答疑群 + 云端数字人实操教程。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;">
+            <a href="motion-templates/" class="btn-ghost" style="text-decoration:none;">🎬 先看 50 镜头实拍</a>
+            <button class="btn-price" style="width:auto;padding:10px 18px;background:#2563eb;color:#fff;" onclick="openServiceDetail('tier1980')">查看 ¥1980 部署与录播课 →</button>
+          </div>
+        </div>
         <div class="cards-grid" id="courseTutorialsGrid"></div>
       </div>
 
@@ -2789,10 +2800,13 @@
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:22px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
             <div>
-              <div class="eyebrow" style="margin-bottom:4px;">OPEN PRACTICAL ARTICLES · 免费公开代表作与飞书索引</div>
-              <h3 style="font-size:18px;font-weight:850;color:var(--dark);">先看这几篇公开实战原文，再决定要不要进一步使用工具或加入知识库</h3>
+              <div class="eyebrow" style="margin-bottom:4px;">¥399 永久 · AI 自媒体与商业实战社群</div>
+              <h3 style="font-size:18px;font-weight:850;color:var(--dark);">先免费看这几篇代表作，喜欢我的商业思路再加入 ¥399 永久知识库与创业者群</h3>
             </div>
-            <a href="https://pcnfvtnsnflg.feishu.cn/docx/RzICd5eproArqQxdhvmcGBsPnBc" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;">📑 打开飞书总索引文档 ↗</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://pcnfvtnsnflg.feishu.cn/docx/RzICd5eproArqQxdhvmcGBsPnBc" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;">📑 飞书总索引 ↗</a>
+              <button class="btn-price" style="width:auto;padding:8px 16px;" onclick="openServiceDetail('tier399')">了解 ¥399 商业实战社群 →</button>
+            </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
             <a href="https://mp.weixin.qq.com/s/r4k_3lJimMBhryGMq5kSkA" target="_blank" rel="noopener" style="display:block;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;text-decoration:none;color:inherit;">
