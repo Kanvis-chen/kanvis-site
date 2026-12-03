@@ -791,8 +791,8 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
       align-items: stretch;
     }
     .tier-guide-strip {
@@ -1067,7 +1067,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px 22px;
+      padding: 28px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1076,7 +1076,6 @@
     .price-card.featured {
       border-color: var(--primary);
       box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
-      transform: translateY(-6px);
     }
     .price-card.max-tier {
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
@@ -1135,6 +1134,14 @@
       content: "✓ ";
       color: var(--green);
       font-weight: 800;
+    }
+    .price-list li.is-note {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .price-list li.is-note::before {
+      content: "· ";
+      color: var(--text-muted);
     }
     .max-tier .price-list li::before { color: #fbbf24; }
     .btn-price {
@@ -2302,7 +2309,7 @@
             <h2>课程中心与社群直播</h2>
             <p>每周/每月直播当天都可以直接来听；如果时间冲突错过了，回放录像、工具操作教程和图文专栏都在「课程」里随时可看。</p>
           </div>
-          <button class="btn-ghost" onclick="switchPage('courses', 'live')">进入课程中心（直播 / 实操 / 专栏） →</button>
+          <button class="btn-ghost" onclick="switchPage('courses', 'live')">进入课程中心（直播回放 / 商业专栏） →</button>
         </div>
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
           <div>
@@ -2500,16 +2507,16 @@
     <div class="page-view" id="page-projects">
       <div class="section-bar" style="margin-top:8px;">
         <div>
-          <div class="eyebrow">01 · OPEN ASSETS · WORKBENCHES · MONETIZATION</div>
-          <h2>项目中心（开源与免费资产 · 自研工作台 · 商业变现项目）</h2>
-          <p>开源模板与 Skill 免费拿去用，17 款自研 AI 工作台支持部署落地，已跑通的商业变现项目支持单品或陪跑对接。</p>
+          <div class="eyebrow">01 · OPEN ASSETS · WORKBENCHES · COMMERCIAL PROJECTS</div>
+          <h2>项目中心</h2>
+          <p>开源模板与 Skill 免费拿去用，AI 工作台支持看效果实拍与远程部署，商业项目支持单品落地与渠道合作。</p>
         </div>
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ptab="skills" onclick="switchProjectTab('skills')">🎁 开源与免费资产</button>
-        <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工作台（17款）</button>
-        <button class="course-subtab" data-ptab="delivered" onclick="switchProjectTab('delivered')">💰 商业变现项目（自营 / 合作）</button>
+        <button class="course-subtab active" data-ptab="skills" onclick="switchProjectTab('skills')">🎁 开源模板与 Skill</button>
+        <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ AI 工作台</button>
+        <button class="course-subtab" data-ptab="delivered" onclick="switchProjectTab('delivered')">💼 商业项目</button>
       </div>
 
       <!-- Sub-tab 3: Commercial Monetization Projects -->
@@ -2671,7 +2678,7 @@
 
           <article class="dcard" onclick="window.open('https://github.com/Kanvis-chen/kanvis-studio','_blank','noopener')">
             <div class="dc-media">
-              <img src="assets/cover_002_motion_studio.png" alt="Kanvis Studio 开源 AI 动效剪辑工作台" loading="lazy" />
+              <img src="assets/cover_001_studio_latest.png" alt="Kanvis Studio 开源 AI 动效剪辑工作台" loading="lazy" />
               <span class="dc-flag self">GitHub 全开源</span>
             </div>
             <div class="dc-body">
@@ -2767,17 +2774,16 @@
     <div class="page-view" id="page-courses">
       <div class="section-bar" style="margin-top:8px;">
         <div>
-          <div class="eyebrow">02 · COURSES, LIVE REPLAYS & COLUMNS</div>
-          <h2>课程中心（直播回放 · 实操课 · 商业专栏）</h2>
-          <p>想听直播、看回放、学软件怎么一步步操作，或者读文字复盘笔记，都直接在下面切换查看。</p>
+          <div class="eyebrow">02 · LIVE REPLAYS & COMMERCIAL COLUMNS</div>
+          <h2>课程中心（实战直播回放 · 商业实战专栏）</h2>
+          <p>想回看完整实战直播录播，或者系统阅读 AI 自媒体与商业复盘专栏，直接在这里切换。</p>
         </div>
-        <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 成品课件库（62 个） →</a>
+        <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 AI 赋能教育课件库 →</a>
       </div>
 
       <div class="course-subtabs">
         <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 实战直播回放（¥1980 买断含）</button>
-        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具教程库（公开免费）</button>
-        <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 AI 自媒体与商业实战社群（¥399 永久）</button>
+        <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 商业实战专栏（¥399 永久）</button>
       </div>
 
       <!-- Sub-tab 1: 实战直播回放 -->
@@ -2827,23 +2833,7 @@
         </div>
       </div>
 
-      <!-- Sub-tab 2: AI 工具实操课 -->
-      <div class="course-pane" id="cpane-tutorials">
-        <div style="background:linear-gradient(135deg,#f8fbff,#eef5ff);border:1px solid #bfdbfe;border-radius:16px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div>
-            <div style="font-size:11.5px;font-weight:800;color:#2563eb;letter-spacing:0.6px;margin-bottom:4px;">公开免费看演示与教学文档 · 不想折腾环境可约 ¥1980 部署服务</div>
-            <h3 style="font-size:17px;font-weight:850;color:#0f172a;margin-bottom:4px;">AI 工具实测演示与公开教学文档（自研工具 + 开源工具实战）</h3>
-            <p style="font-size:13px;color:#475569;">每款工具均提供免费演示与公开文档；如果不想自己折腾环境报错，开通 ¥1,980 部署服务即可直接用上全站自研工具与源码软件，含约 90 分钟 1v1 远程装通与演示讲解 + 后续答疑。</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;">
-            <a href="motion-templates/" class="btn-ghost" style="text-decoration:none;">🎬 先看 50 镜头实拍</a>
-            <button class="btn-price" style="width:auto;padding:10px 18px;background:#2563eb;color:#fff;" onclick="openServiceDetail('tier1980')">查看 ¥1980 部署与录播课 →</button>
-          </div>
-        </div>
-        <div class="cards-grid" id="courseTutorialsGrid"></div>
-      </div>
-
-      <!-- Sub-tab 3: 商业专栏与知识库 -->
+      <!-- Sub-tab 2: 商业专栏与知识库 -->
       <div class="course-pane" id="cpane-articles">
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:22px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
@@ -2921,7 +2911,7 @@
                 <li><strong>真实变现路径</strong>：我自己跑过、验证过的，不是二手转述</li>
                 <li><strong>知识库长期查阅</strong>：后台随时翻，后续新增不加钱</li>
                 <li><strong>单独的创业者群 + 群内公开答疑</strong>：与 99 的 AI 群分开，只聊商业和变现；有卡点可在群里提问，我会定期集中文字点评（不接私聊）</li>
-                <li><strong>不含 1v1、不含部署</strong>：这里给判断，不给安装</li>
+                <li class="is-note"><strong>不含 1v1、不含部署</strong>：这里给判断，不给安装</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
@@ -2983,29 +2973,29 @@
             <button class="btn-ghost" style="border-radius:999px;background:#fff;border:1px solid #0f172a;color:#0f172a;padding:9px 20px;font-weight:700;" onclick="openServiceDetail('srv-consult')">查看服务方案</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥498）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:10px;">01</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">01</span>
                 <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（30 分钟）</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">快速排查业务卡点与工具选型</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">快速排查业务卡点、账号定位与工具选型</div>
               </div>
-              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥498</div>
+              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥800</div>
             </div>
-            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥1,500）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:10px;">02</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:8px;">02</span>
                 <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（60 分钟）</div>
-                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">深度拆解 · 7 天内升单全额抵扣</div>
+                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">深度拆解商业闭环与 AI 工作流 · 7 天内升单全额抵扣</div>
               </div>
-              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥800</div>
+              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥1,500</div>
             </div>
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:152px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业陪跑咨询（¥5,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业陪跑咨询（¥5,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:10px;">03</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">03</span>
                 <div style="font-size:18px;font-weight:800;color:#0f172a;">企业陪跑咨询</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">每月 6 小时 + 企业专属群日常答疑</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">每月 6 小时深度协同 + 企业专属群日常答疑</div>
               </div>
-              <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:16px;">¥5,000 / 月</div>
+              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥5,000 / 月</div>
             </div>
           </div>
         </div>
@@ -4001,7 +3991,7 @@
     }
 
     function switchCourseTab(tab) {
-      const valid = ['live', 'tutorials', 'articles'];
+      const valid = ['live', 'articles'];
       const target = valid.includes(tab) ? tab : 'live';
       document.querySelectorAll('.course-subtab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ctab === target);
