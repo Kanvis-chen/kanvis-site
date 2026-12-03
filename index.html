@@ -2499,49 +2499,28 @@
     <div class="page-view" id="page-projects">
       <div class="section-bar" style="margin-top:8px;">
         <div>
-          <div class="eyebrow">01 · PROJECTS &amp; AI SKILLS</div>
-          <h2>项目中心（已交付项目 · 自研工具 · Skill 库）</h2>
-          <p>已经上线、可以直接交付的项目，我自研的工具与工作台，还有装进 AI 就能用的技能目录，都在这里。</p>
+          <div class="eyebrow">01 · OPEN ASSETS · WORKBENCHES · MONETIZATION</div>
+          <h2>项目中心（开源与免费资产 · 自研工作台 · 商业变现项目）</h2>
+          <p>开源模板与 Skill 免费拿去用，17 款自研 AI 工作台支持部署落地，已跑通的商业变现项目支持单品或陪跑对接。</p>
         </div>
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ptab="delivered" onclick="switchProjectTab('delivered')">📦 交付项目（已上线）</button>
-        <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工具与工作台（17款）</button>
-        <button class="course-subtab" data-ptab="skills" onclick="switchProjectTab('skills')">🧭 AI Skill 技能库（自研 / 外部）</button>
+        <button class="course-subtab active" data-ptab="skills" onclick="switchProjectTab('skills')">🎁 开源与免费资产</button>
+        <button class="course-subtab" data-ptab="projects" onclick="switchProjectTab('projects')">🛠️ 自研 AI 工作台（17款）</button>
+        <button class="course-subtab" data-ptab="delivered" onclick="switchProjectTab('delivered')">💰 商业变现项目（自营 / 合作）</button>
       </div>
 
-      <!-- Sub-tab 0: Delivered Projects -->
-      <div class="proj-pane active" id="ppane-delivered">
+      <!-- Sub-tab 3: Commercial Monetization Projects -->
+      <div class="proj-pane" id="ppane-delivered">
         <div class="deliver-list">
-          <article class="dcard" onclick="location.href='motion-templates/'">
-            <div class="dc-media">
-              <img src="assets/kanvis_50_motion_templates_cover.jpg" alt="Kanvis 50 套实拍级口播动效模板库" loading="lazy" />
-              <span class="dc-flag self">开源免费 · 已上线</span>
-            </div>
-            <div class="dc-body">
-              <div class="dc-kicker">PROJECT 001 · AI 视频与导演 Skill</div>
-              <h3>Kanvis 50 套实拍级口播动效模板库 + AI 导演 Skill</h3>
-              <p>50 套真实人物抠像 + GSAP / Lottie 实播级口播镜头（带音效、支持 0.3x 慢放），配套开源 <b>kanvis-director</b> 导演 Skill，丢进逐字稿即可自动出分镜表与动效指令。</p>
-              <div class="dc-meta"><span>50 套高级镜头</span><span>在线交互实播</span><span>开源导演 Skill</span><span>含国内 API 入口</span></div>
-              <div class="dc-facts">
-                <div class="dc-facts-grid">
-                  <div class="dc-fact"><b>免费试玩</b><span>50 镜头在线实播</span></div>
-                  <div class="dc-fact"><b>开源 Skill</b><span>一键下载安装</span></div>
-                  <div class="dc-fact"><b>¥1980 部署</b><span>90 分钟远程装通</span></div>
-                </div>
-                <span class="dc-go">进入模板库 →</span>
-              </div>
-            </div>
-          </article>
-
           <article class="dcard" onclick="location.href='courseware/'">
             <div class="dc-media">
               <img src="courseware/thumbs/cw02.webp" alt="圆的面积推导演示台课件界面" loading="lazy" />
-              <span class="dc-flag self">已上线</span>
+              <span class="dc-flag self">自营变现 · 已上线</span>
             </div>
             <div class="dc-body">
-              <div class="dc-kicker">PROJECT 002 · 教育交付</div>
+              <div class="dc-kicker">PROJECT 001 · 垂类教育变现</div>
               <h3>KANVIS 成品课件 · 小学数学</h3>
               <p>62 个用 KANVIS 的 AI 工作流做出来的互动课件，浏览器点开就能投屏上课。老师在线用不要钱，想改成本班版本再拿源文件。</p>
               <div class="dc-meta"><span>62 个课件</span><span>小学 1~6 年级</span><span>0 安装</span><span>希沃 / 平板可跑</span></div>
@@ -2558,15 +2537,15 @@
 
           <article class="dcard" onclick="window.open('https://mp.weixin.qq.com/s/a1_XNQVL6ukjqHpZe9APKQ','_blank','noopener')">
             <div class="dc-media dc-art edu">
-              <span class="dc-flag coop">合作交付</span>
+              <span class="dc-flag coop">合作后端</span>
               <div class="dc-art-in">
-                <div class="dc-art-num">003</div>
+                <div class="dc-art-num">002</div>
                 <div class="dc-art-tt">K12 获客</div>
                 <div class="dc-art-sub">图文号 · 贴图号 · 精准进粉</div>
               </div>
             </div>
             <div class="dc-body">
-              <div class="dc-kicker">PROJECT 003 · K12 获客</div>
+              <div class="dc-kicker">PROJECT 002 · K12 获客变现</div>
               <h3>K12 获客训练营</h3>
               <p>学科资料、公众号贴图号与小红书精准进粉的完整闭环，由已跑通大流量的合作实战团队带队教学与日常答疑。</p>
               <div class="dc-meta"><span>图文号</span><span>贴图号</span><span>精准进粉</span></div>
@@ -2585,13 +2564,13 @@
             <div class="dc-media dc-art live">
               <span class="dc-flag coop">合作交付</span>
               <div class="dc-art-in">
-                <div class="dc-art-num">004</div>
+                <div class="dc-art-num">003</div>
                 <div class="dc-art-tt">直播带货</div>
                 <div class="dc-art-sub">选品排品 · 话术起号 · 复盘</div>
               </div>
             </div>
             <div class="dc-body">
-              <div class="dc-kicker">PROJECT 004 · 直播电商</div>
+              <div class="dc-kicker">PROJECT 003 · 直播电商变现</div>
               <h3>直播带货陪跑</h3>
               <p>从直播间搭建、爆品排品节奏、承接话术到投流复盘，由合作专业操盘团队全程陪跑，适合入局或对接成熟后端。</p>
               <div class="dc-meta"><span>选品排品</span><span>话术起号</span><span>实战复盘</span></div>
@@ -2606,7 +2585,7 @@
             </div>
           </article>
         </div>
-        <div class="deliver-more">四项均在运行中 · <b>「自营 / 开源」</b>由 Kanvis 交付、<b>「合作交付」</b>由合作团队主体教学、Kanvis 负责对接与 AI 提效</div>
+        <div class="deliver-more">三项均在真实运行变现中 · <b>「自营变现」</b>由 Kanvis 独立交付、<b>「合作后端」</b>由合作实战团队带队；¥6980 陪跑学员可优先对接成熟后端与分销</div>
       </div>
 
       <!-- Sub-tab 1: 17 Self-Developed Workbenches (Left Sidebar + Right 2-Col 4:3 Cards) -->
@@ -2662,8 +2641,52 @@
         </div>
       </div>
 
-      <!-- Sub-tab 2: AI Skill Directory (zgg 245 E-commerce + Kanvis Self-Media & Teacher) -->
-      <div class="proj-pane" id="ppane-skills">
+      <!-- Sub-tab 1: Open Source & Free Assets (50 Templates + Director Skill + Kanvis Studio + 245+ Skills) -->
+      <div class="proj-pane active" id="ppane-skills">
+        <div class="deliver-list" style="margin-bottom:22px;">
+          <article class="dcard" onclick="location.href='motion-templates/'">
+            <div class="dc-media">
+              <img src="assets/kanvis_50_motion_templates_cover.jpg" alt="Kanvis 50 套实拍级口播动效模板库" loading="lazy" />
+              <span class="dc-flag self">开源免费 · 王牌资产</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-kicker">OPEN ASSET 01 · 50 套实拍级动效模板 + 导演 Skill</div>
+              <h3>Kanvis 动效模板库 + AI 口播导演 Skill（kanvis-director）</h3>
+              <p>50 套真实人物抠像 + GSAP / Lottie 实播级口播高级镜头（带音效、支持 0.3x 慢放），配套开源 <b>kanvis-director</b> 导演 Skill，丢进逐字稿即可自动出分镜表与可执行动效指令。</p>
+              <div class="dc-meta"><span>50 套高级镜头</span><span>在线交互实播</span><span>一键下载 SKILL.md</span><span>含国内 API 入口</span></div>
+              <div class="dc-facts">
+                <div class="dc-facts-grid">
+                  <div class="dc-fact"><b>免费试玩</b><span>50 镜头在线实播</span></div>
+                  <div class="dc-fact"><b>开源 Skill</b><span>一键下载安装</span></div>
+                  <div class="dc-fact"><b>¥1980 部署</b><span>90 分钟远程装通</span></div>
+                </div>
+                <span class="dc-go">进入模板库 →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dcard" onclick="window.open('https://github.com/Kanvis-chen/kanvis-studio','_blank','noopener')">
+            <div class="dc-media">
+              <img src="assets/cover_002_motion_studio.png" alt="Kanvis Studio 开源 AI 动效剪辑工作台" loading="lazy" />
+              <span class="dc-flag self">GitHub 全开源</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-kicker">OPEN ASSET 02 · 本地优先开源剪辑工作台</div>
+              <h3>Kanvis Studio · AI 代码动效剪辑工作台</h3>
+              <p>本地优先、对齐剪映时间轴直觉的开放式视频剪辑工作台，支持自然语言驱动、代码光束实时落轨演示、多轨字幕精剪与 OpenAI 兼容 API 中转直连。</p>
+              <div class="dc-meta"><span>GitHub 开源</span><span>本地优先</span><span>多轨精剪</span><span>内置 API 中转配置</span></div>
+              <div class="dc-facts">
+                <div class="dc-facts-grid">
+                  <div class="dc-fact"><b>完全开源</b><span>免费拉取源码</span></div>
+                  <div class="dc-fact"><b>不绑海外会员</b><span>接中转 API 即跑</span></div>
+                  <div class="dc-fact"><b>不想折腾环境</b><span>可约 ¥1980 装通</span></div>
+                </div>
+                <span class="dc-go">前往 GitHub ↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
         <div class="skill-hero-strip">
           <div>
             <h3>🧭 AI Skill 技能库（电商 245+ 开源技能 · 自媒体 · 教师）</h3>
@@ -3951,7 +3974,7 @@
         switchCourseTab(courseTab);
       }
       if (target === 'projects') {
-        switchProjectTab(forceProjectSkills ? 'skills' : 'delivered');
+        switchProjectTab('skills');
       }
       const hashTarget = forceProjectSkills ? 'skills' : target;
       if (location.hash !== '#' + hashTarget) {
@@ -3961,7 +3984,7 @@
     }
 
     function switchProjectTab(tab) {
-      const target = ['delivered', 'projects', 'skills'].includes(tab) ? tab : 'delivered';
+      const target = ['delivered', 'projects', 'skills'].includes(tab) ? tab : 'skills';
       document.querySelectorAll('.course-subtab[data-ptab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ptab === target);
       });
