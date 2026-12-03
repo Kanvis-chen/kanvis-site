@@ -283,14 +283,16 @@
   <section class="skill-funnel" id="skill-guide">
     <div class="sf-card">
       <div>
-        <div class="sf-kicker">FREE OPEN SKILL · 公开免费调用</div>
-        <div class="sf-title">把 50 套高级镜头装进你的 AI 助手（Claude Code / Codex / WorkBuddy）</div>
-        <p class="sf-desc">本库全部 50 套镜头均可直接免费预览并复制调用指令。在任意上方镜头点击「📋 复制镜头 Skill 指令」，粘贴给你的 AI 编程/剪辑助手即可按规范生成对应动效。</p>
+        <div class="sf-kicker">KANVIS-DIRECTOR · 免费开源口播导演 Skill</div>
+        <div class="sf-title">🎬 Kanvis AI 口播导演 Skill（内置全部 50 套镜头规范与分镜决策）</div>
+        <p class="sf-desc">把口播逐字稿、SRT 字幕或爆款对标丢给装好本 Skill 的 AI 助手（Claude Code / Codex / WorkBuddy / Cursor），自动输出高完播分镜表、精准选镜与可执行动效指令。</p>
       </div>
       <div class="sf-code" id="quickSkillSnippet">请参考 Kanvis 动效模板库中的「人后大字视差」（behind-text-title）节拍与构图规范，帮我为这段口播生成可渲染的动效镜头片段。</div>
       <div class="sf-btn-row">
-        <button id="copySnippetBtn" class="btn primary">📋 复制当前镜头调用指令</button>
-        <a class="api-pill" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">⚡ 缺少 Claude / Gemini 接口？国内直连 API 入口 ↗</a>
+        <a class="btn primary" href="../skills/kanvis-director/SKILL.md" download="SKILL.md">⬇ 下载导演 SKILL.md（免费）</a>
+        <button id="copyInstallBtn" class="btn">⌘ 复制一键安装命令</button>
+        <button id="copySnippetBtn" class="btn">📋 复制当前镜头指令</button>
+        <a class="api-pill" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">⚡ 缺 Claude / Gemini 接口？国内直连 API ↗</a>
       </div>
     </div>
 
@@ -453,6 +455,16 @@ function copyCurrentSkillPrompt(btn) {
 }
 document.getElementById("copyPromptBtn").onclick = function () { copyCurrentSkillPrompt(this); };
 document.getElementById("copySnippetBtn").onclick = function () { copyCurrentSkillPrompt(this); };
+document.getElementById("copyInstallBtn").onclick = function () {
+  const cmd = "mkdir -p ~/.agents/skills/kanvis-director && curl -fsSL https://kanvis-chen.github.io/kanvis-site/skills/kanvis-director/SKILL.md -o ~/.agents/skills/kanvis-director/SKILL.md";
+  navigator.clipboard?.writeText(cmd).then(() => {
+    const old = this.textContent;
+    this.textContent = "✓ 已复制安装命令";
+    setTimeout(() => { this.textContent = old; }, 1600);
+  }).catch(() => {
+    prompt("请复制下方命令在终端执行：", cmd);
+  });
+};
 document.getElementById("openFullBtn").onclick = () => {
   window.open(`demos/${ITEMS[currentIdx].slug}/index.html`, "_blank");
 };
