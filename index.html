@@ -791,8 +791,8 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
       align-items: stretch;
     }
     .tier-guide-strip {
@@ -1067,7 +1067,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px 28px;
+      padding: 24px 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1105,28 +1105,32 @@
     }
     .max-tier .price-tier-sub { color: #cbd5e1; }
     .price-num {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 900;
       margin-bottom: 4px;
+      line-height: 1.2;
     }
     .price-num small {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-muted);
+      white-space: nowrap;
     }
     .price-note {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--amber);
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
     .max-tier .price-note { color: #fde68a; }
     .price-list {
       list-style: none;
-      font-size: 13px;
+      font-size: 12.5px;
+      line-height: 1.55;
       display: grid;
-      gap: 8px;
-      margin-bottom: 22px;
+      gap: 7px;
+      margin-bottom: 18px;
       color: var(--text-secondary);
     }
     .max-tier .price-list { color: #e2e8f0; }
@@ -2946,7 +2950,7 @@
             <div>
               <div class="price-tier-name">60 天 AI+IP 1对1 陪跑</div>
               <div class="price-tier-sub">不用等开班 · 我陪你用 60 天把账号、AI 工具和赚钱闭环彻底跑通</div>
-              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 60 天（1对1 随时开始）</small></div>
+              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 60 天 · 随时开始</small></div>
               <div class="price-note">✨ 报名就能立刻启动 · 含本地高配数字人全套搭建指导</div>
               <ul class="price-list">
                 <li><strong>2 小时 1对1 帮你定清方向</strong>：结合你的行业经验，定好账号定位、内容风格和高客单产品</li>
