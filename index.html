@@ -2305,12 +2305,12 @@
         </div>
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
           <div>
-            <span class="vip-tag-mini">社群直播回放 · 6 期已沉淀</span>
+            <span class="vip-tag-mini">实战直播回放 · 6 期已沉淀（¥1980 买断含）</span>
             <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h3>
-            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接进来看；如果当天没空错过，进 ¥99 交流群就能随时回看高清录播。</p>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接来听；如果错过想永久回看全部 6 期（320 分钟）高清实操录播，开通 ¥1980（一次买断，含 90 分钟 1v1 部署讲解）即可解锁。</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn-primary-lg" onclick="switchPage('courses', 'live')">试看直播回放 →</button>
-              <button class="btn-secondary-lg" onclick="switchPage('courses', 'articles')">阅读 ¥399 实战专栏</button>
+              <button class="btn-primary-lg" onclick="switchPage('courses', 'live')">查看直播回放目录 →</button>
+              <button class="btn-secondary-lg" onclick="switchPage('courses', 'articles')">阅读 ¥399 商业专栏</button>
             </div>
           </div>
           <div style="aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0f172a;">
@@ -2727,12 +2727,12 @@
       </div>
 
       <div class="course-subtabs">
-        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 社群直播与回放（¥99/年 交流群）</button>
-        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操录播课（¥1980 买断含）</button>
+        <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 实战直播回放（¥1980 买断含）</button>
+        <button class="course-subtab" data-ctab="tutorials" onclick="switchCourseTab('tutorials')">🛠️ AI 工具实操录播课（¥1980 持续沉淀）</button>
         <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 AI 自媒体与商业实战社群（¥399 永久）</button>
       </div>
 
-      <!-- Sub-tab 1: 会员直播与回放 -->
+      <!-- Sub-tab 1: 实战直播回放 -->
       <div class="course-pane active" id="cpane-live">
         <div class="live-theater" id="liveTheater">
           <div class="live-main-col">
@@ -2745,23 +2745,23 @@
               <p id="liveCurrentSub" style="font-size:13px;color:#cbd5e1;max-width:460px;">完整演示从长文拆解脚本、自动对齐口播字幕到叠加上大V级动效的实战全过程（完整时长 58 分钟）。</p>
             </div>
             <div class="live-player-bar">
-              <span>🎧 本期完整 58 分钟 · 前 3 分钟免费试看（全部 6 期回放归属 ¥99/年 AI 交流群）</span>
-              <button class="btn-gold" style="flex:0 0 auto;padding:7px 14px;font-size:12px;" onclick="openCheckoutModal('tier99')">🔓 ¥99 进群解锁全部回放</button>
+              <span>🎧 本期完整 58 分钟 · 全部 6 期（320 分钟）高清回放归属 ¥1980 一次买断用户</span>
+              <button class="btn-gold" style="flex:0 0 auto;padding:7px 14px;font-size:12px;" onclick="openServiceDetail('tier1980')">🔓 了解 ¥1980 解锁全部回放</button>
             </div>
           </div>
 
             <div class="live-stats-box">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:15px;">直播课程归档总览</strong>
+                <strong style="font-size:15px;">实战直播回放归档总览</strong>
                 <span class="status-tag status-oss">随实战持续归档</span>
               </div>
               <div class="live-stats-grid">
                 <div class="live-stat-cell"><strong>6 期</strong><span>已沉淀课时</span></div>
                 <div class="live-stat-cell"><strong>320 分钟</strong><span>干货总时长</span></div>
-                <div class="live-stat-cell"><strong>1 年畅看</strong><span>99 群成员专享</span></div>
+                <div class="live-stat-cell"><strong>永久畅看</strong><span>¥1980 买断专享</span></div>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f0;font-size:11.5px;line-height:1.65;color:#64748b;">
-                ¥99/年 Kanvis AI 交流群专享：<strong style="color:#0f172a;">每月至少 1 次 1 小时实战直播 + 全部回放 + 直播间公开连麦</strong>，一年有效，到期可续。
+                ¥1980 一次买断含：<strong style="color:#0f172a;">90 分钟 1v1 远程部署与演示讲解 + 全部 6 期高清实战回放 + 持续沉淀的工具实操录播课 + 后续答疑群</strong>，无年费。
               </div>
             </div>
 
@@ -2783,9 +2783,9 @@
       <div class="course-pane" id="cpane-tutorials">
         <div style="background:linear-gradient(135deg,#f8fbff,#eef5ff);border:1px solid #bfdbfe;border-radius:16px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:11.5px;font-weight:800;color:#2563eb;letter-spacing:0.6px;margin-bottom:4px;">¥1980 AI 工作流部署 · 专属配套实操课</div>
-            <h3 style="font-size:17px;font-weight:850;color:#0f172a;margin-bottom:4px;">专门录制的工具手把手操作课（区别于 ¥99 直播回放与 ¥399 商业专栏）</h3>
-            <p style="font-size:13px;color:#475569;">买 ¥1,980 一次买断即含：我亲自远程帮你装好环境 + 全套工具实操录播课 + 专属答疑群 + 云端数字人实操教程。</p>
+            <div style="font-size:11.5px;font-weight:800;color:#2563eb;letter-spacing:0.6px;margin-bottom:4px;">¥1980 AI 工作流部署 + 1v1 演示讲解 · 配套录播课</div>
+            <h3 style="font-size:17px;font-weight:850;color:#0f172a;margin-bottom:4px;">持续沉淀的工具手把手实操录播课（一次买断全部免费同步）</h3>
+            <p style="font-size:13px;color:#475569;">买 ¥1,980 一次买断即含：约 90 分钟 1v1 远程部署与演示讲解 + 全部 6 期高清实战回放 + 持续沉淀的工具实操录播课 + 后续答疑群 + 云端数字人教程。</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;">
             <a href="motion-templates/" class="btn-ghost" style="text-decoration:none;">🎬 先看 50 镜头实拍</a>
@@ -3791,7 +3791,7 @@
     }
 
     function playLivePreview() {
-      showToast('▶ 完整回放仅对社群成员开放；进 ¥99 交流群可看 6 期全部回放（共 320 分钟）');
+      showToast('▶ 全部 6 期（320 分钟）高清实战回放归属 ¥1980 一次买断用户（含 90 分钟 1v1 部署讲解）');
     }
 
     function setCategory(cat) {
