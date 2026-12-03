@@ -149,6 +149,67 @@
   .card-title { font-size: 15px; font-weight: 800; color: #fff; }
   .card-slug { font-family: ui-monospace, monospace; font-size: 11.5px; color: #64748b; }
   .card-desc { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Skill & Monetization Funnel Strip */
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cta-ghost {
+    padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+  }
+  .cta-ghost:hover { background: rgba(56,189,248,0.18); color: #fff; }
+  .skill-funnel {
+    margin-top: 20px;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px;
+  }
+  @media (max-width: 960px) { .skill-funnel { grid-template-columns: 1fr; } }
+  .sf-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .sf-card.highlight {
+    background: linear-gradient(145deg, #10192e 0%, #162240 100%);
+    border-color: rgba(56,189,248,0.35);
+  }
+  .sf-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--accent); }
+  .sf-title { font-size: 17px; font-weight: 850; color: #fff; margin-top: 4px; }
+  .sf-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 6px; }
+  .sf-code {
+    background: #070a10; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 10px 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; color: #7dd3fc; line-height: 1.55; word-break: break-all;
+  }
+  .sf-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .api-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #86efac; background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.32); padding: 7px 12px; border-radius: 8px; font-weight: 700;
+  }
+  .api-pill:hover { background: rgba(34,197,94,0.22); color: #fff; }
+
+  /* Bottom 4-Tier Site Bridge */
+  .bridge-section {
+    margin-top: 42px; padding-top: 30px; border-top: 1px solid var(--border);
+  }
+  .bridge-head { margin-bottom: 16px; }
+  .bridge-head h3 { font-size: 19px; font-weight: 850; color: #fff; }
+  .bridge-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .bridge-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  @media (max-width: 1080px) { .bridge-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .bridge-grid { grid-template-columns: 1fr; } }
+  .bridge-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: border-color 0.16s, transform 0.16s;
+  }
+  .bridge-card:hover { border-color: rgba(56,189,248,0.5); transform: translateY(-2px); }
+  .bridge-price { font-size: 12px; font-weight: 800; color: #fde68a; }
+  .bridge-name { font-size: 15px; font-weight: 800; color: #fff; margin-top: 3px; }
+  .bridge-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .bridge-go { font-size: 12.5px; font-weight: 700; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -159,7 +220,10 @@
       <span class="brand-title">🎬 Kanvis 动效模板库</span>
       <span class="brand-badge">50 套成熟口播高级镜头 · 真实人物抠像 + GSAP/Lottie 实播</span>
     </div>
-    <a class="cta-btn" href="../index.html#membership">获取 Kanvis Studio 与全套模板 →</a>
+    <div class="top-actions">
+      <a class="cta-ghost" href="#skill-guide">🎁 免费用 Skill</a>
+      <a class="cta-btn" href="../index.html#service/tier1980">不想折腾环境？¥1980 远程装通 →</a>
+    </div>
   </div>
 </header>
 
@@ -194,8 +258,9 @@
       </div>
 
       <div class="ins-actions">
-        <button id="replayBtn" class="btn primary">↻ 重新播放当前镜头</button>
-        <button id="openFullBtn" class="btn">↗ 全屏新窗口预览</button>
+        <button id="replayBtn" class="btn primary">↻ 重新播放</button>
+        <button id="copyPromptBtn" class="btn">📋 复制镜头 Skill 指令</button>
+        <button id="openFullBtn" class="btn">↗ 全屏预览</button>
       </div>
     </div>
   </section>
@@ -214,12 +279,82 @@
     </div>
   </section>
 
+  <!-- Free Skill & Monetization Bridge -->
+  <section class="skill-funnel" id="skill-guide">
+    <div class="sf-card">
+      <div>
+        <div class="sf-kicker">FREE OPEN SKILL · 公开免费调用</div>
+        <div class="sf-title">把 50 套高级镜头装进你的 AI 助手（Claude Code / Codex / WorkBuddy）</div>
+        <p class="sf-desc">本库全部 50 套镜头均可直接免费预览并复制调用指令。在任意上方镜头点击「📋 复制镜头 Skill 指令」，粘贴给你的 AI 编程/剪辑助手即可按规范生成对应动效。</p>
+      </div>
+      <div class="sf-code" id="quickSkillSnippet">请参考 Kanvis 动效模板库中的「人后大字视差」（behind-text-title）节拍与构图规范，帮我为这段口播生成可渲染的动效镜头片段。</div>
+      <div class="sf-btn-row">
+        <button id="copySnippetBtn" class="btn primary">📋 复制当前镜头调用指令</button>
+        <a class="api-pill" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">⚡ 缺少 Claude / Gemini 接口？国内直连 API 入口 ↗</a>
+      </div>
+    </div>
+
+    <div class="sf-card highlight">
+      <div>
+        <div class="sf-kicker">1V1 DEPLOYMENT · 省掉折腾环境的时间</div>
+        <div class="sf-title">不想自己配环境、调报错？直接上 ¥1980 部署服务</div>
+        <p class="sf-desc">买断即含：我亲自远程帮你把核心 AI 剪辑与工作流环境装通（约 90 分钟 1v1 演示讲解）+ 全站自研工具与源码软件全部可用 + 全部 6 期实战回放 + 后续答疑群兜底。</p>
+      </div>
+      <div class="sf-btn-row">
+        <a class="cta-btn" href="../index.html#service/tier1980">查看 ¥1980 部署与演示详情 →</a>
+        <a class="btn" href="../index.html#projects">看全部自研工具</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Filter + 50 Cards -->
   <div class="toolbar">
     <div id="tabs" class="tabs"></div>
     <input id="searchBox" class="search-input" type="text" placeholder="搜索镜头名称 / 关键词 / 英文 ID..." />
   </div>
   <div id="grid" class="grid"></div>
+
+  <!-- Bottom 4-Tier Funnel Bridge to Main Site -->
+  <section class="bridge-section">
+    <div class="bridge-head">
+      <h3>模板能帮你做出质感，想把内容跑成稳定流量与收入？</h3>
+      <p>免费开源模板随便用；按你当下卡在哪一步，直接回主官网选择对应的交流、部署或陪跑服务。</p>
+    </div>
+    <div class="bridge-grid">
+      <a class="bridge-card" href="../index.html#service/tier99">
+        <div>
+          <div class="bridge-price">¥99 / 年 · 专属交流群</div>
+          <div class="bridge-name">Kanvis AI 交流群</div>
+          <p class="bridge-desc">每月至少 1 次 1 小时实战直播与连麦，微信群高频交流、资源与机会对接。</p>
+        </div>
+        <span class="bridge-go">了解 ¥99 交流群 →</span>
+      </a>
+      <a class="bridge-card" href="../index.html#service/tier399">
+        <div>
+          <div class="bridge-price">¥399 / 永久 · 商业专栏社群</div>
+          <div class="bridge-name">AI 自媒体与商业实战社群</div>
+          <p class="bridge-desc">11 大商业专栏 + 24 个专题知识库 + 单独创业者群公开点评，打通起号与变现。</p>
+        </div>
+        <span class="bridge-go">了解 ¥399 商业实战 →</span>
+      </a>
+      <a class="bridge-card" href="../index.html#service/tier1980">
+        <div>
+          <div class="bridge-price">¥1980 / 一次买断 · 部署服务</div>
+          <div class="bridge-name">AI 工作流部署 + 1v1 演示讲解</div>
+          <p class="bridge-desc">约 90 分钟远程装通环境 + 全站自研与源码工具可用 + 6 期回放与后续答疑群。</p>
+        </div>
+        <span class="bridge-go">了解 ¥1980 部署服务 →</span>
+      </a>
+      <a class="bridge-card" href="../index.html#service/tier6980">
+        <div>
+          <div class="bridge-price">¥6980 / 60 天 · 1对1 陪跑</div>
+          <div class="bridge-name">60 天 AI+IP 1对1 陪跑</div>
+          <p class="bridge-desc">定位、本地高配数字人搭建、60 天纠偏到跑通首单，含成熟后端变现与分销共创。</p>
+        </div>
+        <span class="bridge-go">了解 60 天 1对1 陪跑 →</span>
+      </a>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -240,6 +375,10 @@ function selectItem(idx) {
   document.getElementById("insDesc").textContent = item.oneLiner;
   document.getElementById("insUsage").textContent = item.usage || "知识口播、产品演示与观点拆解高频场景";
   document.getElementById("insDur").textContent = item.duration || "标准口播节拍（支持自由调速与改时长）";
+  const snippetEl = document.getElementById("quickSkillSnippet");
+  if (snippetEl) {
+    snippetEl.textContent = `请参考 Kanvis 动效模板库中的「${item.title}」（${item.slug}）节拍与构图规范，帮我为这段口播生成可渲染的动效镜头片段。`;
+  }
 
   const tagsEl = document.getElementById("insTags");
   tagsEl.innerHTML =
@@ -301,6 +440,19 @@ function renderGrid() {
 document.getElementById("prevBtn").onclick = () => selectItem(currentIdx - 1);
 document.getElementById("nextBtn").onclick = () => selectItem(currentIdx + 1);
 document.getElementById("replayBtn").onclick = () => selectItem(currentIdx);
+function copyCurrentSkillPrompt(btn) {
+  const item = ITEMS[currentIdx];
+  const txt = `请参考 Kanvis 动效模板库中的「${item.title}」（${item.slug}）节拍与构图规范，帮我为这段口播生成可渲染的动效镜头片段。\n适用场景：${item.usage || ""}\n时长参考：${item.duration || ""}`;
+  navigator.clipboard?.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "✓ 已复制调用指令";
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  }).catch(() => {
+    prompt("请手动复制下方 Skill 调用指令：", txt);
+  });
+}
+document.getElementById("copyPromptBtn").onclick = function () { copyCurrentSkillPrompt(this); };
+document.getElementById("copySnippetBtn").onclick = function () { copyCurrentSkillPrompt(this); };
 document.getElementById("openFullBtn").onclick = () => {
   window.open(`demos/${ITEMS[currentIdx].slug}/index.html`, "_blank");
 };
