@@ -116,6 +116,27 @@
   @media (max-width: 860px) { .reel-bar { grid-template-columns: 1fr; } }
   .reel-bar video { width: 100%; border-radius: 10px; background: #000; display: block; aspect-ratio: 16 / 9; }
 
+  /* Extra demo reels: tutorial + AI auto-edit process */
+  .demo-reels {
+    margin-top: 18px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  @media (max-width: 1100px) { .demo-reels { grid-template-columns: 1fr; } }
+  .demo-reel-card {
+    background: linear-gradient(145deg, #101727, #131c30);
+    border: 1px solid rgba(56,189,248,0.18);
+    border-radius: 14px; padding: 14px 16px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .demo-reel-card video {
+    width: 100%; border-radius: 10px; background: #000; display: block; aspect-ratio: 16 / 9;
+  }
+  .demo-reel-kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.6px; color: var(--accent);
+  }
+  .demo-reel-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.35; }
+  .demo-reel-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
   /* Filter & 50-card Grid */
   .toolbar {
     margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -278,6 +299,31 @@
         左侧视频完整收录全部 50 套镜头（#01 人后大字视差至 #50 界面流程剧场，无删减全览）；下方 50 张卡片均可随时点击在上方主舞台交互实播（带音效、支持 0.3x 慢放精查）。
       </p>
     </div>
+  </section>
+
+  <!-- Tutorial promo + AI auto-edit process demos -->
+  <section class="demo-reels" aria-label="教程宣传片与 AI 自动剪辑过程演示">
+    <article class="demo-reel-card">
+      <video controls playsinline preload="metadata"
+        src="../assets/demo_001_kanvis_studio.mp4"></video>
+      <div class="demo-reel-kicker">TUTORIAL · 50 特效与调用</div>
+      <h3 class="demo-reel-title">KanvisStudio 最新版 · 50 特效与调用教程宣传片</h3>
+      <p class="demo-reel-desc">讲清 50 套口播高级动效怎么看、怎么调、怎么在工作流里调用；适合先看完再进下方卡片实播精查。</p>
+    </article>
+    <article class="demo-reel-card">
+      <video controls playsinline preload="metadata"
+        src="../assets/demo_ai_autoedit_codex5_skill.mp4"></video>
+      <div class="demo-reel-kicker">AI AUTO-EDIT · Codex5 Skill</div>
+      <h3 class="demo-reel-title">AI 自动剪辑过程演示 · D-EDLG / Codex5 Skill</h3>
+      <p class="demo-reel-desc">从素材到成片的自动剪辑过程实录（D-EDLG + Codex5 Skill），展示 Skill 驱动的口播剪辑链路。</p>
+    </article>
+    <article class="demo-reel-card">
+      <video controls playsinline preload="metadata"
+        src="../assets/demo_ai_autoedit_workbuddy_landscape.mp4"></video>
+      <div class="demo-reel-kicker">AI AUTO-EDIT · WorkBuddy</div>
+      <h3 class="demo-reel-title">AI 自动剪辑过程演示 · WorkBuddy 横屏</h3>
+      <p class="demo-reel-desc">WorkBuddy 横屏场景下的 AI 自动剪辑过程演示，对照另一条 Skill 工作流看差异与成片节奏。</p>
+    </article>
   </section>
 
   <!-- Free Skill & Monetization Bridge -->
