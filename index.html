@@ -3123,6 +3123,7 @@
         <strong>当前选择：</strong>99 元是一年的群——每月一场 AI 直播，往期回放全部能看，平时在群里交流。
       </div>
 
+      <div id="checkoutArticleQrPanel" style="display:none;margin:0 auto 12px;max-width:220px;text-align:center;"><a id="checkoutArticleLink" href="https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w" target="_blank" rel="noopener"><img id="checkoutArticleQrImg" src="./assets/paid-qa-community-qrcode.png" alt="扫码阅读答疑群说明" style="width:180px;height:180px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#fff;" /></a><p style="font-size:12px;color:var(--text-secondary);margin-top:8px;line-height:1.5;">可先扫码 / 点击打开官方文章；付款后加微信 <strong>CXYX011</strong></p></div>
       <div id="panel-wechat" class="checkout-panel">
         <div style="margin:2px auto 10px;width:186px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm);">
           <img src="./assets/wechat_qr.jpg" alt="官方微信二维码" style="width:100%;display:block;" />
@@ -4409,6 +4410,8 @@
         ]
       },
       tier399: {
+        articleUrl: "https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w",
+        articleQr: "./assets/paid-qa-community-qrcode.png",
         badge: "商业实战社群 · ¥399 / 永久",
         title: "AI 自媒体与商业实战社群",
         price: "¥399",
@@ -4460,7 +4463,7 @@
           },
           {
             heading: "【加入方式】",
-            body: "点击右侧按钮扫码直接添加我本人微信并备注暗号 <b>【399专栏】</b>，确认后当天为您开通专属知识库权限并拉您进微信群。"
+            body: "建议先阅读公众号「康哥笔记」说明：<a href=\"https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w\" target=\"_blank\" rel=\"noopener\">介绍一下我的商业社群圈子</a>。也可扫右侧文章二维码。付款后加微信 <b>CXYX011</b>（备注「社群」或「399专栏」），把付款截图发给我；确认后当天开通知识库权限并拉群。"
           }
         ]
       },
@@ -4691,7 +4694,8 @@
                 <h4>${srv.title}</h4>
                 <div class="acq-price" style="color:var(--primary);margin:8px 0 12px;">${srv.price} <small style="font-size:12px;color:#64748b;font-weight:600;">${srv.unit}</small></div>
                 ${srv.highlights ? `<ul style="list-style:none;display:grid;gap:7px;margin:0 0 14px;padding:12px 13px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;font-size:12.5px;color:var(--dark);line-height:1.5;">${srv.highlights.map(h => `<li><span style="color:var(--green);font-weight:900;">✓</span> ${h}</li>`).join('')}</ul>` : ''}
-                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">无需注册网站账号，点击下方按钮扫码添加官方微信，发送对应短暗号即可快速办理。</p>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">无需注册网站账号。若是 ¥399 社群，可先扫文章二维码看完整说明；付款后加微信 <strong>CXYX011</strong>。</p>
+                ${srv.articleUrl ? `<div style="margin:0 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;text-align:center;"><a href="${srv.articleUrl}" target="_blank" rel="noopener" style="display:inline-block;"><img src="${srv.articleQr || './assets/paid-qa-community-qrcode.png'}" alt="扫码阅读答疑群说明" style="width:168px;height:168px;object-fit:contain;border-radius:8px;background:#fff;" /></a><div style="margin-top:8px;font-size:12.5px;color:var(--text-secondary);line-height:1.55;"><a href="${srv.articleUrl}" target="_blank" rel="noopener">阅读官方文章说明</a> · 微信 CXYX011</div></div>` : ''}
               </div>
               <button class="btn-card-action" style="width:100%;padding:13px;font-size:14.5px;" onclick="openCheckoutModal('${srv.checkoutKey}')">${srv.ctaText}</button>
             </div>
@@ -4904,8 +4908,10 @@
       },
       tier399: {
         title: "开通 AI 自媒体与商业实战社群（¥399 永久）",
-        desc: "<strong>一次买断、永久享有：</strong>11 大商业专栏 + 24 个创业专题知识库长期查阅 + 单独的创业者交流群（不含 1v1、不含部署，这里给判断，不给安装）。<strong>扫码加微信备注【399专栏】，当天为你开通权限并拉群。</strong>",
-        remark: "399专栏"
+        desc: "<strong>一次买断、永久有效（不是年费）：</strong>作者本人答疑微信群 + 持续更新的《Kanvis 商业实战专栏知识库》。完整说明见 <a href=\"https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w\" target=\"_blank\" rel=\"noopener\">公众号文章</a>。<strong>付款后加微信 CXYX011（备注「社群」或「399专栏」），发送付款截图，当天开通并拉群。</strong>",
+        remark: "社群",
+        articleUrl: "https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w",
+        articleQr: "./assets/paid-qa-community-qrcode.png"
       },
       tier1980: {
         title: "预约 AI 工作流部署 + 实操录播课（¥1980 买断）",
@@ -4931,6 +4937,18 @@
         descEl.innerHTML = cfg.desc;
       }
       currentCheckoutRemark = cfg.remark;
+      const artPanel = document.getElementById('checkoutArticleQrPanel');
+      const artLink = document.getElementById('checkoutArticleLink');
+      const artImg = document.getElementById('checkoutArticleQrImg');
+      if (artPanel) {
+        if (cfg.articleUrl) {
+          artPanel.style.display = 'block';
+          if (artLink) artLink.href = cfg.articleUrl;
+          if (artImg && cfg.articleQr) artImg.src = cfg.articleQr;
+        } else {
+          artPanel.style.display = 'none';
+        }
+      }
       document.getElementById('wechatRemarkTip').innerHTML =
         `扫码添加官方微信，备注暗号 <strong>【${cfg.remark}】</strong> 即可快速通过：`;
       syncWxCard(cfg.remark);
