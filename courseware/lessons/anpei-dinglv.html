@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>安培定律 · 3D 手势交互课件 | AetherViz Master</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+
+<style>
+:root{
+  --primary-gradient: linear-gradient(135deg,#3B82F6 0%,#0EA5E9 50%,#22D3EE 100%);
+  --primary-gradient-light: linear-gradient(135deg,#60A5FA 0%,#7DD3FC 50%,#67E8F9 100%);
+  --bg-gradient: linear-gradient(170deg,#0B1220 0%,#0E2A47 55%,#0B3A4A 100%);
+  --accent-cyan:#22D3EE; --accent-emerald:#34D399; --accent-amber:#FBBF24;
+  --accent-rose:#FB7185; --accent-orange:#FB923C; --accent-violet:#A78BFA;
+  --glass-bg: rgba(255,255,255,0.07);
+  --glass-border: rgba(120,190,255,0.18);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --text-primary:#F8FAFC; --text-secondary:#CBD5E1; --text-muted:#94A3B8;
+  --panel-bg: rgba(11,32,56,0.72);
+  --nav-bg: rgba(9,18,33,0.88);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  font-family:'Inter','PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  background:var(--bg-gradient); color:var(--text-primary);
+  display:flex; flex-direction:column;
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,0.03)}
+::-webkit-scrollbar-thumb{background:rgba(34,211,238,0.35);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(34,211,238,0.6)}
+
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;
+  box-shadow:var(--glass-shadow)}
+
+/* ---------- nav ---------- */
+#nav{height:58px;flex:0 0 58px;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:var(--nav-bg);border-bottom:1px solid var(--glass-border);z-index:40;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#nav .logo{width:34px;height:34px;border-radius:10px;background:var(--primary-gradient);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
+  box-shadow:0 4px 14px rgba(14,165,233,0.4);flex:0 0 auto}
+#nav h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+#nav .sub{font-size:11px;color:var(--text-muted);margin-top:1px;white-space:nowrap}
+.navbtn{height:34px;padding:0 13px;border-radius:10px;border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.06);color:var(--text-secondary);font-size:12.5px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.18s;white-space:nowrap;font-family:inherit}
+.navbtn:hover{background:rgba(34,211,238,0.18);color:#fff;border-color:rgba(34,211,238,0.45)}
+.navbtn:active{transform:translateY(1px)}
+.spacer{flex:1}
+
+/* ---------- layout ---------- */
+#main{flex:1;display:flex;min-height:0;overflow:hidden}
+#sidebar{width:326px;flex:0 0 326px;overflow-y:auto;padding:16px;
+  background:rgba(7,16,30,0.6);border-right:1px solid var(--glass-border);transition:margin-left .3s}
+#sidebar.collapsed{margin-left:-326px}
+#stage{flex:1;position:relative;min-width:0;overflow:hidden}
+#rightbar{width:348px;flex:0 0 348px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;
+  background:rgba(7,16,30,0.6);border-left:1px solid var(--glass-border)}
+
+h3.sec{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--accent-cyan);
+  margin:0 0 10px;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+h3.sec::before{content:'';width:3px;height:13px;border-radius:2px;background:var(--primary-gradient)}
+.card{padding:14px;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+p.body{font-size:12.8px;line-height:1.78;color:var(--text-secondary);margin:0 0 9px}
+p.body:last-child{margin-bottom:0}
+.hl{color:var(--accent-cyan);font-weight:600}
+.hl-amber{color:var(--accent-amber);font-weight:600}
+.hl-rose{color:var(--accent-rose);font-weight:600}
+.hl-green{color:var(--accent-emerald);font-weight:600}
+
+/* goals */
+.goal{display:flex;gap:9px;align-items:flex-start;font-size:12.6px;color:var(--text-secondary);
+  line-height:1.6;margin-bottom:8px;cursor:pointer;user-select:none}
+.goal input{appearance:none;width:16px;height:16px;flex:0 0 16px;margin-top:2px;border-radius:5px;
+  border:1.5px solid rgba(148,163,184,0.6);background:rgba(255,255,255,0.05);cursor:pointer;position:relative}
+.goal input:checked{background:var(--primary-gradient);border-color:transparent}
+.goal input:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:11px;color:#fff;font-weight:700}
+.goal.done span{text-decoration:line-through;opacity:.55}
+
+/* formula */
+.frow{padding:9px 10px;border-radius:10px;background:rgba(56,189,248,0.08);
+  border:1px solid rgba(56,189,248,0.18);margin-bottom:8px}
+.frow .flabel{font-size:11px;color:var(--text-muted);margin-bottom:4px;letter-spacing:.4px}
+.katex{font-size:1.02em!important}
+.frow.active{background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.4)}
+
+/* app cards */
+.app{display:flex;gap:8px;padding:8px;border-radius:9px;background:rgba(255,255,255,0.04);
+  margin-bottom:7px;font-size:12.2px;color:var(--text-secondary);line-height:1.55}
+.app .ico{font-size:16px;flex:0 0 auto}
+.link{color:var(--accent-cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.5);font-size:12.2px}
+.link:hover{color:#7DD3FC}
+
+/* ---------- stage ---------- */
+#canvas-container{position:absolute;inset:0}
+#hud{position:absolute;inset:0;pointer-events:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:700;
+  padding:2px 7px;border-radius:6px;background:rgba(6,20,38,0.82);border:1px solid rgba(120,190,255,.3);
+  white-space:nowrap;pointer-events:none;transition:opacity .2s}
+
+#tabs{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:7px;z-index:12;flex-wrap:wrap}
+.tab{padding:7px 13px;border-radius:11px;font-size:12.5px;cursor:pointer;
+  background:rgba(9,22,40,0.72);border:1px solid var(--glass-border);color:var(--text-secondary);
+  backdrop-filter:blur(10px);transition:.2s;white-space:nowrap;font-family:inherit}
+.tab:hover{color:#fff;border-color:rgba(34,211,238,.45)}
+.tab.on{background:var(--primary-gradient);color:#fff;border-color:transparent;
+  box-shadow:0 5px 16px rgba(14,165,233,.4);font-weight:600}
+
+#hint{position:absolute;left:12px;bottom:12px;z-index:12;padding:8px 12px;font-size:11.8px;
+  color:var(--text-secondary);background:rgba(9,22,40,.72);border:1px solid var(--glass-border);
+  border-radius:10px;backdrop-filter:blur(10px);max-width:330px;line-height:1.6}
+
+#verdict{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:20;
+  padding:10px 18px;border-radius:14px;font-size:14px;font-weight:700;
+  background:rgba(9,22,40,.9);border:1px solid var(--glass-border);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .25s, transform .25s;pointer-events:none;white-space:nowrap}
+#verdict.show{opacity:1}
+#verdict.ok{border-color:rgba(52,211,153,.6);color:var(--accent-emerald);box-shadow:0 8px 26px rgba(16,185,129,.25)}
+#verdict.bad{border-color:rgba(251,113,133,.6);color:var(--accent-rose);box-shadow:0 8px 26px rgba(244,63,94,.25)}
+#verdict.warn{border-color:rgba(251,191,36,.6);color:var(--accent-amber);box-shadow:0 8px 26px rgba(245,158,11,.25)}
+
+/* ---------- controls ---------- */
+.ctl{margin-bottom:13px}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ctl-head label{font-size:12.3px;color:var(--text-secondary)}
+.ctl-head .val{font-size:12.3px;font-weight:700;color:var(--accent-cyan);
+  font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:5px;border-radius:6px;
+  background:rgba(255,255,255,0.16);outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:var(--primary-gradient-light);cursor:pointer;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 2px 8px rgba(14,165,233,.55)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:#22D3EE;cursor:pointer;border:2px solid #fff}
+
+.seg{display:flex;gap:5px;background:rgba(255,255,255,0.05);padding:4px;border-radius:11px;margin-bottom:12px}
+.seg button{flex:1;padding:6px 4px;border-radius:8px;border:none;background:transparent;
+  color:var(--text-muted);font-size:11.6px;cursor:pointer;font-family:inherit;transition:.18s}
+.seg button.on{background:var(--primary-gradient);color:#fff;font-weight:600}
+.seg button:hover:not(.on){color:#fff}
+
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12.3px;
+  color:var(--text-secondary);cursor:pointer;user-select:none}
+.sw{width:38px;height:21px;border-radius:12px;background:rgba(255,255,255,0.14);position:relative;
+  transition:.22s;flex:0 0 38px}
+.sw::after{content:'';position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:.22s}
+.toggle.on .sw{background:var(--primary-gradient)}
+.toggle.on .sw::after{left:19.5px}
+.toggle.on{color:#fff}
+
+.btnrow{display:flex;gap:7px;margin-top:4px}
+.btn{flex:1;padding:8px;border-radius:10px;border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.07);color:var(--text-secondary);font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:.18s;font-family:inherit}
+.btn:hover{background:rgba(34,211,238,0.18);color:#fff}
+.btn.primary{background:var(--primary-gradient);color:#fff;border-color:transparent;font-weight:600}
+
+/* readout */
+.ro{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:12.2px;
+  padding:9px 11px;border-radius:10px;background:rgba(255,255,255,0.045);margin-bottom:7px}
+.ro .k{color:var(--text-muted)}
+.ro .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.bigbox{padding:12px;border-radius:12px;background:rgba(251,191,36,0.1);
+  border:1px solid rgba(251,191,36,0.32);text-align:center;margin-bottom:9px}
+.bigbox .num{font-size:23px;font-weight:800;color:var(--accent-amber);font-variant-numeric:tabular-nums;line-height:1.15}
+.bigbox .cap{font-size:11.4px;color:var(--text-muted);margin-top:3px}
+.bigbox.match{background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.4)}
+.bigbox.match .num{color:var(--accent-emerald)}
+.bigbox.fail{background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.4)}
+.bigbox.fail .num{color:var(--accent-rose)}
+
+/* camera */
+#camcard .video-wrap{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+  background:#08111f;border:1px solid var(--glass-border)}
+#camcard video,#camcard canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#camcard video{transform:scaleX(-1)}
+#camcard canvas{transform:scaleX(-1)}
+.cam-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;color:var(--text-muted);font-size:12px;text-align:center;padding:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#475569;display:inline-block;flex:0 0 8px}
+.dot.live{background:var(--accent-emerald);box-shadow:0 0 8px var(--accent-emerald);animation:pulse 1.4s infinite}
+.dot.err{background:var(--accent-rose)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.gname{font-size:15px;font-weight:800;letter-spacing:.5px}
+.gmap{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.7px;color:var(--text-muted);margin-top:8px}
+.gmap b{color:var(--text-secondary);font-weight:600}
+
+/* quiz */
+#quiz{position:absolute;right:14px;bottom:14px;width:360px;max-height:392px;z-index:30;
+  display:flex;flex-direction:column;transition:.3s;overflow:hidden}
+#quiz.min{width:56px;height:56px;max-height:56px;border-radius:50%;cursor:pointer;
+  align-items:center;justify-content:center;padding:0}
+#quiz.min .qbody{display:none}
+#quiz.min .qhead{display:none}
+#quiz.min .qfab{display:flex!important}
+.qfab{display:none!important;align-items:center;justify-content:center;font-size:22px;width:100%;height:100%}
+.qhead{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;
+  border-bottom:1px solid var(--glass-border);flex:0 0 auto}
+.qhead .t{font-size:13px;font-weight:700}
+.qhead button{background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:15px;padding:2px 5px}
+.qhead button:hover{color:#fff}
+.qbody{padding:12px 14px;overflow-y:auto;font-size:12.4px;color:var(--text-secondary);line-height:1.6}
+.opt{display:block;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,0.05);
+  margin-bottom:6px;cursor:pointer;border:1px solid transparent;transition:.16s}
+.opt:hover{background:rgba(34,211,238,0.14)}
+.opt.right{background:rgba(52,211,153,0.18);border-color:rgba(52,211,153,.5);color:#A7F3D0}
+.opt.wrong{background:rgba(251,113,133,0.18);border-color:rgba(251,113,133,.5);color:#FECDD3}
+.opt.locked{cursor:default;pointer-events:none}
+.fb{font-size:12px;padding:8px 10px;border-radius:9px;margin-top:6px;line-height:1.6}
+.fb.ok{background:rgba(52,211,153,0.14);color:#A7F3D0}
+.fb.no{background:rgba(251,113,133,0.14);color:#FECDD3}
+
+/* toast */
+#toasts{position:absolute;top:66px;right:14px;z-index:60;display:flex;flex-direction:column;gap:8px;
+  align-items:flex-end;pointer-events:none}
+.toast{padding:9px 14px;border-radius:11px;font-size:12.5px;background:rgba(9,22,40,.92);
+  border:1px solid rgba(34,211,238,.4);color:#E2E8F0;backdrop-filter:blur(10px);
+  animation:slideIn .28s ease;max-width:290px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:200;background:rgba(3,8,16,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}
+#modal .box{max-width:560px;width:100%;max-height:80vh;overflow-y:auto;padding:24px}
+
+#sbToggle{position:absolute;left:12px;top:12px;z-index:35;display:none}
+#sidebar.collapsed ~ #stage #sbToggle{display:block}
+.foot{font-size:11.4px;color:var(--text-muted);text-align:center;padding:14px 10px 18px;line-height:1.7}
+
+@media(max-width:1180px){
+  #sidebar{position:absolute;left:0;top:0;bottom:0;z-index:50}
+  #rightbar{position:absolute;right:0;top:0;bottom:0;z-index:50}
+}
+@media(max-width:820px){
+  #main{flex-direction:column}
+  #sidebar{width:290px;flex:0 0 290px}
+  #rightbar{width:300px;flex:0 0 300px}
+  #nav h1{font-size:14px}#nav .sub{display:none}
+  #quiz{width:calc(100% - 28px);max-height:44vh}
+  #hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">A</div>
+  <div>
+    <h1>安培定律 · 右手定则与环路定理</h1>
+    <div class="sub">Ampère's Law · 3D 手势交互实验台</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="navbtn" id="btnSidebar">☰ 知识栏</button>
+  <button class="navbtn" id="btnReset">↺ 重置</button>
+  <button class="navbtn" id="btnRandom">🎲 随机实验</button>
+  <button class="navbtn" id="btnFull">⛶ 全屏</button>
+  <button class="navbtn" id="btnAbout">ⓘ 关于</button>
+</nav>
+
+<div id="main">
+
+  <!-- ============ 左侧知识栏 ============ -->
+  <aside id="sidebar">
+    <div class="card glass">
+      <h3 class="sec">学习目标</h3>
+      <label class="goal"><input type="checkbox" id="g1"><span>会用<b class="hl">右手螺旋定则</b>判断直导线、环形电流、通电螺线管的磁场方向</span></label>
+      <label class="goal"><input type="checkbox" id="g2"><span>理解为什么安培环路定理要求<b class="hl">稳恒电流</b>与<b class="hl">高度对称</b></span></label>
+      <label class="goal"><input type="checkbox" id="g3"><span>能解释：环路内电流变，∮ 变；<b class="hl-amber">环路形状变，∮ 不变</b></span></label>
+      <label class="goal"><input type="checkbox" id="g4"><span>能解释：导线在环外时，<b class="hl-rose">∮ = 0 但 B ≠ 0</b> 的反直觉结论</span></label>
+    </div>
+
+    <div class="card glass">
+      <h3 class="sec">核心公式</h3>
+      <div class="frow" id="f-bs"><div class="flabel">毕奥–萨伐尔定律（课件算法内核）</div>
+        <div class="math">\(d\mathbf B=\dfrac{\mu_0 I}{4\pi}\dfrac{d\boldsymbol\ell\times\hat{\mathbf r}}{r^2}\)</div></div>
+      <div class="frow" id="f-amp"><div class="flabel">安培环路定理</div>
+        <div class="math">\(\displaystyle\oint_L \mathbf B\cdot d\boldsymbol\ell=\mu_0\sum I_{\text{内}}\)</div></div>
+      <div class="frow" id="f-wire"><div class="flabel">长直导线</div>
+        <div class="math">\(B=\dfrac{\mu_0 I}{2\pi r}\)</div></div>
+      <div class="frow" id="f-sol"><div class="flabel">长螺线管内部</div>
+        <div class="math">\(B=\mu_0 n I,\qquad n=\dfrac{N}{L}\)</div></div>
+      <div class="frow" id="f-force"><div class="flabel">安培力</div>
+        <div class="math">\(\mathbf F=I\boldsymbol\ell\times\mathbf B\)</div></div>
+    </div>
+
+    <div class="card glass">
+      <h3 class="sec">原理讲解</h3>
+      <div id="explain"></div>
+    </div>
+
+    <div class="card glass">
+      <h3 class="sec">真实世界应用</h3>
+      <div class="app"><span class="ico">🧲</span><div><b>MRI 超导磁体</b>：螺线管公式直接决定 1.5T / 3T 主磁体的匝密度与电流。</div></div>
+      <div class="app"><span class="ico">🔌</span><div><b>电流互感器 / 钳形表</b>：钳口就是一条安培环路，套住几根线就测到几根的<i>代数和</i>——火零线一起钳，读数归零。</div></div>
+      <div class="app"><span class="ico">🚄</span><div><b>磁悬浮与电磁铁</b>：安培力 \(F=ILB\) 是电磁炮、音圈电机、继电器驱动的计算基础。</div></div>
+      <div class="app"><span class="ico">📡</span><div><b>同轴电缆</b>：内外导体电流等大反向，环路外 ∮ 恒为 0，所以信号不外泄、不受扰。</div></div>
+    </div>
+
+    <div class="card glass">
+      <h3 class="sec">扩展阅读</h3>
+      <p class="body">· <a class="link" href="https://en.wikipedia.org/wiki/Amp%C3%A8re%27s_circuital_law" target="_blank" rel="noopener">Ampère's circuital law — Wikipedia</a><br>
+      · <a class="link" href="https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law" target="_blank" rel="noopener">Biot–Savart law — Wikipedia</a><br>
+      · <a class="link" href="https://en.wikipedia.org/wiki/Right-hand_rule" target="_blank" rel="noopener">Right-hand rule — Wikipedia</a><br>
+      · 进阶：<span class="hl">位移电流</span>——麦克斯韦补上的那一笔，∮B·dl = μ₀(I + ε₀dΦ_E/dt)</p>
+    </div>
+  </aside>
+
+  <!-- ============ 中央舞台 ============ -->
+  <section id="stage">
+    <div id="canvas-container"></div>
+    <svg id="hud"></svg>
+    <div id="labels"></div>
+
+    <div id="tabs">
+      <button class="tab on" data-m="straight">① 长直导线</button>
+      <button class="tab" data-m="ring">② 环形电流</button>
+      <button class="tab" data-m="solenoid">③ 通电螺线管</button>
+      <button class="tab" data-m="lab">④ 环路定理实验室</button>
+    </div>
+
+    <div id="verdict"></div>
+    <div id="toasts"></div>
+    <div id="hint"></div>
+
+    <!-- 测验 -->
+    <div id="quiz" class="glass">
+      <div class="qhead">
+        <div class="t">🧠 随堂小测</div>
+        <div>
+          <button id="qNext" title="换一题">↻</button>
+          <button id="qMin" title="收起">✕</button>
+        </div>
+      </div>
+      <div class="qbody" id="qBody"></div>
+      <div class="qfab">🧠</div>
+    </div>
+  </section>
+
+  <!-- ============ 右侧控制栏 ============ -->
+  <aside id="rightbar">
+    <div class="card glass" style="margin-bottom:0">
+      <h3 class="sec">实时读数</h3>
+      <div class="bigbox" id="bigBox">
+        <div class="num" id="bigNum">—</div>
+        <div class="cap" id="bigCap">∮B·dl（环路积分）</div>
+      </div>
+      <div class="ro"><span class="k">μ₀·ΣI<sub>内</sub>（理论值）</span><span class="v" id="roTheory">—</span></div>
+      <div class="ro"><span class="k">包围电流 ΣI<sub>内</sub></span><span class="v" id="roIenc">—</span></div>
+      <div class="ro"><span class="k">相对偏差</span><span class="v" id="roErr">—</span></div>
+      <div class="ro"><span class="k">探测点 |B|</span><span class="v" id="roB">—</span></div>
+      <div class="ro"><span class="k">该点 B·dℓ/ds</span><span class="v" id="roBdl">—</span></div>
+      <div class="ro"><span class="k">环路周长 L</span><span class="v" id="roLen">—</span></div>
+    </div>
+
+    <div class="card glass" id="camcard" style="margin-bottom:0">
+      <h3 class="sec">✋ 摄像头手势</h3>
+      <div class="video-wrap">
+        <video id="camVideo" playsinline muted></video>
+        <canvas id="camCanvas"></canvas>
+        <div class="cam-off" id="camOff">
+          <div style="font-size:26px">📷</div>
+          <div>摄像头未开启<br><span style="font-size:11px;opacity:.7">画面只在本地处理，不上传</span></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:9px">
+        <span class="dot" id="camDot"></span>
+        <span class="gname" id="gName">未识别</span>
+        <span class="spacer" style="flex:1"></span>
+        <span style="font-size:11px;color:var(--text-muted)" id="gHand">—</span>
+      </div>
+      <div class="gmap">
+        <b>👍 竖拇指</b><span>定电流方向（并对右手做判定）</span>
+        <b>🤏 捏合</b><span>手指开合调电流大小</span>
+        <b>✌️ 两指</b><span>切换到下一个模块</span>
+        <b>✊ 握拳 / ✋ 张开</b><span>暂停 / 继续</span>
+        <b>☝️ 食指</b><span>拖动探测点绕环路走</span>
+      </div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn primary" id="btnCam">开启摄像头</button>
+        <button class="btn" id="btnChallenge">🏅 手势挑战</button>
+      </div>
+      <div id="chalBox" style="display:none;margin-top:9px;padding:9px;border-radius:10px;
+           background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);font-size:12px;line-height:1.6">
+        <div id="chalText"></div>
+        <div style="margin-top:5px;color:var(--text-muted)">连对：<b class="hl-amber" id="chalScore">0</b></div>
+      </div>
+    </div>
+
+    <div class="card glass" style="margin-bottom:0">
+      <h3 class="sec">实验参数</h3>
+      <div class="ctl">
+        <div class="ctl-head"><label>电流大小 I</label><span class="val" id="vI">5.0 A</span></div>
+        <input type="range" id="sI" min="0" max="12" step="0.1" value="5">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label>安培环路尺度</label><span class="val" id="vR">0.45 m</span></div>
+        <input type="range" id="sR" min="0.12" max="1.2" step="0.01" value="0.45">
+      </div>
+      <div class="ctl" id="ctlT">
+        <div class="ctl-head"><label>探测点位置 s/L</label><span class="val" id="vT">0.00</span></div>
+        <input type="range" id="sT" min="0" max="1" step="0.002" value="0">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label>动画速度</label><span class="val" id="vS">1.0×</span></div>
+        <input type="range" id="sS" min="0" max="3" step="0.1" value="1">
+      </div>
+      <div class="ctl" id="ctlTurns" style="display:none">
+        <div class="ctl-head"><label>螺线管匝数 N</label><span class="val" id="vN">10</span></div>
+        <input type="range" id="sN" min="3" max="24" step="1" value="10">
+      </div>
+      <div class="ctl" id="ctlSolL" style="display:none">
+        <div class="ctl-head"><label>螺线管长度 L</label><span class="val" id="vL">1.20 m</span></div>
+        <input type="range" id="sL" min="0.4" max="2.2" step="0.05" value="1.2">
+      </div>
+      <div class="ctl" id="ctlWireLen" style="display:none">
+        <div class="ctl-head"><label>导线长度（有限）</label><span class="val" id="vWL">3.0 m</span></div>
+        <input type="range" id="sWL" min="0.4" max="8" step="0.1" value="3">
+      </div>
+      <div class="ctl" id="ctlRingR" style="display:none">
+        <div class="ctl-head"><label>环形电流半径 a</label><span class="val" id="vRR">0.35 m</span></div>
+        <input type="range" id="sRR" min="0.15" max="0.7" step="0.01" value="0.35">
+      </div>
+
+      <div class="seg" id="dirSeg" style="margin-top:12px">
+        <button data-d="1" class="on">电流 +Z ↑</button>
+        <button data-d="-1">电流 −Z ↓</button>
+      </div>
+      <div class="seg" id="shapeSeg">
+        <button data-s="circle" class="on">圆形</button>
+        <button data-s="rect">矩形</button>
+        <button data-s="star">星形</button>
+        <button data-s="free">自由拖拽</button>
+      </div>
+
+      <div class="toggle on" id="tgLines"><span>显示磁感线</span><div class="sw"></div></div>
+      <div class="toggle on" id="tgVec"><span>显示 B / dℓ 矢量</span><div class="sw"></div></div>
+      <div class="toggle on" id="tgLoop"><span>显示安培环路</span><div class="sw"></div></div>
+      <div class="toggle on" id="tgCurrent"><span>显示电流载流子</span><div class="sw"></div></div>
+      <div class="toggle" id="tgFinite"><span>有限长导线（破坏稳恒）</span><div class="sw"></div></div>
+
+      <div class="btnrow">
+        <button class="btn" id="btnPlay">⏸ 暂停</button>
+        <button class="btn" id="btnStep">⏭ 单步</button>
+      </div>
+    </div>
+
+    <div class="foot">
+      由 AetherViz Master 为你生成 ❤️<br>
+      <span style="opacity:.7">别怕搞坏它——每个按钮都值得一按。</span>
+    </div>
+  </aside>
+</div>
+
+<div id="modal">
+  <div class="box glass">
+    <h2 style="margin:0 0 14px;font-size:19px">关于这个课件</h2>
+    <p class="body">这是一份<b class="hl">安培定律</b>的 3D 手势交互课件，覆盖从<b>右手螺旋定则</b>到<b>安培环路定理</b>的完整路径。</p>
+    <p class="body" style="margin-top:10px"><b>算法内核：</b>课件里的磁场不是预设动画，而是把每根导体离散成上百段，按
+      <b class="hl">毕奥–萨伐尔定律</b>逐段做矢量叉积求和，现场算出来的。所以「∮B·dl」和「μ₀ΣI<sub>内</sub>」那两个数字是<b class="hl-green">真实独立的两次计算</b>——
+      环路积分走的是磁场，包围电流走的是几何穿透计数。它们能对上，才是定理真的成立。</p>
+    <p class="body" style="margin-top:10px"><b>建议玩法：</b>先去④环路定理实验室，把导线拖出环路看 ∮ 掉成 0 而 B 还在；
+      再打开「有限长导线」看定理怎么失效。这两个反例比公式本身更值钱。</p>
+    <p class="body" style="margin-top:10px"><b>摄像头：</b>MediaPipe 手部关键点全部在浏览器本地推理，
+      不上传任何画面，关掉页面即失效。不授权也能玩，鼠标拖拽 / 滚轮 / 触屏完全等价。</p>
+    <div style="text-align:right;margin-top:18px">
+      <button class="btn primary" id="btnCloseModal" style="flex:0 0 auto;padding:9px 22px">明白了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   安培定律 · 3D 手势交互课件
+   引擎：数值 Biot–Savart（导体离散化求和）
+   ========================================================================= */
+
+const MU0 = 4 * Math.PI * 1e-7;
+const UP  = new THREE.Vector3(0, 1, 0);
+
+/* ---------------- 状态 ---------------- */
+const DEFAULT = {
+  module:'straight', I:5, dir:1, finite:false, wireLen:3.0,
+  ringR:0.35, solR:0.22, turns:10, solLen:1.2,
+  loopR:0.45, probeT:0, speed:1,
+  showLines:true, showVec:true, showLoop:true, showCur:true,
+  playing:true, shape:'circle',
+  free:null,
+  wires:[{x:-0.34,y:0.02,I:4,dir:1},{x:0.34,y:-0.02,I:3,dir:-1}]
+};
+let S = JSON.parse(JSON.stringify(DEFAULT));
+
+const $ = id => document.getElementById(id);
+
+/* =========================================================================
+   1. 物理引擎
+   ========================================================================= */
+
+/** 把导体离散成折线点列（每种模块一个生成器） */
+function buildConductors(){
+  const cs = [];
+  if(S.module === 'straight'){
+    const L = S.finite ? S.wireLen : 20.0;
+    const N = S.finite ? 80 : 240;
+    const pts = [];
+    for(let i=0;i<=N;i++) pts.push(new THREE.Vector3(0,0,-L/2 + L*i/N));
+    cs.push({pts, I:S.I*S.dir, kind:'wire', id:0});
+  }
+  else if(S.module === 'ring'){
+    const N = 160, pts = [];
+    for(let i=0;i<=N;i++){
+      const a = 2*Math.PI*i/N;
+      pts.push(new THREE.Vector3(S.ringR*Math.cos(a), S.ringR*Math.sin(a), 0));
+    }
+    cs.push({pts, I:S.I*S.dir, kind:'ring', id:0});
+  }
+  else if(S.module === 'solenoid'){
+    // 起点偏移半匝（a 从 π 开始）：让导线两端落在 x = −R 而不是 +R，
+    // 这样矩形环路能干净地套住正好 N 个穿透点，ΣI = N·I 精确成立。
+    const N = S.turns*36, pts = [];
+    for(let i=0;i<=N;i++){
+      const t = i/N, a = Math.PI + 2*Math.PI*S.turns*t;
+      pts.push(new THREE.Vector3(S.solR*Math.cos(a), S.solR*Math.sin(a), -S.solLen/2 + S.solLen*t));
+    }
+    cs.push({pts, I:S.I*S.dir, kind:'solenoid', id:0});
+  }
+  else if(S.module === 'lab'){
+    const L = 16.0, N = 180;
+    S.wires.forEach((w,i)=>{
+      const pts = [];
+      for(let k=0;k<=N;k++) pts.push(new THREE.Vector3(w.x, w.y, -L/2 + L*k/N));
+      cs.push({pts, I:w.I*w.dir, kind:'wire', id:i, wx:w.x, wy:w.y});
+    });
+  }
+  return cs;
+}
+
+/** 数值毕奥–萨伐尔：某点的磁感应强度（特斯拉） */
+function fieldAt(p, cs){
+  const B = new THREE.Vector3();
+  const dl = new THREE.Vector3(), r = new THREE.Vector3(), cr = new THREE.Vector3(), mid = new THREE.Vector3();
+  for(const c of cs){
+    const n = c.pts.length;
+    for(let i=0;i<n-1;i++){
+      const a = c.pts[i], b = c.pts[i+1];
+      dl.subVectors(b, a);
+      mid.addVectors(a, b).multiplyScalar(0.5);
+      r.subVectors(p, mid);
+      const r2 = r.lengthSq();
+      if(r2 < 1e-4) continue;                 // 避免奇点
+      const rl = Math.sqrt(r2);
+      cr.crossVectors(dl, r);
+      B.addScaledVector(cr, MU0 * c.I / (4*Math.PI) / (rl * r2));
+    }
+  }
+  return B;
+}
+
+/** 生成安培环路多边形（3D 闭合折线）。返回 Vector3 数组（不重复首点） */
+function buildLoopPoly(){
+  const R = S.loopR, pts = [];
+  if(S.shape === 'circle'){
+    const N = 96;
+    for(let i=0;i<N;i++){ const a = 2*Math.PI*i/N; pts.push(new THREE.Vector3(R*Math.cos(a), R*Math.sin(a), 0)); }
+  } else if(S.shape === 'rect'){
+    const h = R*0.85, N = 24;   // 周长相近的方形
+    const corners = [new THREE.Vector3(-h,-h,0), new THREE.Vector3(h,-h,0), new THREE.Vector3(h,h,0), new THREE.Vector3(-h,h,0)];
+    for(let e=0;e<4;e++){
+      const a = corners[e], b = corners[(e+1)%4];
+      for(let k=0;k<N/4;k++) pts.push(a.clone().lerp(b, k/(N/4)));
+    }
+  } else if(S.shape === 'star'){
+    const N = 60;
+    for(let i=0;i<N;i++){
+      const a = 2*Math.PI*i/N;
+      const rr = R * (0.55 + 0.45*Math.abs(Math.cos(2.5*a)));
+      pts.push(new THREE.Vector3(rr*Math.cos(a), rr*Math.sin(a), 0));
+    }
+  } else {
+    pts.push(...(S.free || defaultFree()).map(p => p.clone()));
+  }
+  if(S.module === 'solenoid'){
+    // 教材经典矩形环路：内侧边贴着轴线，外侧边绕到管外。
+    // 长度取 l = L − L/(2N)：两条短边正好落在相邻两次穿透的正中间，
+    // 与导线保持 R 的距离（避开 1/r² 奇点），同时恰好套住 N 个穿透点 → ΣI = N·I
+    const l = S.solLen - S.solLen/(2*S.turns), halfZ = l/2;
+    const d = Math.max(S.solR*1.9, S.loopR*0.9);
+    const M = 16, g = [];
+    for(let i=0;i<M;i++) g.push(new THREE.Vector3(0,       0, -halfZ + l*i/M));
+    for(let i=0;i<M;i++) g.push(new THREE.Vector3(d*i/M,   0,  halfZ));
+    for(let i=0;i<M;i++) g.push(new THREE.Vector3(d,       0,  halfZ - l*i/M));
+    for(let i=0;i<M;i++) g.push(new THREE.Vector3(d-d*i/M, 0, -halfZ));
+    return g;
+  }
+  if(S.module === 'ring'){
+    // 环面内的同心圆：与环形电流共面 → 不穿过电流，ΣI = 0，∮ = 0
+    // 半径避开导线本身，否则采样点会撞上 1/r² 奇点
+    let RR = R;
+    if(Math.abs(RR - S.ringR) < 0.09) RR = S.ringR + 0.09;
+    const N = 96, g = [];
+    for(let i=0;i<N;i++){ const a = 2*Math.PI*i/N; g.push(new THREE.Vector3(RR*Math.cos(a), RR*Math.sin(a), 0)); }
+    return g;
+  }
+  return pts;
+}
+function defaultFree(){
+  const R = S.loopR, out = [];
+  const N = 10;
+  for(let i=0;i<N;i++){
+    const a = 2*Math.PI*i/N;
+    const rr = R*(0.8 + 0.35*Math.sin(i*2.1));
+    out.push(new THREE.Vector3(rr*Math.cos(a), rr*Math.sin(a), 0));
+  }
+  return out;
+}
+
+/** 把闭合折线按弧长均匀采样 */
+function sampleLoop(poly, n){
+  const edges = []; let total = 0;
+  for(let i=0;i<poly.length;i++){
+    const a = poly[i], b = poly[(i+1)%poly.length];
+    const L = a.distanceTo(b);
+    if(L < 1e-9) continue;
+    edges.push({a, b, L, acc:total}); total += L;
+  }
+  const out = [];
+  if(total < 1e-9) return {samples:out, total:0};
+  for(let i=0;i<n;i++){
+    const target = total * i / n;
+    let e = edges[edges.length-1], rem = total - e.acc;
+    for(const ed of edges){ if(target <= ed.acc + ed.L){ e = ed; rem = target - ed.acc; break; } }
+    const f = Math.min(1, Math.max(0, rem / e.L));
+    const p = e.a.clone().lerp(e.b, f);
+    const tan = e.b.clone().sub(e.a).normalize();
+    out.push({p, tan, ds: total/n, s: target});
+  }
+  return {samples:out, total};
+}
+
+/** 环路包围的净电流：几何穿透计数（与磁场无关，独立计算） */
+function computeIenc(poly, cs){
+  if(poly.length < 3) return {Ienc:0, n:new THREE.Vector3(0,0,1), c:new THREE.Vector3()};
+  // Newell 法求平面法向（与遍历方向一致）
+  const n = new THREE.Vector3(), c = new THREE.Vector3();
+  for(let i=0;i<poly.length;i++){
+    const a = poly[i], b = poly[(i+1)%poly.length];
+    n.x += (a.y-b.y)*(a.z+b.z);
+    n.y += (a.z-b.z)*(a.x+b.x);
+    n.z += (a.x-b.x)*(a.y+b.y);
+    c.add(a);
+  }
+  if(n.lengthSq() < 1e-18) n.set(0,0,1); else n.normalize();
+  c.divideScalar(poly.length);
+
+  let u = new THREE.Vector3(1,0,0);
+  if(Math.abs(n.dot(u)) > 0.9) u.set(0,1,0);
+  u.sub(n.clone().multiplyScalar(n.dot(u))).normalize();
+  const v = new THREE.Vector3().crossVectors(n, u).normalize();
+
+  const to2 = p => { const d = p.clone().sub(c); return [d.dot(u), d.dot(v)]; };
+  const poly2 = poly.map(to2);
+
+  let Ienc = 0;
+  for(const cond of cs){
+    for(let i=0;i<cond.pts.length-1;i++){
+      const a = cond.pts[i], b = cond.pts[i+1];
+      const da = a.clone().sub(c).dot(n), db = b.clone().sub(c).dot(n);
+      // 「0 视作正号」——这里绝不能用 |d|<eps 直接跳过：
+      // 导线离散采样点常常恰好落在环路平面上（d 恰为 0），
+      // 一旦跳过，ΣI内 会被恒算成 0，安培环路定理当场假失效。
+      if((da >= 0) === (db >= 0)) continue;
+      const t = da / (da - db);
+      const x = a.clone().lerp(b, t);
+      if(pointInPoly(to2(x), poly2)){
+        const sign = Math.sign(b.clone().sub(a).dot(n));
+        Ienc += sign * cond.I;
+      }
+    }
+  }
+  return {Ienc, n, c};
+}
+function pointInPoly(pt, poly){
+  let inside = false;
+  for(let i=0, j=poly.length-1; i<poly.length; j=i++){
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if(((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+/** 沿环路做积分：∮ B·dl，同时得到被积函数 g(s)=B·t̂ 与累积曲线 */
+function integrate(poly, cs, n){
+  const {samples, total} = sampleLoop(poly, n);
+  let sum = 0;
+  const g = new Float64Array(n), cum = new Float64Array(n+1);
+  for(let i=0;i<n;i++){
+    const sm = samples[i];
+    const B = fieldAt(sm.p, cs);
+    const d = B.dot(sm.ds ? sm.tan.clone().multiplyScalar(sm.ds) : sm.tan);
+    g[i] = B.dot(sm.tan);
+    sum += d; cum[i+1] = sum;
+  }
+  return {samples, total, circ:sum, g, cum, n};
+}
+
+/** 磁感线追踪（RK2 归一化场线积分） */
+function traceLine(seed, sign, cs, maxSteps=520, h=0.018){
+  const pts = []; let p = seed.clone();
+  for(let i=0;i<maxSteps;i++){
+    const B = fieldAt(p, cs);
+    const m = B.length();
+    if(m < 1e-11) break;
+    const v1 = B.clone().multiplyScalar(sign/m);
+    const pm = p.clone().addScaledVector(v1, h*0.5);
+    const B2 = fieldAt(pm, cs);
+    const m2 = B2.length();
+    if(m2 < 1e-11) break;
+    p.addScaledVector(B2.clone().multiplyScalar(sign/m2), h);
+    pts.push(p.clone());
+    if(p.lengthSq() > 49) break;             // 跑太远，收手
+    if(i > 40 && p.distanceTo(seed) < h*1.2) break;  // 闭合了
+  }
+  return pts;
+}
+
+/* =========================================================================
+   2. Three.js 场景
+   ========================================================================= */
+const container = $('canvas-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xbfe6ff, 0x0b1a2e, 0.85));
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.75);
+dirLight.position.set(2.2, 3.4, 2.6); scene.add(dirLight);
+const rim = new THREE.DirectionalLight(0x22d3ee, 0.35); rim.position.set(-2.5,-1.2,-2); scene.add(rim);
+
+// 地面网格
+const grid = new THREE.GridHelper(4, 20, 0x2a5a80, 0x183048);
+grid.material.transparent = true; grid.material.opacity = 0.5;
+scene.add(grid);
+const axes = new THREE.AxesHelper(0.55); axes.material.transparent = true; axes.material.opacity = 0.65; scene.add(axes);
+
+/* ---- 极简轨道控制（支持触屏 / 双指缩放） ---- */
+class Orbit{
+  constructor(cam, dom){
+    this.cam = cam; this.dom = dom;
+    this.target = new THREE.Vector3(0,0,0);
+    this.radius = 2.3; this.theta = 0.85; this.phi = 1.12;
+    this.tR = this.radius; this.tTheta = this.theta; this.tPhi = this.phi;
+    this.enabled = true;
+    this.ptrs = new Map(); this.lastPinch = 0;
+    dom.addEventListener('pointerdown', e=>this.down(e));
+    dom.addEventListener('pointermove', e=>this.move(e));
+    dom.addEventListener('pointerup',   e=>this.up(e));
+    dom.addEventListener('pointercancel', e=>this.up(e));
+    dom.addEventListener('wheel', e=>{ e.preventDefault(); this.tR = clamp(this.tR*(1 + Math.sign(e.deltaY)*0.11), 0.7, 9); }, {passive:false});
+    dom.addEventListener('contextmenu', e=>e.preventDefault());
+    this.apply();
+  }
+  down(e){
+    if(!this.enabled) return;
+    this.dom.setPointerCapture(e.pointerId);
+    this.ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  }
+  move(e){
+    const p = this.ptrs.get(e.pointerId); if(!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if(this.ptrs.size === 1){
+      this.tTheta -= dx*0.006;
+      this.tPhi = clamp(this.tPhi - dy*0.006, 0.12, Math.PI-0.12);
+    } else if(this.ptrs.size === 2){
+      const arr = [...this.ptrs.values()];
+      const d = Math.hypot(arr[0].x-arr[1].x, arr[0].y-arr[1].y);
+      if(this.lastPinch) this.tR = clamp(this.tR * (this.lastPinch/d), 0.7, 9);
+      this.lastPinch = d;
+    }
+  }
+  up(e){ this.ptrs.delete(e.pointerId); if(this.ptrs.size < 2) this.lastPinch = 0; }
+  apply(){
+    this.radius += (this.tR - this.radius)*0.14;
+    this.theta  += (this.tTheta - this.theta)*0.16;
+    this.phi    += (this.tPhi - this.phi)*0.16;
+    const r = this.radius, sp = Math.sin(this.phi);
+    this.cam.position.set(
+      this.target.x + r*sp*Math.sin(this.theta),
+      this.target.y + r*Math.cos(this.phi),
+      this.target.z + r*sp*Math.cos(this.theta));
+    this.cam.lookAt(this.target);
+  }
+  frame(r){ this.tR = clamp(r, 0.7, 9); }
+}
+const clamp = (v,a,b)=>Math.max(a, Math.min(b, v));
+const orbit = new Orbit(camera, renderer.domElement);
+
+/* ---- 3D 对象容器 ---- */
+const gConductor = new THREE.Group(); scene.add(gConductor);
+const gCarriers  = new THREE.Group(); scene.add(gCarriers);
+const gLines     = new THREE.Group(); scene.add(gLines);
+const gFlow      = new THREE.Group(); scene.add(gFlow);
+const gLoop      = new THREE.Group(); scene.add(gLoop);
+const gProbe     = new THREE.Group(); scene.add(gProbe);
+const gHandles   = new THREE.Group(); scene.add(gHandles);
+
+let CONDUCTORS = [], POLY = [], INT = null, IENC = null;
+let flowGroups = [], carrierMeshes = [], wireMeshes = [];
+
+const matWire = new THREE.MeshStandardMaterial({color:0xf59e0b, metalness:0.35, roughness:0.35, emissive:0x4a2a00, emissiveIntensity:0.5});
+const matWireNeg = new THREE.MeshStandardMaterial({color:0x38bdf8, metalness:0.35, roughness:0.35, emissive:0x06334d, emissiveIntensity:0.5});
+
+function clearGroup(g){
+  while(g.children.length){
+    const c = g.children.pop();
+    c.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose&&m.dispose()); });
+  }
+}
+
+/** 用 TubeGeometry 画导体 */
+function buildConductorMeshes(){
+  clearGroup(gConductor); clearGroup(gCarriers); wireMeshes = []; carrierMeshes = [];
+  for(const c of CONDUCTORS){
+    const curve = new THREE.CatmullRomCurve3(c.pts);
+    const straight = (c.kind === 'wire');
+    const geo = new THREE.TubeGeometry(curve, Math.min(240, c.pts.length), straight?0.022:0.014, 10, false);
+    const m = new THREE.Mesh(geo, c.I >= 0 ? matWire : matWireNeg);
+    m.castShadow = true;
+    gConductor.add(m);
+    wireMeshes.push({mesh:m, cond:c});
+
+    // 载流子（表示电流方向的小球）
+    if(S.showCur){
+      const N = c.kind === 'wire' ? 26 : 46;
+      const cg = new THREE.SphereGeometry(straight?0.028:0.022, 8, 8);
+      const cm = new THREE.MeshBasicMaterial({color: c.I >= 0 ? 0xfff1c9 : 0xbfe9ff});
+      const inst = new THREE.InstancedMesh(cg, cm, N);
+      inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      // 弧长参数表
+      const cum = [0];
+      for(let i=1;i<c.pts.length;i++) cum.push(cum[i-1] + c.pts[i].distanceTo(c.pts[i-1]));
+      const total = cum[cum.length-1] || 1;
+      inst.userData = {cum, total, N, pts:c.pts};
+      gCarriers.add(inst); carrierMeshes.push(inst);
+    }
+  }
+}
+
+/** 载流子沿导体流动 */
+function updateCarriers(t){
+  const dummy = new THREE.Object3D();
+  for(const inst of carrierMeshes){
+    const {cum, total, N, pts} = inst.userData;
+    const off = (t * 0.35 * S.speed) % 1;
+    for(let i=0;i<N;i++){
+      let target = ((i/N) + off) % 1;
+      target = (target + 1) % 1;
+      const L = target * total;
+      // 二分查表
+      let lo=0, hi=cum.length-1;
+      while(lo < hi-1){ const mid=(lo+hi)>>1; if(cum[mid] <= L) lo=mid; else hi=mid; }
+      const f = (L - cum[lo]) / Math.max(1e-9, cum[hi]-cum[lo]);
+      dummy.position.copy(pts[lo].clone().lerp(pts[hi], f));
+      dummy.scale.setScalar(1); dummy.updateMatrix();
+      inst.setMatrixAt(i, dummy.matrix);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+  }
+}
+
+/** 磁感线：追踪 + 绘制 + 流动箭头 */
+function seedPoints(){
+  const out = [];
+  if(S.module === 'straight'){
+    const radii = S.finite ? [0.16,0.30,0.52] : [0.16,0.30,0.52];
+    for(const r of radii){
+      for(let k=0;k<3;k++){
+        const a = 2*Math.PI*k/3 + (r*7 % 1);
+        out.push(new THREE.Vector3(r*Math.cos(a), r*Math.sin(a), S.finite? 0 : (k-1)*0.6));
+      }
+    }
+  } else if(S.module === 'ring'){
+    for(let k=0;k<7;k++){
+      const a = 2*Math.PI*k/7;
+      out.push(new THREE.Vector3((S.ringR+0.05)*Math.cos(a), (S.ringR+0.05)*Math.sin(a), 0.005));
+    }
+  } else if(S.module === 'solenoid'){
+    for(let k=0;k<4;k++){
+      const z = -S.solLen*0.3 + k*S.solLen*0.2;
+      out.push(new THREE.Vector3(0.03, 0.01, z));
+    }
+    out.push(new THREE.Vector3(S.solR*1.8, 0, 0));
+    out.push(new THREE.Vector3(-S.solR*1.8, 0, 0));
+  } else {
+    for(let k=0;k<8;k++){
+      const a = 2*Math.PI*k/8;
+      out.push(new THREE.Vector3(0.85*Math.cos(a), 0.85*Math.sin(a), 0));
+    }
+  }
+  return out;
+}
+function buildFieldLines(){
+  clearGroup(gLines); clearGroup(gFlow); flowGroups = [];
+  if(!S.showLines) return;
+  const seeds = seedPoints();
+  const sign = S.I*S.dir >= 0 ? 1 : -1;
+  for(const sd of seeds){
+    const pts = traceLine(sd, sign, CONDUCTORS);
+    if(pts.length < 8) continue;
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({color:0x67e8f9, transparent:true, opacity:0.42});
+    gLines.add(new THREE.Line(geo, mat));
+
+    const cones = [];
+    const cg = new THREE.ConeGeometry(0.021, 0.062, 8);
+    const cmat = new THREE.MeshBasicMaterial({color:0x22d3ee, transparent:true, opacity:0.9});
+    const K = 6;
+    for(let i=0;i<K;i++){ const m = new THREE.Mesh(cg, cmat); gFlow.add(m); cones.push(m); }
+    flowGroups.push({pts, cones, K, speed: 0.16});
+  }
+}
+function updateFlow(time){
+  const dummyQ = new THREE.Quaternion();
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
+  for(const fl of flowGroups){
+    const np = fl.pts.length;
+    if(np < 3) continue;
+    for(let i=0;i<fl.K;i++){
+      const u = ((time*fl.speed*S.speed + i/fl.K) % 1 + 1) % 1;
+      const idx = u*(np-1);
+      const i0 = Math.floor(idx), f = idx - i0;
+      const i1 = Math.min(i0+1, np-1);
+      a.copy(fl.pts[i0]).lerp(fl.pts[i1], f);
+      b.copy(fl.pts[i1]);
+      const dirv = b.clone().sub(a);
+      if(dirv.lengthSq() < 1e-12) continue;
+      dirv.normalize();
+      fl.cones[i].position.copy(a);
+      fl.cones[i].quaternion.setFromUnitVectors(UP, dirv);
+    }
+  }
+}
+
+/** 安培环路 + 环路上的 dℓ 箭头 */
+function buildLoopMesh(){
+  clearGroup(gLoop); clearGroup(gHandles);
+  if(!S.showLoop) return;
+  const closed = POLY.concat([POLY[0]]);
+  const geo = new THREE.BufferGeometry().setFromPoints(closed);
+  const mat = new THREE.LineBasicMaterial({color:0xfbbf24, transparent:true, opacity:0.95, linewidth:2});
+  gLoop.add(new THREE.Line(geo, mat));
+
+  // dℓ 方向小箭头
+  const n = 22;
+  const cg = new THREE.ConeGeometry(0.026, 0.075, 8);
+  const cm = new THREE.MeshBasicMaterial({color:0xfbbf24});
+  for(let i=0;i<n;i++){
+    const idx = Math.floor(i/n * POLY.length);
+    const p = POLY[idx], q = POLY[(idx+1)%POLY.length];
+    const d = q.clone().sub(p).normalize();
+    const m = new THREE.Mesh(cg, cm);
+    m.position.copy(p); m.quaternion.setFromUnitVectors(UP, d);
+    gLoop.add(m);
+  }
+  // 自由形状的控制手柄
+  if(S.shape === 'free'){
+    const sg = new THREE.SphereGeometry(0.045, 14, 14);
+    const sm = new THREE.MeshStandardMaterial({color:0xf472b6, emissive:0x831843, emissiveIntensity:0.6});
+    POLY.forEach((p,i)=>{ const m = new THREE.Mesh(sg, sm); m.position.copy(p); m.userData.hIdx = i; gHandles.add(m); });
+  }
+  // 实验室模块：可拖动的导线手柄
+  if(S.module === 'lab'){
+    const sg = new THREE.SphereGeometry(0.05, 14, 14);
+    S.wires.forEach((w,i)=>{
+      const m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({
+        color: w.dir>0?0xf59e0b:0x38bdf8, emissive:0x333333, emissiveIntensity:0.4}));
+      m.position.set(w.x, w.y, 0); m.userData.wIdx = i; gHandles.add(m);
+    });
+  }
+}
+
+/* 探测点：B 矢量（红）/ dℓ 矢量（绿） */
+const probeBall = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 18),
+  new THREE.MeshStandardMaterial({color:0xffffff, emissive:0x22d3ee, emissiveIntensity:0.7}));
+gProbe.add(probeBall);
+const arrowB = new THREE.ArrowHelper(new THREE.Vector3(1,0,0), new THREE.Vector3(), 0.4, 0xef4444, 0.09, 0.05);
+const arrowDL = new THREE.ArrowHelper(new THREE.Vector3(1,0,0), new THREE.Vector3(), 0.26, 0x34d399, 0.07, 0.04);
+gProbe.add(arrowB); gProbe.add(arrowDL);
+
+function updateProbe(){
+  if(!INT || !INT.samples.length){ gProbe.visible = false; return; }
+  gProbe.visible = true;
+  const idx = clamp(Math.floor(S.probeT * INT.n), 0, INT.n-1);
+  const sm = INT.samples[idx];
+  probeBall.position.copy(sm.p);
+  const B = fieldAt(sm.p, CONDUCTORS);
+  const mag = B.length();
+  arrowB.visible = S.showVec && mag > 1e-12;
+  arrowDL.visible = S.showVec;
+  if(mag > 1e-12){
+    arrowB.position.copy(sm.p);
+    arrowB.setDirection(B.clone().normalize());
+    // 箭头长度按对数缩放，弱场也看得见
+    const ref = 2e-6;
+    arrowB.setLength(clamp(0.16 + 0.30*Math.log10(1 + mag/ref)/2.2, 0.14, 0.85), 0.085, 0.045);
+  }
+  arrowDL.position.copy(sm.p);
+  arrowDL.setDirection(sm.tan);
+  return {B, mag, idx, tan:sm.tan};
+}
+
+/* =========================================================================
+   3. DOM 标签（投影同步）
+   ========================================================================= */
+const labelLayer = $('labels');
+const LABELS = {};
+function mkLabel(key, text, color){
+  let el = LABELS[key];
+  if(!el){ el = document.createElement('div'); el.className='lbl'; labelLayer.appendChild(el); LABELS[key]=el; }
+  el.textContent = text;
+  el.style.color = color || '#F8FAFC';
+  return el;
+}
+function placeLabel(el, v3){
+  const p = v3.clone().project(camera);
+  if(p.z > 1){ el.style.opacity = 0; return; }
+  el.style.opacity = 1;
+  const r = renderer.domElement.getBoundingClientRect();
+  el.style.left = ((p.x*0.5+0.5)*r.width) + 'px';
+  el.style.top  = ((-p.y*0.5+0.5)*r.height) + 'px';
+}
+function hideUnusedLabels(used){
+  Object.keys(LABELS).forEach(k=>{ if(!used.has(k)) LABELS[k].style.opacity = 0; });
+}
+
+/* =========================================================================
+   4. SVG HUD（D3）—— 被积函数 B·t̂ 沿路径的分布 + 累积面积
+   ========================================================================= */
+const hud = d3.select('#hud');
+let hudG, hudW=0, hudH=0;
+function initHUD(){
+  hud.selectAll('*').remove();
+  hudG = hud.append('g');
+}
+function drawHUD(){
+  if(!INT || !hudG) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  hudW = r.width; hudH = r.height;
+  const W = Math.min(330, hudW*0.42), H = 138;
+  const x0 = 14, y0 = hudH - H - 62;
+  hudG.attr('transform', `translate(${x0},${y0})`);
+  hudG.selectAll('*').remove();
+
+  if(!S.showLoop) return;
+
+  hudG.append('rect').attr('x',0).attr('y',0).attr('width',W).attr('height',H)
+    .attr('rx',12).attr('fill','rgba(9,22,40,0.82)').attr('stroke','rgba(120,190,255,0.22)');
+  hudG.append('text').attr('x',11).attr('y',17).attr('fill','#94A3B8').attr('font-size','10.5')
+    .text('B·t̂ 沿环路分布（面积 = ∮B·dℓ）');
+
+  const pad = {l:34, r:10, t:26, b:20};
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const n = INT.n;
+  const gmax = Math.max(...Array.from(INT.g).map(Math.abs), 1e-12);
+  const x = d3.scaleLinear().domain([0, INT.total]).range([pad.l, pad.l+iw]);
+  const y = d3.scaleLinear().domain([-gmax*1.25, gmax*1.25]).range([pad.t+ih, pad.t]);
+
+  // 零线
+  hudG.append('line').attr('x1',pad.l).attr('x2',pad.l+iw).attr('y1',y(0)).attr('y2',y(0))
+    .attr('stroke','rgba(148,163,184,0.4)').attr('stroke-dasharray','3 3');
+
+  // 累积面积（到探测点为止）
+  const idx = clamp(Math.floor(S.probeT*n), 0, n-1);
+  const area = d3.area().x((d,i)=>x(INT.total*i/n)).y0(y(0)).y1(d=>y(d)).curve(d3.curveMonotoneX);
+  hudG.append('path').datum(Array.from(INT.g.slice(0, idx+1)))
+    .attr('d', area).attr('fill','rgba(251,191,36,0.28)').attr('stroke','none');
+
+  // 完整曲线
+  const line = d3.line().x((d,i)=>x(INT.total*i/n)).y(d=>y(d)).curve(d3.curveMonotoneX);
+  hudG.append('path').datum(Array.from(INT.g)).attr('d', line)
+    .attr('fill','none').attr('stroke','#22D3EE').attr('stroke-width',1.7);
+
+  // 探测点竖线
+  hudG.append('line').attr('x1',x(INT.total*idx/n)).attr('x2',x(INT.total*idx/n))
+    .attr('y1',pad.t).attr('y2',pad.t+ih).attr('stroke','#FB7185').attr('stroke-width',1.4);
+  hudG.append('circle').attr('cx',x(INT.total*idx/n)).attr('cy',y(INT.g[idx]))
+    .attr('r',3.4).attr('fill','#FB7185');
+
+  // 刻度
+  hudG.append('text').attr('x',pad.l-4).attr('y',y(gmax*1.25)+8).attr('text-anchor','end')
+    .attr('fill','#64748B').attr('font-size','9').text((gmax*1e6).toFixed(2));
+  hudG.append('text').attr('x',pad.l-4).attr('y',y(-gmax*1.25)+2).attr('text-anchor','end')
+    .attr('fill','#64748B').attr('font-size','9').text('-'+(gmax*1e6).toFixed(2));
+  hudG.append('text').attr('x',pad.l).attr('y',H-6).attr('fill','#64748B').attr('font-size','9').text('s = 0');
+  hudG.append('text').attr('x',pad.l+iw).attr('y',H-6).attr('text-anchor','end')
+    .attr('fill','#64748B').attr('font-size','9').text('L = '+INT.total.toFixed(2)+' m');
+  hudG.append('text').attr('x',pad.l-4).attr('y',pad.t-9).attr('text-anchor','start')
+    .attr('fill','#64748B').attr('font-size','8.5').text('µT');
+}
+
+/* =========================================================================
+   5. 重建 / 刷新流水线
+   ========================================================================= */
+let dirtyMesh = true, dirtyLines = true, dirtyLoop = true;
+
+function rebuildPhysics(){
+  CONDUCTORS = buildConductors();
+  POLY = buildLoopPoly();
+  IENC = computeIenc(POLY, CONDUCTORS);
+  INT  = integrate(POLY, CONDUCTORS, 200);
+}
+function rebuildAll(){
+  rebuildPhysics();
+  buildConductorMeshes();
+  buildFieldLines();
+  buildLoopMesh();
+  updateReadouts();
+  dirtyMesh = dirtyLines = dirtyLoop = false;
+}
+// 磁感线追踪是 O(步数×导线段数)，滑块连续拖动时防抖，避免掉帧
+let _flTimer = null;
+function buildFieldLinesSoon(){ clearTimeout(_flTimer); _flTimer = setTimeout(buildFieldLines, 90); }
+function rebuildAllLazy(){
+  rebuildPhysics();
+  buildConductorMeshes();
+  buildFieldLinesSoon();
+  buildLoopMesh();
+  updateReadouts();
+}
+function rebuildSoft(){        // 只重算积分（拖拽中高频调用）
+  rebuildPhysics();
+  updateReadouts();
+}
+
+/* =========================================================================
+   6. 读数面板
+   ========================================================================= */
+function fmt(x, unit, d=3){
+  return (x*1e6).toFixed(d) + ' ' + unit;
+}
+function updateReadouts(){
+  if(!INT) return;
+  const circ = INT.circ;                       // T·m
+  const theory = MU0 * IENC.Ienc;
+  const idx = clamp(Math.floor(S.probeT*INT.n), 0, INT.n-1);
+  const sm = INT.samples[idx];
+  const B = fieldAt(sm.p, CONDUCTORS);
+  const mag = B.length();
+  const bdl = B.dot(sm.tan);
+
+  $('roTheory').textContent = fmt(theory, 'µT·m');
+  $('roIenc').textContent   = (IENC.Ienc>=0?'+':'') + IENC.Ienc.toFixed(2) + ' A';
+  $('roB').textContent      = fmt(mag, 'µT');
+  $('roBdl').textContent    = fmt(bdl, 'µT');
+  $('roLen').textContent    = INT.total.toFixed(3) + ' m';
+  $('bigNum').textContent   = fmt(circ, 'µT·m');
+
+  const denom = Math.abs(theory);
+  const err = denom > 1e-12 ? Math.abs(circ - theory)/denom : (Math.abs(circ) > 1e-12 ? Infinity : 0);
+  $('roErr').textContent = (err === Infinity) ? '∞' : (err*100).toFixed(2) + ' %';
+
+  const box = $('bigBox');
+  box.className = 'bigbox';
+  if(denom < 1e-12) box.classList.add(Math.abs(circ) < 1e-9 ? 'match' : 'fail');
+  else box.classList.add(err < 0.02 ? 'match' : 'fail');
+
+  $('bigCap').innerHTML = S.finite && S.module === 'straight'
+    ? '∮B·dℓ（有限长导线 · 定理失效）'
+    : '∮B·dℓ（磁场侧独立算出来的）';
+
+  // 公式高亮
+  document.querySelectorAll('.frow').forEach(f=>f.classList.remove('active'));
+  const act = S.module === 'solenoid' ? 'f-sol' : (S.module === 'lab' || S.module === 'straight') ? 'f-amp' : 'f-bs';
+  $(act).classList.add('active');
+}
+
+/* =========================================================================
+   7. 讲解文案 / 提示
+   ========================================================================= */
+const EXPLAIN = {
+  straight: `
+    <p class="body"><b class="hl">右手螺旋定则（直导线）</b>：右手<b>拇指指向电流方向</b>，四指自然弯曲的方向就是磁感线环绕的方向。</p>
+    <p class="body">无限长直导线的磁场大小只与距离有关：\(B=\\mu_0 I/(2\\pi r)\)。注意它按 <b class="hl">1/r</b> 衰减，不是 1/r²。</p>
+    <p class="body"><b class="hl">为什么 ∮ 与形状无关？</b>因为 \(B\\propto 1/r\)，而圆周长 \(\propto r\)，两者相乘恰好把 r 消掉：
+    \(\oint B\\,dl = \\frac{\\mu_0 I}{2\\pi r}\\cdot 2\\pi r = \\mu_0 I\)。换成方形、星形、任意形状，只要围住同一根线，结果<b class="hl-green">一模一样</b>。</p>
+    <p class="body">打开「有限长导线」开关，你会看到 ∮ 开始偏离 μ₀I —— 因为电流不闭合，稳恒条件被破坏了。</p>`,
+  ring: `
+    <p class="body"><b class="hl">右手螺旋定则（环形电流）</b>：这次反过来 —— <b>四指指向电流环绕方向</b>，竖起的<b>拇指指向环心磁场方向</b>（N 极那一侧）。</p>
+    <p class="body">轴线上距环心 z 处：\(B=\\frac{\\mu_0 I a^2}{2(a^2+z^2)^{3/2}}\)，环心处最大 \(B=\\mu_0 I/(2a)\)。</p>
+    <p class="body"><b class="hl-amber">这里是安培环路定理的边界</b>：课件给的环路与环面共面，它<b>没有穿透任何电流</b>，所以 ΣI<sub>内</sub> = 0，∮B·dℓ = 0 —— 完全成立（因为环面上 B 几乎垂直穿出，与 dℓ 垂直）。</p>
+    <p class="body">但你<b>无法</b>用它反解出 B：环形电流缺少"让 B 沿环路恒定"的对称性。这就是课本说的「安培环路定理只适用于<b class="hl">高度对称</b>的场合」。</p>`,
+  solenoid: `
+    <p class="body"><b class="hl">右手螺旋定则（螺线管）</b>：四指顺着电流绕行的方向握住线圈，<b>拇指指向的那一端就是 N 极</b>，磁感线从 N 极出来、绕回 S 极。</p>
+    <p class="body">这里的安培环路是那个<b class="hl-amber">矩形</b>：内侧边贴着轴线（B 均匀且平行于 dℓ），外侧边在管外（B ≈ 0），两条短边与 B 垂直。于是
+    \(\oint B\\,dl = B\\cdot l = \\mu_0 (nl) I\)，立刻得到 \(B=\\mu_0 n I\)。</p>
+    <p class="body">这是安培环路定理<b>最漂亮的一次应用</b>：不用积一个复杂的场，只靠对称性就把 B 解出来了。</p>`,
+  lab: `
+    <p class="body"><b class="hl">环路定理实验室</b>：∮B·dℓ = μ₀ΣI<sub>内</sub>。注意 ΣI 是<b>代数和</b>——反向电流要减掉。</p>
+    <p class="body"><b>三个必做实验：</b><br>
+    ① <b>改环路形状</b>（圆形→矩形→星形）→ ∮ <b class="hl-green">纹丝不动</b>；<br>
+    ② <b>把粉色导线拖出环路</b> → ∮ 掉下去，但那个位置的 B <b class="hl-rose">并不为零</b>；<br>
+    ③ 把两根线调成<b>等大反向</b>并同时围住 → ∮ = 0。</p>
+    <p class="body">第②条最反直觉：<b class="hl">环路积分只"数"环内穿过的电流，不反映环外电流</b>——环外的电流会改变 B 的局部分布，但对整圈积分的贡献正负相消，净值为零。</p>`
+};
+const HINTS = {
+  straight:'拖拽旋转 · 滚轮缩放 · 拖动滑块改电流。键盘 ←/→ 也能切换电流方向。',
+  ring:'四指 = 电流环绕方向，拇指 = 环心磁场方向。试试把手比成"点赞"竖起来。',
+  solenoid:'四指顺着电流握住线圈，拇指指的那端就是 N 极。',
+  lab:'拖动粉色小球移动导线；切到「自由拖拽」可用玫红手柄任意改变环路形状。'
+};
+function refreshText(){
+  $('explain').innerHTML = EXPLAIN[S.module] || '';
+  $('hint').innerHTML = HINTS[S.module];
+  if(window.renderMathInElement) renderMathInElement($('explain'), KATEX_OPTS);
+}
+
+/* =========================================================================
+   8. UI 绑定
+   ========================================================================= */
+const KATEX_OPTS = {delimiters:[
+  {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+  {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}
+], throwOnError:false};
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.innerHTML = msg;
+  $('toasts').appendChild(t);
+  setTimeout(()=>{ t.style.transition='opacity .3s'; t.style.opacity=0; setTimeout(()=>t.remove(),320); }, 3200);
+}
+let verdictTimer = null;
+function verdict(msg, kind){
+  const v = $('verdict');
+  v.textContent = msg; v.className = 'show ' + kind;
+  clearTimeout(verdictTimer);
+  verdictTimer = setTimeout(()=>{ v.className = ''; }, 2600);
+}
+
+/* 模块切换 */
+document.querySelectorAll('.tab').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    S.module = b.dataset.m;
+    applyModuleUI();
+    rebuildAll();
+    refreshText();
+    // 视野随模块调整
+    const frames = {straight:2.0, ring:1.5, solenoid:2.0, lab:2.6};
+    orbit.frame(frames[S.module]);
+    toast('切换到 <b>' + b.textContent + '</b>');
+  };
+});
+function applyModuleUI(){
+  const m = S.module;
+  $('ctlTurns').style.display  = m === 'solenoid' ? '' : 'none';
+  $('ctlSolL').style.display   = m === 'solenoid' ? '' : 'none';
+  $('ctlRingR').style.display  = m === 'ring' ? '' : 'none';
+  $('ctlWireLen').style.display= (m === 'straight' && S.finite) ? '' : 'none';
+  $('tgFinite').style.display  = m === 'straight' ? 'flex' : 'none';
+  $('shapeSeg').style.display  = m === 'solenoid' ? 'none' : 'flex';
+}
+
+/* 滑块 */
+function bind(id, vid, key, fmtf, after){
+  const el = $(id);
+  el.oninput = ()=>{
+    S[key] = parseFloat(el.value);
+    $(vid).textContent = fmtf(S[key]);
+    after && after();
+  };
+}
+bind('sI','vI','I', v=>v.toFixed(1)+' A', ()=>{ rebuildPhysics(); buildFieldLinesSoon(); updateReadouts(); });
+bind('sR','vR','loopR', v=>v.toFixed(2)+' m', ()=>{
+  if(S.shape === 'free'){ S.free = null; }
+  rebuildAllLazy();
+});
+bind('sT','vT','probeT', v=>v.toFixed(2), ()=>{ S.playing = false; syncPlayBtn(); updateReadouts(); drawHUD(); });
+bind('sS','vS','speed', v=>v.toFixed(1)+'×', null);
+bind('sN','vN','turns', v=>String(v), ()=>rebuildAll());
+bind('sL','vL','solLen', v=>v.toFixed(2)+' m', ()=>rebuildAll());
+bind('sWL','vWL','wireLen', v=>v.toFixed(1)+' m', ()=>rebuildAll());
+bind('sRR','vRR','ringR', v=>v.toFixed(2)+' m', ()=>rebuildAll());
+
+/* 方向 / 形状 */
+document.querySelectorAll('#dirSeg button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('#dirSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); S.dir = parseInt(b.dataset.d);
+    rebuildAll();
+    toast('电流方向：<b>' + (S.dir>0?'+Z（向上）':'−Z（向下）') + '</b>');
+  };
+});
+document.querySelectorAll('#shapeSeg button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('#shapeSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); S.shape = b.dataset.s;
+    if(S.shape === 'free' && !S.free) S.free = defaultFree();
+    rebuildAll();
+    if(S.shape === 'free') toast('拖动<b class="hl-rose">玫红手柄</b>任意改变环路形状 —— 看 ∮ 会不会变');
+  };
+});
+function setDir(d){
+  S.dir = d;
+  document.querySelectorAll('#dirSeg button').forEach(x=>x.classList.toggle('on', parseInt(x.dataset.d)===d));
+}
+
+/* 开关 */
+function bindToggle(id, key, after){
+  const el = $(id);
+  el.classList.toggle('on', !!S[key]);
+  el.onclick = ()=>{
+    S[key] = !S[key];
+    el.classList.toggle('on', S[key]);
+    after && after();
+  };
+}
+bindToggle('tgLines','showLines', ()=>{ buildFieldLines(); });
+bindToggle('tgVec','showVec');
+bindToggle('tgLoop','showLoop', ()=>{ buildLoopMesh(); drawHUD(); });
+bindToggle('tgCurrent','showCur', ()=>{ buildConductorMeshes(); });
+bindToggle('tgFinite','finite', ()=>{
+  applyModuleUI(); rebuildAll();
+  verdict(S.finite ? '导线变有限长 → 稳恒条件被破坏，看 ∮ 如何偏离 μ₀I' : '恢复无限长导线 → 定理重新成立', S.finite?'warn':'ok');
+});
+
+/* 播放控制 */
+function syncPlayBtn(){ $('btnPlay').textContent = S.playing ? '⏸ 暂停' : '▶ 继续'; }
+$('btnPlay').onclick = ()=>{ S.playing = !S.playing; syncPlayBtn(); };
+$('btnStep').onclick = ()=>{
+  S.playing = false; syncPlayBtn();
+  S.probeT = (S.probeT + 1/200) % 1;
+  $('sT').value = S.probeT; $('vT').textContent = S.probeT.toFixed(2);
+  updateReadouts(); drawHUD();
+};
+
+/* 顶栏 */
+$('btnReset').onclick = ()=>{
+  const m = S.module;
+  S = JSON.parse(JSON.stringify(DEFAULT)); S.module = m; S.free = null;
+  syncUI(); applyModuleUI(); rebuildAll(); refreshText();
+  toast('已重置到初始状态');
+};
+$('btnRandom').onclick = ()=>{
+  S.I = +(Math.random()*10 + 1.5).toFixed(1);
+  S.dir = Math.random() < 0.5 ? 1 : -1;
+  S.loopR = +(Math.random()*0.8 + 0.2).toFixed(2);
+  S.shape = ['circle','rect','star','free'][Math.floor(Math.random()*4)];
+  S.free = null;
+  if(S.module === 'lab'){
+    S.wires = S.wires.map(w=>({
+      x:+(Math.random()*1.4-0.7).toFixed(2), y:+(Math.random()*1.0-0.5).toFixed(2),
+      I:+(Math.random()*7+1).toFixed(1), dir: Math.random()<0.5?1:-1
+    }));
+  }
+  if(S.module === 'solenoid'){ S.turns = Math.floor(Math.random()*18+4); }
+  if(S.module === 'ring'){ S.ringR = +(Math.random()*0.45+0.18).toFixed(2); }
+  syncUI(); rebuildAll();
+  toast('🎲 随机实验已生成 —— 先猜 ∮ 是多少，再看读数');
+};
+$('btnFull').onclick = ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+};
+$('btnAbout').onclick = ()=>$('modal').classList.add('show');
+$('btnCloseModal').onclick = ()=>$('modal').classList.remove('show');
+$('modal').onclick = e=>{ if(e.target === $('modal')) $('modal').classList.remove('show'); };
+$('btnSidebar').onclick = ()=>{
+  $('sidebar').classList.toggle('collapsed');
+  setTimeout(resize, 320);
+};
+
+function syncUI(){
+  $('sI').value = S.I;   $('vI').textContent = S.I.toFixed(1)+' A';
+  $('sR').value = S.loopR; $('vR').textContent = S.loopR.toFixed(2)+' m';
+  $('sT').value = S.probeT; $('vT').textContent = S.probeT.toFixed(2);
+  $('sS').value = S.speed; $('vS').textContent = S.speed.toFixed(1)+'×';
+  $('sN').value = S.turns; $('vN').textContent = String(S.turns);
+  $('sL').value = S.solLen; $('vL').textContent = S.solLen.toFixed(2)+' m';
+  $('sWL').value = S.wireLen; $('vWL').textContent = S.wireLen.toFixed(1)+' m';
+  $('sRR').value = S.ringR; $('vRR').textContent = S.ringR.toFixed(2)+' m';
+  document.querySelectorAll('#dirSeg button').forEach(x=>x.classList.toggle('on', parseInt(x.dataset.d)===S.dir));
+  document.querySelectorAll('#shapeSeg button').forEach(x=>x.classList.toggle('on', x.dataset.s===S.shape));
+  ['showLines','showVec','showLoop','showCur','finite'].forEach(k=>{
+    const ids = {showLines:'tgLines',showVec:'tgVec',showLoop:'tgLoop',showCur:'tgCurrent',finite:'tgFinite'};
+    $(ids[k]).classList.toggle('on', !!S[k]);
+  });
+  syncPlayBtn();
+}
+
+/* 键盘 */
+addEventListener('keydown', e=>{
+  if(e.target.tagName === 'INPUT') return;
+  if(e.key === 'ArrowLeft')  { setDir(-1); rebuildAll(); }
+  if(e.key === 'ArrowRight') { setDir( 1); rebuildAll(); }
+  if(e.key === ' ')          { e.preventDefault(); S.playing = !S.playing; syncPlayBtn(); }
+  if(e.key === 'r')          $('btnRandom').click();
+});
+
+/* =========================================================================
+   9. 鼠标拖拽：环路手柄 / 导线（射线与平面求交）
+   ========================================================================= */
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let dragging = null, dragPlane = new THREE.Plane();
+
+function toNDC(e){
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+}
+renderer.domElement.addEventListener('pointerdown', e=>{
+  toNDC(e); raycaster.setFromCamera(ndc, camera);
+  const hitsH = raycaster.intersectObjects(gHandles.children, false);
+  if(hitsH.length){
+    const o = hitsH[0].object;
+    dragging = {type: ('hIdx' in o.userData) ? 'vertex' : 'wire', idx: ('hIdx' in o.userData) ? o.userData.hIdx : o.userData.wIdx};
+    // 拖拽平面：包含该点、法向朝向相机
+    const nrm = camera.getWorldDirection(new THREE.Vector3()).negate();
+    dragPlane.setFromNormalAndCoplanarPoint(nrm, o.position.clone());
+    orbit.enabled = false;
+    return;
+  }
+  const hitsW = raycaster.intersectObjects(wireMeshes.map(x=>x.mesh), false);
+  if(hitsW.length && S.module === 'lab'){
+    const m = hitsW[0].object;
+    const rec = wireMeshes.find(x=>x.mesh === m);
+    if(rec){
+      dragging = {type:'wire', idx: rec.cond.id};
+      const nrm = camera.getWorldDirection(new THREE.Vector3()).negate();
+      dragPlane.setFromNormalAndCoplanarPoint(nrm, new THREE.Vector3(S.wires[rec.cond.id].x, S.wires[rec.cond.id].y, 0));
+      orbit.enabled = false;
+    }
+  }
+});
+addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  toNDC(e); raycaster.setFromCamera(ndc, camera);
+  const hit = new THREE.Vector3();
+  if(!raycaster.ray.intersectPlane(dragPlane, hit)) return;
+  if(dragging.type === 'vertex'){
+    hit.z = 0;                                  // 环路锁在自己的平面内
+    POLY[dragging.idx].copy(hit);
+    if(S.free) S.free[dragging.idx] = hit.clone();
+    rebuildSoft(); buildLoopMesh(); drawHUD();
+  } else {
+    const w = S.wires[dragging.idx];
+    w.x = clamp(hit.x, -1.3, 1.3); w.y = clamp(hit.y, -1.0, 1.0);
+    rebuildSoft(); buildConductorMeshes(); buildFieldLinesSoon(); buildLoopMesh(); drawHUD();
+  }
+});
+addEventListener('pointerup', ()=>{ if(dragging){ dragging = null; orbit.enabled = true; } });
+
+/* =========================================================================
+   10. 摄像头手势识别（MediaPipe Hands）
+   ========================================================================= */
+let camOn = false, hands = null, cameraUtils = null, lastGesture = '', lastGestureTime = 0;
+let chalActive = false, chalTarget = 1, chalScore = 0;
+let smoothPinch = 0.5;
+
+const HAND_CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+function analyzeGesture(lm){
+  const d = (a,b)=>Math.hypot(lm[a].x-lm[b].x, lm[a].y-lm[b].y);
+  const hs = Math.max(1e-4, d(0,9));
+  const tips = [8,12,16,20], pips = [6,10,14,18];
+  const ext = tips.map((t,i)=> d(0,t) > d(0,pips[i])*1.10);
+  const nExt = ext.filter(Boolean).length;
+  const pinch = d(4,8)/hs;
+  // 拇指：从指根到指尖的方向
+  const tx = lm[4].x - lm[2].x, ty = lm[4].y - lm[2].y;
+  const tl = Math.max(1e-4, Math.hypot(tx,ty));
+  const thumbReach = d(0,4)/hs;
+
+  if(pinch < 0.42 && nExt <= 2) return {name:'🤏 捏合', key:'pinch', v:pinch};
+  if(nExt === 0 && thumbReach < 1.05) return {name:'✊ 握拳', key:'fist'};
+  if(nExt >= 3 && thumbReach > 1.05) return {name:'✋ 张开', key:'open'};
+  if(ext[0] && ext[1] && !ext[2] && !ext[3]) return {name:'✌️ 两指', key:'peace'};
+  if(ext[0] && !ext[1] && !ext[2] && !ext[3] && thumbReach < 1.1) return {name:'☝️ 食指', key:'point', x:lm[8].x};
+  if(nExt <= 1 && thumbReach > 1.05){
+    if(ty < -0.55*tl) return {name:'👍 拇指向上', key:'thumb', dir: 1};
+    if(ty >  0.55*tl) return {name:'👎 拇指向下', key:'thumb', dir:-1};
+    return {name:'👍 拇指（请竖直）', key:'thumbflat'};
+  }
+  return {name:'…', key:'none'};
+}
+
+function onHandResults(res){
+  const cv = $('camCanvas'), ctx = cv.getContext('2d');
+  const v = $('camVideo');
+  cv.width = v.videoWidth || 320; cv.height = v.videoHeight || 240;
+  ctx.clearRect(0,0,cv.width,cv.height);
+
+  if(!res.multiHandLandmarks || !res.multiHandLandmarks.length){
+    $('gName').textContent = '未检测到手'; $('gHand').textContent = '—';
+    return;
+  }
+  const lm = res.multiHandLandmarks[0];
+  const handed = (res.multiHandedness && res.multiHandedness[0]) ? res.multiHandedness[0].label : 'Right';
+  const isRight = handed === 'Right';
+
+  // 画骨架
+  ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(34,211,238,0.85)';
+  HAND_CONN.forEach(([a,b])=>{
+    ctx.beginPath();
+    ctx.moveTo(lm[a].x*cv.width, lm[a].y*cv.height);
+    ctx.lineTo(lm[b].x*cv.width, lm[b].y*cv.height);
+    ctx.stroke();
+  });
+  ctx.fillStyle = isRight ? 'rgba(52,211,153,0.95)' : 'rgba(251,113,133,0.95)';
+  lm.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x*cv.width, p.y*cv.height, 3.2, 0, 7); ctx.fill(); });
+
+  const g = analyzeGesture(lm);
+  $('gName').textContent = g.name;
+  $('gHand').textContent = (isRight ? '右手' : '左手') + (isRight ? ' ✅' : ' ⚠️');
+  $('gHand').style.color = isRight ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+
+  applyGesture(g, isRight, lm);
+}
+
+function applyGesture(g, isRight, lm){
+  const now = performance.now();
+  const discrete = (fn, cd=1100)=>{ if(now - lastGestureTime > cd){ lastGestureTime = now; fn(); } };
+
+  // —— 连续量：捏合控制电流大小
+  if(g.key === 'pinch'){
+    smoothPinch += (g.v - smoothPinch)*0.25;
+    const I = clamp((smoothPinch - 0.12)/0.72, 0, 1) * 12;
+    S.I = +I.toFixed(1);
+    $('sI').value = S.I; $('vI').textContent = S.I.toFixed(1)+' A';
+    rebuildPhysics(); updateReadouts();
+    return;
+  }
+  // —— 连续量：食指横向位置控制探测点
+  if(g.key === 'point'){
+    S.probeT = clamp((lm[8].x - 0.12)/0.76, 0, 1);
+    $('sT').value = S.probeT; $('vT').textContent = S.probeT.toFixed(2);
+    drawHUD();
+    return;
+  }
+  if(g.key === 'thumb'){
+    discrete(()=>{
+      setDir(g.dir); rebuildAll();
+      // 右手判定 —— 这是安培定则最关键的一条
+      if(!isRight){
+        verdict('⚠️ 这是左手！安培定则必须用右手 —— 换手再来', 'bad');
+      } else {
+        verdict('✅ 右手正确 · 拇指 = 电流 ' + (g.dir>0?'↑ +Z':'↓ −Z') + '，四指环绕 = 磁场方向', 'ok');
+      }
+      // 挑战判定
+      if(chalActive && isRight){
+        if(g.dir === chalTarget){
+          chalScore++; $('chalScore').textContent = chalScore;
+          verdict('🏅 挑战成功！连续答对 ' + chalScore + ' 次', 'ok');
+          newChallenge();
+        } else {
+          verdict('方向反了 —— 再看看题目要求', 'warn');
+        }
+      }
+    });
+  }
+  if(g.key === 'fist'){ discrete(()=>{ S.playing = false; syncPlayBtn(); toast('✊ 暂停'); }); }
+  if(g.key === 'open'){ discrete(()=>{ S.playing = true;  syncPlayBtn(); toast('✋ 继续'); }); }
+  if(g.key === 'peace'){
+    discrete(()=>{
+      const order = ['straight','ring','solenoid','lab'];
+      const i = order.indexOf(S.module);
+      document.querySelector('.tab[data-m="'+order[(i+1)%4]+'"]').click();
+    });
+  }
+}
+
+$('btnCam').onclick = async ()=>{
+  if(camOn){ stopCam(); return; }
+  try{
+    $('camDot').className = 'dot';
+    $('btnCam').textContent = '连接中…';
+    if(typeof Hands === 'undefined') throw new Error('MediaPipe 未加载');
+    hands = new Hands({locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});
+    hands.setOptions({maxNumHands:1, modelComplexity:0, minDetectionConfidence:0.6, minTrackingConfidence:0.5});
+    hands.onResults(onHandResults);
+    const stream = await navigator.mediaDevices.getUserMedia({video:{width:320, height:240, facingMode:'user'}});
+    $('camVideo').srcObject = stream;
+    await $('camVideo').play();
+    camOn = true;
+    $('camDot').className = 'dot live';
+    $('camOff').style.display = 'none';
+    $('btnCam').textContent = '关闭摄像头';
+    toast('摄像头已开启 · 竖起<b>右手</b>拇指试试');
+    const loopSend = async ()=>{
+      if(!camOn) return;
+      try{ await hands.send({image: $('camVideo')}); }catch(e){}
+      requestAnimationFrame(loopSend);
+    };
+    loopSend();
+  }catch(err){
+    $('camDot').className = 'dot err';
+    $('btnCam').textContent = '开启摄像头';
+    $('camOff').innerHTML = '<div style="font-size:24px">⚠️</div><div>无法开启摄像头<br><span style="font-size:11px;opacity:.7">'+
+      (err && err.message ? err.message : '请检查权限')+'</span></div>';
+    toast('摄像头开启失败，用鼠标拖拽一样能玩');
+  }
+};
+function stopCam(){
+  camOn = false;
+  const s = $('camVideo').srcObject;
+  if(s) s.getTracks().forEach(t=>t.stop());
+  $('camVideo').srcObject = null;
+  $('camDot').className = 'dot';
+  $('camOff').style.display = 'flex';
+  $('camOff').innerHTML = '<div style="font-size:26px">📷</div><div>摄像头未开启<br><span style="font-size:11px;opacity:.7">画面只在本地处理，不上传</span></div>';
+  $('btnCam').textContent = '开启摄像头';
+  $('gName').textContent = '未识别';
+}
+
+/* 手势挑战 */
+function newChallenge(){
+  chalTarget = Math.random() < 0.5 ? 1 : -1;
+  $('chalText').innerHTML = '请竖起<b class="hl">右手</b>拇指，方向：<b class="hl-amber">' +
+    (chalTarget > 0 ? '向上 ↑（电流 +Z）' : '向下 ↓（电流 −Z）') + '</b><br>' +
+    '<span style="color:var(--text-muted)">四指要收拢 —— 这才是标准的安培定则手势</span>';
+}
+$('btnChallenge').onclick = ()=>{
+  chalActive = !chalActive;
+  if(chalActive){
+    $('chalBox').style.display = 'block';
+    $('btnChallenge').textContent = '⏹ 结束挑战';
+    chalScore = 0; $('chalScore').textContent = '0';
+    newChallenge();
+    if(!camOn) toast('先开启摄像头才能参加挑战哦');
+  } else {
+    $('chalBox').style.display = 'none';
+    $('btnChallenge').textContent = '🏅 手势挑战';
+  }
+};
+
+/* =========================================================================
+   11. 小测验
+   ========================================================================= */
+const QUIZ = [
+  {q:'把安培环路从圆形换成星形（仍然围住同一根导线），∮B·dℓ 会？',
+   o:['变大','变小','完全不变','取决于星形尖角数量'], a:2,
+   e:'环路积分只数"环内穿过多少电流"，与形状无关 —— 这就是定理的力量。'},
+  {q:'一根载流导线在安培环路<b>外面</b>，此时该环路上的 ∮B·dℓ 与 B 分别是？',
+   o:['∮=0，且 B 处处为 0','∮=0，但 B 一般不为 0','∮≠0，B 为 0','两者都非零']  , a:1,
+   e:'最反直觉的一条：环外电流会改变 B 的局部分布，但绕一整圈积分正负相消，净贡献为 0。'},
+  {q:'通电螺线管内部磁场 B = μ₀nI。若匝数密度 n 加倍、电流减半，B 怎么变？',
+   o:['加倍','减半','不变','变为 4 倍'], a:2,
+   e:'B 只取决于 nI 的乘积，两者抵消，B 不变。'},
+  {q:'为什么"有限长直导线"会让安培环路定理失效？',
+   o:['导线太短磁场太弱','电流不闭合，不满足稳恒条件','环路积分无法计算','毕奥–萨伐尔定律不适用'], a:1,
+   e:'稳恒电流必须闭合。开路导线的电荷在两端堆积，严格说还要补上位移电流项。'},
+  {q:'用钳形表同时钳住一根火线和一根零线（电流等大反向），读数是？',
+   o:['两线电流之和','两线电流之差（≈0）','不确定','取决于钳口方向'], a:1,
+   e:'火零线电流等大反向，ΣI=0 → ∮=0。所以测单根要单独钳。'},
+  {q:'判断通电螺线管的 N 极，右手应该怎么用？',
+   o:['拇指指电流方向，四指指 N 极','四指顺电流绕行，拇指指 N 极','拇指指 N 极，四指指 S 极','随便，左右手等价'], a:1,
+   e:'环形/螺线管是"四指 = 电流环绕方向，拇指 = 内部磁场（N 极）"，和直导线正好反过来。'}
+];
+let qIdx = 0;
+function renderQuiz(){
+  const q = QUIZ[qIdx];
+  const b = $('qBody');
+  b.innerHTML = '<div style="font-weight:600;color:#F8FAFC;margin-bottom:10px;line-height:1.65">' +
+    (qIdx+1) + '. ' + q.q + '</div>' +
+    q.o.map((o,i)=>'<div class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</div>').join('') +
+    '<div id="qFb"></div>';
+  b.querySelectorAll('.opt').forEach(el=>{
+    el.onclick = ()=>{
+      const i = parseInt(el.dataset.i);
+      b.querySelectorAll('.opt').forEach((o,k)=>{
+        o.classList.add('locked');
+        if(k === q.a) o.classList.add('right');
+        else if(k === i) o.classList.add('wrong');
+      });
+      $('qFb').innerHTML = '<div class="fb ' + (i===q.a?'ok':'no') + '">' +
+        (i===q.a ? '✅ 正确！' : '❌ 再想想～') + ' ' + q.e + '</div>';
+    };
+  });
+}
+$('qNext').onclick = ()=>{ qIdx = (qIdx+1) % QUIZ.length; renderQuiz(); };
+$('qMin').onclick = ()=>{ $('quiz').classList.add('min'); };
+$('quiz').addEventListener('click', e=>{
+  if($('quiz').classList.contains('min') && e.target.closest('.qfab')) $('quiz').classList.remove('min');
+});
+
+/* =========================================================================
+   12. 主循环
+   ========================================================================= */
+const clock = new THREE.Clock();
+let acc = 0, hudTick = 0;
+function resize(){
+  const w = container.clientWidth, h = container.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1,h); camera.updateProjectionMatrix();
+  drawHUD();
+}
+addEventListener('resize', resize);
+new ResizeObserver(()=>resize()).observe(container);
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  orbit.apply();
+  updateCarriers(t);
+  if(S.showLines) updateFlow(t);
+
+  if(S.playing){
+    S.probeT = (S.probeT + dt * 0.10 * S.speed) % 1;
+    $('sT').value = S.probeT;
+    $('vT').textContent = S.probeT.toFixed(2);
+  }
+
+  const pr = updateProbe();
+  // HUD 每帧重建 SVG 太浪费，降到 ~24fps
+  if((hudTick = (hudTick+1) % 3) === 0) drawHUD();
+
+  // 标签
+  const used = new Set();
+  if(pr && S.showVec){
+    const p = probeBall.position;
+    placeLabel(mkLabel('B','B = ' + (pr.mag*1e6).toFixed(3) + ' µT', '#FCA5A5'),
+      p.clone().add(pr.B.clone().normalize().multiplyScalar(0.42)));
+    placeLabel(mkLabel('dl','dℓ', '#6EE7B7'),
+      p.clone().add(pr.tan.clone().multiplyScalar(0.34)));
+    used.add('B'); used.add('dl');
+  }
+  if(S.module === 'lab'){
+    S.wires.forEach((w,i)=>{
+      placeLabel(mkLabel('w'+i, 'I' + (i+1) + '=' + (w.dir>0?'+':'−') + w.I.toFixed(1) + 'A',
+        w.dir>0?'#FCD34D':'#93C5FD'), new THREE.Vector3(w.x, w.y + 0.16, 0.55));
+      used.add('w'+i);
+    });
+  }
+  if(S.module === 'solenoid'){
+    // N / S 极标记（由右手定则：拇指 = 电流右手四指方向对应的内部 B 方向）
+    const bdir = S.dir >= 0 ? 1 : -1;
+    placeLabel(mkLabel('N','N 极','#FCA5A5'), new THREE.Vector3(0, 0.1, bdir*S.solLen/2 + bdir*0.16));
+    placeLabel(mkLabel('S','S 极','#93C5FD'), new THREE.Vector3(0, 0.1, -bdir*S.solLen/2 - bdir*0.16));
+    used.add('N'); used.add('S');
+  }
+  hideUnusedLabels(used);
+
+  renderer.render(scene, camera);
+}
+
+/* =========================================================================
+   13. 启动
+   ========================================================================= */
+function boot(){
+  initHUD();
+  applyModuleUI();
+  syncUI();
+  refreshText();
+  rebuildAll();
+  renderQuiz();
+  resize();
+  orbit.frame(2.0);
+  animate();
+  setTimeout(()=>{
+    if(window.renderMathInElement) renderMathInElement(document.body, KATEX_OPTS);
+  }, 80);
+  setTimeout(()=>toast('试试把导线<b class="hl">拖出环路</b>——∮ 会归零，但 B 不会'), 2600);
+}
+boot();
+</script>
+</body>
+</html>
