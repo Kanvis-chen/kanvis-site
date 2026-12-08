@@ -3045,35 +3045,61 @@
 
       <!-- Sub-tab 2: 商业专栏与知识库 (Gingiris-inspired clean editorial packs) -->
       <div class="course-pane" id="cpane-articles">
-        <!-- 顶部全套知识库总览卡 -->
-        <div class="kb-bundle-card">
-          <div>
-            <div class="eyebrow" style="margin-bottom:6px;">KANVIS / AI 自媒体与个人商业实战知识库</div>
-            <h3 style="font-size:24px;font-weight:900;color:var(--dark);margin:0 0 8px;line-height:1.25;">从工具到变现，每一步都有可抄的实战系统</h3>
-            <p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin:0;">整理自 Kanvis 一线起号、一鱼多吃内容流水线、静默成交与虚拟产品变现全复盘。按「商业逻辑 → 内容杠杆 → 信任转化 → 变现模型」四部推进，含独立创业者微信群亲自答疑。</p>
-            <div class="kb-bundle-stats">
-              <div class="kb-bundle-stat"><strong>4 大部</strong><span>完整商业系统</span></div>
-              <div class="kb-bundle-stat"><strong>11 大专栏</strong><span>凝练不变商业本质</span></div>
-              <div class="kb-bundle-stat"><strong>24 个专题</strong><span>永久查阅 · 持续更新</span></div>
+        <!-- 顶部全套知识库总览卡（含三项永久会员权益卖点） -->
+        <div class="kb-bundle-card" style="align-items:stretch;">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px;">KANVIS / ¥399 永久 · AI 自媒体与商业实战</div>
+              <h3 style="font-size:25px;font-weight:900;color:var(--dark);margin:0 0 8px;line-height:1.25;">从工具到变现，每一步都有可抄的实战系统</h3>
+              <p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin:0;">整理自 Kanvis 一线起号、一鱼多吃内容流水线、静默成交与虚拟产品变现全复盘。按「商业逻辑 → 内容杠杆 → 信任转化 → 变现模型」四部推进。</p>
+              <div class="kb-bundle-stats">
+                <div class="kb-bundle-stat"><strong>4 大部</strong><span>完整商业系统</span></div>
+                <div class="kb-bundle-stat"><strong>11 大专栏</strong><span>凝练不变本质</span></div>
+                <div class="kb-bundle-stat"><strong>24 个专题</strong><span>永久查阅更新</span></div>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:10px;margin:0 0 14px;flex-wrap:wrap;">
+                <span style="font-size:32px;font-weight:950;color:var(--dark);letter-spacing:-0.02em;line-height:1;">¥399</span>
+                <span style="font-size:13px;font-weight:700;color:#047857;background:#ecfdf5;padding:3px 10px;border-radius:999px;">一次买断 · 永久享有 · 无年费</span>
+              </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn-price" style="width:auto;padding:10px 20px;" onclick="openKbCatalog(-1)">📖 查看完整 24 专题目录</button>
-              <button class="btn-ghost" style="padding:10px 18px;" onclick="openServiceDetail('tier399')">¥399 永久解锁全套 + 进群 →</button>
+              <button class="btn-price" style="width:auto;padding:10px 20px;" onclick="openServiceDetail('tier399')">¥399 解锁全套 + 进群 →</button>
+              <button class="btn-ghost" style="padding:10px 16px;" onclick="openKbCatalog(-1)">📖 查看 24 专题目录</button>
+              <button class="btn-ghost" style="padding:10px 14px;color:#047857;border-color:#a7f3d0;" onclick="openProjectModal('K01')">🟢 免费试读专栏 01</button>
             </div>
           </div>
-          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:20px 22px;">
-            <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">免费试读 & 代表作入口</div>
-            <div style="font-size:15px;font-weight:850;color:var(--dark);margin-bottom:10px;">先免费试读，认同我的商业判断再加入</div>
-            <div style="display:grid;gap:8px;">
-              <button class="btn-ghost" style="width:100%;text-align:left;justify-content:space-between;display:flex;align-items:center;" onclick="openProjectModal('K01')">
-                <span>🟢 专栏 01 试读：从工具到收入的底层闭环</span><span>→</span>
-              </button>
-              <a href="https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;text-align:left;justify-content:space-between;display:flex;align-items:center;text-decoration:none;">
-                <span>📄 公众号详文：介绍一下我的商业社群圈子</span><span>↗</span>
-              </a>
-              <a href="https://pcnfvtnsnflg.feishu.cn/docx/RzICd5eproArqQxdhvmcGBsPnBc" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;text-align:left;justify-content:space-between;display:flex;align-items:center;text-decoration:none;">
-                <span>📑 飞书总索引：已公开文档与阶段复盘导航</span><span>↗</span>
-              </a>
+
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--primary);letter-spacing:0.04em;margin-bottom:4px;">MEMBER BENEFITS · 会员权益</div>
+              <div style="font-size:16.5px;font-weight:900;color:var(--dark);margin-bottom:14px;">购买 ¥399 全套，享三项永久权益</div>
+              <div style="display:grid;gap:14px;">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:32px;height:32px;border-radius:10px;background:#eff6ff;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📚</div>
+                  <div>
+                    <div style="font-size:14px;font-weight:850;color:var(--dark);margin-bottom:2px;">知识库永久更新</div>
+                    <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;">一次购买，永久查阅全部 11 大专栏与 24 个创业专题，后续新增复盘、案例与模板免费同步，不加钱。</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:32px;height:32px;border-radius:10px;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">💬</div>
+                  <div>
+                    <div style="font-size:14px;font-weight:850;color:var(--dark);margin-bottom:2px;">独立创业者微信群（我亲自回卡点）</div>
+                    <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;">专注自媒体与商业落地；定位、选题、AI 提效或变现遇到卡点直接在群里 @ 我，我本人亲自回复，群长期保留。</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:32px;height:32px;border-radius:10px;background:#fef3c7;color:#b45309;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🤝</div>
+                  <div>
+                    <div style="font-size:14px;font-weight:850;color:var(--dark);margin-bottom:2px;">联合曝光与资源项目对接</div>
+                    <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;">链接高执行力一人公司同行；优秀成员的账号或实战案例有机会获得 Kanvis 社群/渠道联合推荐及合作资源对接。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="padding-top:12px;border-top:1px dashed var(--border);display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
+              <a href="https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">📄 公众号详文介绍 ↗</a>
+              <a href="https://pcnfvtnsnflg.feishu.cn/docx/RzICd5eproArqQxdhvmcGBsPnBc" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">📑 飞书公开总索引 ↗</a>
             </div>
           </div>
         </div>
