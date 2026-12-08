@@ -2868,7 +2868,7 @@
             </a>
           </div>
         </div>
-        <div class="articles-grid" id="articlesGrid"></div>
+        <div id="articlesGrid" style="display:flex;flex-direction:column;gap:28px;"></div>
       </div>
     </div>
 
@@ -3530,17 +3530,18 @@
         tutorials: ["不用PS做出大V同款高点击率短视频封面", "如何批量生成差异化测试封面提升点击率"]
       },
 
-      // ================= ZONE 2: ¥399 自媒体与 IP 变现经验库 (kb) =================
+      // ================= ZONE 2: ¥399 AI 自媒体与商业实战知识库 (11 大专栏 + 24 专题) =================
       {
         id: "K01",
         zone: "kb",
+        stage: 1,
         cat: "efficiency",
-        typeLabel: "免费公开试读",
-        enTag: "BUSINESS SYSTEM ARCHITECTURE",
-        title: "《别只顾着囤工具：普通人做 AI 副业怎么跑通从获客到收钱？》",
-        desc: "彻底讲透内容、流量、产品、销售、运营、交付六大系统如何咬合，为什么光堆工具不设计漏斗赚不到钱。",
+        typeLabel: "🟢 免费公开试读 · 2 专题",
+        enTag: "PART 01 · BUSINESS LOGIC",
+        title: "《从工具到收入：个人商业的底层闭环》",
+        desc: "为什么学了一堆 AI 依然赚不到第一笔钱？讲透商业逆向设计：先定交付结果，再找流量入口。",
         deliverableMain: "万字商业底层架构图文 · 全员免登录免费试读",
-        deliverableSub: "Kanvis 商业知识库核心母纲",
+        deliverableSub: "第一部 · 商业逻辑（专栏 01）",
         accessType: "free",
         accessBadge: "🟢 免费公开试读",
         ossUrl: "#read-k01",
@@ -3548,135 +3549,264 @@
         coverImg: "./assets/cover_K01_opc_map.png",
         theme: "cover-theme-emerald",
         icon: "🗺️",
-        mockTitle: "先搭收银台，再开印钞机：创作者防瞎忙闭环指南",
-        mockSub: "帮你省掉半年闭门造车弯路的顶层操盘手笔记",
-        tutorials: []
+        mockTitle: "商业逆向设计：先定交付结果，再找流量入口",
+        mockSub: "帮你省掉半年闭门造车弯路的个人商业底层闭环",
+        tutorials: [
+          "专题 01：为什么学了一堆 AI，依然赚不到第一笔钱？",
+          "专题 02：商业逆向设计：先定交付结果，再找流量入口"
+        ]
       },
       {
         id: "K02",
         zone: "kb",
-        cat: "video",
-        typeLabel: "自媒体实战经验",
-        enTag: "CONTENT MONETIZATION SOP",
-        title: "《自媒体实战经验全解：爆款选题、开头结构与合规引流》",
-        desc: "Kanvis 实战踩坑沉淀：如何写无标点高点击标题、怎么避开平台“扣1/666”限流红线，用内容精准吸引高净值买家。",
-        deliverableMain: "自媒体运营经验与变现心法（不含AI软件教程）",
-        deliverableSub: "📘 ¥399 商业专栏",
+        stage: 1,
+        cat: "visual",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 01 · PRODUCTIZATION",
+        title: "《把自己产品化：低粉丝也能卖高客单》",
+        desc: "不做千篇一律的搬运号：聚焦单一痛点从普通经历里挖出赚钱定位，设计让不同预算客户各取所需的产品阶梯。",
+        deliverableMain: "个人定位方法论 + 低中高多档定价结构",
+        deliverableSub: "第一部 · 商业逻辑（专栏 02）",
         accessType: "kb399",
-        accessBadge: "📘 ¥399 变现经验圈",
+        accessBadge: "📘 ¥399 商业专栏",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K03_dual_track.png",
+        theme: "cover-theme-indigo",
+        icon: "👑",
+        mockTitle: "把个人经验产品化：几百粉也能搭出赚钱阶梯",
+        mockSub: "聚焦单一痛点 + 多档独立定价防内耗",
+        tutorials: [
+          "专题 03：聚焦单一痛点：从普通经历里挖出赚钱定位",
+          "专题 04：定价与产品阶梯：让不同预算的客户各取所需"
+        ]
+      },
+      {
+        id: "K03",
+        zone: "kb",
+        stage: 2,
+        cat: "video",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 02 · CONTENT STRATEGY",
+        title: "《精准内容策略：有人看、不限流》",
+        desc: "一眼击中目标人群的爆款选题与标题公式，避开平台限流红线，只吸引愿意付费的精准读者。",
+        deliverableMain: "爆款选题公式 + 全平台合规防限流红线",
+        deliverableSub: "第二部 · 内容杠杆（专栏 03）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 商业专栏",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_K02_media_sop.png",
         theme: "cover-theme-blue",
         icon: "📐",
         mockTitle: "不教软件点哪里，只讲怎么用内容把精准客户吸过来",
-        mockSub: "含视频号/抖音/小红书三端标题与首评承接经验",
-        tutorials: []
-      },
-      {
-        id: "K03",
-        zone: "kb",
-        cat: "visual",
-        typeLabel: "个人IP+AI变现思路",
-        enTag: "PERSONAL IP & AI MONETIZATION",
-        title: "《个人 IP + AI 变现顶层思路：粉丝不多如何卖高客单？》",
-        desc: "不做千篇一律的搬运号：拆解如何把个人真实经历与行业经验产品化，设计出 99→399→1980→6980 的赚钱阶梯。",
-        deliverableMain: "个人 IP 商业定位与变现思路拆解",
-        deliverableSub: "📘 ¥399 商业专栏",
-        accessType: "kb399",
-        accessBadge: "📘 ¥399 变现经验圈",
-        ossUrl: "",
-        ossLabel: "",
-        coverImg: "./assets/cover_K03_dual_track.png",
-        theme: "cover-theme-indigo",
-        icon: "👑",
-        mockTitle: "流量变现不是接廉价广告：建立高溢价 IP 护城河",
-        mockSub: "含 3 套对标爆款开头结构与观点立场提炼心法",
-        tutorials: []
+        mockSub: "含多平台标题公式与合规承接经验",
+        tutorials: [
+          "专题 05：爆款选题与标题：一眼击中目标人群的表达公式",
+          "专题 06：避开平台限流红线，只吸引愿意付费的精准读者"
+        ]
       },
       {
         id: "K04",
         zone: "kb",
-        cat: "edu",
-        typeLabel: "教师虚拟资料变现",
-        enTag: "TEACHER DIGITAL GOODS PLAYBOOK",
-        title: "《小红书教师资料 & 生物/K12课件虚拟电商：从选品到日出 30 单》",
-        desc: "专注高付费率的教师与教育人群：拆解教师教案/课件PPT/3D互动教具在小红书的爆款笔记写法与合规自动交付闭环。",
-        deliverableMain: "商业思路 + 教师资料选品与避坑清单（含群答疑沉淀）",
-        deliverableSub: "📘 ¥399 商业专栏",
+        stage: 2,
+        cat: "efficiency",
+        typeLabel: "📘 ¥399 商业专栏 · 3 专题",
+        enTag: "PART 02 · MULTI-CHANNEL LEVERAGE",
+        title: "《一鱼多吃：一份实战放大五个平台》",
+        desc: "3:1 流量与转化黄金配比，用 AI 建内容流水线告别低效重复改写，冷启动安全借势外部社群引流。",
+        deliverableMain: "一鱼五吃内容流水线 + 外部社群借势引流实操",
+        deliverableSub: "第二部 · 内容杠杆（专栏 04）",
         accessType: "kb399",
-        accessBadge: "📘 ¥399 知识库",
+        accessBadge: "📘 ¥399 商业专栏",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_K04_k12_wechat.png",
-        theme: "cover-theme-rose",
-        icon: "📕",
-        mockTitle: "0库存、95%纯毛利：精准吃透老师备课与课件刚需",
-        mockSub: "含真实跑通复盘、防违规红线与高转化首图结构",
-        tutorials: []
+        coverImg: "",
+        theme: "cover-theme-blue",
+        icon: "⚡",
+        mockTitle: "一份实战同时放大五个平台，告别重复改写内耗",
+        mockSub: "3:1 内容配比 × AI 流水线 × 外部社群安全借势",
+        tutorials: [
+          "专题 07：3:1 内容配比：兼顾公域拉新与私域转化的节奏",
+          "专题 08：用 AI 建内容流水线：告别低效重复改写",
+          "专题 09：冷启动破局：在外部高质量社群安全借势引流"
+        ]
       },
       {
         id: "K05",
         zone: "kb",
-        cat: "growth",
-        typeLabel: "双栖变现复盘",
-        enTag: "WECHAT & XIANYU LOOP",
-        title: "《公众号流量主贴图 × 闲鱼虚拟变现双栖实操经验》",
-        desc: "真实跑通经验复盘：什么样的图文方向最吃公众号推荐流分成，如何顺手用闲鱼承接长尾资料订单。",
-        deliverableMain: "真实项目复盘数据与选题经验分享",
-        deliverableSub: "📘 ¥399 商业专栏",
+        stage: 2,
+        cat: "video",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 02 · LOW-FRICTION OUTPUT",
+        title: "《低门槛输出：不露脸也能做高完播教程》",
+        desc: "60 秒高完播教程结构永远先展示结果，结合本地知识库与数字人工作流批量写出深度长文与口播。",
+        deliverableMain: "高完播教程口播结构 + 本地知识库写长稿方法",
+        deliverableSub: "第二部 · 内容杠杆（专栏 05）",
         accessType: "kb399",
-        accessBadge: "📘 ¥399 变现经验圈",
+        accessBadge: "📘 ¥399 商业专栏",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_K05_tietu_data.png",
-        theme: "cover-theme-amber",
-        icon: "💰",
-        mockTitle: "一份内容赚两份钱：公域流量主分成 + 虚拟商品长尾单",
-        mockSub: "含一线实测有效选题方向与失败避坑总结",
-        tutorials: []
+        coverImg: "",
+        theme: "cover-theme-indigo",
+        icon: "🎬",
+        mockTitle: "不背稿、不露脸也能稳定产出高完播教程与万字长文",
+        mockSub: "60 秒结果优先口播 × 本地素材库批量成稿",
+        tutorials: [
+          "专题 10：60 秒高完播教程结构：永远先展示结果",
+          "专题 11：用本地知识库批量写出深度长文与专业口播"
+        ]
       },
       {
         id: "K06",
         zone: "kb",
+        stage: 3,
         cat: "growth",
-        typeLabel: "私域成交思路",
-        enTag: "SILENT FUNNEL & SALES PAGE",
-        title: "《高转化飞书销售文档 × 公众号静默成交定价心理学》",
-        desc: "不擅长口嗨直播怎么办？拆解价格锚点、阶梯差价抵扣与 7 段式销售文案结构，让客户看完文章自己算账下单。",
-        deliverableMain: "定价心理学模型 + 成交文案结构思路",
-        deliverableSub: "📘 ¥399 商业专栏",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 03 · PRIVATE TRAFFIC LOOP",
+        title: "《公转私路径：把路人变成长期信任你的读者》",
+        desc: "多平台合规引流沉淀私域，解决“领完免费资料就不说话”的痛点，用高信任破冰法稳住精准好友。",
+        deliverableMain: "多平台合规公转私路径 + 微信高信任破冰话术",
+        deliverableSub: "第三部 · 信任转化（专栏 06）",
         accessType: "kb399",
-        accessBadge: "📘 ¥399 知识库",
+        accessBadge: "📘 ¥399 商业专栏",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "",
+        theme: "cover-theme-emerald",
+        icon: "🔗",
+        mockTitle: "领完资料不沉默：把公域路人稳稳沉淀为高信任好友",
+        mockSub: "合规公转私 × 加微信后的 2 步高信任破冰",
+        tutorials: [
+          "专题 12：多平台合规引流：把公域流量稳稳沉淀到私域",
+          "专题 13：领完资料不沉默：加微信后的高信任破冰法"
+        ]
+      },
+      {
+        id: "K07",
+        zone: "kb",
+        stage: 3,
+        cat: "growth",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 03 · SILENT CONVERSION",
+        title: "《静默成交：用一篇好文章完成销售》",
+        desc: "不擅长口嗨直播怎么办？拆解 7 段式高转化文档结构与价值锚点对比设计，让读者看完自己算账下单。",
+        deliverableMain: "7 段式静默成交文案结构 + 价值锚点定价心理学",
+        deliverableSub: "第三部 · 信任转化（专栏 07）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 商业专栏",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_K06_ladder_pricing.png",
         theme: "cover-theme-purple",
         icon: "💎",
-        mockTitle: "把推销变成『帮客户省钱算账』：99→399→1980→6980 升单逻辑",
-        mockSub: "内向型创作者最舒服的静默收钱方法论",
-        tutorials: []
+        mockTitle: "不靠直播硬推销：让客户看完文档自己算账下单",
+        mockSub: "内向型创作者最舒服的静默成交方法论",
+        tutorials: [
+          "专题 14：7 段式高转化文档结构：让读者看完主动咨询",
+          "专题 15：价值锚点与对比设计：消除买单前的决策阻力"
+        ]
       },
       {
-        id: "K07",
+        id: "K08",
         zone: "kb",
+        stage: 3,
         cat: "growth",
-        typeLabel: "高客单服务思路",
-        enTag: "HIGH TICKET B2B SERVICE",
-        title: "《从几百元标品到高客单年度私教与企业分润操盘指南》",
-        desc: "如何用公开硬核项目与 1v1 咨询筛出高意向客户，顺滑升单至个人年度私教或企业后端分润操盘。",
-        deliverableMain: "高客单筛选思路 + 报价与交付边界模板",
-        deliverableSub: "📘 ¥399 商业专栏",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 03 · HIGH-TICKET UPGRADE",
+        title: "《高客单升单：百人铁粉也能撑起好生意》",
+        desc: "用 1 句自然提问无推销感分流客户需求，拆解从轻标品到高客单咨询、长期陪跑与合作分润的升单设计。",
+        deliverableMain: "私域 1 句定性分流话术 + 高客单报价与交付边界",
+        deliverableSub: "第三部 · 信任转化（专栏 08）",
         accessType: "kb399",
-        accessBadge: "📘 ¥399 知识库",
+        accessBadge: "📘 ¥399 商业专栏",
         ossUrl: "",
         ossLabel: "",
         coverImg: "./assets/cover_K07_service_ladder.png",
         theme: "cover-theme-slate",
         icon: "🏆",
-        mockTitle: "散户看热闹，老板看实力：如何接稳高利润陪跑与定制单",
+        mockTitle: "百人铁粉也能做高利润生意：高客单筛选与升单路径",
         mockSub: "防需求无限蔓延的收款与交付边界设计",
-        tutorials: []
+        tutorials: [
+          "专题 16：1 句自然提问：无推销感精准分流客户需求",
+          "专题 17：从轻标品到高客单咨询与长期陪跑的升单设计"
+        ]
+      },
+      {
+        id: "K09",
+        zone: "kb",
+        stage: 4,
+        cat: "edu",
+        typeLabel: "📘 ¥399 商业专栏 · 3 专题",
+        enTag: "PART 04 · DIGITAL GOODS MODEL",
+        title: "《细分虚拟产品：选品、内容与自动交付》",
+        desc: "挑出高付费率强刚需细分人群的选品标准、虚拟资料爆款图文写法、最小可行性测试与合规自动交付闭环。",
+        deliverableMain: "虚拟产品选品标准 + 合规自动交付闭环复盘",
+        deliverableSub: "第四部 · 变现模型（专栏 09）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 商业专栏",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K04_k12_wechat.png",
+        theme: "cover-theme-rose",
+        icon: "📕",
+        mockTitle: "0 库存高毛利：细分虚拟资料从选品测试到自动交付",
+        mockSub: "含真实跑通案例、防违规红线与高转化图文结构",
+        tutorials: [
+          "专题 18：挑出高付费率、强刚需细分人群的选品标准",
+          "专题 19：虚拟资料类高转化图文写法与合规自动交付",
+          "专题 20：最小可行性测试：先跑通第一单，再打磨完美"
+        ]
+      },
+      {
+        id: "K10",
+        zone: "kb",
+        stage: 4,
+        cat: "growth",
+        typeLabel: "📘 ¥399 商业专栏 · 2 专题",
+        enTag: "PART 04 · TRAFFIC & LONG-TAIL",
+        title: "《平台分成与长尾副业：零粉丝起步路径》",
+        desc: "吃透平台推荐流分成的低门槛图文打法，以及如何顺手承接长尾流量完成二次变现，赚取稳定被动收入。",
+        deliverableMain: "平台推荐流分成打法 + 长尾二次变现项目复盘",
+        deliverableSub: "第四部 · 变现模型（专栏 10）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 商业专栏",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "./assets/cover_K05_tietu_data.png",
+        theme: "cover-theme-amber",
+        icon: "💰",
+        mockTitle: "一份内容赚两份钱：平台流量分成 + 长尾资料订单",
+        mockSub: "含一线实测有效方向与失败避坑总结",
+        tutorials: [
+          "专题 21：吃透平台推荐流分成的低门槛图文打法",
+          "专题 22：长尾流量承接：顺手多赚一份稳定的被动收入"
+        ]
+      },
+      {
+        id: "K11",
+        zone: "kb",
+        stage: 4,
+        cat: "growth",
+        typeLabel: "📘 ¥399 持续更新 · 2 专题",
+        enTag: "PART 04 · LIVE PLAYBOOK ARCHIVE",
+        title: "《实战复盘库：少走两年弯路的关键决策》",
+        desc: "起号、定价与商业化转型的真实踩坑复盘，以及创业者群内高频商业卡点与实战解法长期归档（新增不加钱）。",
+        deliverableMain: "关键决策复盘 + 创业者群高频实战答疑长期沉淀",
+        deliverableSub: "第四部 · 变现模型（专栏 11 · 持续更新）",
+        accessType: "kb399",
+        accessBadge: "📘 ¥399 持续更新",
+        ossUrl: "",
+        ossLabel: "",
+        coverImg: "",
+        theme: "cover-theme-purple",
+        icon: "🧭",
+        mockTitle: "商业模式先于流量：真实弯路复盘与群内真问题库",
+        mockSub: "一次买断永久查阅，随市场与群内提问持续追加",
+        tutorials: [
+          "专题 23：商业模式先于流量：起号、定价与转型的真实复盘",
+          "专题 24：创业者群内高频商业卡点与实战解法归档"
+        ]
       },
 
       // ================= ZONE 3: 自研排期 · 催更投票池 (vote) =================
@@ -3887,7 +4017,12 @@
           <div class="card-cover ${item.coverImg ? '' : item.theme}">
             ${item.coverImg
               ? `<img class="card-cover-img" src="${item.coverImg}" alt="${item.title}" loading="lazy" />`
-              : `<div class="card-cover-grid-bg"></div>`}
+              : `<div class="card-cover-grid-bg"></div>
+                 <div style="position:relative;z-index:1;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px;height:100%;color:#fff;">
+                   <div style="font-size:24px;line-height:1;">${item.icon || '📘'}</div>
+                   <div style="font-size:15px;font-weight:850;line-height:1.35;">${item.mockTitle || item.title}</div>
+                   <div style="font-size:12px;opacity:0.86;line-height:1.45;">${item.mockSub || ''}</div>
+                 </div>`}
           </div>
           <div class="card-body" style="padding:16px 18px;">
             <div>
@@ -3936,7 +4071,28 @@
       if (!grid) return;
       const votesMap = getVotesMap();
       const kbItems = ITEMS.filter(i => i.zone === 'kb');
-      grid.innerHTML = kbItems.map(item => buildCardHtml(item, votesMap)).join('');
+      const stages = [
+        { id: 1, tag: '第一部 · 商业逻辑', desc: '先定变现终局，再谈流量', meta: '2 专栏 · 4 专题' },
+        { id: 2, tag: '第二部 · 内容杠杆', desc: '用 AI 放大一个人的产能', meta: '3 专栏 · 7 专题' },
+        { id: 3, tag: '第三部 · 信任转化', desc: '不靠推销，靠价值自然成交', meta: '3 专栏 · 6 专题' },
+        { id: 4, tag: '第四部 · 变现模型', desc: '普通人可复制的轻资产模型与长期复盘', meta: '3 专栏 · 7 专题' }
+      ];
+      grid.innerHTML = stages.map(st => {
+        const list = kbItems.filter(i => i.stage === st.id);
+        if (!list.length) return '';
+        return `
+          <section>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+                <h4 style="margin:0;font-size:17px;font-weight:850;color:var(--dark);">${st.tag}</h4>
+                <span style="font-size:13px;color:var(--text-secondary);">${st.desc}</span>
+              </div>
+              <span style="font-size:12px;font-weight:700;color:var(--primary);background:#eff6ff;padding:3px 10px;border-radius:999px;">${st.meta}</span>
+            </div>
+            <div class="articles-grid">${list.map(item => buildCardHtml(item, votesMap)).join('')}</div>
+          </section>
+        `;
+      }).join('');
     }
 
     function renderVotes() {
