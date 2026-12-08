@@ -2779,7 +2779,7 @@
       <div class="section-bar" style="margin-top:8px;">
         <div>
           <div class="eyebrow">02 · LIVE REPLAYS & COMMERCIAL COLUMNS</div>
-          <h2>课程中心（实战直播回放 · 商业实战专栏）</h2>
+          <h2>课程与知识库（直播回放 · 商业实战专栏 · 公开实战文章）</h2>
           <p>想回看完整实战直播录播，或者系统阅读 AI 自媒体与商业复盘专栏，直接在这里切换。</p>
         </div>
         <a class="btn-ghost" href="courseware/" style="text-decoration:none;display:inline-flex;align-items:center;flex-shrink:0;">🧩 AI 赋能教育课件库 →</a>
@@ -2788,6 +2788,7 @@
       <div class="course-subtabs">
         <button class="course-subtab active" data-ctab="live" onclick="switchCourseTab('live')">🎥 实战直播回放（¥1980 买断含）</button>
         <button class="course-subtab" data-ctab="articles" onclick="switchCourseTab('articles')">📝 商业实战专栏（¥399 永久）</button>
+        <button class="course-subtab" data-ctab="public" onclick="switchCourseTab('public')">🟢 公开实战文章（免费直读）</button>
       </div>
 
       <!-- Sub-tab 1: 实战直播回放 -->
@@ -2869,6 +2870,29 @@
           </div>
         </div>
         <div id="articlesGrid" style="display:flex;flex-direction:column;gap:28px;"></div>
+      </div>
+
+      <!-- Sub-tab 3: 公开实战文章（免费直读 · 公众号/飞书外链） -->
+      <div class="course-pane" id="cpane-public">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">FREE ARTICLES · 公众号 & 飞书原文直读</div>
+              <h3 style="font-size:18px;font-weight:850;color:var(--dark);margin:0;">公开实战文章库（免费直读 · 持续日更）</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin:6px 0 0;">所有公开发布的 0→1 工具教程、自媒体实操与商业分析均直链公众号 / 飞书原文，免登录免费阅读。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-price" style="width:auto;padding:8px 16px;" onclick="openServiceDetail('tier399')">想系统做变现？了解 ¥399 商业社群 →</button>
+            </div>
+          </div>
+          <div id="publicCatFilters" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="course-subtab active" data-pubcat="all" onclick="setPublicArticleCat('all')" style="padding:6px 14px;font-size:12.5px;">全部文章</button>
+            <button class="course-subtab" data-pubcat="tool" onclick="setPublicArticleCat('tool')" style="padding:6px 14px;font-size:12.5px;">⚡ AI 效率工具</button>
+            <button class="course-subtab" data-pubcat="media" onclick="setPublicArticleCat('media')" style="padding:6px 14px;font-size:12.5px;">📝 自媒体实操</button>
+            <button class="course-subtab" data-pubcat="biz" onclick="setPublicArticleCat('biz')" style="padding:6px 14px;font-size:12.5px;">💡 商业与变现</button>
+          </div>
+        </div>
+        <div id="publicArticlesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;"></div>
       </div>
     </div>
 
@@ -4095,6 +4119,82 @@
       }).join('');
     }
 
+    // 日更公开文章列表：每发一篇新公众号/飞书文章，往这里加 1 条即可自动置顶展示（零数据库）
+    const PUBLIC_ARTICLES = [
+      {
+        title: "《AI 剪辑流程 + Codex Skill 分享》",
+        desc: "拆解 AI 动效剪辑工作台背后的工程流水线与 Skill 组合方式，从原始素材到成片提效。",
+        cat: "tool",
+        sourceLabel: "公众号实战原文 · 免费直读",
+        color: "var(--primary)",
+        url: "https://mp.weixin.qq.com/s/r4k_3lJimMBhryGMq5kSkA"
+      },
+      {
+        title: "《8万字直播稿是怎么写出来的？全程没有用提示词》",
+        desc: "不靠玄学提示词，如何用结构化本地知识库与真实业务流批量产出高密度长稿。",
+        cat: "media",
+        sourceLabel: "公众号方法论长文 · 免费直读",
+        color: "#047857",
+        url: "https://mp.weixin.qq.com/s/p6qmhQLmkRCC4FDjO2eHQg"
+      },
+      {
+        title: "《AI 变现项目汇总及分析》",
+        desc: "2026 AI 商业化三大变化 + 普通人四个确定性变现方向，从易到难拆解落地路径。",
+        cat: "biz",
+        sourceLabel: "飞书深度长文 · 免费直读",
+        color: "#b45309",
+        url: "https://pcnfvtnsnflg.feishu.cn/docx/S93LdzWKiosjEXxR5Peclzwdnxf"
+      },
+      {
+        title: "《介绍一下我的商业社群圈子》",
+        desc: "完整说明 Kanvis 自媒体与商业实战社群的定位、分享方向、知识库内容与答疑机制。",
+        cat: "biz",
+        sourceLabel: "公众号「康哥笔记」· 免费直读",
+        color: "#7c3aed",
+        url: "https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w"
+      },
+      {
+        title: "《Kanvis 飞书知识库公开总索引》",
+        desc: "集中收录已公开发布的实操文档、工具手册与阶段复盘索引，方便按主题查阅。",
+        cat: "tool",
+        sourceLabel: "飞书总索引 · 免费直读",
+        color: "#0369a1",
+        url: "https://pcnfvtnsnflg.feishu.cn/docx/RzICd5eproArqQxdhvmcGBsPnBc"
+      }
+    ];
+
+    let currentPublicCat = 'all';
+
+    function setPublicArticleCat(cat) {
+      currentPublicCat = cat || 'all';
+      document.querySelectorAll('#publicCatFilters [data-pubcat]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pubcat === currentPublicCat);
+      });
+      renderPublicArticles();
+    }
+
+    function renderPublicArticles() {
+      const grid = document.getElementById('publicArticlesGrid');
+      if (!grid) return;
+      const list = currentPublicCat === 'all'
+        ? PUBLIC_ARTICLES
+        : PUBLIC_ARTICLES.filter(a => a.cat === currentPublicCat);
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;background:#fff;padding:36px;border-radius:16px;text-align:center;color:#64748b;border:1px solid var(--border);">该分类下暂无公开文章，持续更新中。</div>';
+        return;
+      }
+      grid.innerHTML = list.map(a => `
+        <a href="${a.url}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:#fff;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 24px rgba(15,23,42,.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:${a.color || 'var(--primary)'};margin-bottom:6px;">${a.sourceLabel}</div>
+            <div style="font-size:15.5px;font-weight:850;color:var(--dark);line-height:1.4;margin-bottom:6px;">${a.title}</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${a.desc}</div>
+          </div>
+          <div style="font-size:12.5px;font-weight:750;color:var(--primary);padding-top:8px;border-top:1px dashed var(--border);">前往原文免费阅读 ↗</div>
+        </a>
+      `).join('');
+    }
+
     function renderVotes() {
       const grid = document.getElementById('votesGrid');
       if (!grid) return;
@@ -4152,14 +4252,15 @@
     }
 
     function switchCourseTab(tab) {
-      const valid = ['live', 'articles'];
+      const valid = ['live', 'articles', 'public'];
       const target = valid.includes(tab) ? tab : 'live';
-      document.querySelectorAll('.course-subtab').forEach(btn => {
+      document.querySelectorAll('.course-subtab[data-ctab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.ctab === target);
       });
       document.querySelectorAll('.course-pane').forEach(el => {
         el.classList.toggle('active', el.id === 'cpane-' + target);
       });
+      if (target === 'public') renderPublicArticles();
     }
 
     function renderHomeFeatured() {
@@ -4497,6 +4598,7 @@
       renderProducts();
       renderCourseTutorials();
       renderArticles();
+    renderPublicArticles();
       renderVotes();
     }
 
