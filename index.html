@@ -3271,6 +3271,44 @@
           <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="event.stopPropagation();openServiceDetail('srv-b2b')">查看操盘详情 →</button>
         </div>
       </section>
+      <!-- 服务/产品详情页视图（点击卡片或按钮进入独立详情页） -->
+      <section class="page" id="page-detail" style="padding:28px 0 64px;">
+        <div class="container" style="max-width:920px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" onclick="goBackFromDetail()" style="padding:8px 16px;font-size:13px;font-weight:750;">← 返回上一页</button>
+            <span style="font-size:12.5px;color:var(--text-muted);">服务详情页 · 边界清晰 · 加微信 CXYX011 确认</span>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 16px 40px rgba(15,23,42,0.14);">
+            <div id="sdPageBadge" style="display:inline-block;font-size:12px;font-weight:800;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);padding:4px 12px;border-radius:999px;margin-bottom:12px;"></div>
+            <h1 id="sdPageTitle" style="margin:0;font-size:28px;font-weight:900;color:#fff;line-height:1.25;"></h1>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap;">
+              <span id="sdPagePrice" style="font-size:34px;font-weight:900;color:#fde68a;letter-spacing:-0.6px;"></span>
+              <span id="sdPageUnit" style="font-size:14px;color:#cbd5e1;"></span>
+            </div>
+            <p id="sdPageSub" style="margin:12px 0 0;font-size:15px;color:#e2e8f0;line-height:1.65;max-width:760px;"></p>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:18px;">
+            <div style="font-size:12.5px;font-weight:850;color:var(--primary);letter-spacing:0.5px;margin-bottom:12px;">核心权益与边界</div>
+            <ul id="sdPageHighlights" style="list-style:none;display:grid;gap:10px;margin:0;padding:0;font-size:14px;color:var(--dark);line-height:1.6;"></ul>
+          </div>
+
+          <div id="sdPageSections" style="display:grid;gap:14px;margin-top:16px;"></div>
+
+          <div style="margin-top:22px;background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 100%);border:1px solid #bfdbfe;border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+            <div style="min-width:240px;flex:1;">
+              <div style="font-size:15px;font-weight:850;color:var(--dark);">拿不准哪一档更贴合你？直接发一句话现状给我看</div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.6;">加官方微信 <strong>CXYX011</strong>，简单说明你现在的业务/账号情况与卡点，帮你快速对号入座，不买重。</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button type="button" class="btn-ghost" onclick="goBackFromDetail()" style="padding:10px 18px;font-size:13px;background:#fff;">返回浏览</button>
+              <button id="sdPageCtaBtn" type="button" class="btn-price" style="width:auto;padding:11px 22px;font-size:13.5px;">立即加微信沟通 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- ==================== PAGE 5: 关于我们 (ABOUT & TRUST) ==================== -->
@@ -3357,44 +3395,6 @@
   </div>
 
   <!-- Modal 2: Zero-Login Checkout Modal (WeChat Direct) -->
-  <div class="modal-backdrop" id="serviceDetailModal" onclick="if(event.target===this)closeServiceDetail()" style="z-index:2100;">
-    <div class="modal-box" style="width:min(760px,94vw);max-height:88vh;padding:0;overflow:hidden;border-radius:20px;box-shadow:0 28px 80px rgba(15,23,42,0.34);background:#fff;display:flex;flex-direction:column;">
-      <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:20px 24px 18px;position:relative;">
-        <button class="modal-close" type="button" onclick="closeServiceDetail()" aria-label="关闭详情" style="background:rgba(255,255,255,0.12);color:#fff;border-radius:999px;">✕</button>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <span id="sdBadge" style="display:inline-block;font-size:11.5px;font-weight:800;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);padding:3px 10px;border-radius:999px;"></span>
-          <span style="font-size:11.5px;color:#cbd5e1;">清晰边界 · 不买重 · 加微信 CXYX011 快速确认</span>
-        </div>
-        <h3 id="sdTitle" style="margin:0;font-size:21px;font-weight:850;color:#fff;line-height:1.3;"></h3>
-        <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px;">
-          <span id="sdPrice" style="font-size:28px;font-weight:900;color:#fde68a;letter-spacing:-0.5px;"></span>
-          <span id="sdUnit" style="font-size:13px;color:#cbd5e1;"></span>
-        </div>
-        <p id="sdSub" style="margin:8px 0 0;font-size:13.5px;color:#e2e8f0;line-height:1.6;"></p>
-      </div>
-
-      <div style="padding:20px 24px;overflow-y:auto;display:grid;gap:16px;background:#f8fafc;">
-        <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 18px;">
-          <div style="font-size:12px;font-weight:800;color:var(--primary);letter-spacing:0.5px;margin-bottom:8px;">核心交付与门槛</div>
-          <ul id="sdHighlights" style="list-style:none;display:grid;gap:8px;margin:0;padding:0;font-size:13.5px;color:var(--dark);line-height:1.55;"></ul>
-        </div>
-
-        <div id="sdSections" style="display:grid;gap:12px;"></div>
-
-        <div style="background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 100%);border:1px solid #bfdbfe;border-radius:14px;padding:15px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-          <div style="min-width:220px;flex:1;">
-            <div style="font-size:13.5px;font-weight:850;color:var(--dark);">拿不准自己适不适合这一档？直接发现状给我看</div>
-            <div style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;">加官方微信 <strong>CXYX011</strong>，发一句话说明你目前的业务/账号阶段与想解决的问题，直接帮你对号入座，不硬推。</div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <button type="button" class="btn-ghost" style="padding:9px 15px;font-size:12.5px;background:#fff;" onclick="closeServiceDetail()">先看看</button>
-            <button id="sdCtaBtn" type="button" class="btn-price" style="width:auto;padding:10px 20px;font-size:13px;">立即加微信沟通 →</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckoutModal()">
     <div class="modal-box" style="max-width:500px;">
       <button class="modal-close" onclick="closeCheckoutModal()">×</button>
@@ -4591,6 +4591,15 @@
     }
 
     function switchPage(page, courseTab) {
+      if (page === 'detail') {
+        document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+        const detailEl = document.getElementById('page-detail');
+        if (detailEl) detailEl.classList.add('active');
+        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       let target = page;
       let forceProjectSkills = false;
       if (page === 'skills') {
@@ -5411,31 +5420,30 @@ let currentCheckoutRemark = "99进群";
     renderCards();
     renderFreeSkills();
     function closeServiceDetail() {
-      const modal = document.getElementById('serviceDetailModal');
-      if (!modal) return;
-      modal.classList.remove('open');
+      goBackFromDetail();
     }
 
     function openServiceDetail(key) {
       const data = SERVICE_DETAILS[key];
-      const modal = document.getElementById('serviceDetailModal');
-      if (!data) {
+      const detailPage = document.getElementById('page-detail');
+      if (!data || !detailPage) {
         openCheckoutModal(key || 'contact');
         return;
       }
-      if (!modal) {
-        openCheckoutModal(data.checkoutKey || key);
-        return;
+
+      const activePage = document.querySelector('.page.active');
+      if (activePage && activePage.id && activePage.id.startsWith('page-') && activePage.id !== 'page-detail') {
+        lastPageBeforeDetail = activePage.id.replace('page-', '');
       }
 
-      const badgeEl = document.getElementById('sdBadge');
-      const titleEl = document.getElementById('sdTitle');
-      const priceEl = document.getElementById('sdPrice');
-      const unitEl = document.getElementById('sdUnit');
-      const subEl = document.getElementById('sdSub');
-      const hlEl = document.getElementById('sdHighlights');
-      const secEl = document.getElementById('sdSections');
-      const ctaBtn = document.getElementById('sdCtaBtn');
+      const badgeEl = document.getElementById('sdPageBadge');
+      const titleEl = document.getElementById('sdPageTitle');
+      const priceEl = document.getElementById('sdPagePrice');
+      const unitEl = document.getElementById('sdPageUnit');
+      const subEl = document.getElementById('sdPageSub');
+      const hlEl = document.getElementById('sdPageHighlights');
+      const secEl = document.getElementById('sdPageSections');
+      const ctaBtn = document.getElementById('sdPageCtaBtn');
 
       if (badgeEl) badgeEl.textContent = data.badge || '';
       if (titleEl) titleEl.textContent = data.title || '';
@@ -5452,33 +5460,23 @@ let currentCheckoutRemark = "99进群";
       if (secEl) {
         const secs = Array.isArray(data.sections) ? data.sections : [];
         secEl.innerHTML = secs.map(sec => {
-          const bodyHtml = sec.body ? `<p style="margin:7px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.68;">${sec.body}</p>` : '';
+          const bodyHtml = sec.body ? `<p style="margin:8px 0 0;font-size:14px;color:var(--text-secondary);line-height:1.7;">${sec.body}</p>` : '';
           const bulletsHtml = Array.isArray(sec.bullets) && sec.bullets.length
-            ? `<ul style="margin:7px 0 0;padding-left:18px;display:grid;gap:7px;font-size:13.5px;color:var(--text-secondary);line-height:1.68;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+            ? `<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--text-secondary);line-height:1.7;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
             : '';
-          return `<div style="border:1px solid var(--border);border-radius:14px;padding:15px 18px;background:#fff;"><div style="font-weight:850;font-size:14.5px;color:var(--dark);">${sec.heading || ''}</div>${bodyHtml}${bulletsHtml}</div>`;
+          return `<div style="border:1px solid var(--border);border-radius:16px;padding:18px 22px;background:#fff;"><div style="font-weight:850;font-size:15.5px;color:var(--dark);">${sec.heading || ''}</div>${bodyHtml}${bulletsHtml}</div>`;
         }).join('');
       }
 
       if (ctaBtn) {
         ctaBtn.textContent = data.ctaText || '立即加微信沟通 →';
         ctaBtn.onclick = function () {
-          closeServiceDetail();
           openCheckoutModal(data.checkoutKey || key);
         };
       }
 
-      modal.classList.add('open');
+      switchPage('detail');
     }
-
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') {
-        const dModal = document.getElementById('serviceDetailModal');
-        if (dModal && dModal.classList.contains('open')) {
-          closeServiceDetail();
-        }
-      }
-    });
 
     function handleHashRoute(raw) {
       const h = (raw || '#home').replace('#', '');
