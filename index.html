@@ -791,7 +791,7 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 15px;
       align-items: stretch;
     }
@@ -2476,18 +2476,18 @@
         <div class="hero-vip-card" style="cursor:pointer;" onclick="openServiceDetail('tier1980')">
           <div>
             <div class="vip-tag-row">
-              <span class="vip-pill">🔧 帮你装好 · 教你用会</span>
-              <span class="vip-no-login">不用自己折腾报错</span>
+              <span class="vip-pill">🚀 ¥1980/年 · 一人公司实战工作流</span>
+              <span class="vip-no-login">赠 ¥399 永久社群</span>
             </div>
-            <h3>AI 工作流部署 + 实操录播课</h3>
+            <h3>一人公司内容与获客实战工作流</h3>
             <ul style="list-style:none;display:grid;gap:6px;font-size:13px;color:#e2e8f0;margin:10px 0 14px;padding:10px 12px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
-              <li>✓ <strong>远程帮你装到能用</strong>：省去自己查教程、踩报错坑的时间，现场跑通第一个成品</li>
-              <li>✓ <strong>保姆级实操录播课</strong>：每个工具能干嘛、怎么用在自己业务里，随时反复回看</li>
-              <li>✓ <strong>专属答疑群兜底</strong>：平时用的时候遇到卡点，群里发截图直接问</li>
+              <li>✓ <strong>赠 ¥399 永久社群与知识库</strong>：老会员补差 ¥1581 即可升级，原有群与权益照常保留</li>
+              <li>✓ <strong>内容与获客实战工作流</strong>：选题对标、文案钩子、爆款复刻、出片提效与公域获客</li>
+              <li>✓ <strong>1 年内 5 次专属答疑 + 持续更新</strong>：写清怎么改，课程与实操持续补更</li>
             </ul>
           </div>
           <div class="vip-btn-row">
-            <button class="btn-gold" onclick="event.stopPropagation();openServiceDetail('tier1980')">看看能帮你省多少事 →</button>
+            <button class="btn-gold" onclick="event.stopPropagation();openServiceDetail('tier1980')">看实战工作流怎么带 →</button>
             <button class="btn-dark-outline" onclick="event.stopPropagation();location.href='motion-templates/'">🎬 看 50 套镜头实拍</button>
           </div>
         </div>
@@ -3138,109 +3138,68 @@
         <div class="section-head">
           <div class="eyebrow">03 · 选择适合你的学习与落地方式</div>
           <h2>按你现在最想解决的问题，选最合适的一档</h2>
-          <p>社群交流、商业实战知识库、21 天标准实战营与 60 天 1对1 深度陪跑，各档边界清晰、互不捆绑。</p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:20px;">
-          <div onclick="openServiceDetail('tier99')" style="cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;">
-            <div style="font-weight:800;color:var(--dark);margin-bottom:2px;">想找 AI 同类交流、看月度直播</div>
-            <div style="color:var(--primary);font-weight:750;">→ 选 ¥99/年 Kanvis AI 交流群</div>
-          </div>
-          <div onclick="openServiceDetail('tier399')" style="cursor:pointer;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;">
-            <div style="font-weight:800;color:var(--dark);margin-bottom:2px;">想做 AI 自媒体、跑通流量与变现</div>
-            <div style="color:var(--primary);font-weight:850;">→ 选 ¥399 永久商业实战社群 🔥</div>
-          </div>
-          <div onclick="openServiceDetail('tier1980')" style="cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;">
-            <div style="font-weight:800;color:var(--dark);margin-bottom:2px;">想 21 天做出自己的 AI 工具 + 1v1 诊断</div>
-            <div style="color:var(--primary);font-weight:750;">→ 选 ¥1980 21 天标准实战营</div>
-          </div>
-          <div onclick="openServiceDetail('tier6980')" style="cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;">
-            <div style="font-weight:800;color:var(--dark);margin-bottom:2px;">已有明确业务，要 60 天深度陪跑拿结果</div>
-            <div style="color:var(--primary);font-weight:750;">→ 选 ¥6980 60 天 1对1 陪跑</div>
-          </div>
+          <p>交流群、¥399 商业方法知识库、¥1980 内容获客工作流实战与 ¥6980 60 天 1对1 贴身陪跑，各档边界清晰、不买重。</p>
         </div>
 
         <div class="pricing-grid">
-          <!-- Tier 1: ¥99 Kanvis AI 交流群 -->
-          <div class="price-card entry-tier" style="cursor:pointer;" onclick="openServiceDetail('tier99')">
-            <div class="entry-ribbon">✨ 专属交流群</div>
-            <div>
-              <div class="price-tier-name">Kanvis AI 交流群</div>
-              <div class="price-tier-sub">汇聚高质量 AI 学习者，分享实战经验，互助成长</div>
-              <div class="price-num">¥99 <small>/ 年（续费锁价）</small></div>
-              <div class="price-note">✨ 互相鼓励 · 共同进步 · 当天邀请入群</div>
-              <ul class="price-list">
-                <li><strong>每月至少一次 1 小时直播</strong>：实战经验分享与实时交流（支持直播间公开连麦）</li>
-                <li><strong>微信群高频互动</strong>：直接拉微信群交流，遇到问题群里 @ 我，我本人看到就会回复</li>
-                <li><strong>历史记录 + 资源对接</strong>：群内往期精华随时可翻，链接高质量 AI 同行与合作机会</li>
-                <li><strong>入群与答疑说明</strong>：加我本人微信当天拉群；因人数较多仅群内交流，一对一私聊恕难以兼顾</li>
-              </ul>
-            </div>
-            <div style="display:grid;gap:8px;">
-              <button class="btn-price" style="background:var(--dark);color:#fde68a;" onclick="event.stopPropagation();openServiceDetail('tier99')">查看社群详情 →</button>
-              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier99')">扫码 ¥99 立即加入</button>
-            </div>
-          </div>
-
-          <!-- Tier 2: ¥399 AI 自媒体与商业实战社群 -->
+          <!-- Tier 1: ¥399 永久商业实战社群 -->
           <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier399')">
             <div>
-              <div class="price-tier-name">AI 自媒体与商业实战社群</div>
-              <div class="price-tier-sub">商业判断 + 11 大专栏知识库 + 单独的创业者交流群</div>
-              <div class="price-num">¥399 <small>/ 永久享有</small></div>
-              <div class="price-note">✨ 一次买断 · 持续更新不按年续费</div>
+              <div class="price-tier-name">AI 商业实战与知识库社群</div>
+              <div class="price-tier-sub">看清赚钱逻辑与 AI 玩法，后续国内闭环获客智能体同步纳入</div>
+              <div class="price-num">¥399 <small>/ 永久买断</small></div>
+              <div class="price-note">✨ 一次付费永久查阅 · 后续新增免费 · 可补差升单</div>
               <ul class="price-list">
-                <li><strong>11 大商业专栏 + 24 个创业专题</strong>：起号、选题、结构、转化、产品阶梯</li>
-                <li><strong>真实变现路径</strong>：我自己跑过、验证过的，不是二手转述</li>
-                <li><strong>知识库长期查阅</strong>：后台随时翻，后续新增不加钱</li>
-                <li><strong>单独的创业者群 + 群内公开答疑</strong>：与 99 的 AI 群分开，只聊商业和变现；有卡点可在群里提问，我会定期集中文字点评（不接私聊）</li>
-                <li class="is-note"><strong>不含 1v1、不含部署</strong>：这里给判断，不给安装</li>
+                <li><strong>看清方向与变现闭环</strong>：11 大商业专栏/24 专题 + 1,200+ 篇商业底盘，搞定定位、选题与转化</li>
+                <li><strong>AI 员工与获客智能体</strong>：理清 AI 落地路径，后续国内闭环软件/获客智能体上线同步纳入</li>
+                <li><strong>群内卡点有人亲回</strong>：永久在创业者群，遇到卡点直接 @ 我看共性解答，不用自己瞎琢磨</li>
+                <li class="is-note"><strong>想系统跑通内容与获客工作流</strong>：直接补差价 ¥1581 升级 ¥1980，原有群与权益照常保留</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier399')">查看商业实战详情 →</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier399')">看能帮你理清哪些坑 →</button>
               <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier399')">直接扫码开通</button>
             </div>
           </div>
 
-          <!-- Tier 3: ¥1980 21天AI实战训练营 + 赠1次1v1诊断交流 -->
+          <!-- Tier 2: ¥1980 一人公司内容与获客实战工作流 -->
           <div class="price-card featured" style="cursor:pointer;" onclick="openServiceDetail('tier1980')">
-            <div class="recommend-ribbon">🔥 21 天标准交付 · 赠 1 次 1v1 诊断</div>
+            <div class="recommend-ribbon">🔥 赠 ¥399 永久社群 · 5 次文字诊断 · 持续更新</div>
             <div>
-              <div class="price-tier-name">21 天 AI 工具与工作流实战营</div>
-              <div class="price-tier-sub">以标准课程与动手出结果为主，21 天带你做出第一款可用 AI 效率工具 + 赠 1 次 1v1 诊断</div>
-              <div class="price-num">¥1980 <small>/ 21 天营（含录播回放）</small></div>
-              <div class="price-note">✨ 统一流程模板 + 21 天集中答疑 + 1 次 60 分钟 1v1 诊断</div>
+              <div class="price-tier-name">一人公司内容与获客实战工作流</div>
+              <div class="price-tier-sub">跑通选题、文案、爆款复刻、出片提效与公域获客实战工作流</div>
+              <div class="price-num">¥1980 <small>/ 年（399 老会员补差 ¥1581）</small></div>
+              <div class="price-note">✨ 赠 ¥399 永久社群与知识库 · 1 年内 5 次专属答疑 · 持续更新</div>
               <ul class="price-list">
-                <li><strong>核心结果：21 天做出第一款可用工具</strong>：跟着统一流程完成需求拆解、AI 生成代码、报错排查、界面制作与打包落地</li>
-                <li><strong>赠送 1 次 60 分钟 1v1 诊断交流</strong>：结合你的真实业务做 1 次作品点评与方向纠偏（明确限 1 次）</li>
-                <li><strong>完整课程与通用模板库</strong>：含 AI 开发通用手册、一页式需求模板、轻量化教学模板及全部实战直播录播回放</li>
-                <li><strong>21 天训练群集中答疑（结营即止）</strong>：固定次数集中答疑，明确不代做商业软件、不包重型矩阵工具永久维护</li>
+                <li><strong>赠 ¥399 永久社群与知识库</strong>：老会员补差 ¥1581 即可升级，原有群与知识库权益完整保留</li>
+                <li><strong>内容与获客实战工作流</strong>：选题对标、文案钩子、爆款复刻、剪辑/数字人/换背景提效与公域获客</li>
+                <li><strong>1 年内 5 次专属答疑</strong>：针对选题、文案、复刻思路或视频卡点写清怎么改，边界清晰</li>
+                <li class="is-note"><strong>课程与实操持续更新</strong>：结合新玩法与常见卡点持续补更，不用担心学完就过期</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier1980')">看看 21 天怎么带你做出成果 →</button>
-              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier1980')">咨询开班与报名细节</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier1980')">看实战工作流怎么带 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier1980')">咨询加入 / 399 补差升单</button>
             </div>
           </div>
 
-          <!-- Tier 4: ¥6980 60天1v1实战陪跑 -->
+          <!-- Tier 3: ¥6980 IP+AI 商业陪跑（1 年期 · 2v1 跟进 · 不赠 399 社群） -->
           <div class="price-card max-tier" style="cursor:pointer;" onclick="openServiceDetail('tier6980')">
             <div>
-              <div class="price-tier-name">60 天 AI+IP 1对1 陪跑</div>
-              <div class="price-tier-sub">不用等开班 · 我陪你用 60 天把账号、AI 工具和赚钱闭环彻底跑通</div>
-              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 60 天 · 随时开始</small></div>
-              <div class="price-note">✨ 报名就能立刻启动 · 含本地高配数字人全套搭建指导</div>
+              <div class="price-tier-name">IP+AI 商业陪跑</div>
+              <div class="price-tier-sub">1 年期 2v1 跟进改稿与装产线，12 次答疑/复盘 + 6 次语音聊</div>
+              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 年（2v1 商业陪跑）</small></div>
+              <div class="price-note">✨ 1 年期 2v1 跟进 · 全年 12 次答疑/复盘 · 全年 6 次语音</div>
               <ul class="price-list">
-                <li><strong>2 小时 1对1 帮你定清方向</strong>：结合你的行业经验，定好账号定位、内容风格和高客单产品</li>
-                <li><strong>把 AI 提效产线装进你的电脑</strong>：含剪辑动效流 + 本地高配数字人与声音克隆搭建（普通电脑配云端方案）</li>
-                <li><strong>60 天微信随时找我纠偏</strong>：选题怎么定、脚本怎么改、私信怎么成交，卡在哪就帮你改哪</li>
-                <li><strong>帮你跑通第一笔真实收入</strong>：既可以卖你自己的专业产品，也可以对接我跑通的成熟项目一起变现</li>
+                <li><strong>1 年期 2v1 跟进改稿</strong>：助教协助装机/参数/素材，我本人针对定位、选题与脚本钩子给改稿建议</li>
+                <li><strong>全年 12 次针对性答疑/复盘 + 6 次语音</strong>：按节点复盘纠偏，含全年 6 次 1v1 语音深度聊（每次 30–40 分钟）</li>
+                <li><strong>帮你把产线装进电脑</strong>：含动效剪辑流 + <strong>本地高配数字人与声音克隆搭建</strong>（普通电脑配云端方案）</li>
+                <li class="is-note"><strong>独立商业陪跑交付</strong>：专注 1 年期 2v1 陪跑与产线落地，不捆绑赠送 ¥399 社群与知识库</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier6980')">看看 60 天怎么带你落地 →</button>
-              <button class="btn-dark-outline" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier6980')">预约聊聊你的情况</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier6980')">看 IP+AI 商业陪跑怎么落地 →</button>
+              <button class="btn-dark-outline" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier6980')">预约席位与沟通</button>
             </div>
           </div>
         </div>
@@ -3251,16 +3210,16 @@
           <h3 style="margin:0 0 14px;font-size:17px;font-weight:850;color:var(--dark);">选档前大家问得最多的 3 个问题</h3>
           <div style="display:grid;gap:10px;">
             <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
-              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">¥99 交流群和 ¥399 商业实战社群是什么关系？需要两个都买吗？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">两个群方向不同，<strong>互不包含也互不抵扣</strong>。¥99 侧重纯 AI 工具交流与每月直播陪伴；¥399 侧重 AI 自媒体起号、流量承接与真实商业变现（含 4 大部 · 11 专栏 · 24 专题永久知识库与创业者群）。只想做变现直接选 ¥399 即可。</p>
+              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">¥399、¥1980（一人公司内容与获客实战工作流）和 ¥6980（IP+AI 商业陪跑）怎么选？</summary>
+              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">① <strong>¥399（永久）</strong>看商业方法与变现逻辑、拿知识库与创业者群公开答疑，后续国内闭环获客智能体上线同步纳入（补差 ¥1581 升 1980，原群照常保留）；② <strong>¥1980（1 年）</strong>赠 ¥399 永久社群与知识库，跑通<strong>一人公司内容与获客实战工作流</strong>，含 <strong>1 年内 5 次专属答疑</strong>与<strong>课程与实操持续更新</strong>；③ <strong>¥6980（1 年）</strong>是独立的 <strong>IP+AI 商业陪跑（2v1 跟进）</strong>，含 2v1 跟进改稿、<strong>全年 12 次针对性答疑/复盘</strong>、<strong>全年 6 次 1v1 语音深度聊</strong>（每次 30–40 分钟）与本地高配数字人/声音克隆搭建，<strong>不赠送 ¥399 社群</strong>。</p>
             </details>
             <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
-              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">¥399 商业实战社群和 ¥1980 21 天实战营有什么区别？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">¥399 解决的是<strong>“怎么靠 AI 内容与商业闭环赚钱”</strong>（商业逻辑、选题、公转私、静默成交）；¥1980 解决的是<strong>“21 天亲手做出自己的第一款 AI 效率工具/工作台”</strong>，含完整教学录播、21 天集中答疑与 1 次 1v1 诊断交流。</p>
+              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">单次语音咨询（¥498 / ¥800）、¥1980 的 5 次专属答疑、¥6980 的 6 次语音和 ¥7000/月 企业陪跑有什么区别？</summary>
+              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;"><strong>单次语音咨询（30分 ¥498 / 60分 ¥800）</strong>是不跟课的单次商业/业务诊断，7 天内升 ¥6980 商业陪跑可全额抵扣 ¥800（升 ¥1980 抵扣 ¥500）；<strong>¥1980 的 5 次专属答疑</strong>是针对选题、文案、复刻思路或卡点给出书面修改建议；<strong>¥6980（1 年）</strong>含 2v1 跟进 + 全年 12 次答疑/复盘 + 全年 6 次 1v1 语音深度聊（每次 30–40 分钟）；<strong>¥7,000/月 企业陪跑</strong>面向企业团队，提供<strong>每月不少于 5 次语音深度聊</strong>与团队协同推进。</p>
             </details>
             <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
               <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">如果是企业/团队需要多平台矩阵分发定制与全年改版维护，怎么合作？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">个人档（¥399 / ¥1980）不承担企业级多平台改版永久维护。企业或团队如需定制私有化分发系统、转化看板与全年改版维护服务，可单独联系微信 <strong>CXYX011</strong>（备注「企业定制」）按企业年度方案评估报价。</p>
+              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">个人档（¥399 / ¥1980 / ¥6980）不承担企业级多平台改版永久维护。企业或团队如需定制私有化分发系统、转化看板与全年改版维护服务，可单独联系微信 <strong>CXYX011</strong>（备注「企业定制」）按企业年度方案评估报价。</p>
             </details>
           </div>
         </div>
@@ -3276,29 +3235,29 @@
             <button class="btn-ghost" style="border-radius:999px;background:#fff;border:1px solid #0f172a;color:#0f172a;padding:9px 20px;font-weight:700;" onclick="openServiceDetail('srv-consult')">查看服务方案</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥498）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <div>
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">01</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（30 分钟）</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">快速排查业务卡点、账号定位与工具选型</div>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次商业急诊（30 分钟）</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">单点卡点快问快答、账号方向与工具选型避坑</div>
+              </div>
+              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥498</div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+              <div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:8px;">02</span>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次深度梳理（60 分钟）</div>
+                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">不跟课单次诊断 · 7 天内升 ¥6980 陪跑全额抵扣</div>
               </div>
               <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥800</div>
             </div>
-            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥1,500）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-              <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:8px;">02</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次咨询（60 分钟）</div>
-                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">深度拆解商业闭环与 AI 工作流 · 7 天内升单全额抵扣</div>
-              </div>
-              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥1,500</div>
-            </div>
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业陪跑咨询（¥5,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业团队陪跑咨询（¥7,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <div>
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">03</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">企业陪跑咨询</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">每月 6 小时深度协同 + 企业专属群日常答疑</div>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">企业团队陪跑咨询</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">面向企业多人团队 · 每月不少于 5 次语音深度聊 + 团队群</div>
               </div>
-              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥5,000 / 月</div>
+              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥7,000 / 月</div>
             </div>
           </div>
         </div>
@@ -5110,117 +5069,102 @@
         ]
       },
       tier1980: {
-        badge: "21 天标准交付训练营 · 赠 1 次 1v1 诊断交流",
-        title: "21 天 AI 工具与工作流实战营",
+        badge: "一人公司实战工作流 · 赠 ¥399 永久社群 · 5 次文字诊断",
+        title: "一人公司内容与获客实战工作流",
         price: "¥1980",
-        unit: "/ 21 天标准营（含全套录播）",
-        sub: "以标准课程与动手出结果为主：21 天跟着统一流程做出第一款可用 AI 效率工具 + 赠 1 次 60 分钟 1v1 诊断交流",
+        unit: "/ 年（399 老会员补差 ¥1581 升级）",
+        sub: "围绕一人公司内容与获客实战工作流展开，拆选题、写文案、复刻爆款、提效出片与获客，赠 ¥399 永久社群与知识库",
         checkoutKey: "tier1980",
-        ctaText: "咨询报名 21 天实战营 →",
+        ctaText: "咨询加入 / 399 补差升单 →",
         highlights: [
-          "21 天核心结果：做出一款能在自己电脑运行的 AI 效率工具或工作台",
-          "赠送 1 次 60 分钟 1v1 诊断交流（作品点评 + 业务方向纠偏）",
-          "通用开发手册 + 一页式需求模板 + 全部实战直播录播回放",
-          "21 天训练群固定次数集中答疑，结营即止、边界清晰"
+          "赠 ¥399 永久社群与《商业方法专栏知识库》：老会员补差 ¥1581 即可升级，原有群与权益照常保留",
+          "一人公司内容与获客实战工作流：五步拆对标、选题与钩子、文案结构、爆款复刻、出片提效与公域获客",
+          "1 年内 5 次专属答疑：针对选题、文案、复刻思路或视频卡点写清怎么改，不占用付费语音名额",
+          "课程与实操持续更新：结合新玩法与常见卡点持续补更，不用担心学完就过期"
         ],
         sections: [
           {
-            heading: "【面向人群】",
+            heading: "【加入后你能拿到什么】",
             bullets: [
-              "想学会用 AI 做出自己顺手的电脑小工具或提效工作流的人；",
-              "没有系统编程基础，但有一个清晰的效率工具或工作台想法；",
-              "愿意自己跟着统一流程动手操作、跑通从 0 到 1 交付闭环；",
-              "<b>不要求我代替你完成商业软件外包开发</b>。"
+              "<b>赠 ¥399 永久社群与知识库</b>：包含 11 大商业专栏/24 专题、1,200+ 篇商业文献与创业者群公开答疑；399 老会员补差 ¥1,581 直接升级，原群与权益照常保留。",
+              "<b>一人公司内容与获客实战工作流</b>：涵盖选题对标、文案与前 5 秒钩子、爆款短视频复刻实操、剪辑/数字人/换背景出片提效与公域获客方法。",
+              "<b>1 年内 5 次专属答疑 + 持续更新</b>：1 年内共 5 次针对性文字深度拆解（针对具体内容/卡点给出可执行的修改建议）；课程与实操结合新玩法与常见卡点持续更新。"
             ]
           },
           {
-            heading: "【21 天核心交付结果】",
-            body: "21 天内跟着统一标准流程，亲手完成一款可以在自己电脑上运行的效率工具或自动化工作流，并彻底掌握<b>需求拆解 → AI 生成代码 → 报错排查 → 界面制作 → 打包落地</b>的完整可复用方法。"
-          },
-          {
-            heading: "【¥1980 完整包含】",
+            heading: "【选 ¥1980 还是选 ¥6980（IP+AI 商业陪跑）？】",
             bullets: [
-              "<b>标准化教学与模板包</b>：AI 开发通用手册、一页式需求模板、标准项目模板、提示词模板、一款标准小工具完整演示教学；",
-              "<b>全部实战直播录播回放</b>：含 6 期高频实战录播与后续沉淀的工具实操课；",
-              "<b>21 天训练群 + 固定次数集中答疑</b>：环境配置指导、常见报错排查、软件界面与打包实操；",
-              "<b>赠送 1 次 60 分钟 1v1 诊断交流</b>：1 次作品点评与结合你业务的落地方向诊断（明确限 1 次）。"
-            ]
-          },
-          {
-            heading: "【提前说清楚的边界，让你买得明白】",
-            bullets: [
-              "以标准课程、通用轻模板和 21 天集中带跑为主，<b>不包含替你代做定制商业软件</b>，也不承诺无限期一对一远程兜底；",
-              "不打包重型多平台矩阵分发软件的永久改版维护（企业级私有化部署与全年改版维护走独立企业方案）；",
-              "个人自用的大模型 API 费用由自己账号按量充值，不包含在学费内。"
+              "<b>选 ¥1980</b>：你想系统跑通一人公司内容与获客实战工作流，拿赠 ¥399 永久社群与知识库、1 年内 5 次专属答疑与持续更新。",
+              "<b>选 ¥6,980 / 年（IP+AI 商业陪跑 · 2v1 跟进）</b>：侧重 <b>1 年期 2v1 跟进改稿 + 全年 12 次针对性答疑/复盘 + 全年 6 次 1v1 语音深度聊 + 本地高配数字人与声音克隆搭建</b>（不赠送 ¥399 社群）。"
             ]
           }
         ]
       },
       tier6980: {
-        badge: "高客单陪跑 · 60 天 1对1 落地",
-        title: "60 天 AI+IP 1对1 陪跑",
+        badge: "IP+AI 商业陪跑 · 1 年期 2v1 跟进 · 12 次答疑/复盘 · 6 次语音",
+        title: "IP+AI 商业陪跑",
         price: "¥6980",
-        unit: "/ 60 天（报名就能随时开始）",
-        sub: "不用等开班 · 我陪你用 60 天把账号、AI 工具和赚钱闭环彻底跑通",
+        unit: "/ 年（2v1 商业陪跑）",
+        sub: "1 年期 2v1 跟进改稿与装产线 + 全年 12 次针对性答疑/复盘 + 全年 6 次 1v1 语音深度聊（不赠 399 社群）",
         checkoutKey: "tier6980",
-        ctaText: "预约聊聊你的情况 →",
+        ctaText: "预约席位与沟通 →",
         sections: [
           {
-            heading: "【为什么是 60 天 1对1？】",
-            body: "不用等凑齐一个班，报名后马上根据你的节奏启动。<b>60 天刚好够把定位理清、把 AI 工具装好、把视频发出去并跑出第一笔真实变现</b>，节奏紧凑、不拖泥带水。"
+            heading: "【IP+AI 商业陪跑怎么帮你推结果？】",
+            body: "这是一档独立的 <b>1 年期 IP+AI 商业陪跑（2v1 跟进）</b>（<b>不赠送 ¥399 社群与知识库</b>）。助教协助工具安装、参数排查与素材整理，<b>我本人针对你的 IP 定位、选题与脚本钩子给改稿建议</b>，配合节奏复盘与有限次语音深度聊推进商业落地。"
           },
           {
-            heading: "【这 60 天我怎么带你一步步落地】",
+            heading: "【核心交付内容】",
             bullets: [
-              "<b>第 1–2 周 · 理清方向与产品</b>：2 小时 1对1 深度交流，结合你的行业经验，帮你定好账号定位、内容方向和高客单产品方案。",
-              "<b>第 3–4 周 · 装好你的 AI 提效产线</b>：帮你把核心 AI 剪辑动效流装进电脑，并包含<b>本地高配数字人 + 声音克隆全套搭建指导</b>（需自备 12G 以上显存 N 卡电脑；如果是 Mac 或普通电脑，帮你配好省心的云端数字人方案）。",
-              "<b>第 5–8 周 · 微信随时纠偏直到变现</b>：60 天内选题怎么挑、文案怎么改、客户怎么成交，卡在哪就微信找我改哪；暂时没自己产品的，也可以直接对接我跑通的成熟项目一起变现。"
+              "<b>1 年期 2v1 跟进改稿</b>：助教协助环境/参数/素材排查，我本人针对你的定位、选题与脚本钩子给出改稿方向。",
+              "<b>全年 12 次针对性答疑/复盘 + 全年 6 次 1v1 语音深度聊</b>：按节奏复盘纠偏，全年含 6 次 1v1 语音深度聊（每次 30–40 分钟，需提前预约）。",
+              "<b>帮你把产线装进电脑</b>：含动效剪辑流 + <b>本地高配数字人与声音克隆全套搭建</b>（12G+ 显存 N 卡走本地方案；Mac 或普通电脑配云端方案）。",
+              "<b>独立陪跑边界说明</b>：本档为 1 年期商业陪跑，不捆绑赠送 ¥399 社群与知识库。"
             ]
           },
           {
             heading: "【最适合哪类朋友】",
-            body: "手里有专业经验、实体业务或明确赚钱目标，不想自己花几个月瞎试错，希望有做过的人 1对1 陪着你 60 天直接跑出结果的创业者与个人 IP。"
+            body: "时间值钱、有明确业务或变现目标，希望在 1 年内通过 2v1 跟进改稿、12 次答疑/复盘、6 次 1v1 语音深度聊与本地数字人/产线搭建推商业结果的老板与个人 IP。"
           }
         ]
       },
       "srv-b2b": {
-        badge: "企业操盘详情 · 支持后端分润制",
-        title: "企业 AI 自动化产线与团队深度操盘",
-        price: "支持后端分润制",
-        unit: "（按业务体量与合作深度评估）",
-        sub: "把 AI 剪辑、选品、客服与获客成交闭环直接搭进企业日常团队流程",
-        checkoutKey: "企业级 AI 产线建设与团队操盘",
-        ctaText: "扫码预约企业级方案评估 →",
+        badge: "企业陪跑与操盘 · ¥7,000/月（每月不少于 5 次语音深度聊）",
+        title: "企业陪跑与 AI 自动化产线操盘",
+        price: "¥7,000 / 月",
+        unit: "（每月不少于 5 次语音深度聊 · 支持后端分润/定制评估）",
+        sub: "面向企业与团队的深度陪跑与产线落地，每月不少于 5 次语音深度聊，持续推进团队执行",
+        checkoutKey: "企业陪跑（¥7,000/月）",
+        ctaText: "扫码预约企业陪跑沟通 →",
         sections: [
           {
             heading: "【服务内容】",
             bullets: [
+              "<b>每月不少于 5 次语音深度聊</b>：围绕企业定位、内容与获客打法、团队推进进度与关键卡点展开高频深度沟通。",
               "企业现有内容生产、获客与销售转化全流程诊断，识别可被 AI 替代与提效的关键节点。",
-              "定制部署适合企业团队协同的本地 AI 工作台、专属知识库与自动化生产 SOP。",
-              "按月深度驻场或远程协同带教，帮市场、运营、销售团队真正跑出批量获客与转化增量。"
+              "协助搭建适合企业团队协同的 AI 工作台、专属知识库与自动化生产 SOP，推进团队稳定落地。"
             ]
           },
           {
             heading: "【适用对象】",
-            body: "有成熟业务与团队（教培机构、电商公司、品牌方或知识付费团队），希望系统性引入 AI 降本增效并放大获客规模的企业。"
+            body: "有成熟业务与团队（教培机构、电商公司、品牌方或知识付费团队），需要高频语音深度协同与系统化推进的老板与团队。"
           }
         ]
       },
       "srv-consult": {
-        badge: "1对1 深度咨询",
-        title: "1对1 帮你理清方向与 AI 落地",
-        price: "¥498 / ¥800 / ¥5,000",
-        unit: "（30分钟 / 60分钟 / 企业月度陪跑）",
-        sub: "精力有限，不提供免费咨询，敬请谅解 · 60 分钟咨询 7 天内升单全额抵扣",
-        checkoutKey: "1对1 商业与 AI 实战咨询",
-        ctaText: "扫码预约 1对1 咨询 →",
+        badge: "单次语音深度咨询",
+        title: "1对1 单次语音咨询",
+        price: "¥498 / ¥800",
+        unit: "（30 分钟 / 60 分钟）",
+        sub: "精力有限，不提供免费咨询，敬请谅解 · 60 分钟咨询 7 天内升 ¥6980 陪跑全额抵扣",
+        checkoutKey: "1对1 单次语音咨询",
+        ctaText: "扫码预约单次语音咨询 →",
         sections: [
           {
-            heading: "【三档收费方案】",
+            heading: "【收费方案】",
             bullets: [
-              "<b>01 · 单次咨询（30 分钟）· ¥498</b>：适合有明确单点卡点、想快速问清方向与工具选型。",
-              "<b>02 · 单次咨询（60 分钟）· ¥800</b>：深度拆解商业模式、账号定位与 AI 落地路径，会后附行动清单；<b>7 天内升级 ¥1,980 部署或 ¥6,980 60 天陪跑全额抵扣</b>。",
-              "<b>03 · 企业陪跑咨询 · ¥5,000 / 月</b>：面向企业团队长期顾问支持，每月 6 小时深度咨询 + 企业专属微信群日常答疑。"
+              "<b>01 · 单次商业急诊（30 分钟）· ¥498</b>：适合有明确单点卡点、想快速问清方向与工具选型。",
+              "<b>02 · 单次深度梳理（60 分钟）· ¥800</b>：深度拆解商业模式、账号定位与 AI 落地路径，会后附行动清单；<b>7 天内升级 ¥6,980 商业陪跑全额抵扣 ¥800（升 ¥1,980 实战工作流抵扣 ¥500）</b>。"
             ]
           },
           {
@@ -5233,353 +5177,37 @@
           },
           {
             heading: "【怎么预约】",
-            body: "扫码添加官方微信（备注【咨询】）→ 发几句话说说你的现状和最想解决的问题 → 约定 60 分钟语音或腾讯会议时间。"
-          }
-        ]
-      },
-      "srv-custom": {
-        badge: "02 · 定制开发详情",
-        title: "定制工具与定制 AI 工作流服务",
-        price: "按需评估报价",
-        unit: "（常见 3–7 天交付）",
-        sub: "针对具体业务环节，定制可离线运行的桌面工作台、专用 Skill 或自动化管线",
-        checkoutKey: "定制工具与 AI 工作流开发",
-        ctaText: "扫码提交定制需求 →",
-        sections: [
-          {
-            heading: "【可定制范围】",
-            bullets: [
-              "定制桌面工作台：如视频自动剪辑、数字人批产、电商多平台采集上架、自动排版出图软件。",
-              "专属 AI Skill 与企业知识库：沉淀团队业务 SOP 与提示词工程，让 AI 稳定按你的标准输出。",
-              "跨平台工作流串联：打通选题采集、内容生成、合规质检与多平台草稿分发闭环。"
-            ]
-          },
-          {
-            heading: "【对接与交付流程】",
-            body: "扫码添加微信（备注【定制】）→ 发送你的现有业务流程与需求清单 → 评估工期与报价 → 开发验收并交付源码/成品包及使用说明。"
-          }
-        ]
-      },
-      "srv-training": {
-        badge: "03 · 企业培训详情",
-        title: "企业 AI 实战与自媒体获客线下培训",
-        price: "按定制报价",
-        unit: "（按人数与天数评估）",
-        sub: "拒绝纯概念科普，把实战跑通的 AI 工具与获客 SOP 带到企业现场",
-        checkoutKey: "企业 AI 实战线下内训",
-        ctaText: "扫码咨询企业线下内训 →",
-        sections: [
-          {
-            heading: "【内训内容】",
-            bullets: [
-              "企业线下实战带教（1–2 天）：按市场、运营、销售、教培等岗位分组现场实操。",
-              "自媒体获客工作坊：现场搭建企业矩阵号选题库、口播脚本流与数字人批产流程。",
-              "训后工具包交付：参训团队可直接带走对应桌面工具、SOP 模板与回放复盘。"
-            ]
-          },
-          {
-            heading: "【对接流程】",
-            body: "扫码添加微信（备注【企业内训】）→ 沟通参训团队岗位、人数与期望解决的业务场景 → 定制内训大纲与报价排期。"
-          }
-        ]
-      },
-      "srv-ads": {
-        badge: "04 · 广告合作详情",
-        title: "品牌广告与 AI 产品联合推广合作",
-        price: "随缘评估排期",
-        unit: "（仅接实测好产品）",
-        sub: "不接纯硬广念稿，用真实工作流深度实测并多平台联动分发",
-        checkoutKey: "品牌广告与联合推广合作",
-        ctaText: "扫码洽谈广告合作 →",
-        sections: [
-          {
-            heading: "【合作形式】",
-            bullets: [
-              "深度实测与教程种草：把产品融入真实业务工作流演示核心能力，让受众看得懂、用得上。",
-              "多平台矩阵联动：覆盖短视频（抖音/视频号/小红书）、公众号长文、社群公告及官网推荐位。",
-              "灵活合作模式：支持单篇定制、专场直播联动或分销合作，按产品匹配度评估。"
-            ]
-          },
-          {
-            heading: "【对接方式】",
-            body: "扫码添加微信（备注【商务合作】），直接发送产品介绍、体验账号及期望合作形式，实测匹配后再沟通排期。"
+            body: "扫码添加官方微信（备注【咨询】）→ 发几句话说说你的现状和最想解决的问题 → 约定语音时间。"
           }
         ]
       }
     };
-
-    function openServiceDetail(key) {
-      const srv = SERVICE_DETAILS[key];
-      if (!srv) return;
-
-      const activeView = document.querySelector('.page-view.active');
-      if (activeView && activeView.id !== 'page-detail') {
-        lastPageBeforeDetail = activeView.id.replace('page-', '');
-      }
-
-      document.querySelectorAll('.page-view').forEach(el => {
-        el.classList.toggle('active', el.id === 'page-detail');
-      });
-
-      const sectionsHtml = srv.sections.map(sec => `
-        <div style="padding:18px 22px;background:#f8fafc;border:1px solid var(--border);border-radius:14px;margin-top:16px;">
-          <strong style="font-size:15.5px;color:var(--dark);display:block;margin-bottom:8px;">${sec.heading}</strong>
-          ${sec.body ? `<p style="font-size:14.5px;color:var(--text-secondary);line-height:1.75;margin-bottom:${sec.bullets ? '10px' : '0'};">${sec.body}</p>` : ''}
-          ${sec.bullets ? `<ul style="padding-left:18px;display:grid;gap:8px;font-size:14.5px;color:var(--text-secondary);line-height:1.7;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-        </div>
-      `).join('');
-
-      document.getElementById('detailPageContent').innerHTML = `
-        <button class="detail-back-btn" onclick="goBackFromDetail()">← 返回上一页</button>
-        <div class="detail-layout">
-          <div class="detail-main-card">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-              <span class="access-pill pill-kb399">${srv.badge}</span>
-            </div>
-            <h2 style="font-size:26px;font-weight:850;color:var(--dark);line-height:1.3;">${srv.title}</h2>
-            <p style="font-size:15px;color:var(--text-secondary);margin-top:6px;">${srv.sub}</p>
-            ${sectionsHtml}
-          </div>
-
-          <aside class="detail-side-sticky">
-            <div class="acq-col highlight" style="background:#fff;">
-              <div>
-                <span class="acq-badge" style="background:#eff6ff;color:#1d4ed8;">${srv.badge}</span>
-                <h4>${srv.title}</h4>
-                <div class="acq-price" style="color:var(--primary);margin:8px 0 12px;">${srv.price} <small style="font-size:12px;color:#64748b;font-weight:600;">${srv.unit}</small></div>
-                ${srv.highlights ? `<ul style="list-style:none;display:grid;gap:7px;margin:0 0 14px;padding:12px 13px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;font-size:12.5px;color:var(--dark);line-height:1.5;">${srv.highlights.map(h => `<li><span style="color:var(--green);font-weight:900;">✓</span> ${h}</li>`).join('')}</ul>` : ''}
-                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">无需注册网站账号。若是 ¥399 社群，可先扫文章二维码看完整说明；付款后加微信 <strong>CXYX011</strong>。</p>
-                ${srv.articleUrl ? `<div style="margin:0 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;text-align:center;"><a href="${srv.articleUrl}" target="_blank" rel="noopener" style="display:inline-block;"><img src="${srv.articleQr || './assets/paid-qa-community-qrcode.png'}" alt="扫码阅读答疑群说明" style="width:168px;height:168px;object-fit:contain;border-radius:8px;background:#fff;" /></a><div style="margin-top:8px;font-size:12.5px;color:var(--text-secondary);line-height:1.55;"><a href="${srv.articleUrl}" target="_blank" rel="noopener">阅读官方文章说明</a> · 微信 CXYX011</div></div>` : ''}
-              </div>
-              <button class="btn-card-action" style="width:100%;padding:13px;font-size:14.5px;" onclick="openCheckoutModal('${srv.checkoutKey}')">${srv.ctaText}</button>
-            </div>
-          </aside>
-        </div>
-      `;
-
-      history.replaceState(null, '', '#service/' + key);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openProjectDetail(id) {
-      const item = ITEMS.find(i => i.id === id);
-      if (!item) return;
-
-      const activeView = document.querySelector('.page-view.active');
-      if (activeView && activeView.id !== 'page-detail') {
-        lastPageBeforeDetail = activeView.id.replace('page-', '');
-      }
-
-      document.querySelectorAll('.page-view').forEach(el => {
-        el.classList.toggle('active', el.id === 'page-detail');
-      });
-      document.querySelectorAll('.nav-link[data-page]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === (item.zone === 'kb' ? 'courses' : 'projects'));
-      });
-
-      const mediaHtml = item.demoVideo
-        ? `<div class="detail-media-box">
-             <video controls playsinline preload="metadata" poster="${item.coverImg || ''}">
-               <source src="${item.demoVideo}" type="video/mp4" />
-               你的浏览器暂不支持视频播放。
-             </video>
-             <div style="padding:10px 14px;background:#111827;color:#cbd5e1;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-               <span>🎬 实拍演示视频：${item.title}</span>
-               <span style="color:#fde68a;font-weight:700;">包含：数字人剪辑 · 制作 · 动效包装</span>
-             </div>
-           </div>`
-        : (item.coverImg
-            ? `<div class="detail-media-box"><img src="${item.coverImg}" alt="${item.title}" /></div>`
-            : '');
-
-      const tutHtml = (item.tutorials && item.tutorials.length)
-        ? `<div class="detail-tut-box">
-             <strong style="font-size:15.5px;color:#0f172a;">🎓 ¥1980 部署用户包含教程清单（实操演示 + 打包下载）：</strong>
-             <ul class="detail-tut-list">
-               ${item.tutorials.map((t, idx) => `<li><span style="width:24px;height:24px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</span><span>${t}</span></li>`).join('')}
-             </ul>
-           </div>`
-        : '';
-
-      let sideHtml = '';
-      if (item.accessType === 'free') {
-        sideHtml = `
-          <div class="acq-col highlight" style="background:#fff;">
-            <div>
-              <span class="acq-badge" style="background:#ecfdf5;color:#059669;">🟢 开源免费 · 无需登录</span>
-              <h4>直接获取开源源码 / 体验</h4>
-              <div class="acq-price">¥0</div>
-              <ul class="acq-list">
-                <li><strong>${item.deliverableMain}</strong></li>
-                <li>${item.deliverableSub}</li>
-                <li>支持本地部署或直接接入 AI 助手</li>
-              </ul>
-            </div>
-            ${item.ossUrl ? `<a href="${item.ossUrl}" target="_blank" rel="noopener" class="btn-card-action btn-oss" style="text-align:center;display:block;padding:12px;" onclick="if('${item.ossUrl}'.startsWith('#')){event.preventDefault();showToast('该演示正在打包，可在下面联系我拿内测入口');}">${item.ossLabel || '立即获取'} ↗</a>` : `<button class="btn-card-action btn-oss" style="width:100%;padding:12px;" onclick="event.stopPropagation();openCheckoutModal('contact')">咨询获取内测 →</button>`}
-          </div>
-          <div class="acq-col" style="background:#0f172a;color:#fff;border-color:#1e293b;">
-            <div>
-              <span class="acq-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;">👑 一站打包全站</span>
-              <h4 style="color:#fff;">¥1980 AI 工作流部署</h4>
-              <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">打包拿走 17 款离线成品工作台、数字人剪辑/制作/动效包装全套教程。</p>
-            </div>
-            <button class="btn-gold" onclick="openCheckoutModal('tier1980')">了解 ¥1980 部署用户权益 →</button>
-          </div>`;
-      } else if (item.accessType === 'kb399') {
-        sideHtml = `
-          <div class="acq-col highlight" style="background:#fff;">
-            <div>
-              <span class="acq-badge" style="background:#eff6ff;color:#1d4ed8;">📘 ¥399 商业实战</span>
-              <h4>11 大商业专栏 + 知识库</h4>
-              <div class="acq-price">¥399 <small style="font-size:12px;color:#94a3b8">/ 永久查阅</small></div>
-              <ul class="acq-list">
-                <li><strong>AI 自媒体起号与 IP 实战</strong>：真人出镜、教程讲解、工具分享型账号，讲透好内容与强 IP</li>
-                <li><strong>真实变现路径 + 单独创业者社群</strong>：11 大商业专栏 + 24 个创业专题长期查阅</li>
-                <li>一次买断持续更新 · 与 99 的 AI 群分开，只聊商业和变现</li>
-              </ul>
-            </div>
-            <button class="btn-price" onclick="openCheckoutModal('tier399')">开通 ¥399 商业实战 →</button>
-          </div>
-          <div class="acq-col" style="background:#f8fbff;border-color:var(--primary);">
-            <div>
-              <span class="acq-badge" style="background:#2563eb;color:#fff;">🔥 远程部署 + 录播课</span>
-              <h4>¥1980 AI 工作流部署 + 线上录播课</h4>
-              <div class="acq-price" style="color:#2563eb;">¥1980 <small style="font-size:12px;color:#475569">/ 一次买断</small></div>
-              <ul class="acq-list">
-                <li>最快一次远程安装跑通核心工作流 + 功能与用途演示录播课</li>
-                <li>含专属答疑群 + 全部直播永久回放（无年费复诊）</li>
-              </ul>
-            </div>
-            <button class="btn-card-action" style="width:100%;padding:12px;" onclick="openCheckoutModal('tier1980')">预约 ¥1980 部署 + 录播课 →</button>
-          </div>`;
-      } else {
-        sideHtml = `
-          <div class="acq-col highlight" style="background:#fff;">
-            <div>
-              <span class="acq-badge" style="background:#2563eb;color:#fff;">🔥 帮你装好 · 教你用会</span>
-              <h4>¥1980 AI 工作流部署 + 实操录播课</h4>
-              <div class="acq-price" style="color:#2563eb;">¥1980 <small style="font-size:12px;font-weight:600;color:#475569;">/ 一次买断（无年费）</small></div>
-              <ul class="acq-list">
-                <li><strong>远程帮你装到能用</strong>：省去自己查教程、排报错的时间，现场跑通第一个成品</li>
-                <li><strong>专属工具实操录播课</strong>：区别于商业直播，专门录制每个功能怎么点、怎么出成品，随时跟着做</li>
-                <li><strong>专属答疑群兜底</strong>：遇到报错或卡点群里发截图随时问，同步开放 17 套自用流程参考</li>
-                <li><strong>附带云端数字人教程</strong>：普通电脑也能跑（本地高配版数字人含在 60 天 1对1 陪跑中）</li>
-              </ul>
-            </div>
-            <button class="btn-card-action" style="width:100%;padding:13px;font-size:14.5px;" onclick="openCheckoutModal('tier1980')">先约 15 分钟看看适不适合 →</button>
-          </div>
-          <div class="acq-col" style="background:#fff;">
-            <div>
-              <span class="acq-badge" style="background:#ecfdf5;color:#059669;">免安装 · 点开直接看</span>
-              <h4>🎬 50 套口播高级镜头实拍演示</h4>
-              <ul class="acq-list">
-                <li>不用装任何软件，网页直接试播 50 套 1080p 高质感口播镜头</li>
-                <li>支持 0.3 倍慢放看细节，亲眼看过效果再决定</li>
-              </ul>
-            </div>
-            <a href="motion-templates/" class="btn-price" style="text-align:center;display:block;">打开 50 套镜头实拍墙 →</a>
-          </div>`;
-      }
-
-      const versionCompareHtml = (item.id === '001' || item.id === '002')
-        ? `<div style="margin-top:16px;padding:18px 20px;background:#ffffff;border:1px solid var(--border);border-radius:14px;">
-             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-               <strong style="font-size:15.5px;color:var(--dark);">⚖️ 开源免费版 vs 完整付费版 具体对比</strong>
-               <span style="font-size:12px;color:var(--text-secondary);">开源底座先体验，商业精调卡与全站工具随 ¥1980 工作流部署一并解锁</span>
-             </div>
-             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-               <div style="padding:14px 16px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
-                 <div style="font-size:13px;font-weight:800;color:#059669;margin-bottom:8px;">🟢 开源免费版（¥0 · GitHub）</div>
-                 <ul style="margin:0;padding-left:16px;font-size:12.5px;color:#334155;line-height:1.75;">
-                   <li>完整三栏工作台 + 多轨时间轴 + SRT 自动铺卡</li>
-                   <li>内置 <strong>116 秒数字人演示样片</strong>，打开即可编辑动效</li>
-                   <li><strong>69 种开源基础动效卡</strong> + 4 套模板中心免费体验</li>
-                   <li>支持本地 MP4/透明 MOV/WebM 导出及自配 API Key</li>
-                 </ul>
-               </div>
-               <div style="padding:14px 16px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;">
-                 <div style="font-size:13px;font-weight:800;color:#1d4ed8;margin-bottom:8px;">👑 完整付费版（随 ¥1980 工作流部署解锁）</div>
-                 <ul style="margin:0;padding-left:16px;font-size:12.5px;color:#1e293b;line-height:1.75;">
-                   <li>解锁 <strong>19 张 KANVIS 商业精调卡源码</strong>（3D 终端/光束/翻牌/金句/增长曲线）</li>
-                   <li>解锁 <strong>模板中心全量部署用户专属高阶模板</strong> + 持续更新</li>
-                   <li><strong>免配环境离线一键成品包</strong> + 全站 17 款一线工作台</li>
-                   <li>含数字人剪辑/制作/动效包装全套教程 + 答疑</li>
-                 </ul>
-               </div>
-             </div>
-           </div>`
-        : '';
-
-      document.getElementById('detailPageContent').innerHTML = `
-        <button class="detail-back-btn" onclick="goBackFromDetail()">← 返回上一页</button>
-        <div class="detail-layout">
-          <div class="detail-main-card">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-              <span class="serial-badge">${item.id} ｜ ${item.typeLabel}</span>
-              <span class="cat-tag-chip">${CAT_LABELS[item.cat] || ''}</span>
-              <span class="access-pill ${item.accessType === 'free' ? 'pill-free' : item.accessType === 'kb399' ? 'pill-kb399' : item.accessType === 'vip999' ? 'pill-vip999' : 'pill-dual'}">${item.accessBadge}</span>
-            </div>
-            <h2 style="font-size:26px;font-weight:850;color:var(--dark);line-height:1.3;">${item.title}</h2>
-            <p style="font-size:15px;color:var(--text-secondary);margin-top:10px;line-height:1.75;">${item.desc}</p>
-            ${mediaHtml}
-            ${versionCompareHtml}
-            <div style="padding:16px 20px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;">
-              <strong style="font-size:14px;color:var(--dark);display:block;margin-bottom:4px;">📦 交付内容与适用对象</strong>
-              <div style="font-size:13.5px;color:var(--text-secondary);">${item.deliverableMain}（${item.deliverableSub}）</div>
-            </div>
-
-            ${tutHtml}
-          </div>
-
-          <aside class="detail-side-sticky">
-            ${sideHtml}
-            ${item.zone === 'self' ? `
-            <div class="acq-col" style="background:#eff6ff;border-color:#bfdbfe;">
-              <div>
-                <span class="acq-badge" style="background:#dbeafe;color:#1d4ed8;">🔑 API 接口准备 · 国内直连</span>
-                <h4>缺少稳定 API Key？</h4>
-                <p style="font-size:13px;color:#1e3a8a;line-height:1.6;margin-bottom:14px;">本工具支持任意 OpenAI / Anthropic 兼容接口；若暂无官方渠道，可使用站长自测稳定的中转站（按量计费、支持 Claude / GPT / Gemini）。</p>
-              </div>
-              <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener" class="btn-price" style="text-align:center;display:block;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;">获取稳定中转 API ↗</a>
-            </div>` : ''}
-          </aside>
-        </div>
-      `;
-
-      history.replaceState(null, '', '#detail/' + item.id);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.remove('open');
-    }
 
     const CHECKOUT_TIERS = {
       tier99: {
         title: "加入 Kanvis AI 交流群（¥99/年）",
-        desc: "<strong>Kanvis 专属 AI 交流群：</strong>每月至少一次 1 小时直播分享与交流（可公开连麦）+ 历史交流记录 + 资源与机会对接。<strong>扫码加微信备注【99进群】，确认后当天主动邀请入群。</strong>",
+        desc: "<strong>一年期 · 群长期保留 · 续费锁价：</strong>每月至少一次 1 小时直播分享与交流 + 微信群高频互动（群里 @ 我亲自回复）+ 往期精华与资源对接。<strong>扫码加微信 CXYX011 备注【99进群】，确认后当天邀请入群。</strong>",
         remark: "99进群"
       },
       tier399: {
-        title: "开通 AI 自媒体与商业实战社群（¥399 永久）",
-        desc: "<strong>一次买断、永久有效（不是年费）：</strong>作者本人答疑微信群 + 持续更新的《Kanvis 商业实战专栏知识库》。完整说明见 <a href=\"https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w\" target=\"_blank\" rel=\"noopener\">公众号文章</a>。<strong>付款后加微信 CXYX011（备注「社群」或「399专栏」），发送付款截图，当天开通并拉群。</strong>",
-        remark: "社群",
+        title: "开通 AI 商业实战与知识库社群（¥399 永久买断）",
+        desc: "<strong>一次买断、永久有效：</strong>11 大商业专栏/24 专题 + 1,200+ 篇商业底盘 + 创业者群公开答疑，后续国内闭环获客智能体上线同步纳入。<strong>付款后加微信 CXYX011 备注「399专栏」，发截图当天开通并拉群。</strong>",
+        remark: "399专栏",
         articleUrl: "https://mp.weixin.qq.com/s/4dPWx-6p5-vXBbEScx5U3w",
         articleQr: "./assets/paid-qa-community-qrcode.png"
       },
       tier1980: {
-        title: "报名 21 天 AI 工具与工作流实战营（¥1980）",
-        desc: "<strong>21 天标准交付 + 赠 1 次 60 分钟 1v1 诊断交流：</strong>统一流程手册 + 模板 + 全部实战录播回放 + 21 天训练群集中答疑 + 1 次作品与业务诊断。<strong>扫码加微信 CXYX011 备注【1980训练营】，先确认近期排期与适合度。</strong>",
-        remark: "1980训练营"
+        title: "加入一人公司内容与获客实战工作流（¥1980/年）",
+        desc: "<strong>赠 ¥399 永久社群与知识库 + 1 年内 5 次专属答疑 + 课程与实操持续更新：</strong>399 老会员补差 ¥1581 升级，原群照常保留。扫码加微信 CXYX011 备注【1980工作流】或【399升1980】。",
+        remark: "1980工作流"
       },
       tier6980: {
-        title: "预约 60 天 AI+IP 1对1 陪跑（¥6980/60天）",
-        desc: "<strong>不用等开班，报名马上开始：</strong>2 小时 1对1 理清赛道与产品 + 核心 AI 工作流与数字人搭建指导 + 60 天微信随时找我纠偏。<strong>扫码加微信备注【陪跑】，先聊聊你现在的业务情况。</strong>",
-        remark: "陪跑"
+        title: "预约 IP+AI 商业陪跑（¥6980/年 · 2v1 跟进）",
+        desc: "<strong>1 年期 2v1 跟进改稿 + 全年 12 次答疑/复盘 + 全年 6 次 1v1 语音深度聊 + 本地高配数字人搭建：</strong>独立商业陪跑（<strong>不赠 ¥399 社群</strong>）。扫码加微信 CXYX011 备注【IP商业陪跑】。",
+        remark: "IP商业陪跑"
       }
     };
-
-    let currentCheckoutRemark = "99进群";
+let currentCheckoutRemark = "99进群";
 
     function selectCheckoutTier(tierKey) {
       const cfg = CHECKOUT_TIERS[tierKey];
