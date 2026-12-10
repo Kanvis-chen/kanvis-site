@@ -3357,6 +3357,29 @@
   </div>
 
   <!-- Modal 2: Zero-Login Checkout Modal (WeChat Direct) -->
+  <dialog id="serviceDetailDialog" style="width:min(680px,92vw);max-height:86vh;padding:0;border:1px solid var(--border);border-radius:18px;box-shadow:0 24px 64px rgba(15,23,42,0.24);background:#fff;overflow:auto;">
+    <div style="padding:22px 24px 24px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+        <div>
+          <div id="sdBadge" style="display:inline-block;font-size:11.5px;font-weight:800;color:var(--primary);background:#eff6ff;border:1px solid #bfdbfe;padding:3px 10px;border-radius:999px;margin-bottom:8px;"></div>
+          <h3 id="sdTitle" style="margin:0;font-size:20px;font-weight:850;color:var(--dark);line-height:1.3;"></h3>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;">
+            <span id="sdPrice" style="font-size:24px;font-weight:900;color:var(--dark);"></span>
+            <span id="sdUnit" style="font-size:13px;color:var(--text-secondary);"></span>
+          </div>
+          <p id="sdSub" style="margin:8px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.6;"></p>
+        </div>
+        <button type="button" onclick="closeServiceDetail()" aria-label="关闭详情" style="flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:#f8fafc;color:var(--dark);font-size:18px;font-weight:700;cursor:pointer;line-height:1;">×</button>
+      </div>
+      <ul id="sdHighlights" style="list-style:none;display:grid;gap:8px;margin:16px 0 0;padding:14px 16px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;font-size:13px;color:var(--dark);line-height:1.55;"></ul>
+      <div id="sdSections" style="display:grid;gap:14px;margin-top:16px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+        <button type="button" class="btn-ghost" onclick="closeServiceDetail()">先看看</button>
+        <button id="sdCtaBtn" type="button" class="btn-price" style="width:auto;padding:11px 22px;">立即咨询 →</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckoutModal()">
     <div class="modal-box" style="max-width:500px;">
       <button class="modal-close" onclick="closeCheckoutModal()">×</button>
@@ -5372,6 +5395,77 @@ let currentCheckoutRemark = "99进群";
     renderLivePlaylist(0);
     renderCards();
     renderFreeSkills();
+    function closeServiceDetail() {
+      const dlg = document.getElementById('serviceDetailDialog');
+      if (!dlg) return;
+      if (typeof dlg.close === 'function' && dlg.open) {
+        dlg.close();
+      } else {
+        dlg.removeAttribute('open');
+        dlg.style.display = 'none';
+      }
+    }
+
+    function openServiceDetail(key) {
+      const data = SERVICE_DETAILS[key];
+      const dlg = document.getElementById('serviceDetailDialog');
+      if (!data) {
+        openCheckoutModal(key || 'contact');
+        return;
+      }
+      if (!dlg) {
+        openCheckoutModal(data.checkoutKey || key);
+        return;
+      }
+
+      const badgeEl = document.getElementById('sdBadge');
+      const titleEl = document.getElementById('sdTitle');
+      const priceEl = document.getElementById('sdPrice');
+      const unitEl = document.getElementById('sdUnit');
+      const subEl = document.getElementById('sdSub');
+      const hlEl = document.getElementById('sdHighlights');
+      const secEl = document.getElementById('sdSections');
+      const ctaBtn = document.getElementById('sdCtaBtn');
+
+      if (badgeEl) badgeEl.textContent = data.badge || '';
+      if (titleEl) titleEl.textContent = data.title || '';
+      if (priceEl) priceEl.textContent = data.price || '';
+      if (unitEl) unitEl.textContent = data.unit || '';
+      if (subEl) subEl.textContent = data.sub || '';
+
+      if (hlEl) {
+        const hls = Array.isArray(data.highlights) ? data.highlights : [];
+        hlEl.style.display = hls.length ? 'grid' : 'none';
+        hlEl.innerHTML = hls.map(item => `<li>✓ ${item}</li>`).join('');
+      }
+
+      if (secEl) {
+        const secs = Array.isArray(data.sections) ? data.sections : [];
+        secEl.innerHTML = secs.map(sec => {
+          const bodyHtml = sec.body ? `<p style="margin:6px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.65;">${sec.body}</p>` : '';
+          const bulletsHtml = Array.isArray(sec.bullets) && sec.bullets.length
+            ? `<ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;color:var(--text-secondary);line-height:1.65;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+            : '';
+          return `<div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff;"><div style="font-weight:800;font-size:14.5px;color:var(--dark);">${sec.heading || ''}</div>${bodyHtml}${bulletsHtml}</div>`;
+        }).join('');
+      }
+
+      if (ctaBtn) {
+        ctaBtn.textContent = data.ctaText || '立即咨询 →';
+        ctaBtn.onclick = function () {
+          closeServiceDetail();
+          openCheckoutModal(data.checkoutKey || key);
+        };
+      }
+
+      dlg.style.display = '';
+      if (typeof dlg.showModal === 'function') {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    }
+
     function handleHashRoute(raw) {
       const h = (raw || '#home').replace('#', '');
       if (h.startsWith('detail/')) {
