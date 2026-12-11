@@ -2412,6 +2412,623 @@
       .kb-bundle-card { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
       .kb-pack-grid { grid-template-columns: 1fr; }
     }
+  
+    /* === KANVIS PM+UI REDESIGN SYSTEM v2 === */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --dark: #0b1120;
+      --dark-2: #162033;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 64px rgba(11, 17, 32, 0.14);
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 0%, rgba(37, 99, 235, 0.045) 0%, transparent 45%), var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Glassmorphic Executive Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border) !important;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+    }
+    .nav-link {
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      transition: background 0.18s ease, color 0.18s ease !important;
+    }
+    .nav-link.active {
+      background: var(--primary-light) !important;
+      color: var(--primary) !important;
+      font-weight: 750 !important;
+    }
+    .btn-vip {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%) !important;
+      color: #fff !important;
+      border-radius: 11px !important;
+      box-shadow: 0 6px 18px rgba(11, 17, 32, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .btn-vip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(11, 17, 32, 0.24);
+    }
+
+    /* Refined Hero Section */
+    .hero {
+      gap: 24px !important;
+      margin-top: 18px !important;
+    }
+    .hero-main {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: 36px 34px !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    .hero-main h2 {
+      letter-spacing: -0.03em !important;
+      line-height: 1.22 !important;
+      color: var(--dark) !important;
+    }
+    .hero-stats {
+      border-top: 1px solid var(--border) !important;
+      padding-top: 20px !important;
+      margin-top: 24px !important;
+    }
+    .stat-item strong {
+      color: var(--dark) !important;
+      letter-spacing: -0.02em;
+    }
+    .hero-vip-card {
+      background: radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.24) 0%, transparent 48%), linear-gradient(145deg, #0b1120 0%, #162033 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: 28px 26px !important;
+      box-shadow: var(--shadow-lg) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .hero-vip-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Pricing Section — Clean 3-Tier Flagship Layout */
+    .pricing-section .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 32px !important;
+    }
+    .pricing-section .section-head h2 {
+      font-size: clamp(26px, 3vw, 34px) !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.03em;
+      color: var(--dark) !important;
+      margin-top: 6px;
+    }
+    .pricing-section .section-head p {
+      font-size: 14.5px !important;
+      color: var(--text-secondary) !important;
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+    .pricing-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+      align-items: stretch !important;
+    }
+    @media (max-width: 980px) {
+      .pricing-grid { grid-template-columns: 1fr !important; }
+    }
+    .price-card {
+      background: var(--surface) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: 28px 24px 24px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 22px !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+      position: relative;
+    }
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md) !important;
+    }
+    .price-card.featured {
+      border: 2px solid var(--primary) !important;
+      box-shadow: 0 18px 46px rgba(37, 99, 235, 0.13) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+    }
+    .price-card.max-tier {
+      background: radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 45%), linear-gradient(155deg, #0b1120 0%, #162033 100%) !important;
+      border: 1px solid rgba(251, 191, 36, 0.3) !important;
+      color: #f8fafc !important;
+      box-shadow: var(--shadow-lg) !important;
+    }
+    .recommend-ribbon {
+      position: absolute !important;
+      top: -13px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      white-space: nowrap !important;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #fff !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      padding: 4px 14px !important;
+      border-radius: 999px !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3) !important;
+      letter-spacing: 0.2px;
+    }
+    .tier-kicker {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+    }
+    .price-card.featured .tier-kicker {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .price-card.max-tier .tier-kicker {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .price-tier-name {
+      font-size: 20px !important;
+      font-weight: 850 !important;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .price-tier-sub {
+      font-size: 13px !important;
+      margin-top: 6px !important;
+      line-height: 1.55 !important;
+      min-height: 40px;
+    }
+    .price-num {
+      font-size: 34px !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.03em !important;
+      margin: 16px 0 8px !important;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-num small {
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0;
+    }
+    .price-note {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      padding: 7px 11px !important;
+      border-radius: 10px !important;
+      margin-bottom: 16px !important;
+    }
+    .price-list {
+      display: grid !important;
+      gap: 10px !important;
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    .price-card .btn-price {
+      border-radius: 12px !important;
+      padding: 12px 16px !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      transition: transform 0.15s ease, filter 0.15s ease !important;
+    }
+    .price-card .btn-price:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    /* 30-Second Comparison Matrix */
+    .compare-wrap {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-xs);
+    }
+    .compare-table-scroll {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .compare-table th {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: #f8fafc;
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table .col-hl {
+      background: rgba(37, 99, 235, 0.04);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Unified Consultation & Enterprise Section */
+    .consult-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-xs);
+    }
+    .consult-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px) {
+      .consult-grid { grid-template-columns: 1fr; }
+    }
+    .consult-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 152px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .consult-card:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: var(--shadow-sm);
+    }
+    .consult-card.is-hl {
+      background: #fff;
+      border: 1.5px solid rgba(37, 99, 235, 0.35);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    /* FAQ Accordion Polish */
+    .faq-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-xs);
+    }
+    .faq-box details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .faq-box details[open] {
+      background: #fff;
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: var(--shadow-xs);
+    }
+    .faq-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-box summary::-webkit-details-marker { display: none; }
+    .faq-box summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+    .faq-box details[open] summary::after {
+      content: "−";
+    }
+
+    /* === HIGH-CONVERSION 2-COLUMN SERVICE DETAIL PAGE (#page-detail) === */
+    .sd-wrap {
+      padding: 12px 0 64px;
+    }
+    .sd-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .sd-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--dark);
+      font-size: 13.5px;
+      font-weight: 750;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+    }
+    .sd-back-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateX(-2px);
+    }
+    .sd-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .sd-grid { grid-template-columns: 1fr; }
+      .sd-sticky { position: static !important; }
+    }
+    .sd-hero {
+      background: radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.25) 0%, transparent 50%), linear-gradient(145deg, #0b1120 0%, #162033 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .sd-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .sd-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .sd-sub {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+    .sd-hl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 640px) {
+      .sd-hl-grid { grid-template-columns: 1fr; }
+    }
+    .sd-hl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+      font-size: 13.5px;
+      color: var(--dark);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sd-hl-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+    .sd-sec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sd-sec-card h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 850;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+    }
+    .sd-sec-card p,
+    .sd-sec-card li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .sd-sec-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Sticky Conversion Card (Right Column) */
+    .sd-sticky {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1.5px solid rgba(37, 99, 235, 0.22);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.09);
+    }
+    .sd-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sd-price-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+    }
+    .sd-price-unit {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .sd-qr-box {
+      margin: 16px auto 12px;
+      width: 196px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .sd-qr-box img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+    .sd-wx-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .sd-wx-id {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+    .sd-wx-remark {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .sd-wx-remark strong {
+      color: var(--primary);
+    }
+    .sd-copy-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sd-copy-btn {
+      padding: 11px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sd-copy-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    }
+    .sd-copy-btn.primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .sd-copy-btn.secondary {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .sd-copy-btn.secondary:hover {
+      background: #dbeafe;
+    }
+    .sd-trust-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+    }
+
   </style>
 </head>
 <body>
@@ -2522,9 +3139,9 @@
         </div>
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
           <div>
-            <span class="vip-tag-mini">实战直播回放 · 6 期已沉淀（¥1980 买断含）</span>
+            <span class="vip-tag-mini">实战直播回放 · 6 期已沉淀（¥1980 实战工作流含）</span>
             <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">第 01 期｜AI 剪辑工作台 + 69 类动效 10 分钟出商业大片</h3>
-            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接来听；如果错过想永久回看全部 6 期（320 分钟）高清实操录播，开通 ¥1980（一次买断，含 90 分钟 1v1 部署讲解）即可解锁。</p>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">直播当天大家都能直接来听；如果错过想系统回看全部 6 期（320 分钟）高清实操录播并跑通内容与获客工作流，加入 ¥1980/年 一人公司内容与获客实战工作流即可解锁。</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button class="btn-primary-lg" onclick="switchPage('courses', 'live')">查看直播回放目录 →</button>
               <button class="btn-secondary-lg" onclick="switchPage('courses', 'articles')">阅读 ¥399 商业专栏</button>
@@ -3136,179 +3753,195 @@
     <div class="page-view" id="page-membership">
       <section class="pricing-section" id="pricing" style="margin-top:8px;padding-top:0;border-top:none;">
         <div class="section-head">
-          <div class="eyebrow">03 · 选择适合你的学习与落地方式</div>
+          <div class="eyebrow">SERVICE &amp; PRICING · 清晰边界 · 不买重</div>
           <h2>按你现在最想解决的问题，选最合适的一档</h2>
-          <p>交流群、¥399 商业方法知识库、¥1980 内容获客工作流实战与 ¥6980 60 天 1对1 贴身陪跑，各档边界清晰、不买重。</p>
+          <p>¥399 商业底盘与永久知识库、¥1980 一人公司内容与获客实战工作流、¥6980 IP+AI 商业陪跑，阶梯清晰、按需升级，点任意卡片进入完整详情页与微信直办通道。</p>
         </div>
 
         <div class="pricing-grid">
           <!-- Tier 1: ¥399 永久商业实战社群 -->
           <div class="price-card" style="cursor:pointer;" onclick="openServiceDetail('tier399')">
             <div>
+              <div class="tier-kicker">入门底盘 · 商业认知与知识库</div>
               <div class="price-tier-name">AI 商业实战与知识库社群</div>
-              <div class="price-tier-sub">看清赚钱逻辑与 AI 玩法，后续国内闭环获客智能体同步纳入</div>
+              <div class="price-tier-sub">先看清商业逻辑与 AI 变现路径，后续国内闭环获客智能体同步纳入</div>
               <div class="price-num">¥399 <small>/ 永久买断</small></div>
-              <div class="price-note">✨ 一次付费永久查阅 · 后续新增免费 · 可补差升单</div>
+              <div class="price-note">✨ 一次付费永久查阅 · 补差 ¥1581 升 ¥1980，原群保留</div>
               <ul class="price-list">
-                <li><strong>看清方向与变现闭环</strong>：11 大商业专栏/24 专题 + 1,200+ 篇商业底盘，搞定定位、选题与转化</li>
-                <li><strong>AI 员工与获客智能体</strong>：理清 AI 落地路径，后续国内闭环软件/获客智能体上线同步纳入</li>
-                <li><strong>群内卡点有人亲回</strong>：永久在创业者群，遇到卡点直接 @ 我看共性解答，不用自己瞎琢磨</li>
-                <li class="is-note"><strong>想系统跑通内容与获客工作流</strong>：直接补差价 ¥1581 升级 ¥1980，原有群与权益照常保留</li>
+                <li><strong>11 大专栏 / 24 专题知识库</strong>：1,200+ 篇商业底盘文献，搞懂定位、选题与转化闭环</li>
+                <li><strong>获客智能体同步纳入</strong>：理清 AI 落地路径，后续国内闭环软件与获客智能体免费同步</li>
+                <li><strong>创业者微信群公开答疑</strong>：永久在群，卡点直接 @ 我看共性解答，不搞机器人敷衍</li>
+                <li class="is-note"><strong>升级不吃亏</strong>：后续想跑通内容与获客实战，直接补差价 ¥1581 升 ¥1980</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier399')">看能帮你理清哪些坑 →</button>
-              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier399')">直接扫码开通</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier399')">查看完整详情与扫码 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier399')">直接加微信开通</button>
             </div>
           </div>
 
           <!-- Tier 2: ¥1980 一人公司内容与获客实战工作流 -->
           <div class="price-card featured" style="cursor:pointer;" onclick="openServiceDetail('tier1980')">
-            <div class="recommend-ribbon">🔥 赠 ¥399 永久社群 · 5 次文字诊断 · 持续更新</div>
+            <div class="recommend-ribbon">🔥 最多人选 · 赠 ¥399 永久社群 · 5 次专属答疑</div>
             <div>
+              <div class="tier-kicker">主力实战 · 一人公司内容与获客</div>
               <div class="price-tier-name">一人公司内容与获客实战工作流</div>
-              <div class="price-tier-sub">跑通选题、文案、爆款复刻、出片提效与公域获客实战工作流</div>
-              <div class="price-num">¥1980 <small>/ 年（399 老会员补差 ¥1581）</small></div>
+              <div class="price-tier-sub">系统跑通选题、文案、爆款复刻、出片提效与公域获客实战工作流</div>
+              <div class="price-num" style="color:var(--primary);">¥1980 <small style="color:var(--text-muted);">/ 年（399 补差 ¥1581）</small></div>
               <div class="price-note">✨ 赠 ¥399 永久社群与知识库 · 1 年内 5 次专属答疑 · 持续更新</div>
               <ul class="price-list">
-                <li><strong>赠 ¥399 永久社群与知识库</strong>：老会员补差 ¥1581 即可升级，原有群与知识库权益完整保留</li>
-                <li><strong>内容与获客实战工作流</strong>：选题对标、文案钩子、爆款复刻、剪辑/数字人/换背景提效与公域获客</li>
-                <li><strong>1 年内 5 次专属答疑</strong>：针对选题、文案、复刻思路或视频卡点写清怎么改，边界清晰</li>
+                <li><strong>赠 ¥399 永久社群与知识库</strong>：399 老会员补差 ¥1581 直接升级，原有群与权益完整保留</li>
+                <li><strong>内容与获客实战工作流</strong>：选题对标、文案钩子、爆款复刻、剪辑/数字人提效与公域获客</li>
+                <li><strong>1 年内 5 次专属答疑</strong>：针对你的选题、文案、复刻思路或卡点定向解答，次数清晰</li>
                 <li class="is-note"><strong>课程与实操持续更新</strong>：结合新玩法与常见卡点持续补更，不用担心学完就过期</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier1980')">看实战工作流怎么带 →</button>
-              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier1980')">咨询加入 / 399 补差升单</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier1980')">查看完整详情与扫码 →</button>
+              <button class="btn-ghost" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier1980')">加微信加入 / 399 补差升单</button>
             </div>
           </div>
 
-          <!-- Tier 3: ¥6980 IP+AI 商业陪跑（1 年期 · 2v1 跟进 · 不赠 399 社群） -->
+          <!-- Tier 3: ¥6980 IP+AI 商业陪跑 -->
           <div class="price-card max-tier" style="cursor:pointer;" onclick="openServiceDetail('tier6980')">
             <div>
+              <div class="tier-kicker">旗舰陪跑 · 2v1 跟进改稿 + 装产线</div>
               <div class="price-tier-name">IP+AI 商业陪跑</div>
-              <div class="price-tier-sub">1 年期 2v1 跟进改稿与装产线，12 次答疑/复盘 + 6 次语音聊</div>
-              <div class="price-num" style="color:#fde68a">¥6980 <small style="color:#94a3b8">/ 年（2v1 商业陪跑）</small></div>
-              <div class="price-note">✨ 1 年期 2v1 跟进 · 全年 12 次答疑/复盘 · 全年 6 次语音</div>
+              <div class="price-tier-sub">1 年期 2v1 跟进改稿与产线落地，12 次答疑/复盘 + 6 次语音深度聊</div>
+              <div class="price-num" style="color:#fde68a;">¥6980 <small style="color:#94a3b8;">/ 年（2v1 商业陪跑）</small></div>
+              <div class="price-note">✨ 1 年期 2v1 跟进 · 12 次答疑/复盘 · 6 次 1v1 语音深度聊</div>
               <ul class="price-list">
                 <li><strong>1 年期 2v1 跟进改稿</strong>：助教协助装机/参数/素材，我本人针对定位、选题与脚本钩子给改稿建议</li>
-                <li><strong>全年 12 次针对性答疑/复盘 + 6 次语音</strong>：按节点复盘纠偏，含全年 6 次 1v1 语音深度聊（每次 30–40 分钟）</li>
-                <li><strong>帮你把产线装进电脑</strong>：含动效剪辑流 + <strong>本地高配数字人与声音克隆搭建</strong>（普通电脑配云端方案）</li>
+                <li><strong>12 次答疑/复盘 + 6 次语音</strong>：按节点复盘纠偏，含全年 6 次 1v1 语音深度聊（每次 30–40 分钟）</li>
+                <li><strong>本地数字人与声音克隆搭建</strong>：帮你把动效剪辑流 + 高配本地数字人装进电脑（普通电脑配云端方案）</li>
                 <li class="is-note"><strong>独立商业陪跑交付</strong>：专注 1 年期 2v1 陪跑与产线落地，不捆绑赠送 ¥399 社群与知识库</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px;">
-              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier6980')">看 IP+AI 商业陪跑怎么落地 →</button>
+              <button class="btn-price" onclick="event.stopPropagation();openServiceDetail('tier6980')">查看陪跑详情与扫码 →</button>
               <button class="btn-dark-outline" style="width:100%;padding:9px;font-size:12.5px;" onclick="event.stopPropagation();openCheckoutModal('tier6980')">预约席位与沟通</button>
             </div>
           </div>
         </div>
 
-        <!-- 高频选档 FAQ（前置消化微信重复提问） -->
-        <div style="margin-top:22px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px 26px;">
-          <div class="eyebrow" style="margin-bottom:4px;">FAQ · 报名前常见问题</div>
-          <h3 style="margin:0 0 14px;font-size:17px;font-weight:850;color:var(--dark);">选档前大家问得最多的 3 个问题</h3>
-          <div style="display:grid;gap:10px;">
-            <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
-              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">¥399、¥1980（一人公司内容与获客实战工作流）和 ¥6980（IP+AI 商业陪跑）怎么选？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">① <strong>¥399（永久）</strong>看商业方法与变现逻辑、拿知识库与创业者群公开答疑，后续国内闭环获客智能体上线同步纳入（补差 ¥1581 升 1980，原群照常保留）；② <strong>¥1980（1 年）</strong>赠 ¥399 永久社群与知识库，跑通<strong>一人公司内容与获客实战工作流</strong>，含 <strong>1 年内 5 次专属答疑</strong>与<strong>课程与实操持续更新</strong>；③ <strong>¥6980（1 年）</strong>是独立的 <strong>IP+AI 商业陪跑（2v1 跟进）</strong>，含 2v1 跟进改稿、<strong>全年 12 次针对性答疑/复盘</strong>、<strong>全年 6 次 1v1 语音深度聊</strong>（每次 30–40 分钟）与本地高配数字人/声音克隆搭建，<strong>不赠送 ¥399 社群</strong>。</p>
-            </details>
-            <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
-              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">单次语音咨询（¥498 / ¥800）、¥1980 的 5 次专属答疑、¥6980 的 6 次语音和 ¥7000/月 企业陪跑有什么区别？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;"><strong>单次语音咨询（30分 ¥498 / 60分 ¥800）</strong>是不跟课的单次商业/业务诊断，7 天内升 ¥6980 商业陪跑可全额抵扣 ¥800（升 ¥1980 抵扣 ¥500）；<strong>¥1980 的 5 次专属答疑</strong>是针对选题、文案、复刻思路或卡点给出书面修改建议；<strong>¥6980（1 年）</strong>含 2v1 跟进 + 全年 12 次答疑/复盘 + 全年 6 次 1v1 语音深度聊（每次 30–40 分钟）；<strong>¥7,000/月 企业陪跑</strong>面向企业团队，提供<strong>每月不少于 5 次语音深度聊</strong>与团队协同推进。</p>
-            </details>
-            <details style="border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:#f8fafc;">
-              <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);">如果是企业/团队需要多平台矩阵分发定制与全年改版维护，怎么合作？</summary>
-              <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.65;">个人档（¥399 / ¥1980 / ¥6980）不承担企业级多平台改版永久维护。企业或团队如需定制私有化分发系统、转化看板与全年改版维护服务，可单独联系微信 <strong>CXYX011</strong>（备注「企业定制」）按企业年度方案评估报价。</p>
-            </details>
-          </div>
-        </div>
-
-        <!-- Minimalist 3-Card Consultation Block (Plan A) -->
-        <div style="margin-top:26px;background:linear-gradient(135deg,#eef5f9,#e4eff5);border:1px solid #d2e2ec;border-radius:20px;padding:30px 28px;">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;">
+        <!-- 30 秒选档一眼对比表 -->
+        <div class="compare-wrap">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
-              <div style="font-size:12px;color:#475569;font-weight:600;letter-spacing:0.6px;margin-bottom:4px;">合作方式</div>
-              <h3 style="font-size:26px;font-weight:850;color:#0f172a;line-height:1.2;">咨询服务</h3>
-              <p style="font-size:13.5px;color:#334155;margin-top:6px;">精力有限，不提供免费咨询，敬请谅解。直播间公开连麦面向社群免费开放。</p>
+              <div class="eyebrow" style="margin-bottom:4px;">QUICK COMPARE · 30 秒选档</div>
+              <h3 style="margin:0;font-size:18px;font-weight:850;color:var(--dark);">三档核心权益一眼对比</h3>
             </div>
-            <button class="btn-ghost" style="border-radius:999px;background:#fff;border:1px solid #0f172a;color:#0f172a;padding:9px 20px;font-weight:700;" onclick="openServiceDetail('srv-consult')">查看服务方案</button>
+            <span style="font-size:12.5px;color:var(--text-muted);">还是拿不准？加微信 <strong>CXYX011</strong> 发一句话现状，帮你直接选</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（30分钟 · ¥498）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-              <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">01</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次商业急诊（30 分钟）</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">单点卡点快问快答、账号方向与工具选型避坑</div>
-              </div>
-              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥498</div>
+          <div class="compare-table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">对比维度</th>
+                  <th style="width:26%;">¥399 / 永久<br/><span style="font-weight:600;color:var(--text-muted);">商业实战与知识库社群</span></th>
+                  <th style="width:28%;color:var(--primary);background:rgba(37,99,235,0.06);">¥1,980 / 年（主推）<br/><span style="font-weight:600;">一人公司内容与获客工作流</span></th>
+                  <th style="width:28%;">¥6,980 / 年（旗舰）<br/><span style="font-weight:600;color:var(--text-muted);">IP+AI 商业陪跑</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>¥399 永久社群与知识库</strong></td>
+                  <td>包含（永久有效）</td>
+                  <td class="col-hl">赠送（399 补差 ¥1,581 升级）</td>
+                  <td>不赠送（独立陪跑交付）</td>
+                </tr>
+                <tr>
+                  <td><strong>核心内容与方法</strong></td>
+                  <td>11 大专栏 / 1,200+ 篇商业底盘 + 后续获客智能体</td>
+                  <td class="col-hl">选题、文案、爆款复刻、出片提效与公域获客 + 持续更新</td>
+                  <td>定位梳理、脚本钩子改稿、定期复盘与商业闭环落地</td>
+                </tr>
+                <tr>
+                  <td><strong>答疑与语音支持</strong></td>
+                  <td>创业者群公开 @ 提问</td>
+                  <td class="col-hl">1 年内 5 次专属答疑 + 群内公开交流</td>
+                  <td>2v1 跟进 + 全年 12 次答疑/复盘 + 全年 6 次 1v1 语音</td>
+                </tr>
+                <tr>
+                  <td><strong>产线与数字人装机</strong></td>
+                  <td>—</td>
+                  <td class="col-hl">工作流与出片提效方法教学</td>
+                  <td>动效剪辑流 + 本地高配数字人与声音克隆搭建</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 高频选档 FAQ -->
+        <div class="faq-box">
+          <div class="eyebrow" style="margin-bottom:4px;">FAQ · 报名前常见问题</div>
+          <h3 style="margin:0 0 14px;font-size:18px;font-weight:850;color:var(--dark);">选档前大家问得最多的 3 个问题</h3>
+          <div style="display:grid;gap:10px;">
+            <details>
+              <summary>¥399、¥1980（一人公司内容与获客实战工作流）和 ¥6980（IP+AI 商业陪跑）怎么选？</summary>
+              <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.7;">① <strong>¥399（永久）</strong>看商业方法与变现逻辑、拿知识库与创业者群公开答疑，后续国内闭环获客智能体上线同步纳入（补差 ¥1581 升 1980，原群照常保留）；② <strong>¥1980（1 年）</strong>赠 ¥399 永久社群与知识库，跑通<strong>一人公司内容与获客实战工作流</strong>，含 <strong>1 年内 5 次专属答疑</strong>与<strong>课程与实操持续更新</strong>；③ <strong>¥6980（1 年）</strong>是独立的 <strong>IP+AI 商业陪跑（2v1 跟进）</strong>，含 2v1 跟进改稿、<strong>全年 12 次针对性答疑/复盘</strong>、<strong>全年 6 次 1v1 语音深度聊</strong>（每次 30–40 分钟）与本地高配数字人/声音克隆搭建，<strong>不赠送 ¥399 社群</strong>。</p>
+            </details>
+            <details>
+              <summary>单次语音咨询（¥498 / ¥800）、¥1980 的 5 次专属答疑、¥6980 的 6 次语音和 ¥7000/月 企业陪跑有什么区别？</summary>
+              <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.7;"><strong>单次语音咨询（30分 ¥498 / 60分 ¥800）</strong>是不跟课的单次商业/业务诊断，7 天内升 ¥6980 商业陪跑可全额抵扣 ¥800（升 ¥1980 抵扣 ¥500）；<strong>¥1980 的 5 次专属答疑</strong>是针对你的内容、选题、复刻思路或卡点定向解答；<strong>¥6980（1 年）</strong>含 2v1 跟进 + 全年 12 次答疑/复盘 + 全年 6 次 1v1 语音深度聊（每次 30–40 分钟）；<strong>¥7,000/月 企业陪跑</strong>面向企业团队，提供<strong>每月不少于 5 次语音深度聊</strong>与团队协同推进。</p>
+            </details>
+            <details>
+              <summary>如果是企业/团队需要多平台矩阵分发定制与全年改版维护，怎么合作？</summary>
+              <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.7;">个人档（¥399 / ¥1980 / ¥6980）不承担企业级多平台改版永久维护。企业或团队如需定制私有化分发系统、转化看板与全年改版维护服务，可单独联系微信 <strong>CXYX011</strong>（备注「企业定制」）按企业年度方案评估报价。</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Unified Consultation & Enterprise Section -->
+        <div class="consult-section">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">CONSULTATION &amp; ENTERPRISE · 单次诊断与企业陪跑</div>
+              <h3 style="margin:0;font-size:22px;font-weight:850;color:var(--dark);line-height:1.25;">单次 1对1 语音咨询 &amp; 企业团队陪跑</h3>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">精力有限，不提供免费咨询，敬请谅解。直播间公开连麦面向社群免费开放。</p>
             </div>
-            <div style="background:#fff;border:1px solid rgba(37,99,235,0.28);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('单次咨询（60分钟 · ¥800）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(37,99,235,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <button class="btn-ghost" style="border-radius:11px;padding:9px 18px;font-weight:750;" onclick="openServiceDetail('srv-consult')">查看完整咨询方案 →</button>
+          </div>
+          <div class="consult-grid">
+            <div class="consult-card" onclick="openCheckoutModal('单次咨询（30分钟 · ¥498）')">
               <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #93c5fd;font-size:11px;color:#2563eb;font-weight:700;margin-bottom:8px;">02</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">单次深度梳理（60 分钟）</div>
-                <div style="font-size:12.5px;color:#2563eb;margin-top:4px;">不跟课单次诊断 · 7 天内升 ¥6980 陪跑全额抵扣</div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--border-strong);font-size:11.5px;color:var(--text-secondary);font-weight:800;margin-bottom:10px;">01</span>
+                <div style="font-size:17px;font-weight:850;color:var(--dark);">单次商业急诊（30 分钟）</div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.55;">单点卡点快问快答、账号方向与工具选型避坑</div>
               </div>
-              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥800</div>
+              <div style="font-size:22px;font-weight:900;color:var(--dark);margin-top:16px;">¥498 <span style="font-size:12px;font-weight:600;color:var(--text-muted);">/ 次</span></div>
             </div>
-            <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:16px;padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;transition:transform .15s,box-shadow .15s;" onclick="openCheckoutModal('企业团队陪跑咨询（¥7,000/月）')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 26px rgba(15,23,42,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+
+            <div class="consult-card is-hl" onclick="openCheckoutModal('单次咨询（60分钟 · ¥800）')">
               <div>
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px;">03</span>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">企业团队陪跑咨询</div>
-                <div style="font-size:12.5px;color:#64748b;margin-top:4px;">面向企业多人团队 · 每月不少于 5 次语音深度聊 + 团队群</div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--primary-light);border:1px solid #bfdbfe;font-size:11.5px;color:var(--primary);font-weight:800;margin-bottom:10px;">02</span>
+                <div style="font-size:17px;font-weight:850;color:var(--dark);">单次深度梳理（60 分钟）</div>
+                <div style="font-size:13px;color:var(--primary);margin-top:5px;line-height:1.55;font-weight:600;">7 天内升 ¥6980 陪跑全额抵扣 ¥800（升 ¥1980 抵 ¥500）</div>
               </div>
-              <div style="font-size:18px;font-weight:850;color:#0f172a;margin-top:14px;">¥7,000 / 月</div>
+              <div style="font-size:22px;font-weight:900;color:var(--dark);margin-top:16px;">¥800 <span style="font-size:12px;font-weight:600;color:var(--text-muted);">/ 次</span></div>
+            </div>
+
+            <div class="consult-card" onclick="openServiceDetail('srv-b2b')">
+              <div>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--border-strong);font-size:11.5px;color:var(--text-secondary);font-weight:800;margin-bottom:10px;">03</span>
+                <div style="font-size:17px;font-weight:850;color:var(--dark);">企业团队陪跑咨询</div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.55;">面向企业多人团队 · 每月不少于 5 次语音深度聊 + 团队群</div>
+              </div>
+              <div style="font-size:22px;font-weight:900;color:var(--dark);margin-top:16px;">¥7,000 <span style="font-size:12px;font-weight:600;color:var(--text-muted);">/ 月</span></div>
             </div>
           </div>
         </div>
 
-        <!-- Enterprise B2B Tier (Backend Revenue Share) -->
-        <div class="b2b-banner" style="cursor:pointer;" onclick="openServiceDetail('srv-b2b')">
+        <!-- Enterprise B2B Banner -->
+        <div class="b2b-banner" style="cursor:pointer;margin-top:18px;border-radius:20px;" onclick="openServiceDetail('srv-b2b')">
           <div>
-            <h4>🏢 企业 AI 自动化产线与团队深度操盘（支持后端分润制）</h4>
-            <p>按月深度协同，把 AI 剪辑、选品、客服与获客成交闭环直接搭进企业日常团队流程。</p>
+            <h4>🏢 企业 AI 自动化产线与团队深度操盘（¥7,000/月 · 支持定制与分润评估）</h4>
+            <p>每月不少于 5 次语音深度聊，把 AI 剪辑、选品、客服与获客成交闭环直接搭进企业日常团队流程。</p>
           </div>
-          <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="event.stopPropagation();openServiceDetail('srv-b2b')">查看操盘详情 →</button>
+          <button class="btn-gold" style="flex:0 0 auto;padding:12px 22px;" onclick="event.stopPropagation();openServiceDetail('srv-b2b')">查看企业操盘详情 →</button>
         </div>
       </section>
-      <!-- 服务/产品详情页视图（点击卡片或按钮进入独立详情页） -->
-      <section class="page" id="page-detail" style="padding:28px 0 64px;">
-        <div class="container" style="max-width:920px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
-            <button type="button" class="btn-ghost" onclick="goBackFromDetail()" style="padding:8px 16px;font-size:13px;font-weight:750;">← 返回上一页</button>
-            <span style="font-size:12.5px;color:var(--text-muted);">服务详情页 · 边界清晰 · 加微信 CXYX011 确认</span>
-          </div>
-
-          <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 16px 40px rgba(15,23,42,0.14);">
-            <div id="sdPageBadge" style="display:inline-block;font-size:12px;font-weight:800;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);padding:4px 12px;border-radius:999px;margin-bottom:12px;"></div>
-            <h1 id="sdPageTitle" style="margin:0;font-size:28px;font-weight:900;color:#fff;line-height:1.25;"></h1>
-            <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap;">
-              <span id="sdPagePrice" style="font-size:34px;font-weight:900;color:#fde68a;letter-spacing:-0.6px;"></span>
-              <span id="sdPageUnit" style="font-size:14px;color:#cbd5e1;"></span>
-            </div>
-            <p id="sdPageSub" style="margin:12px 0 0;font-size:15px;color:#e2e8f0;line-height:1.65;max-width:760px;"></p>
-          </div>
-
-          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:18px;">
-            <div style="font-size:12.5px;font-weight:850;color:var(--primary);letter-spacing:0.5px;margin-bottom:12px;">核心权益与边界</div>
-            <ul id="sdPageHighlights" style="list-style:none;display:grid;gap:10px;margin:0;padding:0;font-size:14px;color:var(--dark);line-height:1.6;"></ul>
-          </div>
-
-          <div id="sdPageSections" style="display:grid;gap:14px;margin-top:16px;"></div>
-
-          <div style="margin-top:22px;background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 100%);border:1px solid #bfdbfe;border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-            <div style="min-width:240px;flex:1;">
-              <div style="font-size:15px;font-weight:850;color:var(--dark);">拿不准哪一档更贴合你？直接发一句话现状给我看</div>
-              <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.6;">加官方微信 <strong>CXYX011</strong>，简单说明你现在的业务/账号情况与卡点，帮你快速对号入座，不买重。</div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-              <button type="button" class="btn-ghost" onclick="goBackFromDetail()" style="padding:10px 18px;font-size:13px;background:#fff;">返回浏览</button>
-              <button id="sdPageCtaBtn" type="button" class="btn-price" style="width:auto;padding:11px 22px;font-size:13.5px;">立即加微信沟通 →</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
 
     <!-- ==================== PAGE 5: 关于我们 (ABOUT & TRUST) ==================== -->
@@ -3378,7 +4011,7 @@
 
   <footer>
     <p><strong>KANVIS · AI 商业工作台与实战系统</strong> ｜ 100% 全自研工具与商业实战体系</p>
-    <p style="margin-top:6px;font-size:12px;color:#94a3b8;">产品与服务说明：本站工具均经由Kanvis 一线自媒体与电商真实业务打磨，配套标准使用指引与深度圈内交流互助；因 AI 技术迭代迅速，¥1980 AI 工作流部署重点助你掌握当年最有效的一线实操流程、实用工具与圈内答疑，已获取到本地的工具及教程资料长期有效。</p>
+    <p style="margin-top:6px;font-size:12px;color:#94a3b8;">产品与服务说明：本站工具均经由Kanvis 一线自媒体与电商真实业务打磨，配套标准使用指引与深度圈内交流互助；所有内容与工作流均来自 Kanvis 一线自媒体与商业实战打磨；¥399 永久社群、¥1980/年 一人公司内容与获客实战工作流、¥6980/年 IP+AI 商业陪跑各档边界清晰，按需选择不买重。</p>
   </footer>
 
   <!-- Floating Support Button -->
@@ -4592,11 +5225,11 @@
 
     function switchPage(page, courseTab) {
       if (page === 'detail') {
-        document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-        const detailEl = document.getElementById('page-detail');
-        if (detailEl) detailEl.classList.add('active');
-        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelectorAll('.page-view').forEach(el => {
+          el.classList.toggle('active', el.id === 'page-detail');
+        });
+        document.querySelectorAll('.nav-link[data-page]').forEach(btn => btn.classList.remove('active'));
+        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
@@ -5425,57 +6058,94 @@ let currentCheckoutRemark = "99进群";
 
     function openServiceDetail(key) {
       const data = SERVICE_DETAILS[key];
-      const detailPage = document.getElementById('page-detail');
-      if (!data || !detailPage) {
+      const container = document.getElementById('detailPageContent');
+      if (!data || !container) {
         openCheckoutModal(key || 'contact');
         return;
       }
 
-      const activePage = document.querySelector('.page.active');
+      const activePage = document.querySelector('.page-view.active');
       if (activePage && activePage.id && activePage.id.startsWith('page-') && activePage.id !== 'page-detail') {
         lastPageBeforeDetail = activePage.id.replace('page-', '');
       }
 
-      const badgeEl = document.getElementById('sdPageBadge');
-      const titleEl = document.getElementById('sdPageTitle');
-      const priceEl = document.getElementById('sdPagePrice');
-      const unitEl = document.getElementById('sdPageUnit');
-      const subEl = document.getElementById('sdPageSub');
-      const hlEl = document.getElementById('sdPageHighlights');
-      const secEl = document.getElementById('sdPageSections');
-      const ctaBtn = document.getElementById('sdPageCtaBtn');
+      const checkoutCfg = CHECKOUT_TIERS[data.checkoutKey] || CHECKOUT_TIERS[key] || null;
+      const remarkText = checkoutCfg ? checkoutCfg.remark : getShortRemark(data.checkoutKey || data.title || '咨询');
+      currentCheckoutRemark = remarkText;
 
-      if (badgeEl) badgeEl.textContent = data.badge || '';
-      if (titleEl) titleEl.textContent = data.title || '';
-      if (priceEl) priceEl.textContent = data.price || '';
-      if (unitEl) unitEl.textContent = data.unit || '';
-      if (subEl) subEl.textContent = data.sub || '';
+      const hls = Array.isArray(data.highlights) ? data.highlights : [];
+      const hlHtml = hls.length
+        ? `<div class="sd-hl-grid">${hls.map(item => `<div class="sd-hl-card"><span class="sd-hl-icon">✓</span><span>${item}</span></div>`).join('')}</div>`
+        : '';
 
-      if (hlEl) {
-        const hls = Array.isArray(data.highlights) ? data.highlights : [];
-        hlEl.parentElement.style.display = hls.length ? 'block' : 'none';
-        hlEl.innerHTML = hls.map(item => `<li style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#16a34a;font-weight:900;flex:0 0 auto;">✓</span><span>${item}</span></li>`).join('');
-      }
+      const secs = Array.isArray(data.sections) ? data.sections : [];
+      const secHtml = secs.map(sec => {
+        const bodyHtml = sec.body ? `<p>${sec.body}</p>` : '';
+        const bulletsHtml = Array.isArray(sec.bullets) && sec.bullets.length
+          ? `<ul>${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+          : '';
+        return `<div class="sd-sec-card"><h4>${sec.heading || ''}</h4>${bodyHtml}${bulletsHtml}</div>`;
+      }).join('');
 
-      if (secEl) {
-        const secs = Array.isArray(data.sections) ? data.sections : [];
-        secEl.innerHTML = secs.map(sec => {
-          const bodyHtml = sec.body ? `<p style="margin:8px 0 0;font-size:14px;color:var(--text-secondary);line-height:1.7;">${sec.body}</p>` : '';
-          const bulletsHtml = Array.isArray(sec.bullets) && sec.bullets.length
-            ? `<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--text-secondary);line-height:1.7;">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
-            : '';
-          return `<div style="border:1px solid var(--border);border-radius:16px;padding:18px 22px;background:#fff;"><div style="font-weight:850;font-size:15.5px;color:var(--dark);">${sec.heading || ''}</div>${bodyHtml}${bulletsHtml}</div>`;
-        }).join('');
-      }
+      const articleLinkHtml = data.articleUrl
+        ? `<a href="${data.articleUrl}" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;font-size:12.5px;font-weight:700;color:var(--primary);text-decoration:underline;">先看公众号说明文章 →</a>`
+        : '';
 
-      if (ctaBtn) {
-        ctaBtn.textContent = data.ctaText || '立即加微信沟通 →';
-        ctaBtn.onclick = function () {
-          openCheckoutModal(data.checkoutKey || key);
-        };
-      }
+      container.innerHTML = `
+        <div class="sd-wrap">
+          <div class="sd-topbar">
+            <button type="button" class="sd-back-btn" onclick="goBackFromDetail()">← 返回上一页</button>
+            <span style="font-size:12.5px;color:var(--text-muted);">服务详情页 · 清晰边界 · 加微信 <strong>CXYX011</strong> 直接确认</span>
+          </div>
+
+          <div class="sd-grid">
+            <div style="display:grid;gap:16px;">
+              <div class="sd-hero">
+                <div class="sd-badge">${data.badge || 'KANVIS 服务详情'}</div>
+                <h1 class="sd-title">${data.title || ''}</h1>
+                <p class="sd-sub">${data.sub || ''}</p>
+              </div>
+              ${hlHtml}
+              <div style="display:grid;gap:14px;">${secHtml}</div>
+            </div>
+
+            <aside class="sd-sticky">
+              <div style="font-size:11.5px;font-weight:800;letter-spacing:0.6px;color:var(--primary);margin-bottom:6px;">WECHAT DIRECT · 微信直办通道</div>
+              <div class="sd-price-row">
+                <span class="sd-price-num">${data.price || ''}</span>
+                <span class="sd-price-unit">${data.unit || ''}</span>
+              </div>
+
+              <div class="sd-qr-box">
+                <img src="./assets/wechat_qr.jpg" alt="Kanvis 官方微信二维码" />
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">微信扫一扫 · 添加官方微信</div>
+              </div>
+
+              <div class="sd-wx-pill">
+                <div style="font-size:11px;font-weight:700;color:var(--text-muted);">官方微信号</div>
+                <div class="sd-wx-id">CXYX011</div>
+                <div class="sd-wx-remark">加好友请备注暗号：<strong>【${remarkText}】</strong></div>
+              </div>
+
+              <div class="sd-copy-row">
+                <button type="button" class="sd-copy-btn primary" onclick="copyWxField('id')">一键复制微信号</button>
+                <button type="button" class="sd-copy-btn secondary" onclick="copyWxField('remark')">复制备注暗号</button>
+              </div>
+
+              ${articleLinkHtml}
+
+              <div class="sd-trust-note">
+                拿不准自己更适合哪一档？<br/>加好友发一句话说明你的业务/账号现状，我亲自帮你判断，不硬推、不买重。
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
 
       switchPage('detail');
+      if (location.hash !== '#service/' + key) {
+        history.replaceState(null, '', '#service/' + key);
+      }
     }
 
     function handleHashRoute(raw) {
