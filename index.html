@@ -540,11 +540,196 @@
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       display: flex;
       flex-direction: column;
+      height: 100%;
     }
     .project-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
       border-color: #cbd5e1;
+    }
+
+    /* User-Demand Grouped Header inside #cardsGrid */
+    .demand-group-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+    }
+    .demand-group-header:first-child { margin-top: 0; }
+    .demand-group-header.dg-video { border-left-color: #2563eb; }
+    .demand-group-header.dg-visual { border-left-color: #7c3aed; }
+    .demand-group-header.dg-growth { border-left-color: #d97706; }
+    .demand-group-header.dg-edu { border-left-color: #059669; }
+    .demand-group-header.dg-efficiency { border-left-color: #334155; }
+    .dg-main { min-width: 0; }
+    .dg-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+    }
+    .dg-video .dg-kicker { color: #1d4ed8; }
+    .dg-visual .dg-kicker { color: #6d28d9; }
+    .dg-growth .dg-kicker { color: #b45309; }
+    .dg-edu .dg-kicker { color: #047857; }
+    .dg-efficiency .dg-kicker { color: #334155; }
+    .dg-title {
+      font-size: 15.5px;
+      font-weight: 850;
+      color: var(--dark);
+      line-height: 1.35;
+    }
+    .dg-count {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Outcome-driven Project Card (4:3 Full-Bleed Image + Workflow Capabilities & Effects) */
+    .card-demand-banner {
+      padding: 10px 16px;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+    }
+    .card-demand-banner.demand-video { background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); }
+    .card-demand-banner.demand-visual { background: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 100%); }
+    .card-demand-banner.demand-growth { background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%); }
+    .card-demand-banner.demand-edu { background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%); }
+    .card-demand-banner.demand-efficiency { background: linear-gradient(135deg, #f1f5f9 0%, #f8fafc 100%); }
+    .demand-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .demand-video .demand-tag { background: #dbeafe; color: #1d4ed8; }
+    .demand-visual .demand-tag { background: #ede9fe; color: #6d28d9; }
+    .demand-growth .demand-tag { background: #fef3c7; color: #b45309; }
+    .demand-edu .demand-tag { background: #d1fae5; color: #047857; }
+    .demand-efficiency .demand-tag { background: #e2e8f0; color: #334155; }
+    .demand-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-outcome-body {
+      padding: 15px 18px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-outcome-title {
+      font-size: 16.5px;
+      font-weight: 850;
+      color: var(--dark);
+      line-height: 1.4;
+      min-height: 46px;
+      margin-bottom: 11px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-card:hover .card-outcome-title { color: var(--primary); }
+    .card-outcomes-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .outcomes-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      letter-spacing: 0.3px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .outcomes-mode-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .outcomes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .outcomes-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .outcomes-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #10b981;
+      font-weight: 900;
+    }
+    .outcomes-list li strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .card-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .card-footer-type {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-footer-hint {
+      font-size: 11px;
+      color: #64748b;
     }
 
     .card-top-bar {
@@ -557,7 +742,7 @@
       gap: 8px;
     }
     .card-cover {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 3;
       width: 100%;
       position: relative;
       display: flex;
@@ -566,19 +751,35 @@
       color: #fff;
       overflow: hidden;
       cursor: pointer;
-      background: #0f172a;
+      background: #f1f5f9;
       border-bottom: 1px solid var(--border);
     }
     .card-cover-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       display: block;
       transition: transform 0.35s ease;
     }
     .project-card:hover .card-cover-img {
-      transform: scale(1.02);
+      transform: scale(1.03);
+    }
+    .card-cover-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 14px 8px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.82) 100%);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
     }
     .cover-theme-blue { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #38bdf8 100%); }
     .cover-theme-purple { background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 60%, #c084fc 100%); }
@@ -2105,7 +2306,7 @@
       .card-top-bar { padding: 8px 12px; }
       .serial-badge, .access-pill { font-size: 10.5px; padding: 2px 7px; white-space: nowrap; }
       .skills-cards-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      .card-cover { aspect-ratio: 16 / 9; }
+      .card-cover { aspect-ratio: 4 / 3; }
       .card-body { padding: 12px 14px !important; }
       .card-title { font-size: 16px; line-height: 1.35; }
       .card-desc { font-size: 12.5px; line-height: 1.5; margin-bottom: 8px !important; }
@@ -2620,18 +2821,18 @@
             </div>
 
             <div>
-              <div class="sidebar-group-title">获取方式</div>
+              <div class="sidebar-group-title">获取方式 · 软件开源 / 教程闭源</div>
               <div class="sidebar-plat-grid" id="accessPills">
                 <button class="sidebar-plat-btn active" data-af="all" onclick="setAccessFilter('all')">全部</button>
-                <button class="sidebar-plat-btn" data-af="free" onclick="setAccessFilter('free')">含开源底座</button>
-                <button class="sidebar-plat-btn" data-af="vip999" onclick="setAccessFilter('vip999')">¥1980 全套</button>
+                <button class="sidebar-plat-btn" data-af="free" onclick="setAccessFilter('free')">软件开源直享</button>
+                <button class="sidebar-plat-btn" data-af="vip999" onclick="setAccessFilter('vip999')">含闭源教程/部署</button>
               </div>
             </div>
 
             <div class="sidebar-promo-box" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:15px;">
-              <div style="font-size:11px;color:#fde68a;font-weight:800;margin-bottom:4px;">👑 免配环境 · 开箱即用</div>
-              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">AI 工作流部署</div>
-              <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">一键拿走 17 款离线成品工作台、商业 Skill 预设库与专属提问答疑。</p>
+              <div style="font-size:11px;color:#fde68a;font-weight:800;margin-bottom:4px;">👑 软件开源 · 教程与部署闭源</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">AI 工作流部署与实操课</div>
+              <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">开源工具免费自取；¥1980 解锁 17 款工作台保姆级闭源教程、免配成品包与 1v1 远程装通。</p>
               <button class="btn-gold" style="width:100%;padding:8px 12px;font-size:12.5px;" onclick="openServiceDetail('tier1980')">查看详情与权益 →</button>
             </div>
           </aside>
@@ -3163,6 +3364,190 @@
       efficiency: "⚡ AI提效与知识库"
     };
 
+    const DEMAND_GROUPS = [
+      {
+        cat: "video",
+        kicker: "需求场景 01 · 短视频 / 口播 / 数字人",
+        title: "我想做短视频或口播 IP，但不会剪辑、不想天天架灯出镜录像"
+      },
+      {
+        cat: "visual",
+        kicker: "需求场景 02 · 图文 / 封面 / PPT 课件",
+        title: "我想做公众号、小红书高点击图文、PPT 课件和爆款封面"
+      },
+      {
+        cat: "growth",
+        kicker: "需求场景 03 · 精准获客 / 选品 / 铺货 / 私域收钱",
+        title: "我想找精准意向客户、抓蓝海爆品、多平台铺货并做好私域交付"
+      },
+      {
+        cat: "edu",
+        kicker: "需求场景 04 · 教师提效 / 3D 互动课件",
+        title: "我是老师或教培人，想用 AI 减负备课，或做高单价课件资料变现"
+      },
+      {
+        cat: "efficiency",
+        kicker: "需求场景 05 · AI 第二大脑 / 商业知识库",
+        title: "我想让 AI 记住我的全部业务资产，不再每次对话都从头解释"
+      }
+    ];
+
+    const PROJECT_OUTCOMES = {
+      "001": {
+        demand: "剪一条口播熬到半夜，花钱找外包又贵又不合心意",
+        workflowBadge: "5 分钟搞定剪辑全流程",
+        outcomes: [
+          "<strong>废话停顿自动切干净</strong>：告别一帧帧手动剪气口，说句话就能自动精剪对齐字幕",
+          "<strong>直接做出大 V 高级感</strong>：自动配上画中画和炫酷动效包装，新手也能剪出专业成片",
+          "<strong>自己电脑就能快速出片</strong>：不花冤枉钱买云端算力，高清成片直接保存到本地发全网"
+        ]
+      },
+      "002": {
+        demand: "剪辑软件自带特效太土太廉价，视频划走率高、留不住人",
+        workflowBadge: "零基础套用大 V 同款动效",
+        outcomes: [
+          "<strong>不用学复杂特效软件</strong>：88 套现成商业动效卡片，像改 PPT 一样改个字就能直接用",
+          "<strong>重点信息一眼抓住观众</strong>：数据对比、进度条、步骤拆解全配齐，显著拉高完播率",
+          "<strong>拖进任意剪辑软件就能叠</strong>：3 分钟给平淡口播加上高级视觉包装，立省外包特效费"
+        ]
+      },
+      "003": {
+        demand: "文章写完了还要调格式、一张张传图，多平台分发太折磨人",
+        workflowBadge: "写完文章 10 秒同步草稿",
+        outcomes: [
+          "<strong>告别丑排版和重复贴图</strong>：内置 15 套高颜值排版样式，配图和正文一键自动排好",
+          "<strong>写一次同时准备好双端</strong>：一键推到公众号草稿箱和海外长文草稿，省下大量机械活",
+          "<strong>只进草稿箱，安全零封号</strong>：帮你把脏活累活干完，最后自己检查一眼点发布最稳妥"
+        ]
+      },
+      "004": {
+        demand: "想做短视频搞副业带货，但社恐不想露脸、也没时间天天拍",
+        workflowBadge: "不出镜日更爆款盘点号",
+        outcomes: [
+          "<strong>不用出镜也不用买设备</strong>：只要列好『5个好物 / 10本书』清单，自动生成完整视频",
+          "<strong>自带高完播的视觉节奏</strong>：顶部章节进度条、卡片切换、配音字幕全部自动配齐",
+          "<strong>15 分钟稳定日更一条</strong>：非常适合做工具推荐、书单号、知识盘点带货与分销变现"
+        ]
+      },
+      "005": {
+        demand: "天天洗头化妆架灯录口播太累，经常卡壳重录到怀疑人生",
+        workflowBadge: "文章直接变真人口播视频",
+        outcomes: [
+          "<strong>录一小段声音就能克隆</strong>：声音自然像本人在讲，还会自动检查多音字防止读错丢人",
+          "<strong>口型自然告别假人感</strong>：不用真人天天坐镜头前，把写好的文案直接做成真人口播视频",
+          "<strong>一个人也能日更矩阵号</strong>：彻底把你从反复拍视频里解放出来，把精力留给搞流量和成交"
+        ]
+      },
+      "006": {
+        demand: "辛辛苦苦写完一篇好文章，发完公众号就吃灰太可惜",
+        workflowBadge: "一篇长文多赚一份视频流量",
+        outcomes: [
+          "<strong>文章自动提炼爆款口播稿</strong>：帮你抓出最抓人的黄金开头和口播节奏，不用重新憋文案",
+          "<strong>顺手生成口播视频底稿</strong>：写完图文顺手就能多产出一条短视频，真正做到『一鱼多吃』",
+          "<strong>工具免费开源随心用</strong>：零额外门槛，把已有的观点和文章放大到视频号、抖音和小红书"
+        ]
+      },
+      "007": {
+        demand: "自己从零起号太慢没流量，不知道去哪找马上想买单的客户",
+        workflowBadge: "直接锁定同行评论区询价客",
+        outcomes: [
+          "<strong>专抓正在问价的精准活人</strong>：自动找出同行爆款下『求链接 / 多少钱 / 怎么买』的评论",
+          "<strong>自动筛掉水军和无效废话</strong>：按你的行业关键词精准过滤，把真正有需求的准客户挑出来",
+          "<strong>配套不违规的加微话术</strong>：教你怎么安全触达、柔和引导进私域成交，起号期也能先开单"
+        ]
+      },
+      "008": {
+        demand: "同一条内容发多平台容易被判重限流，多账号管理一团乱",
+        workflowBadge: "一稿多发不限流、稳承接",
+        outcomes: [
+          "<strong>每个平台都有专属标题封面</strong>：自动适配视频号、抖音、小红书不同调性，告别生硬搬运",
+          "<strong>避开限流雷区稳稳引流</strong>：自动排雷『扣1/666』等高危词，用更安全的方式把人留下来",
+          "<strong>矩阵账号资产一目了然</strong>：多账号草稿统一归档管理，一个人也能有条不紊地跑矩阵获客"
+        ]
+      },
+      "009": {
+        demand: "每天盲刷同行 2 小时，还是抓不住正在起量赚钱的蓝海品",
+        workflowBadge: "5 分钟揪出正在起量的爆品",
+        outcomes: [
+          "<strong>专盯低粉也能爆的潜力品</strong>：自动巡检小红书飙升虚拟资料和带货笔记，先人一步发现机会",
+          "<strong>10 大赚钱赛道直接抄作业</strong>：内置高频变现词库，把每天 2 小时盲刷压缩成 5 分钟自动筛完",
+          "<strong>选完品马上跑出单闭环</strong>：配套爆品判断标准和快速测品思路，少走弯路、减少盲目试错"
+        ]
+      },
+      "010": {
+        demand: "手里有干货资料和课件，发小红书却没人点、没人收藏下单",
+        workflowBadge: "3 秒把枯燥资料变成高赞图",
+        outcomes: [
+          "<strong>旧资料秒变小红书爆款笔记</strong>：把课件、讲义拖进去，3 秒自动切出高颜值 3:4 多图卡片",
+          "<strong>自带让人忍不住收藏的首图</strong>：内置高点击封面边框、角标和配色，一眼就显得很值钱",
+          "<strong>批量铺图文挂商品卡出单</strong>：告别一张张手动拼图，快速起资料带货号实现静默成交"
+        ]
+      },
+      "011": {
+        demand: "多平台铺货靠人工复制粘贴填表，上一批商品累到眼花",
+        workflowBadge: "10 大电商平台一键搬家铺货",
+        outcomes: [
+          "<strong>商品信息主图一键抓全</strong>：标题、规格、主图和详情图自动存进本地选品库，随时调用",
+          "<strong>10 大平台自动填表上架</strong>：覆盖淘宝、拼多多、抖店、小红书、闲鱼等，大幅省去人工录入",
+          "<strong>自己电脑跑不限次数不封限</strong>：支持自动加价取整和断点续传，单人也能高效做店群铺货"
+        ]
+      },
+      "012": {
+        demand: "卖完资料只能发散装网盘链接，买家嫌廉价、还容易被倒卖",
+        workflowBadge: "网盘升级高溢价私域交付",
+        outcomes: [
+          "<strong>让买家觉得物超所值</strong>：把零散网盘升级成带分类目录、更新提醒的专属交付空间，防倒卖",
+          "<strong>交付页顺手帮你把客单价拉高</strong>：自然挂载进阶社群、训练营或陪跑入口，老客自动找你升单",
+          "<strong>附个人合规收款落地指引</strong>：帮你打通从收钱到自动交付的最后一步，做得体面又省心"
+        ]
+      },
+      "013": {
+        demand: "平时记了满电脑笔记全在吃灰，每次问 AI 还得从头解释业务",
+        workflowBadge: "让 AI 记住你的全部生意经",
+        outcomes: [
+          "<strong>笔记不再吃灰，变成印钞资产</strong>：按六大商业目录归档你的案例、话术和复盘，随时可查可用",
+          "<strong>越用越懂你，不用反复背景科普</strong>：让 AI 直接读懂你的业务和人设，输出不再假大空",
+          "<strong>日常灵感直接反哺内容和产品</strong>：碎片想法自动沉淀成爆款选题、公众号长文和课程讲义"
+        ]
+      },
+      "014": {
+        demand: "理科/生物抽象原理讲破嘴学生听不懂，普通平面课件卖不上价",
+        workflowBadge: "把抽象知识变成 3D 互动教具",
+        outcomes: [
+          "<strong>网页点开就能 3D 旋转演示</strong>：不用装任何软件，课堂大屏一拖一转，学生一眼看懂核心原理",
+          "<strong>自带稀缺感，轻松卖出高溢价</strong>：彻底甩开同质化普通 PPT，既能提效授课又能高单价变现",
+          "<strong>教你用 AI 低成本做出同款</strong>：拆解从想法到互动课件的完整做法，打造教培资料差异化护城河"
+        ]
+      },
+      "015": {
+        demand: "写教案、出试卷、分析成绩、写期末评语，天天加班到深夜",
+        workflowBadge: "老师日常高频杂活 10 分钟搞定",
+        outcomes: [
+          "<strong>包揽教学全环节重复劳动</strong>：说课教案、双向细目表出卷、班会策划一键生成，大幅减负",
+          "<strong>成绩薄弱点与评语秒级搞定</strong>：告别复制粘贴套模板，快速给出有针对性的诊断和个性评语",
+          "<strong>自用提效也能做副业变现</strong>：附保姆级上手指南，同样适合在小红书/闲鱼做教师资料号变现"
+        ]
+      },
+      "016": {
+        demand: "做汇报或上课 PPT 熬夜调对齐，卖资料还缺好看的展示首图",
+        workflowBadge: "10 分钟搞定全套 PPT 与宣传图",
+        outcomes: [
+          "<strong>给大纲直接出可编辑 PPT</strong>：告别从空白页死磕排版，自动匹配教学或商业汇报高颜值版式",
+          "<strong>顺手生成高点击手机展示图</strong>：一键套用小红书 3:4 资料样机首图，让你的资料看起来更好卖",
+          "<strong>备课汇报与资料带货两手抓</strong>：一次输入同时产出内部演示文稿和对外引流海报，效率翻倍"
+        ]
+      },
+      "017": {
+        demand: "不会用 PS，做出来的视频封面和海报字糊没质感、点击率惨淡",
+        workflowBadge: "不用 PS 也能 3 秒出爆款封面",
+        outcomes: [
+          "<strong>改几个字就能出高清大图</strong>：彻底告别复杂的修图软件，出来的成品字字清晰锐利绝不模糊",
+          "<strong>竖版横屏海报全场景通吃</strong>：覆盖短视频 3:4 封面、横屏封面、朋友圈长图与卖点转化海报",
+          "<strong>批量出图测试拉高点击率</strong>：直接沿用大 V 验证过的高点击版式，快速换标题测出爆款封面"
+        ]
+      }
+    };
+
     const ITEMS = [
       // ================= ZONE 1: 自研软件与 AI 教程 (self) =================
       {
@@ -3179,7 +3564,7 @@
         accessBadge: "免费开源 + 1980部署用户",
         ossUrl: "https://github.com/Kanvis-chen/kanvis-studio",
         ossLabel: "获取 GitHub 基础版源码",
-        coverImg: "./assets/cover_001_studio_latest.png",
+        coverImg: "./assets/cover_001_studio_ip.jpg",
         demoVideo: "./assets/demo_001_kanvis_studio.mp4",
         theme: "cover-theme-blue",
         icon: "🎬",
@@ -3206,7 +3591,7 @@
         accessBadge: "样板开源 + 1980部署用户",
         ossUrl: "https://github.com/Kanvis-chen/kanvis-studio",
         ossLabel: "获取 GitHub V3 开源版",
-        coverImg: "./assets/cover_002_motion_studio.png",
+        coverImg: "./assets/cover_002_motion_ip.jpg",
         demoVideo: "./assets/demo_002_motion_v3.mp4",
         theme: "cover-theme-purple",
         icon: "✨",
@@ -3228,7 +3613,7 @@
         accessBadge: "🟢 100% 免费开源",
         ossUrl: "https://github.com/Kanvis-chen/kanvis-skill",
         ossLabel: "直接前往 GitHub 免费获取",
-        coverImg: "./assets/cover_003_drafts.png",
+        coverImg: "./assets/cover_003_drafts_ip.jpg",
         theme: "cover-theme-emerald",
         icon: "📝",
         mockTitle: "一次写作 → 公众号草稿箱 + X 长文同步就绪",
@@ -3249,7 +3634,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_004_listicle.jpg",
+        coverImg: "./assets/cover_004_listicle_ip.jpg",
         theme: "cover-theme-purple",
         icon: "🎞️",
         mockTitle: "不出镜做爆款盘点号：输入清单自动渲染分段大片",
@@ -3270,7 +3655,7 @@
         accessBadge: "👑 ¥1980 部署用户核心中台",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/ui_digital_human.png",
+        coverImg: "./assets/cover_005_digital_human_ip.jpg",
         theme: "cover-theme-indigo",
         icon: "🤖",
         mockTitle: "语音合成 × 音色克隆 × 多机位形象库 × 文章批量转口播",
@@ -3291,7 +3676,7 @@
         accessBadge: "🟢 100% 免费开源",
         ossUrl: "https://github.com/Kanvis-chen/kanvis-video",
         ossLabel: "前往 GitHub 免费获取源码",
-        coverImg: "./assets/cover_006_kanvis_video.png",
+        coverImg: "./assets/cover_006_video_ip.jpg",
         theme: "cover-theme-emerald",
         icon: "🗣️",
         mockTitle: "一鱼多吃：写完观点长文顺手生成一条 IP 口播初稿",
@@ -3312,7 +3697,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_007_comment_plugin.png",
+        coverImg: "./assets/cover_007_comment_ip.jpg",
         theme: "cover-theme-amber",
         icon: "🎯",
         mockTitle: "自动过滤水军 · 精准提取「求购/问价」高意向线索",
@@ -3333,7 +3718,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/ui_matrix_publish.png",
+        coverImg: "./assets/cover_008_matrix_ip.jpg",
         theme: "cover-theme-blue",
         icon: "🧲",
         mockTitle: "一稿多发防判重 × 矩阵账号资产台账管理",
@@ -3354,7 +3739,7 @@
         accessBadge: "提示词免费 + 1980部署用户",
         ossUrl: "#prompt-preview",
         ossLabel: "免费查看基础选品提示词",
-        coverImg: "./assets/ui_radar.png",
+        coverImg: "./assets/cover_009_radar_ip.jpg",
         theme: "cover-theme-rose",
         icon: "📡",
         mockTitle: "低粉爆款率监控 × 10大赚钱赛道预设词库",
@@ -3375,7 +3760,7 @@
         accessBadge: "在线免费 + 1980部署用户",
         ossUrl: "#online-demo",
         ossLabel: "免登录打开在线体验版",
-        coverImg: "./assets/cover_010_ppt_xhs.png",
+        coverImg: "./assets/cover_010_xhs_ip.jpg",
         theme: "cover-theme-rose",
         icon: "🧩",
         mockTitle: "3秒把枯燥课件变成小红书高赞收藏神图",
@@ -3396,7 +3781,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_011_shop_helper.png",
+        coverImg: "./assets/cover_011_shop_ip.jpg",
         theme: "cover-theme-amber",
         icon: "🛒",
         mockTitle: "全平台商品采集 × 本地选品库 × 十渠道一键搬家上架",
@@ -3417,7 +3802,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_012_miniapp.png",
+        coverImg: "./assets/cover_012_miniapp_ip.jpg",
         theme: "cover-theme-purple",
         icon: "💳",
         mockTitle: "告别发散装网盘链接：给买家高级交付体验",
@@ -3438,7 +3823,7 @@
         accessBadge: "插件开源 + 1980部署用户",
         ossUrl: "https://github.com/Kanvis-chen",
         ossLabel: "查看开源插件说明",
-        coverImg: "./assets/cover_013_second_brain.webp",
+        coverImg: "./assets/cover_013_brain_ip.jpg",
         theme: "cover-theme-slate",
         icon: "🧠",
         mockTitle: "原始素材 → 编译Wiki → 项目执行 → 交付成品",
@@ -3459,7 +3844,7 @@
         accessBadge: "👑 ¥1980 解锁 / B端定制",
         ossUrl: "#3d-showcase",
         ossLabel: "查看 3D 课件交互预览说明",
-        coverImg: "./assets/cover_014_3d_weather.png",
+        coverImg: "./assets/cover_014_3d_ip.jpg",
         theme: "cover-theme-emerald",
         icon: "🧬",
         mockTitle: "生物 / 物理 / 地理 3D 互动教学 × K12 课件变现样本",
@@ -3480,7 +3865,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_015_workbuddy_ppt.jpg",
+        coverImg: "./assets/cover_015_teacher_ip.jpg",
         theme: "cover-theme-blue",
         icon: "👩‍🏫",
         mockTitle: "备课教案 × 智能组卷 × 成绩诊断 × 课题申报 10分钟搞定",
@@ -3501,7 +3886,7 @@
         accessBadge: "👑 ¥1980 部署用户解锁",
         ossUrl: "",
         ossLabel: "",
-        coverImg: "./assets/cover_016_ppt_tool.png",
+        coverImg: "./assets/cover_016_ppt_ip.jpg",
         theme: "cover-theme-indigo",
         icon: "📊",
         mockTitle: "课件 PPT 一键排版 × 小红书资料展示样机秒出图",
@@ -3522,7 +3907,7 @@
         accessBadge: "精选开源 + 1980全套",
         ossUrl: "https://github.com/Kanvis-chen",
         ossLabel: "查看精选开源做图模板",
-        coverImg: "./assets/cover_017_cover_templates.jpg",
+        coverImg: "./assets/cover_017_cover_ip.jpg",
         theme: "cover-theme-purple",
         icon: "🎨",
         mockTitle: "自媒体封面 × 课程卖点海报 × 知识长图一键渲染",
@@ -3878,11 +4263,49 @@
         actionBtnHtml = `<button class="btn-card-action" onclick="openProjectModal('${item.id}')">查看详情 →</button>`;
       }
 
+      const outcomeSpec = PROJECT_OUTCOMES[item.id];
+      if (outcomeSpec) {
+        const demandClass = `demand-${item.cat || 'video'}`;
+        const outcomesHtml = outcomeSpec.outcomes.map(line => `<li>${line}</li>`).join('');
+        const badgeText = item.accessType === 'free' ? '软件开源 · 免费直享' : '软件开源 · 教程闭源';
+        const footerHint = item.accessType === 'free' ? '开源免费直享 · 点击查看源码' : '工具开源公开 · 实操教程与部署见详情';
+        const coverHtml = item.coverImg
+          ? `<div class="card-cover ${item.theme || ''}"><img class="card-cover-img" src="${item.coverImg}" alt="${item.title}" loading="lazy" /></div>`
+          : '';
+        return `
+          <article class="project-card" style="cursor:pointer;" onclick="openProjectModal('${item.id}')">
+            <div class="card-top-bar">
+              <span class="serial-badge">${item.id} ｜ ${CAT_LABELS[item.cat] || item.typeLabel}</span>
+              <span class="access-pill ${pillClass}">${badgeText}</span>
+            </div>
+            ${coverHtml}
+            <div class="card-demand-banner ${demandClass}">
+              <span class="demand-tag">解决痛点</span>
+              <div class="demand-text">${outcomeSpec.demand}</div>
+            </div>
+            <div class="card-outcome-body">
+              <h3 class="card-outcome-title">${item.title}</h3>
+              <div class="card-outcomes-box">
+                <div class="outcomes-label"><span>✨ 拿到手能实现什么效果</span>${outcomeSpec.workflowBadge ? `<span class="outcomes-mode-pill">${outcomeSpec.workflowBadge}</span>` : ''}</div>
+                <ul class="outcomes-list">${outcomesHtml}</ul>
+              </div>
+              <div class="card-footer" style="padding-top:12px;margin-top:auto;">
+                <div class="card-footer-meta">
+                  <span class="card-footer-type">${item.typeLabel}</span>
+                  <span class="card-footer-hint">${footerHint}</span>
+                </div>
+                <span onclick="event.stopPropagation();openProjectModal('${item.id}')">${actionBtnHtml}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
       return `
         <article class="project-card" style="cursor:pointer;" onclick="${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">
           <div class="card-top-bar">
             <span class="serial-badge">${item.id} ｜ ${CAT_LABELS[item.cat] || item.typeLabel}</span>
-            <span class="access-pill ${pillClass}">${item.accessType === 'free' ? '开源免费直享' : item.accessType === 'kb399' ? '商业专栏' : item.accessType === 'vip999' ? '一键成品工作台' : item.accessType === 'vote' ? '共创催更中' : '开源底座 + 成品工作台'}</span>
+            <span class="access-pill ${pillClass}">${item.accessType === 'free' ? '软件开源 · 免费直享' : item.accessType === 'kb399' ? '商业专栏' : item.accessType === 'vote' ? '共创催更中' : '软件开源 · 教程闭源'}</span>
           </div>
           <div class="card-cover ${item.coverImg ? '' : item.theme}">
             ${item.coverImg
@@ -3891,10 +4314,10 @@
           </div>
           <div class="card-body" style="padding:16px 18px;">
             <div>
-              <h3 class="card-title" style="margin-bottom:6px;">${item.title}</h3>
+              <h3 class="card-title" style="margin-bottom:6px;line-height:1.4;min-height:48px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${item.title}</h3>
               <p class="card-desc" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px;">${item.desc}</p>
             </div>
-            <div class="card-footer" style="padding-top:10px;">
+            <div class="card-footer" style="padding-top:10px;margin-top:auto;">
               <span style="font-size:12px;color:var(--text-secondary);">${item.typeLabel}</span>
               <span onclick="event.stopPropagation();${isVote ? `toggleVote('${item.id}')` : `openProjectModal('${item.id}')`}">${actionBtnHtml}</span>
             </div>
@@ -3915,20 +4338,42 @@
         if (af === 'free' && !(item.accessType === 'free' || item.accessType === 'dual')) return false;
         if (af === 'vip999' && !(item.accessType === 'dual' || item.accessType === 'vip999')) return false;
         if (kw) {
-          const hay = (item.id + ' ' + item.title + ' ' + item.desc + ' ' + item.enTag + ' ' + (CAT_LABELS[item.cat] || '')).toLowerCase();
+          const spec = PROJECT_OUTCOMES[item.id];
+          const extra = spec ? (spec.demand + ' ' + spec.outcomes.join(' ')) : '';
+          const hay = (item.id + ' ' + item.title + ' ' + item.desc + ' ' + item.enTag + ' ' + (CAT_LABELS[item.cat] || '') + ' ' + extra).toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
       });
 
       const metaEl = document.getElementById('prodResultMeta');
-      if (metaEl) metaEl.textContent = `共展示 ${filtered.length} 款自研 AI 工作台`;
+      if (metaEl) metaEl.textContent = `按用户需求展示 · 软件开源 / 教程闭源 · 共 ${filtered.length} 款工作台`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:48px;border-radius:18px;text-align:center;color:#64748b;border:1px solid #e2e8f0;">当前筛选暂无匹配工作台，请点击左侧「全部工作台」或清空搜索词。</div>`;
         return;
       }
-      grid.innerHTML = filtered.map(item => buildCardHtml(item, votesMap)).join('');
+
+      const chunks = [];
+      DEMAND_GROUPS.forEach(group => {
+        const groupItems = filtered.filter(i => i.cat === group.cat);
+        if (!groupItems.length) return;
+        chunks.push(`
+          <div class="demand-group-header dg-${group.cat}">
+            <div class="dg-main">
+              <div class="dg-kicker">${group.kicker}</div>
+              <div class="dg-title">${group.title}</div>
+            </div>
+            <span class="dg-count">${groupItems.length} 款工具</span>
+          </div>
+        `);
+        groupItems.forEach(item => chunks.push(buildCardHtml(item, votesMap)));
+      });
+
+      const knownCats = new Set(DEMAND_GROUPS.map(g => g.cat));
+      filtered.filter(i => !knownCats.has(i.cat)).forEach(item => chunks.push(buildCardHtml(item, votesMap)));
+
+      grid.innerHTML = chunks.join('');
     }
 
     function renderArticles() {
