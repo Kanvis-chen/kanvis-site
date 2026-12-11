@@ -3340,9 +3340,9 @@
         </div>
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;" class="home-course-banner">
           <div>
-            <span class="vip-tag-mini">¥1,980/年 新媒体内容与获客实战营 · 11 章主线 + 加餐</span>
-            <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">从 AI 第二大脑到内容获客闭环：11 章实操交付手册与配套视频</h3>
-            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">涵盖 Claude Code / Codex 无魔法配置、Obsidian + llm-wiki 知识库、公众号/短视频脚本采集、去 AI 味写稿、自动排版与数字人口播；年卡随到随学，含 1 年 5 次专属答疑并赠 ¥399 永久知识库。</p>
+            <span class="vip-tag-mini">¥1,980/年 新媒体内容与获客实战营 · 6 大实战模块（11 章 + 加餐）</span>
+            <h3 style="font-size:21px;font-weight:850;margin:10px 0 8px;color:var(--dark);">从零搭好 AI 内容与获客流水线：解决没选题、写稿慢、出片难</h3>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">不用懂代码、免翻墙起步：带你把零散资料变成 AI 专属选题库，跑通爆款脚本采集、去 AI 味写稿与自动排版、一鱼多吃多平台改写、数字人口播及 PPT/海报自产；年卡随到随学，含 1 年 5 次专属答疑并赠 ¥399 永久知识库。</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button class="btn-primary-lg" onclick="switchPage('courses', 'live')">查看 11 章实操课纲 →</button>
               <button class="btn-secondary-lg" onclick="switchPage('courses', 'articles')">查看 ¥399 永久商业知识库</button>
@@ -3822,9 +3822,9 @@
             <div class="live-player-screen">
               <span class="preview-limit-badge">▶ 11 章主线 + 实战加餐 · 约 10 小时</span>
               <div style="font-size:12px;letter-spacing:2px;color:#fb923c;font-weight:700;">KANVIS ¥1980 实战营 · 飞书交付总手册与实操课</div>
-              <h4 id="liveCurrentTitle" style="font-size:24px;font-weight:900;margin-top:10px;max-width:520px;">模块 01｜认知重启与 Claude Code / Codex 环境搭建</h4>
+              <h4 id="liveCurrentTitle" style="font-size:23px;font-weight:900;margin-top:10px;max-width:540px;">模块 01｜电脑免翻墙装好 AI 干活环境，让 AI 听懂你的业务规矩</h4>
               <button class="live-play-btn" onclick="playLivePreview()">▶</button>
-              <p id="liveCurrentSub" style="font-size:13px;color:#cbd5e1;max-width:480px;">建立“采集→整理→查询→输出→复盘”AI 内容系统心智，配好 Windows/Mac、无魔法环境、国产 DeepSeek 模型切换与 AGENTS.md 项目规约。</p>
+              <p id="liveCurrentSub" style="font-size:13.5px;color:#e2e8f0;max-width:500px;line-height:1.55;">解决“工具装不上、不会配、每次问 AI 都要从头解释一遍”的问题，零基础也能 1 小时配好专属 AI 助手。</p>
             </div>
             <div class="live-player-bar">
               <span>📘 年卡制随到随学（不搞打卡）· 含 11 章实操手册 + 1 年 5 次专属答疑 + 赠 ¥399 永久知识库</span>
@@ -3833,10 +3833,15 @@
           </div>
 
             <div class="live-stats-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:15px;">《新媒体内容与获客实战营》交付总览</strong>
-                <span class="status-tag status-oss">随实战持续更新</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong id="liveDetailHeading" style="font-size:15px;color:#0f172a;">本模块具体学什么 &amp; 学完能拿到什么</strong>
+                <span id="liveDetailBadge" class="status-tag status-oss">第 1–4 章 · 零基础起步</span>
               </div>
+              <ul id="liveCurrentPoints" style="margin:10px 0 12px;padding-left:18px;font-size:12.5px;line-height:1.7;color:#334155;display:grid;gap:5px;">
+                <li><strong style="color:#0f172a;">免翻墙装好干活环境</strong>：手把手配好 Windows/Mac 本地 AI 工具，直接接入国产 DeepSeek 或第三方模型，不花冤枉钱。</li>
+                <li><strong style="color:#0f172a;">跑通第一个自动任务</strong>：学会让 AI 直接读写你电脑里的文件夹、按步骤自动整理产出，不再手动复制粘贴。</li>
+                <li><strong style="color:#0f172a;">写好专属业务规矩</strong>：把你的行业背景、口吻和要求写进规则文件，以后每次干活 AI 自动照着执行，不再答非所问。</li>
+              </ul>
               <div class="live-stats-grid">
                 <div class="live-stat-cell"><strong>11 章 + 加餐</strong><span>飞书交付总手册</span></div>
                 <div class="live-stat-cell"><strong>约 10 小时</strong><span>配套视频 + 图文 SOP</span></div>
@@ -5244,12 +5249,84 @@
     }
 
     const LIVE_LESSONS = [
-      { idx: "01", title: "认知重启与 Claude Code / Codex 环境搭建", dur: "第 1–4 章", tag: "环境基建", cover: "assets/cover_001_studio_latest.png", sub: "建立“采集→整理→查询→输出→复盘”AI 内容系统心智，配好 Windows/Mac、无魔法环境、国产 DeepSeek 模型切换与 AGENTS.md 项目规约。" },
-      { idx: "02", title: "Skill 技能封装 + Obsidian & llm-wiki 知识库", dur: "第 5–6 章", tag: "第二大脑", cover: "assets/cover_013_second_brain.webp", sub: "把重复提示词固化成可复用 Skill，用 Obsidian + llm-wiki 搭好 raw→wiki→outputs 个人 AI 知识库，让 AI 持续整理、查询并反哺选题。" },
-      { idx: "03", title: "信息源搜集 + 公众号/短视频脚本采集实战", dur: "第 7 章 + 加餐", tag: "爆款选题", cover: "assets/cover_007_comment_plugin.png", sub: "跑通公众号自动归档、短视频脚本采集与高阶信息源搜集，从知识库自动提炼选题池与每周 Review 节奏，解决“每天发什么”。" },
-      { idx: "04", title: "内容生产闭环：去 AI 味写稿、排版与数字人口播", dur: "第 8 章", tag: "内容出片", cover: "assets/cover_006_kanvis_video.png", sub: "跑通第一条内容闭环：选题出稿、去除大模型写作痕迹、图文自动排版同步公众号，以及图文转数字人口播（在线版/本地版双路径指引）。" },
-      { idx: "05", title: "视觉进阶与 WorkBuddy 多工具三端协同", dur: "第 9–11 章", tag: "提效进阶", cover: "assets/cover_V05_workbuddy.png", sub: "打通 PPT 生产、视觉海报卡片、3D 展示视频、数据可视化图表工作流，并用 WorkBuddy 串联腾讯文档与真实内容/工具实战项目线。" },
-      { idx: "06", title: "6 大实战加餐 + 常见报错排错附录", dur: "加餐 A–F", tag: "实战拓展", cover: "assets/cover_010_ppt_xhs.png", sub: "涵盖公众号→小红书/视频号/卡片多平台改写、电商详情页与短视频、Vibe Coding 自媒体小工具、飞书办公协同与高频报错排错手册。" }
+      {
+        idx: "01",
+        title: "电脑免翻墙装好 AI 干活环境，让 AI 听懂你的业务规矩",
+        dur: "第 1–4 章",
+        tag: "零基础起步",
+        cover: "assets/cover_001_studio_latest.png",
+        sub: "解决“工具装不上、不会配、每次问 AI 都要从头解释一遍”的问题，零基础也能 1 小时配好专属 AI 助手。",
+        points: [
+          "<strong style=\"color:#0f172a;\">免翻墙装好干活环境</strong>：手把手配好 Windows/Mac 本地 AI 工具，直接接入国产 DeepSeek 或第三方模型，不花冤枉钱。",
+          "<strong style=\"color:#0f172a;\">跑通第一个自动任务</strong>：学会让 AI 直接读写你电脑里的文件夹、按步骤自动整理产出，不再手动复制粘贴。",
+          "<strong style=\"color:#0f172a;\">写好专属业务规矩</strong>：把你的行业背景、口吻和要求写进规则文件，以后每次干活 AI 自动照着执行，不再答非所问。"
+        ]
+      },
+      {
+        idx: "02",
+        title: "把零散资料变成 AI 专属资料库，随时调取写稿出选题",
+        dur: "第 5–6 章",
+        tag: "资料变资产",
+        cover: "assets/cover_013_second_brain.webp",
+        sub: "解决“收藏夹堆满文章和截图，真要写稿、做选题时还是两眼一抹黑”的问题。",
+        points: [
+          "<strong style=\"color:#0f172a;\">搭建个人 AI 资料库</strong>：用 Obsidian 建好清晰目录，把网页、公众号、PDF、视频逐字稿丢进去自动提炼摘要。",
+          "<strong style=\"color:#0f172a;\">随时向资料库要选题</strong>：直接问 AI“我之前存过哪些关于 XX 的观点？帮我挑 5 个能写的话题”，存过的资料真正变资产。",
+          "<strong style=\"color:#0f172a;\">把重复动作封装成一键指令</strong>：把每周都要重复的提示词和步骤打包成固定技能，以后一句话就能直接跑完。"
+        ]
+      },
+      {
+        idx: "03",
+        title: "自动抓对标爆款：公众号文章 & 短视频脚本一键入库",
+        dur: "第 7 章 + 获客加餐",
+        tag: "解决没选题",
+        cover: "assets/cover_007_comment_plugin.png",
+        sub: "解决“每天发愁今天发什么、手动找对标抄脚本太耗时间”的问题。",
+        points: [
+          "<strong style=\"color:#0f172a;\">公众号文章自动归档</strong>：跑通公众号文章一键抓取入库，自动提炼核心观点与爆款结构，告别手动复制。",
+          "<strong style=\"color:#0f172a;\">热门短视频脚本批量采集</strong>：批量抓取同行爆款短视频逐字稿与脚本结构，快速拆出能直接套用的开头钩子。",
+          "<strong style=\"color:#0f172a;\">建立每周稳定选题池</strong>：从资料库自动生成可拍可写的选题清单，配合每周复盘节奏，彻底告别灵感枯竭。"
+        ]
+      },
+      {
+        idx: "04",
+        title: "一篇内容吃透多平台：去 AI 味写稿、自动排版与数字人口播",
+        dur: "第 8 章 + 加餐",
+        tag: "高效出片",
+        cover: "assets/cover_006_kanvis_video.png",
+        sub: "解决“AI 写的文章机器味太重、排版费劲、不想天天真人架设备拍视频”的问题。",
+        points: [
+          "<strong style=\"color:#0f172a;\">去 AI 味写稿与自动排版</strong>：先跑通公众号主稿，用专属去痕步骤去掉“大模型腔”，再自动排版同步到草稿箱。",
+          "<strong style=\"color:#0f172a;\">一鱼多吃全平台改写</strong>：把一篇主稿快速改写成小红书图文卡片、视频号口播脚本和知识卡片，一份时间赚多份流量。",
+          "<strong style=\"color:#0f172a;\">图文转数字人口播视频</strong>：不用天天化妆架灯光，提供在线版快速上手 + 本地部署双路径，轻松稳定更新口播视频。"
+        ]
+      },
+      {
+        idx: "05",
+        title: "高质感商业物料自产：AI 做 PPT、封面海报与数据图表",
+        dur: "第 9 章",
+        tag: "视觉提效",
+        cover: "assets/cover_010_ppt_xhs.png",
+        sub: "解决“做课件、方案 PPT、高点击封面海报和数据分析图太耗时间、找设计太贵”的问题。",
+        points: [
+          "<strong style=\"color:#0f172a;\">商业 PPT 自动生产流</strong>：输入大纲和素材，快速生成结构清晰、排版干净、直接能拿去讲课或汇报的商业 PPT。",
+          "<strong style=\"color:#0f172a;\">海报与高点击视觉卡片</strong>：批量产出统一风格的公众号封面、小红书信息图卡片与活动宣传海报。",
+          "<strong style=\"color:#0f172a;\">数据图表 &amp; 3D 展示拓展</strong>：把枯燥表格一键变成直观分析图表，附带家装平面图转 3D 展示视频等实战拆解。"
+        ]
+      },
+      {
+        idx: "06",
+        title: "真实业务落地拓展 + 高频报错排错手册",
+        dur: "第 10–11 章 + 加餐/附录",
+        tag: "落地避坑",
+        cover: "assets/cover_V05_workbuddy.png",
+        sub: "解决“学完零散工具不知道怎么串进自己生意里、遇到电脑报错卡住没人管”的问题。",
+        points: [
+          "<strong style=\"color:#0f172a;\">日常内容流水线与文档协同</strong>：把本地资料库、AI 工具与飞书/腾讯文档打通，形成个人或小团队的日常自动产出流。",
+          "<strong style=\"color:#0f172a;\">电商与自媒体小工具拓展</strong>：涵盖电商详情页/主图/短视频卖点生成，以及零基础用 AI 做解决自己痛点的小工具/小程序。",
+          "<strong style=\"color:#0f172a;\">高频报错一键排错附录</strong>：汇总 Windows 安装失败、权限受限、网络断连、API 报错等常见卡点的现成排查解法。"
+        ]
+      }
     ];
 
     function renderLivePlaylist(activeIndex = 0) {
@@ -5274,6 +5351,12 @@
       if (!l) return;
       document.getElementById('liveCurrentTitle').textContent = `模块 ${l.idx}｜${l.title}`;
       document.getElementById('liveCurrentSub').textContent = l.sub;
+      const badgeEl = document.getElementById('liveDetailBadge');
+      if (badgeEl) badgeEl.textContent = `${l.dur} · ${l.tag}`;
+      const ptsEl = document.getElementById('liveCurrentPoints');
+      if (ptsEl && Array.isArray(l.points)) {
+        ptsEl.innerHTML = l.points.map(p => `<li>${p}</li>`).join('');
+      }
       renderLivePlaylist(i);
     }
 
