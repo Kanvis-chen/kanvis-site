@@ -631,12 +631,12 @@
       .nav-tabs {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         overflow-x: visible;
         padding: 3px;
         gap: 2px;
       }
-      .nav-tab { padding: 6px 2px; font-size: 11.5px; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .nav-tab { padding: 6px 2px; font-size: 11px; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .home-hero { padding: 28px 0 32px; }
       .hero-actions { flex-direction: column; gap: 8px; }
       .hero-actions .btn { width: 100%; }
@@ -694,6 +694,7 @@
           <button class="nav-tab" data-target="projects" onclick="switchPage('projects')">项目</button>
           <button class="nav-tab" data-target="services" onclick="switchPage('services')">服务</button>
           <button class="nav-tab" data-target="partner" onclick="switchPage('partner')">共创</button>
+          <button class="nav-tab" data-target="api" onclick="switchPage('api')">API</button>
         </nav>
       </div>
       <div class="nav-right">
@@ -733,6 +734,7 @@
               <span class="agent-chip">Antigravity</span>
               <span class="agent-chip">Cursor</span>
               <span class="agent-chip">飞书 / Obsidian</span>
+              <a class="agent-chip" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;font-weight:700;">缺 API Key？注册中转 ↗</a>
             </div>
           </div>
 
@@ -986,8 +988,8 @@
 
           <!-- Blue API Key Bar -->
           <div class="api-bar">
-            <span>💡 <strong>缺少稳定 API Key？</strong>支持自备官方 Key；如需国内直连 Claude / GPT / Gemini 的兼容中转（按量计费、兼容 Codex CLI 与本站全部 Skill）：</span>
-            <a class="btn btn-blue" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">前往注册获取 API ↗</a>
+            <span>💡 <strong>缺 API Key 或海外接口不稳定？</strong>支持自备官方 Key；也可用 MaxAPI 国内直连兼容中转（按量计费、兼容 Codex CLI / Claude Code 与全站 Skill），注册即可上手：</span>
+            <a class="btn btn-blue" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer">免费/快速注册 MaxAPI ↗</a>
           </div>
 
           <!-- Skill Source Tabs + Sidebar Directory -->
@@ -1002,8 +1004,12 @@
               <h5>业务分类</h5>
               <div id="dirSidebar"></div>
               <div style="margin-top:14px;padding:12px;border-radius:12px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px;color:var(--ink-secondary);">
+                跑 Skill 缺少稳定接口？先注册一个按量计费的兼容 API 中转即可直接测试调用：
+                <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;color:var(--blue);font-weight:800;">注册 MaxAPI 使用 ↗</a>
+              </div>
+              <div style="margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px;color:var(--ink-secondary);">
                 想体验带真实输出效果图的精选 Skill，或上架你的原创 Skill 拿最高 90% 净分成？
-                <button style="display:block;margin-top:8px;color:var(--blue);font-weight:800;" onclick="switchPage('projects')">前往 AI Skills 市场 →</button>
+                <button type="button" style="display:block;margin-top:8px;color:var(--blue);font-weight:800;" onclick="switchPage('projects')">前往 AI Skills 市场 →</button>
               </div>
             </aside>
             <div class="dir-main">
@@ -1495,13 +1501,108 @@
         </div>
       </section>
     </div>
+
+    <!-- =========================================================
+         PAGE 6: API 专区 (#api) — 专属推广页
+    ========================================================= -->
+    <div id="page-api" class="page-view">
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">API RELAY · 专属接口通道</div>
+              <h1>国内直连兼容 API 中转 · 一键注册上手</h1>
+              <p>解决缺稳定 API Key 或海外账号/支付折腾的问题，按量计费，兼容 Codex CLI、Claude Code、WorkBuddy 与站内 245+ Skill 调用。</p>
+            </div>
+            <a class="btn btn-blue btn-lg" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer">立即注册 MaxAPI ↗</a>
+          </div>
+
+          <div class="api-bar" style="margin-bottom:22px;">
+            <span>💡 <strong>快速起步建议：</strong>先注册获取可用接口并回填到你的 CLI / 技能配置中，按量使用更灵活，无需先囤高价套餐。</span>
+            <a class="btn btn-blue" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer">前往注册获取接口 ↗</a>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pillar-card" style="cursor:default;">
+              <div>
+                <div class="pillar-icon">🔌</div>
+                <h3>多模型统一接口</h3>
+                <p>一个接口通道对接主流大模型能力，减少多套账号切换与配置维护成本，适合日常高频测试与工作流跑通。</p>
+                <div class="pillar-tags">
+                  <span class="mini-tag">按量计费</span>
+                  <span class="mini-tag">统一 Key</span>
+                </div>
+              </div>
+              <div class="pillar-foot">
+                <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer" style="width:100%;display:flex;justify-content:space-between;color:var(--blue);">
+                  <span>注册账号领接口</span><span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pillar-card" style="cursor:default;">
+              <div>
+                <div class="pillar-icon">⚡</div>
+                <h3>无缝适配 CLI 与 Skill</h3>
+                <p>可直接接驳 Codex CLI、Claude Code、WorkBuddy 以及站内 245+ 开源 Skill，写稿、选品、拆解与自动化更快跑起来。</p>
+                <div class="pillar-tags">
+                  <span class="mini-tag">Codex CLI</span>
+                  <span class="mini-tag">Claude Code</span>
+                  <span class="mini-tag">245+ Skill</span>
+                </div>
+              </div>
+              <div class="pillar-foot">
+                <button type="button" onclick="switchPage('products')" style="width:100%;display:flex;justify-content:space-between;color:var(--blue);font-weight:700;">
+                  <span>去选 Skill 技能</span><span>→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pillar-card" style="cursor:default;">
+              <div>
+                <div class="pillar-icon">🚀</div>
+                <h3>三步开始使用</h3>
+                <p>1）点击注册开通账号；2）创建 API Key 与接口地址；3）填入工具或技能配置并发送第一条测试请求。</p>
+                <div class="pillar-tags">
+                  <span class="mini-tag">门槛低</span>
+                  <span class="mini-tag">随用随充</span>
+                </div>
+              </div>
+              <div class="pillar-foot">
+                <a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer" style="width:100%;display:flex;justify-content:space-between;color:var(--blue);">
+                  <span>马上打开注册页</span><span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="milestone-strip" style="margin-top:24px;">
+            <div class="ms-item">
+              <span class="badge-open" style="margin-bottom:6px;display:inline-block;">适用人群 1</span>
+              <h4>刚接触 CLI / Skill 的新手</h4>
+              <p>手头还没有现成可用 Key 时，先注册一个按量接口跑通第一条流程，避免卡在账号与支付第一步。</p>
+            </div>
+            <div class="ms-item">
+              <span class="badge-pro" style="margin-bottom:6px;display:inline-block;">适用人群 2</span>
+              <h4>高频跑内容与自动化工作流的人</h4>
+              <p>需要稳定调用模型做选题、改写、脚本与自动化任务时，按量消耗更贴合实际使用强度。</p>
+            </div>
+            <div class="ms-item">
+              <span class="badge-eco" style="margin-bottom:6px;display:inline-block;">官方推广入口</span>
+              <h4>一键直达注册通道</h4>
+              <p>通过本站专属链接注册开通：<a href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;text-decoration:underline;">https://maxapi.vip/register?aff=JnG8</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer style="padding: 36px 0;">
     <div class="container footer-inner" style="align-items:center;gap:24px;">
       <div style="max-width:440px;">
         <div style="font-size:16px;font-weight:900;color:var(--ink);margin-bottom:6px;">© 2026 KANVIS 商业系统</div>
-        <div style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">首页 / 产品 / 项目 / 服务 / 共创</div>
+        <div style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">首页 / 产品 / 项目 / 服务 / 共创 / API</div>
         <div style="font-size:14px;color:var(--ink-secondary);line-height:1.6;">
           官方直连微信：<strong style="font-family:var(--mono);font-size:16px;color:#166534;">CXYX011</strong><br/>
           微信扫码或点击右侧按钮一键复制，添加后备注需求即可快速对接。
@@ -1546,10 +1647,11 @@
       products: "Products & Open Assets — Motion Templates, Studio, Dispatch & 245+ Skills · KANVIS",
       projects: "Projects — Course Hub, K12 Resources & 3D Labs, AI Skills Market · KANVIS",
       services: "Enterprise AI Services, Dedicated Workbenches & 1v1 Consulting · KANVIS",
-      partner: "Founding Lifetime & Co-Creation — Community, Revenue Share & Creator Onboarding · KANVIS"
+      partner: "Founding Lifetime & Co-Creation — Community, Revenue Share & Creator Onboarding · KANVIS",
+      api: "API Relay — Compatible Multi-Model Access & Quick Registration · KANVIS"
     };
-    const enNavLabels = ["Home", "Products", "Projects", "Services", "Co-Creation"];
-    const zhNavLabels = ["首页", "产品", "项目", "服务", "共创"];
+    const enNavLabels = ["Home", "Products", "Projects", "Services", "Co-Creation", "API"];
+    const zhNavLabels = ["首页", "产品", "项目", "服务", "共创", "API"];
 
     const enSkills = {
       ecom: {
@@ -1851,7 +1953,8 @@
       products: "产品与开源资产中心 — 动效模板 / 剪辑台 / 分发插件 / 245+ Skill · KANVIS",
       projects: "项目矩阵 — 实战课程站 / K12 资料与课件 / AI Skills 市场 · KANVIS",
       services: "企业提效服务、专属工作台与 1v1 咨询 · KANVIS",
-      partner: "创始终身版与生态共创 — 25% / 50% / 最高 80% · KANVIS"
+      partner: "创始终身版与生态共创 — 25% / 50% / 最高 80% · KANVIS",
+      api: "API 专区 — 国内直连兼容中转与快速注册 · KANVIS"
     };
     function switchPage(pageId, pushHash = true) {
       if (!pageTitles[pageId]) pageId = "home";
