@@ -307,6 +307,20 @@
     }
     .ff-col strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); }
     .ff-col span { font-size: 11.5px; color: var(--ink-muted); }
+    .edition-compare {
+      display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 10px; margin: 0 0 14px;
+    }
+    .edition-col {
+      min-width: 0; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px 10px; background: var(--surface-subtle);
+    }
+    .edition-col.commercial { border-color: #fcd34d; background: var(--amber-bg); }
+    .flagship-info .edition-col strong {
+      display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin: 6px 0 4px;
+    }
+    .flagship-info .edition-col p {
+      font-size: 12px; line-height: 1.55; color: var(--ink-secondary); margin: 0;
+    }
 
     /* Dark Timeline Mockup for Kanvis Studio */
     .timeline-mock {
@@ -405,6 +419,14 @@
     .srv-card.highlight { background: #0f172a; color: #f8fafc; border-color: #0f172a; }
     .srv-card.highlight p, .srv-card.highlight li { color: #cbd5e1; }
     .srv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .srv-top > div:first-child { min-width: 0; flex: 1 1 auto; }
+    .srv-top > div:last-child { flex: 0 0 auto; }
+    .srv-card .badge-eco,
+    .srv-card .badge-pro,
+    .srv-card .promo-badge {
+      display: inline-block; max-width: 100%; white-space: normal; line-height: 1.45;
+      word-break: keep-all;
+    }
     .srv-card h3 { font-size: 18.5px; font-weight: 800; }
     .srv-price { font-size: 18.5px; font-weight: 900; }
     .srv-list { list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--ink-secondary); }
@@ -651,6 +673,7 @@
       .flagship-info h3 { font-size: 17.5px; }
       .flagship-foot { grid-template-columns: 1fr; gap: 10px; }
       .flagship-foot .btn { width: 100%; }
+      .edition-compare { grid-template-columns: 1fr; }
       .skill-banner-dark { padding: 16px; }
       .skill-source-tabs { display: flex; width: 100%; }
       .skill-source-tabs .sub-tab { flex: 1 1 auto; text-align: center; padding: 7px 10px; font-size: 12px; }
@@ -835,9 +858,9 @@
               <p>用结构化知识库编译与角色状态机替代冗长 Prompt，已被数百位知识 IP 与内容操盘手复刻落地。</p>
             </div>
             <div class="ms-item">
-              <span class="badge-eco" style="margin-bottom:6px;display:inline-block;">博主共建 · 直连微信</span>
-              <h4>招募有影响力的博主共创课程与 AI Skill</h4>
-              <p>课程站与 AI Skills 市场面向垂直领域博主开放入驻：带主页直接加微信 <strong>CXYX011</strong> 对接，共享矩阵流量与高额分成。</p>
+              <span class="badge-eco" style="margin-bottom:6px;display:inline-block;">博主 &amp; 开发者共建 · 直连微信</span>
+              <h4>招募垂直博主与工具 / Skill 作者共创</h4>
+              <p>课程站与 AI Skills 市场同时面向垂直博主，以及手里有现成 AI 小工具、浏览器插件、好用 Skill 的开发者：加微信 <strong>CXYX011</strong> 免入驻费申请上架，共享官网货架与分成。</p>
             </div>
           </div>
         </div>
@@ -896,21 +919,34 @@
               <div class="flagship-info">
                 <div class="asset-code-row">
                   <div class="asset-code">OPEN ASSET 02 · 本地优先开源剪辑工作台 3.0</div>
-                  <span class="badge-open">3.0 源码开源 + 一键商业包</span>
+                  <span class="badge-open">开源版 + 商业授权版</span>
                 </div>
                 <h3>Kanvis Studio 3.0 · AI 代码动效剪辑工作台</h3>
-                <p>本地优先、对齐剪映时间轴直觉的开放式视频剪辑工作台 3.0，支持自然语言驱动、50 套特效一键调用、多轨字幕精剪与 OpenAI 兼容 API 中转直连。</p>
+                <p>本地优先、对齐剪映时间轴直觉的开放式视频剪辑工作台 3.0，支持自然语言驱动、50 套特效一键调用、多轨字幕精剪与 OpenAI 兼容 API 中转直连。开源版可免费自用；要二开换牌、对外卖成品，走 ¥999 创始终身版里的商业授权。</p>
+                <div class="edition-compare" aria-label="开源版与商业授权版边界">
+                  <div class="edition-col">
+                    <span class="badge-open">开源版</span>
+                    <strong>GitHub 免费拉取</strong>
+                    <p>适合个人学习与自用。</p>
+                  </div>
+                  <div class="edition-col commercial">
+                    <span class="badge-founder">商业授权版</span>
+                    <strong>¥999 创始终身版直接包含</strong>
+                    <p>含商用二开 / 换牌授权：可对外卖成品，或打包进自己的课程 / 企业交付；禁止原样转卖源码本身。并附一键商业整合包。</p>
+                  </div>
+                </div>
                 <div class="chip-row">
                   <span class="chip-soft">3.0 开源源码</span>
+                  <span class="chip-soft">商用二开 / 换牌</span>
                   <span class="chip-soft">一键商业包</span>
                   <span class="chip-soft">多轨字幕精剪</span>
                   <span class="chip-soft">内置 API 中转配置</span>
                 </div>
                 <div class="flagship-foot">
-                  <div class="ff-col"><strong>3.0 开源源码</strong><span>GitHub 免费拉取</span></div>
+                  <div class="ff-col"><strong>开源版</strong><span>GitHub 免费拉取 · 学习自用</span></div>
                   <div class="ff-col"><strong>不绑海外会员</strong><span>接中转 API 即跑</span></div>
-                  <div class="ff-col"><strong>一键商业包</strong><span>¥999 创始版含商用授权</span></div>
-                  <button class="btn btn-soft-blue" onclick="openModal('prod_studio')">3.0 源码 / 一键商业包 →</button>
+                  <div class="ff-col"><strong>商业授权版</strong><span>¥999 含二开换牌 + 一键包</span></div>
+                  <button class="btn btn-soft-blue" onclick="openModal('prod_studio')">开源 / 商业授权边界 →</button>
                 </div>
               </div>
             </article>
@@ -1072,13 +1108,13 @@
           <!-- Co-Creation Callout -->
           <div style="margin-top:26px;background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--radius-xl);padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
             <div style="max-width:740px;">
-              <span class="badge-eco" style="margin-bottom:8px;display:inline-block;">✨ 博主共建计划 · 门槛：本身是垂直领域博主</span>
-              <h3 style="font-size:18.5px;font-weight:900;margin-bottom:4px;">本身是自媒体/技术博主，有实战课或原创 AI Skill？加微信直接聊合作</h3>
+              <span class="badge-eco" style="margin-bottom:8px;display:inline-block;">✨ 博主 &amp; 开发者共建 · 免入驻费 · 审核制</span>
+              <h3 style="font-size:18.5px;font-weight:900;margin-bottom:4px;">垂直博主，或手里有 AI 小工具 / 插件 / Skill？加微信申请上架</h3>
               <p style="font-size:13px;color:var(--ink-secondary);">
-                前期由 Kanvis 亲自填充标杆课程与王牌 Skill，现长期面向<strong>本身是博主（小红书/公众号/B站/抖音/视频号有持续内容产出）</strong>的实战派开放入驻：你专注好内容与好工具，我提供站内展示、流量互推与高额分成。
+                前期由 Kanvis 亲自填充标杆课程与王牌 Skill。现同时面向<strong>垂直博主</strong>，以及手里有现成 AI 小工具、浏览器插件、好用 Skill 的<strong>开发者 / 作者</strong>：免入驻费申请上架，共享官网货架、交付底座与分成（自有渠道出单拿最高 90% 净分成，平台 / 矩阵导流按约定比例分成）。
               </p>
             </div>
-            <button class="btn btn-black btn-lg" onclick="openModal('recruit_creator')">加微信对接博主入驻 →</button>
+            <button class="btn btn-black btn-lg" onclick="openModal('recruit_creator')">加微信申请免入驻费上架 →</button>
           </div>
 
           <!-- Hot Business Case Breakdown Ranking (Leads to Biz Intel Site - In Dev) -->
@@ -1334,11 +1370,11 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">04 · FOUNDING LIFETIME · COMMUNITY · API PROMO · BLOGGER CO-CREATION</div>
+              <div class="eyebrow">04 · FOUNDING LIFETIME · COMMUNITY · API PROMO · BLOGGER &amp; DEVELOPER</div>
               <h1>创始终身版与生态共创计划</h1>
-              <p>用工具提效、跟圈子拿 50%–80% 分润、0 元开通 MaxAPI 分销资格，或以博主身份免门槛入驻共创课程与 AI Skill，按你的阶段自由选择。</p>
+              <p>用工具提效、跟圈子拿 50%–80% 分润、0 元开通 MaxAPI 分销资格，或以垂直博主 / 工具与 Skill 开发者身份免入驻费申请上架共创，按你的阶段自由选择。</p>
             </div>
-            <button class="btn btn-outline" onclick="openModal('recruit_creator')">扫码加微信对接博主入驻 →</button>
+            <button class="btn btn-outline" onclick="openModal('recruit_creator')">扫码加微信申请共创上架 →</button>
           </div>
 
           <div class="services-grid-3">
@@ -1375,9 +1411,10 @@
                     <div style="font-size:22px;font-weight:900;color:#34d399;">最高 80% <small style="font-size:11px;color:#94a3b8;">课程/冲榜</small></div>
                   </div>
                 </div>
-                <p style="font-size:13px;margin:8px 0 12px;">一次买断全套自研工具商用包、40+ 节实战课与自动分发个人版，解锁高额分润与插件上架权。</p>
+                <p style="font-size:13px;margin:8px 0 12px;">一次买断全套自研工具商用包（含 Studio 二开换牌与一键商业整合包）、40+ 节实战课与自动分发个人版，解锁高额分润与插件上架权。</p>
                 <ul class="srv-list">
-                  <li><strong>Kanvis Studio 剪辑台 &amp; 第二大脑 v1.9.7 商用授权</strong></li>
+                  <li><strong>Kanvis Studio 剪辑台商用授权</strong>：支持二开、换品牌；可对外售卖成品，或打包进自己的课程 / 企业交付；禁止原样转卖源码本身</li>
+                  <li><strong>Kanvis 第二大脑 v1.9.7 商用授权</strong></li>
                   <li><strong>免费赠送多平台自动分发插件个人版（价值 ¥99/年）</strong></li>
                   <li><strong>「Kanvis 实战课程站」40+ 节录播课与 SOP 免费学</strong></li>
                   <li>自研课/社群返佣 <strong>70%（指定课 80%）</strong>· 推创始版 <strong>50%–60%</strong></li>
@@ -1391,21 +1428,21 @@
             <div class="srv-card" style="border-color:#c4b5fd;background:linear-gradient(to bottom,#faf5ff,#ffffff);">
               <div>
                 <div class="srv-top">
-                  <div><span class="badge-eco" style="margin-bottom:8px;display:inline-block;">审核制 · 门槛：本身是博主</span><h3>博主联合共创</h3></div>
+                  <div><span class="badge-eco" style="margin-bottom:8px;display:inline-block;">审核制 · 面向垂直博主 + 工具/Skill 开发者</span><h3>博主 &amp; 开发者联合共创</h3></div>
                   <div style="text-align:right;">
                     <div class="srv-price" style="color:var(--violet);">特邀入驻</div>
                     <div style="font-size:22px;font-weight:900;color:var(--violet);">最高 90% <small style="font-size:11px;color:var(--ink-muted);">作品净分成</small></div>
                   </div>
                 </div>
-                <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0 12px;">面向本身在公众号、小红书、B站、抖音或视频号有持续产出的垂直博主：免入驻费，自有渠道出单拿最高 90% 净分成，经平台/矩阵导流按约定比例分成（均扣通道费与退款后结算）。</p>
+                <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0 12px;">无论是垂直博主（公众号 / 小红书 / B站 / 抖音 / 视频号有持续产出），还是手里有现成 AI 小工具、浏览器插件、好用 Skill 的开发者 / 作者，均可免入驻费申请上架共创。共享官网货架、卡密交付底座与分成：自有渠道出单拿最高 90% 净分成，经平台 / 矩阵导流按约定比例分成（均扣通道费与退款后结算）。</p>
                 <ul class="srv-list">
                   <li><strong>资源对接与合作</strong>：复用现成货架、卡密交付底座与矩阵曝光互推</li>
                   <li><strong>课程站讲师入驻</strong>：你出课程与资料，共享展示位与分成机制</li>
                   <li><strong>AI Skills / 插件上架</strong>：自有渠道出单拿最高 90%，平台/矩阵带单按约定比例分成</li>
-                  <li><strong>双向互推支持</strong>：优质合作博主获主号测评与双向引流曝光</li>
+                  <li><strong>双向互推支持</strong>：优质合作的博主与工具作者获主号测评与双向引流曝光</li>
                 </ul>
               </div>
-              <button class="btn btn-black" style="width:100%;background:var(--violet);" onclick="openModal('recruit_creator')">扫码发博主主页直聊 →</button>
+              <button class="btn btn-black" style="width:100%;background:var(--violet);" onclick="openModal('recruit_creator')">免入驻费申请上架 →</button>
             </div>
           </div>
 
@@ -1529,8 +1566,8 @@
               <p>每笔订单经过 7–14 天确认期后计入可提现余额，满 ¥100 每月固定日期统一结算打款，流水明细清晰透明。</p>
             </div>
             <div class="faq-item">
-              <h4>Q4：商用授权支持我接外包或帮客户剪视频吗？</h4>
-              <p>支持。创始终身版包含 Kanvis Studio 剪辑台与动效包的商业使用授权，你可以用于个人矩阵起号、企业内部提效或对外接商单交付，收入 100% 归你所有。</p>
+              <h4>Q4：商用授权能二开换牌、对外卖成品，或打包进课程吗？</h4>
+              <p>支持。创始终身版包含 Kanvis Studio 剪辑台与动效包的商业使用授权：支持二开、换品牌，可用于个人矩阵起号、企业内部提效、对外接商单，也可对外售卖成品，或打包进自己的课程 / 企业交付，收入 100% 归你所有。禁止原样转卖源码本身。</p>
             </div>
           </div>
         </div>
@@ -2378,8 +2415,8 @@
 
     function openModal(type) {
       const m = {
-        prod_director: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis 动效模板站 + 导演 Skill</h3><p style="font-size:13.5px;color:var(--ink-secondary);">现有动效网站已上线 50 套实拍级镜头免费试玩，后续持续加更新模板；加入 <strong>¥999 创始终身版</strong> 可一站式领取「Kanvis 动效工作台 3.0 一键商业包」、配套录播课与商用授权。</p>${wxBox('备注「会员」')}<div style="display:flex;gap:8px;"><a class="btn btn-outline" style="flex:1;" href="https://kanvis-chen.github.io/kanvis-site/motion-templates/" target="_blank" rel="noopener">直达模板站 ↗</a><button class="btn btn-amber" style="flex:1;" onclick="closeModal();switchPage('partner')">看 ¥999 创始终身版</button></div>`,
-        prod_studio: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis Studio 3.0 · 开源源码 &amp; 一键商业包</h3><p style="font-size:13.5px;color:var(--ink-secondary);">提供 <strong>3.0 开源源码</strong>（GitHub 免费拉取，本地优先、多轨字幕精剪）；不想折腾环境或需用于接单商用，推荐加入 <strong>¥999 创始终身版</strong> 直接领取免配环境 <strong>一键商业包</strong> 与配套实战录播课。</p>${wxBox('备注「会员」')}<div style="display:flex;gap:8px;"><button class="btn btn-outline" style="flex:1;" onclick="closeModal()">关闭</button><button class="btn btn-amber" style="flex:1;" onclick="closeModal();switchPage('partner')">解锁一键商业包</button></div>`,
+        prod_director: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis 动效模板站 + 导演 Skill</h3><p style="font-size:13.5px;color:var(--ink-secondary);">现有动效网站已上线 50 套实拍级镜头免费试玩，后续持续加更新模板；加入 <strong>¥999 创始终身版</strong> 可一站式领取「Kanvis 动效工作台 3.0 一键商业包」、配套录播课与商用授权（支持二开、换品牌，可对外卖成品或打包进课程 / 企业交付，禁止原样转卖源码）。</p>${wxBox('备注「会员」')}<div style="display:flex;gap:8px;"><a class="btn btn-outline" style="flex:1;" href="https://kanvis-chen.github.io/kanvis-site/motion-templates/" target="_blank" rel="noopener">直达模板站 ↗</a><button class="btn btn-amber" style="flex:1;" onclick="closeModal();switchPage('partner')">看 ¥999 创始终身版</button></div>`,
+        prod_studio: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis Studio 3.0 · 开源版 vs 商业授权版</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">本地优先的 AI 代码动效剪辑工作台，支持多轨字幕精剪，不绑海外会员，接中转 API 即可跑。价格不变：<strong>¥999 创始终身版</strong>直接包含商业授权；¥399 高级会员随时补差价 ¥600 升级。</p><ul class="srv-list" style="margin-bottom:8px;"><li><strong>开源版（¥0）</strong>：GitHub 免费拉取，适合个人学习与自用。</li><li><strong>商业授权版（¥999 创始终身版直接包含）</strong>：含商用二开 / 换牌授权——可对外售卖成品，或打包进自己的课程 / 企业交付；禁止原样转卖源码本身。并附免配环境一键商业整合包与配套实战录播课。</li></ul>${wxBox('备注「会员」')}<div style="display:flex;gap:8px;"><button class="btn btn-outline" style="flex:1;" onclick="closeModal()">关闭</button><button class="btn btn-amber" style="flex:1;" onclick="closeModal();switchPage('partner')">解锁一键商业包</button></div>`,
         prod_dispatch: `<h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">多平台自动分发插件 3.0 · 三档版本</h3><ul class="srv-list" style="margin-bottom:8px;"><li><strong>开源 Skill（¥0）</strong>：GitHub 免费获取单平台基础脚本</li><li><strong>个人插件版（¥99/年）</strong>：支持小红书/抖音/快手/B站/知识星球单机发布，卡密自助激活 + 图文文档；<strong>¥999 创始终身版免费送</strong></li><li><strong>企业矩阵版（¥1,980–¥3,980/年）</strong>：多设备多账号并发队列、定时排期与平台改版优先维护；<strong>¥5,000/月 企业陪跑免费送</strong></li></ul>${wxBox('备注「会员」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">关闭</button>`,
         prod_brain: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis 第二大脑（v1.9.7 正式版）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">支持 Windows 与 macOS 双端，与 Obsidian 及飞书深度打通，自动编译结构化原子知识库。目录规范免费公开，v1.9.7 正式插件包收录于 <strong>¥999 创始终身版</strong>。</p>${wxBox('备注「会员」')}<button class="btn btn-amber" style="width:100%;" onclick="closeModal();switchPage('partner')">了解 ¥999 创始终身版 →</button>`,
         api_key: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">国内直连兼容 API 中转入口</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:14px;">支持按量计费直连 Claude / GPT / Gemini，无缝兼容 Codex CLI、Kanvis Studio 与本站全部 245+ 开源 Skill。</p><a class="btn btn-blue" style="width:100%;" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">前往注册使用 ↗</a>`,
@@ -2395,14 +2432,14 @@
         case_genfootage: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">GenFootage.com 商业拆解要点</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:14px;">专注 4K AI 生成商用空镜库，结合 MCP 检索直接接入剪辑工作流，以每日积分与按月订阅平滑覆盖高带宽和算力成本。</p><button class="btn btn-black" style="width:100%;" onclick="closeModal()">知道了</button>`,
         buy_free_aff: `<span class="badge-open">¥0 进群开通 · 25% 直推返佣</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">加微信进推广交流群，免费开通 25% 分销</h3><p style="font-size:13.5px;color:var(--ink-secondary);">无需任何费用。添加微信并备注<strong>「分销」</strong>，拉你进入免费推广交流群后统一开通专属分销链接，群内直接发可转发的爆款素材与教程，出单按月结算。</p>${wxBox('备注「分销」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">我知道了</button>`,
         buy_annual: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">加入 ¥399 永久社群（高级会员）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">永久微信交流群（含文字答疑）+ 基础飞书知识库 + 推广享 50% 返佣 + 深度语音诊断享 ¥999。</p>${wxBox('备注「社群」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
-        buy_founder: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">锁定 ¥999 创始终身版（Founding Lifetime）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">限量前 50 席：全套自研商业包 + 商用授权 + 自动分发个人版 + 40+ 节实战课免费学 + 推广最高 80% &amp; 插件上架 90% 分润。399 老会员补差价 ¥600。</p>${wxBox('备注「会员」')}<button class="btn btn-amber" style="width:100%;" onclick="closeModal()">好的</button>`,
+        buy_founder: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">锁定 ¥999 创始终身版（Founding Lifetime）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">限量前 50 席：全套自研商业包 + Kanvis Studio 商用授权（支持二开、换品牌，可对外售卖成品或打包进课程 / 企业交付，禁止原样转卖源码）+ 一键商业整合包 + 第二大脑 v1.9.7 + 自动分发个人版 + 40+ 节实战课免费学 + 推广最高 80% &amp; 插件上架 90% 分润。¥399 高级会员随时补差价 ¥600 升级。</p>${wxBox('备注「会员」')}<button class="btn btn-amber" style="width:100%;" onclick="closeModal()">好的</button>`,
         buy_enterprise: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">预约 ¥5,000/月 企业月度陪跑</h3><p style="font-size:13.5px;color:var(--ink-secondary);">按月灵活合作，含每月 2–4 次 1v1 诊断、自动分发企业矩阵版授权及企业专属工作台部署对接。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         srv_b2b: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">预约企业内训 / 工作流 / 飞书搭建</h3><p style="font-size:13.5px;color:var(--ink-secondary);">添加微信备注「咨询」，发送行业、团队规模与需求方向，24 小时内发送定制案例与方案。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         srv_k12: `<span class="status-live">已上线体验 · 持续打磨中</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">K12 3D 互动课件站 &amp; 院校机构合作</h3><p style="font-size:13.5px;color:var(--ink-secondary);">已上线在线互动课件体验站（含《从百草园到三味书屋》《冷锋过境 / 锋与天气》等标杆案例），同步支持单课件定制及学校/教培机构联合共建。</p>${wxBox('备注「咨询」')}<div style="display:flex;gap:8px;"><a class="btn btn-outline" style="flex:1;" href="https://kanvis-chen.github.io/kanvis-site/courseware/" target="_blank" rel="noopener">直达互动课件站 ↗</a><button class="btn btn-black" style="flex:1;background:var(--teal);" onclick="closeModal()">好的</button></div>`,
         srv_voice_30: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">预约 30 分钟语音轻诊断（¥800）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">预约前提交 300 字背景与问题，30 分钟直接给修改意见。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         srv_voice_60: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">预约 60 分钟深度语音诊断</h3><p style="font-size:13.5px;color:var(--ink-secondary);">对外原价 ¥1,500/小时，社群/创始终身版专享 <strong>¥999/小时</strong>，加微信沟通具体需求与时间安排。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         recruit_instructor: `<span class="badge-pro">📚 课程站讲师招募 · 审核制</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">加微信对接「Kanvis 实战课程站」讲师合作</h3><p style="font-size:13.5px;color:var(--ink-secondary);"><strong>入驻条件：</strong>在细分领域有真实实战成果与完整方法论即可（本身是自媒体/技术/电商博主优先，享额外流量互推）。<br><br>你专注打磨高清录播课与配套 SOP，我负责课程站展示、矩阵流量互推与高比例分成结算。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
-        recruit_creator: `<span class="badge-eco">⚡ AI Skill / 产品入驻 · 作品审核制</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">加微信对接原创 AI Skill 或产品入驻</h3><p style="font-size:13.5px;color:var(--ink-secondary);"><strong>入驻条件：</strong>不限粉丝量，只要你有可运行的原创 AI Skill、工作流或垂直插件即可申请入驻（本身是博主可享额外互推曝光）。<br><br><strong>我提供什么：</strong>免费复用统一卡密授权与结算底座、站点展示位、矩阵内容曝光与商业转化路径支持；自有渠道出单拿最高 90% 净分成，平台/矩阵导流按约定比例分成（扣通道费与退款后结算）。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
+        recruit_creator: `<span class="badge-eco">⚡ 博主 &amp; 开发者共创 · 免入驻费 · 审核制</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">加微信申请上架共创</h3><p style="font-size:13.5px;color:var(--ink-secondary);"><strong>谁可以申请：</strong>免入驻费。垂直博主，或手里有现成 AI 小工具、浏览器插件、好用 Skill 的开发者 / 作者，均可申请上架（不限粉丝量；本身是博主可享额外互推曝光）。<br><br><strong>我提供什么：</strong>共享官网货架、统一卡密交付底座、矩阵内容曝光与商业转化路径；自有渠道出单拿最高 90% 净分成，平台/矩阵导流按约定比例分成（扣通道费与退款后结算）。</p>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         sponsor_ad: `<span class="promo-badge">🤝 品牌商单与官网展位合作</span><h3 style="font-size:19px;font-weight:900;margin:8px 0 6px;">AI 工具 / SaaS / 算力品牌商务合作</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">面向优质 AI 工具、开发平台、算力与企业软件品牌，提供高信任度「实测 + 长尾转化」整合宣发：</p><ul class="srv-list" style="margin-bottom:10px;"><li><strong>深度内容实测</strong>：公众号长文 + 短视频实机口播演示</li><li><strong>官网精选库置顶</strong>：首页/产品页「实测精选 AI 工具库」置顶展位 30 天</li><li><strong>专属福利转化</strong>：配置粉丝专属邀请码/注册福利页，沉淀长尾转化</li></ul>${wxBox('备注「咨询」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`
       };
       showModal(m[type] || "");
