@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圆形面积推导演示台 · 五种拼法</title>
+<style>
+:root{
+  --accent:#EF7676; --ink:#000; --hard:rgba(0,0,0,.10);
+  --pink:#FFB3B3; --blue:#B3D9FF; --val:#FF5600;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#fff}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+header{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  gap:12px;padding:14px 22px;background:#fff;border-bottom:2px solid var(--ink);z-index:5;
+}
+.tabs{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;height:54px;padding:0 24px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:15px;
+  box-shadow:3px 3px 0 var(--hard);
+  font-family:inherit;font-size:23px;font-weight:700;line-height:1;letter-spacing:.01em;
+  white-space:nowrap;cursor:pointer;
+  transition:background .15s ease,color .15s ease,transform .08s ease,box-shadow .08s ease;
+}
+.tab:hover{background:#FFF1F1}
+.tab:active{transform:translate(3px,3px);box-shadow:none}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+
+main{flex:1 1 auto;position:relative;background:#fff;overflow:hidden;min-height:0}
+#cv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+
+#verdict{
+  position:absolute;left:50%;top:16px;transform:translate(-50%,-10px);
+  display:flex;align-items:center;gap:10px;
+  padding:12px 24px;background:#fff;border:2px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 #d9d9d9;
+  font-size:24px;font-weight:700;line-height:1;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:6;
+}
+#verdict.show{opacity:1;transform:translate(-50%,0)}
+#verdict b{color:var(--val)}
+#verdict .sep{color:#bbb;font-weight:400}
+
+footer{
+  flex:0 0 auto;display:flex;justify-content:center;align-items:flex-end;
+  padding:0 16px 24px;background:#fff;z-index:5;
+}
+.dock{
+  display:flex;align-items:center;gap:26px;
+  width:min(1360px,calc(100% - 24px));margin:0 auto;padding:10px;
+  background:#fff;border:2px solid var(--ink);border-radius:20px;
+  box-shadow:4px 4px 0 #d9d9d9;transform-origin:50% 100%;
+  font-size:30px;font-weight:700;color:var(--ink);
+}
+.dock.tight{width:max-content;max-width:calc(100% - 24px)}
+.dock .grp{display:flex;align-items:center;gap:14px;flex:1 1 0;min-width:0}
+.dock .nm{flex:0 0 auto;font-size:30px;font-weight:700;line-height:1;white-space:nowrap}
+.dock .vl{flex:0 0 auto;min-width:84px;font-size:30px;font-weight:700;line-height:1;color:var(--val);font-variant-numeric:tabular-nums}
+.dock input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1 1 240px;min-width:90px;height:60px;
+  margin:0;padding:0 6px;background:#FF7676;border:2px solid var(--ink);border-radius:15px;
+  outline:none;cursor:pointer;
+}
+.dock input[type=range]::-webkit-slider-runnable-track{height:56px;border:none;background:transparent}
+.dock input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;height:40px;width:60px;margin-top:8px;background:#fff;
+  border:2px solid var(--ink);border-radius:12px;cursor:pointer;
+}
+.dock input[type=range]::-moz-range-track{height:56px;background:transparent;border:none}
+.dock input[type=range]::-moz-range-thumb{height:40px;width:60px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.dock input[type=range]:focus-visible{outline:3px solid #FFD1D1;outline-offset:2px}
+
+.go{
+  flex:0 0 auto;height:60px;padding:0 26px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:15px;
+  box-shadow:4px 4px 0 #d9d9d9;
+  font-family:inherit;font-size:30px;font-weight:700;line-height:1;letter-spacing:.01em;
+  white-space:nowrap;cursor:pointer;
+  transition:background .15s ease,transform .08s ease,box-shadow .08s ease;
+}
+.go:hover{background:#FFEFEF}
+.go:active{transform:translate(4px,4px);box-shadow:none}
+
+.sq{
+  flex:0 0 auto;width:60px;height:60px;
+  display:grid;place-items:center;padding-bottom:4px;
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:15px;
+  box-shadow:2px 2px 0 var(--hard);
+  font-family:inherit;font-size:32px;font-weight:800;line-height:1;cursor:pointer;
+  transition:transform .07s ease,box-shadow .07s ease,opacity .15s ease;
+}
+.sq:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.sq:disabled{opacity:.3;cursor:default}
+.badge-val{
+  flex:0 0 auto;min-width:118px;height:60px;
+  display:grid;place-items:center;padding-bottom:4px;
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:15px;
+  box-shadow:2px 2px 0 var(--hard);
+  font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+}
+.stepper{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+
+@media (max-width:1240px){
+  header{padding:10px 14px;gap:8px}
+  .tabs{gap:8px}
+  .tab{height:46px;padding:0 16px;font-size:19px;border-radius:13px}
+  .dock{gap:16px;width:calc(100% - 24px);font-size:24px}
+  .dock .nm,.dock .vl{font-size:24px}
+  .go{font-size:24px;padding:0 18px;height:54px}
+  .dock input[type=range]{min-width:70px;height:54px}
+  .dock input[type=range]::-webkit-slider-thumb{width:48px;height:36px;margin-top:7px}
+  .sq{width:54px;height:54px;font-size:28px}
+  .badge-val{height:54px;min-width:96px;font-size:28px}
+  #verdict{font-size:19px;padding:10px 18px}
+  footer{padding-bottom:16px}
+}
+@media (max-width:820px){
+  .tab{height:40px;padding:0 12px;font-size:16px}
+  .dock{gap:10px;padding:8px}
+  .dock .nm{font-size:18px}
+  .dock .vl{font-size:18px;min-width:54px}
+  .go{font-size:18px;padding:0 12px;height:46px}
+  .dock input[type=range]{height:46px;min-width:54px}
+  .dock input[type=range]::-webkit-slider-thumb{width:36px;height:30px;margin-top:6px}
+  .sq{width:46px;height:46px;font-size:24px}
+  .badge-val{height:46px;min-width:72px;font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tabs" role="tablist" aria-label="演示方法">
+    <button class="tab" role="tab" aria-selected="true" data-i="0">圆形→平行四边形</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="1">圆形→梯形</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="2">圆形→三角形</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="3">化曲为直法</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="4">正多边形法</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="cv"></canvas>
+  <div id="verdict"></div>
+</main>
+
+<footer><div class="dock" id="dock"></div></footer>
+
+<script>
+(function(){
+'use strict';
+
+var TAU = Math.PI*2;
+var PINK = '#FFB3B3', BLUE = '#B3D9FF', INK = '#000', ACCENT = '#EF7676';
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var stage = document.getElementById('stage');
+var dockEl = document.getElementById('dock');
+var verdictEl = document.getElementById('verdict');
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+var W = 0, H = 0, DPR = 1;
+var cur = -1;
+
+/* ---------- 小工具 ---------- */
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function lerpAng(a,b,t){
+  var d = (b-a)%TAU;
+  if(d>Math.PI) d-=TAU;
+  if(d<-Math.PI) d+=TAU;
+  return a+d*t;
+}
+function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+function easeOut(t){ return 1-Math.pow(1-t,3); }
+function fmtNum(v){ return String(Math.round(v*10)/10); }
+
+/* 扇形：顶点在 (x,y)，朝向角 phi（屏幕角，0=右、顺时针增），张角 th，半径 rad */
+function wedge(x,y,rad,phi,th,fill){
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.arc(x,y,rad,phi-th/2,phi+th/2,false);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+}
+
+/* 白底黑边的小标注块 */
+function tag(x,y,text,size){
+  size = size || 20;
+  ctx.font = '700 '+size+'px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+  var w = ctx.measureText(text).width + size*0.9;
+  var h = size*1.75;
+  var r = 7;
+  ctx.beginPath();
+  ctx.moveTo(x-w/2+r,y-h/2);
+  ctx.lineTo(x+w/2-r,y-h/2);
+  ctx.quadraticCurveTo(x+w/2,y-h/2,x+w/2,y-h/2+r);
+  ctx.lineTo(x+w/2,y+h/2-r);
+  ctx.quadraticCurveTo(x+w/2,y+h/2,x+w/2-r,y+h/2);
+  ctx.lineTo(x-w/2+r,y+h/2);
+  ctx.quadraticCurveTo(x-w/2,y+h/2,x-w/2,y+h/2-r);
+  ctx.lineTo(x-w/2,y-h/2+r);
+  ctx.quadraticCurveTo(x-w/2,y-h/2,x-w/2+r,y-h/2);
+  ctx.closePath();
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#FF5600';
+  ctx.stroke();
+  ctx.fillStyle = '#FF5600';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text,x,y+1);
+}
+
+/* 双箭头尺寸线 */
+function dimLine(x1,y1,x2,y2,text,size){
+  size = size || 19;
+  var ang = Math.atan2(y2-y1,x2-x1);
+  ctx.save();
+  ctx.strokeStyle = '#FF5600';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+  ctx.stroke();
+  var head = 8;
+  [[x1,y1,ang],[x2,y2,ang+Math.PI]].forEach(function(p){
+    var a = p[2];
+    ctx.beginPath();
+    ctx.moveTo(p[0],p[1]);
+    ctx.lineTo(p[0]+Math.cos(a-0.42)*head, p[1]+Math.sin(a-0.42)*head);
+    ctx.moveTo(p[0],p[1]);
+    ctx.lineTo(p[0]+Math.cos(a+0.42)*head, p[1]+Math.sin(a+0.42)*head);
+    ctx.stroke();
+  });
+  ctx.restore();
+  tag((x1+x2)/2,(y1+y2)/2,text,size);
+}
+
+/* 即时重绘：控制条变化不依赖动画帧 */
+function redraw(){
+  var d = demos[cur];
+  if(d && d.draw){ d.dirty = false; d.draw(); }
+}
+
+/* 结论条 */
+var verdictTimer = 0;
+function setVerdict(html){
+  if(!html){ verdictEl.classList.remove('show'); return; }
+  if(verdictEl.innerHTML !== html) verdictEl.innerHTML = html;
+  verdictEl.classList.add('show');
+}
+
+/* ---------- 控件工厂 ---------- */
+function mkRange(o){
+  var wrap = document.createElement('div'); wrap.className='grp';
+  var nm = document.createElement('span'); nm.className='nm'; nm.textContent=o.label;
+  var inp = document.createElement('input');
+  inp.type='range'; inp.min=o.min; inp.max=o.max; inp.step=o.step; inp.value=o.val;
+  inp.setAttribute('aria-label',o.label);
+  var vl = document.createElement('span'); vl.className='vl'; vl.textContent=o.fmt(o.val);
+  inp.addEventListener('input',function(){
+    var v = parseFloat(inp.value);
+    vl.textContent = o.fmt(v);
+    o.on(v);
+    redraw();
+  });
+  wrap.appendChild(nm); wrap.appendChild(inp); wrap.appendChild(vl);
+  return {
+    wrap: wrap,
+    set: function(v){ inp.value = v; vl.textContent = o.fmt(v); },
+    input: inp
+  };
+}
+function mkBtn(text,cls){
+  var b = document.createElement('button');
+  b.className = cls || 'go';
+  b.textContent = text;
+  return b;
+}
+function mkStepper(valText){
+  var wrap = document.createElement('div'); wrap.className='stepper';
+  var minus = document.createElement('button'); minus.className='sq'; minus.textContent='−'; minus.setAttribute('aria-label','减少');
+  var val = document.createElement('div'); val.className='badge-val'; val.textContent = valText;
+  var plus = document.createElement('button'); plus.className='sq'; plus.textContent='+'; plus.setAttribute('aria-label','增加');
+  wrap.appendChild(minus); wrap.appendChild(val); wrap.appendChild(plus);
+  return { wrap:wrap, minus:minus, val:val, plus:plus };
+}
+
+/* 底部控制条自适应缩放 */
+function fitDock(){
+  dockEl.style.transform = 'scale(1)';
+  var avail = document.documentElement.clientWidth - 56;
+  var w = dockEl.scrollWidth;
+  if(w > avail){
+    dockEl.style.transform = 'scale(' + (avail/w).toFixed(4) + ')';
+  }
+}
+
+/* =====================================================================
+   模块 1 / 2：扇形两排展开 → 咬合成长条（模块2 再折成梯形）
+   ===================================================================== */
+function createPie(withFlip){
+
+  var D = {
+    r: 3, N: 16, p: 0, dirty: true,
+    k: 1, ox: 0, oy: 0,
+    ctl: null,
+
+    mount: function(dock){
+      dock.className = 'dock';
+      var self = this;
+      var rCtl = mkRange({label:'半径 (r)',min:2,max:5,step:0.1,val:self.r,fmt:fmtNum,on:function(v){ self.r=v; self.dirty=true; }});
+      var nCtl = mkRange({label:'切割份数',min:8,max:64,step:8,val:self.N,fmt:function(v){return String(Math.round(v));},on:function(v){ self.N=Math.round(v); self.dirty=true; }});
+      var pCtl = mkRange({label:'演示进度',min:0,max:100,step:1,val:Math.round(self.p*100),fmt:function(v){return Math.round(v)+'%';},on:function(v){ self.p=v/100; self.dirty=true; }});
+      var btn = mkBtn('重置演示');
+      btn.addEventListener('click',function(){
+        self.p = 0; pCtl.set(0); self.dirty = true; redraw();
+      });
+      dock.appendChild(rCtl.wrap); dock.appendChild(nCtl.wrap); dock.appendChild(pCtl.wrap); dock.appendChild(btn);
+      this.ctl = { r:rCtl, n:nCtl, p:pCtl };
+    },
+
+    resize: function(){
+      // 固定取景（等价于原来的固定机位）：r 变大图形变大
+      this.k = Math.min(H/12.4, W/17.6);
+      this.ox = W/2;
+      this.oy = H*0.47;
+      this.dirty = true;
+    },
+
+    draw: function(){
+      var r = this.r, N = this.N, p = this.p;
+      var pp = withFlip ? p*1.5 : p;
+      var th = TAU/N, c = 2*r*Math.sin(th/2), h = r*Math.cos(th/2);
+      var half = N/2, totalLen = half*c;
+      var p1 = clamp(pp/0.6,0,1);
+      var p2 = clamp((pp-0.6)/0.4,0,1);
+      var t3 = withFlip ? clamp((pp-1)/0.5,0,1) : 0;
+      var e3 = t3*t3*(3-2*t3);
+      // 先算每块的目标列位置，再按 x 排序确定「保留 9 块 / 翻转 7 块」
+      var TX = [], tz0s = [], tz1s = [], order = [];
+      for(var q=0;q<N;q++){
+        var bq = q < half, liq = bq ? q : q-half, fiq = bq ? (half-1-liq) : liq;
+        TX[q] = fiq*c - totalLen/2 + c/2 + (bq?0:c/2);
+        tz0s[q] = bq ? -0.8*r : 0.8*r;
+        tz1s[q] = bq ? h/2 : -h/2;
+        order.push(q);
+      }
+      order.sort(function(a,b){ return TX[a]-TX[b]; });
+      var keepN = Math.floor(N/2)+1;
+      var keepSet = {};
+      for(var q2=0;q2<keepN;q2++) keepSet[order[q2]] = 1;
+      // 翻转轴 = 保留块右上角
+      var pivotX = TX[order[keepN-1]];
+      var pivotZ = -h/2;
+
+      var k = this.k, ox = this.ox, oy = this.oy;
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,W,H);
+
+      for(var i=0;i<N;i++){
+        var blue = i < half;
+        var basePhi = Math.PI + (i+0.5)*th;
+        // 蓝色：顶点朝下、弧朝上（弧构成长条上沿）；粉色相反
+        var phi0 = blue ? -Math.PI/2 : Math.PI/2;
+        var li = blue ? i : i-half;
+        var fi = blue ? (half-1-li) : li;
+
+        var tx = TX[i];
+        var tz0 = tz0s[i];
+        var tz1 = tz1s[i];
+
+        var x = lerp(0,tx,p1);
+        var z = lerp(0,tz0,p1);
+        if(p2>0) z = lerp(z,tz1,p2);
+        // 旋转比平移先完成，扇形排开后才是整齐的两排
+        var phi = lerpAng(basePhi,phi0,ease(clamp(p1/0.72,0,1)));
+
+        if(t3>0 && !keepSet[i]){
+          var dx = x-pivotX, dz = z-pivotZ;
+          var a = Math.PI*e3;
+          var cs = Math.cos(a), sn = Math.sin(a);
+          x = pivotX + dx*cs - dz*sn;
+          z = pivotZ + dx*sn + dz*cs;
+          phi += a;
+        }
+
+        wedge(ox + x*k, oy + z*k, r*k, phi, th, blue?BLUE:PINK);
+      }
+
+      // ---- 标注 ----
+      if(!withFlip){
+        if(p < 0.1){
+          dimLine(ox, oy-14, ox + r*k, oy-14, 'r', 19);
+        } else if(p >= 0.9){
+          var half2 = totalLen/2 + c/2;
+          dimLine(ox + half2*k + 30, oy - (h/2)*k, ox + half2*k + 30, oy + (h/2)*k, 'r', 17);
+          // r 调大时 πr 标注会掉出画布，压在安全线以上
+          var yPi = Math.min(oy + (h + 0.45*r)*k, H - 52);
+          dimLine(ox - totalLen/2*k, yPi, ox + totalLen/2*k, yPi, 'πr', 19);
+        }
+        setVerdict(p>=0.97
+          ? '长 ≈ <b>πr</b><span class="sep">｜</span>宽 = <b>r</b><span class="sep">｜</span>S = πr × r = <b>πr²</b>'
+          : '');
+      } else {
+        if(p >= 0.9){
+          setVerdict('折成梯形，面积不变<span class="sep">｜</span>S = <b>πr²</b>');
+        } else if(p >= 0.66){
+          setVerdict('把右边 7 份整体翻转 180°<span class="sep">→</span> 梯形');
+        } else {
+          setVerdict('');
+        }
+      }
+    }
+  };
+  return D;
+}
+
+/* =====================================================================
+   模块 2：圆形 → 梯形
+   下排 m0 = N/2+1 块、上排 m1 = N/2-1 块，两排各自「一尖朝上、一尖朝下」
+   交替咬合，接缝是一条水平线；上排比下排窄 2 块、左右各内收一格，
+   两侧自然收成一条斜边，整体即梯形。
+   下底 = (N/4+1) 段弧、上底 = (N/4-1) 段弧，两底之和 = N/2 段弧 ≈ πr，
+   高 = 2 个扇形的高 = 2r，故 S = πr × 2r ÷ 2 = πr²。
+   ===================================================================== */
+/* 层叠槽位：每层块数相差 2，层内相邻两块的水平间距 u = c/2。
+   每层最左一块取「尖朝上」——这样每层自己都是上窄下宽，叠起来才是梯形/三角形；
+   层与层之间朝向交替一位，于是上一层的「尖朝下」顶点正好落在下一层
+   「尖朝上」的顶点上，弧与弧互补，拼出来不留缝。 */
+function stackSlots(counts, c, h){
+  var u = c/2, out = [], k, j, m, n, up, Pk;
+  var mod2 = function(v){ return ((v % 2) + 2) % 2; };
+  var P0 = mod2(-(counts[0]-1)/2);
+  for(k=0;k<counts.length;k++){
+    m = counts[k];
+    Pk = (P0 + k) % 2;
+    for(j=0;j<m;j++){
+      n = j - (m-1)/2;
+      up = (mod2(n) === Pk);
+      out.push({ x:n*u, y:k*h + (up ? h : 0), up:up, n:n, layer:k });
+    }
+  }
+  return out;
+}
+
+function createTrape(){
+
+  var D = {
+    r: 3, N: 16, p: 0, dirty: true,
+    k: 1, ox: 0, oy: 0,
+    ctl: null, plan: null,
+
+    mount: function(dock){
+      dock.className = 'dock';
+      var self = this;
+      var rCtl = mkRange({label:'半径 (r)',min:2,max:5,step:0.1,val:self.r,fmt:fmtNum,on:function(v){ self.r=v; self.build(); self.resize(); self.dirty=true; }});
+      var nCtl = mkRange({label:'切割份数',min:8,max:64,step:8,val:self.N,fmt:function(v){return String(Math.round(v));},on:function(v){
+        /* 梯形要求「上下两排块数都是奇数」才能尖顶弧咬合，故份数只取 8 的倍数 */
+        self.N = Math.max(8, Math.min(64, Math.round(v/8)*8));
+        self.build(); self.resize(); self.dirty = true;
+      }});
+      var pCtl = mkRange({label:'演示进度',min:0,max:100,step:1,val:Math.round(self.p*100),fmt:function(v){return Math.round(v)+'%';},on:function(v){ self.p=v/100; self.dirty=true; }});
+      var btn = mkBtn('重置演示');
+      btn.addEventListener('click',function(){
+        self.p = 0; pCtl.set(0); self.dirty = true; redraw();
+      });
+      dock.appendChild(rCtl.wrap); dock.appendChild(nCtl.wrap); dock.appendChild(pCtl.wrap); dock.appendChild(btn);
+      this.ctl = { r:rCtl, n:nCtl, p:pCtl };
+    },
+
+    build: function(){
+      var N = this.N, r = this.r, th = TAU/N;
+      var c = 2*r*Math.sin(th/2), h = r*Math.cos(th/2), u = c/2;
+      /* 先把 N 块按「一尖朝上、一尖朝下」编成一条长条（链序），
+         再从中间切成两段：前 m0 块留作下排，后 m1 块对折到上排。
+         上排比下排窄 2 块、左右各内收一格，两侧自然收成斜边。 */
+      var m0 = N/2 + 1, m1 = N/2 - 1;
+      var slots = [], strip = [], j, i, upS;
+
+      for(j=0;j<m0;j++){                 // 下排：尖在下排上沿（接缝）
+        upS = (j % 2 === 0);
+        slots.push({ row:0, x:(j-(m0-1)/2)*u, y: upS ? 0 : -h, up:upS,
+                     col: upS ? PINK : BLUE });
+      }
+      for(i=0;i<m1;i++){                 // 上排：尖在上排上沿（顶边）
+        upS = (i % 2 === 0);
+        slots.push({ row:1, x:(i-(m1-1)/2)*u, y: upS ? h : 0, up:upS,
+                     col: ((m0+i) % 2 === 0) ? PINK : BLUE });
+      }
+      for(i=0;i<N;i++){                  // 长条：链序第 i 块
+        upS = (i % 2 === 0);
+        strip.push({ x:(i-(N-1)/2)*u, y: upS ? h/2 : -h/2, up:upS });
+      }
+
+      var arcBot = Math.ceil(m0/2);      // 下底由几段弧拼成
+      var arcTop = Math.floor(m1/2);     // 上底由几段弧拼成
+
+      this.plan = { th:th, c:c, h:h, u:u, m0:m0, m1:m1, slots:slots, strip:strip,
+                    W:(m0+1)*u, Hgt:2*h,
+                    arcBot:arcBot, arcTop:arcTop,
+                    topW:arcTop*2*u, botW:arcBot*2*u };
+      this.dirty = true;
+    },
+
+    resize: function(){
+      if(!this.plan) this.build();
+      var P = this.plan, r = this.r;
+      var sag = r - P.h;                     // 弧比弦多鼓出的一点点
+      var gh = P.Hgt + 2*sag;
+      var gwStrip = (this.N + 1)*P.u;        // 长条状态最宽
+      var topPad = 124, botPad = 178;
+      var availH = Math.max(140, H - topPad - botPad);
+      this.k = Math.min(availH/gh, (W*0.92)/gwStrip, (W*0.80)/P.W);
+      this.ox = W/2;
+      this.oy = topPad + availH/2;           // 接缝所在的水平线
+      this.dirty = true;
+    },
+
+    draw: function(){
+      if(!this.plan) this.build();
+      var P = this.plan, N = this.N, p = this.p;
+      var k = this.k, ox = this.ox, oy = this.oy, r = this.r;
+
+      var uA = clamp(p/0.52, 0, 1);              // 圆心 → 长条（逐块飞出）
+      var tB = ease(clamp((p-0.50)/0.50,0,1));   // 长条 → 对折成梯形
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,W,H);
+
+      for(var i=0;i<N;i++){
+        var sl = P.slots[i], st = P.strip[i];
+        var ang0 = Math.PI + (i+0.5)*P.th;
+        var tA = ease(clamp((uA - 0.46*(i/N))/0.54, 0, 1));
+
+        var x = lerp(0, lerp(st.x, sl.x, tB), tA);
+        var y = lerp(0, lerp(st.y, sl.y, tB), tA);
+        var phi = lerpAng(ang0, st.up ? Math.PI/2 : -Math.PI/2, clamp(tA*1.35,0,1));
+        if(sl.row === 1) phi += Math.PI*tB;     // 上半段对折过来，正好翻 180°
+
+        wedge(ox + x*k, oy - y*k, r*k, phi, P.th, sl.col);
+      }
+
+      if(p >= 0.92){
+        var yTop = oy - P.h*k, yBot = oy + P.h*k;
+        var bw = P.botW*k/2, tw = P.topW*k/2;
+        ctx.save();
+        ctx.setLineDash([10,8]);
+        ctx.strokeStyle = 'rgba(0,0,0,.30)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(ox-tw, yTop-14); ctx.lineTo(ox+tw, yTop-14); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox-bw, yBot+14); ctx.lineTo(ox+bw, yBot+14); ctx.stroke();
+        ctx.restore();
+        tag(ox, yTop-44, '上底 ≈ ' + P.arcTop + ' 段弧', 18);
+        tag(ox, yBot+44, '下底 ≈ ' + P.arcBot + ' 段弧', 18);
+        dimLine(ox + bw + 36, yBot, ox + bw + 36, yTop, '高 ≈ 2r', 17);
+        setVerdict('上底 + 下底 = ' + (P.arcTop + P.arcBot) + ' 段弧 ≈ <b>πr</b>'
+                 + '<span class="sep">｜</span>高 ≈ <b>2r</b>'
+                 + '<span class="sep">｜</span>S = πr × 2r ÷ 2 = <b>πr²</b>');
+      } else if(p >= 0.50){
+        setVerdict('长条从中对折：右半段抬到上一层<span class="sep">→</span> 梯形');
+      } else if(p >= 0.16){
+        setVerdict(N + ' 份一尖朝上、一尖朝下，先拼成一条长条');
+      } else if(p >= 0.04){
+        setVerdict('沿半径剪开 ' + N + ' 份');
+      } else {
+        setVerdict('');
+      }
+    }
+  };
+  return D;
+}
+
+/* =====================================================================
+   模块 3：圆形 → 三角形（4 层，逐层少 2 块 → 轮廓收成三角形）
+   ===================================================================== */
+/* 16 份按 7 / 5 / 3 / 1 分四层，层间靠 stackSlots 的「尖顶弧」咬合，
+   两侧自然收成斜边。此时 底 = 8 个半弦 = 圆周长 ÷ 4 = πr/2，高 ≈ 4r，
+   S = 底 × 高 ÷ 2 = (πr/2) × 4r ÷ 2 = πr²。 */
+function computeTri(N, r){
+  var step = TAU/N;
+  var c = 2*r*Math.sin(step/2), h = r*Math.cos(step/2), u = c/2, k;
+
+  /* 层数取 √N：L 层、每层比下一层少 2 块（2L-1、2L-3 … 1），正好用完 N = L² 块。
+     于是 底 = L 段弦 ≈ 2πr/L、高 ≈ L·r，S = 底 × 高 ÷ 2 = πr²。 */
+  var L = Math.max(2, Math.round(Math.sqrt(N)));
+  var counts = [];
+  for(k=0;k<L;k++) counts.push(2*(L-k) - 1);
+  var sum = 0;
+  for(k=0;k<L;k++) sum += counts[k];
+  counts[0] = Math.max(counts[1] + 2, counts[0] + (N - sum));
+
+  var slots = stackSlots(counts, c, h);
+  return { N:N, r:r, step:step, c:c, h:h, u:u, L:L, counts:counts, slots:slots,
+           halfW:(counts[0]+1)*u/2, topY:L*h, baseDiv:Math.max(1, Math.round(L/2)) };
+}
+
+var STAR_CHOICES = [16,36,64];
+
+var d3 = {
+  r: 3, N: 16, p: 0, dirty: true,
+  k: 1, ox: 0, oy: 0, L: null,
+
+  mount: function(dock){
+    dock.className = 'dock';
+    var self = this;
+    var rCtl = mkRange({label:'半径 (r)',min:2,max:5,step:0.1,val:3,fmt:fmtNum,on:function(v){ self.r=v; self.build(); self.resize(); self.dirty=true; }});
+    var nCtl = mkRange({label:'切割份数',min:0,max:2,step:1,val:Math.max(0,STAR_CHOICES.indexOf(self.N)),fmt:function(v){return String(STAR_CHOICES[Math.round(v)]);},on:function(v){ self.N=STAR_CHOICES[Math.round(v)]; self.build(); self.resize(); self.dirty=true; }});
+    var pCtl = mkRange({label:'演示进度',min:0,max:100,step:1,val:Math.round(self.p*100),fmt:function(v){return Math.round(v)+'%';},on:function(v){ self.p=v/100; self.dirty=true; }});
+    var btn = mkBtn('重置演示');
+    btn.addEventListener('click',function(){ self.p=0; pCtl.set(0); self.dirty=true; redraw(); });
+    dock.appendChild(rCtl.wrap); dock.appendChild(nCtl.wrap); dock.appendChild(pCtl.wrap); dock.appendChild(btn);
+    this.ctl = { r:rCtl, n:nCtl, p:pCtl };
+  },
+
+  build: function(){ this.L = computeTri(this.N,this.r); },
+
+  resize: function(){
+    if(!this.L) this.build();
+    var L = this.L;
+    var sag = this.r - L.h;
+    var gh = L.topY + 2*sag, gw = L.halfW*2;
+    var topPad = 88, botPad = 172;
+    var availH = Math.max(140, H - topPad - botPad);
+    this.k = Math.min(availH/gh, (W*0.86)/gw);
+    this.ox = W/2;
+    this.oy = topPad + availH/2 + (L.topY/2)*this.k;
+    this.dirty = true;
+  },
+
+  draw: function(){
+    if(!this.L) this.build();
+    var L = this.L, k = this.k, ox = this.ox, oy = this.oy;
+    var p = this.p, r = this.r;
+
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+
+    var tA = ease(clamp(p/0.24,0,1));            // 先沿原方向散开成一圈花瓣
+    var tB = clamp((p-0.24)/0.76, 0, 1);         // 再旋转、按层归位
+
+    for(var i=0;i<L.N;i++){
+      var sl = L.slots[i];
+      var ang0 = Math.PI + (i+0.5)*L.step;
+      var x0 = Math.cos(ang0)*r*0.85, y0 = -Math.sin(ang0)*r*0.85;
+      var t = ease(clamp((tB - sl.layer*0.07)/0.80, 0, 1));
+
+      var x = lerp(lerp(0,x0,tA), sl.x, t);
+      var y = lerp(lerp(0,y0,tA), sl.y, t);
+      var phiT = sl.up ? Math.PI/2 : -Math.PI/2;
+      var phi = lerpAng(ang0, phiT, ease(clamp((p-0.24)/0.34,0,1)));
+
+      wedge(ox + x*k, oy - y*k, r*k, phi, L.step, (Math.abs(sl.n)%2===1)?PINK:BLUE);
+    }
+
+    if(p >= 0.92){
+      var yBot = oy, yTop = oy - L.topY*k;
+      var bw = L.halfW*k;
+      ctx.save();
+      ctx.setLineDash([10,8]);
+      ctx.strokeStyle='rgba(0,0,0,.42)';
+      ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(ox-bw, yBot+12); ctx.lineTo(ox+bw, yBot+12); ctx.stroke();
+      ctx.restore();
+      var xr = ox + bw + 46;
+      dimLine(xr, yBot, xr, yTop, '高 ≈ ' + L.L + 'r', 16);
+      tag(ox, yBot+42, '底 ≈ πr/' + L.baseDiv, 17);
+      setVerdict('底 ≈ <b>πr/' + L.baseDiv + '</b>、高 ≈ <b>' + L.L + 'r</b><span class="sep">｜</span>S = (πr/' + L.baseDiv + ') × ' + L.L + 'r ÷ 2 = <b>πr²</b>');
+    } else if(p >= 0.55){
+      setVerdict('一层比一层少 2 块<span class="sep">→</span> 轮廓收成三角形');
+    } else {
+      setVerdict('');
+    }
+  }
+};
+
+/* =====================================================================
+   模块 4：化曲为直（同心圆环逐环就地摊平）
+   ===================================================================== */
+var d4 = {
+  n: 0, colors: [ACCENT], t: [0], playing:false, start:0,
+  dirty: true, timer: 0, last: 0,
+  W2:0, H2:0, cx:0, cy:0, R:200,
+  dock: null,
+
+  MAX_N: 100,
+  HOLD: 0.10,
+  UNROLL_D: 0.60,
+  GHOST_A: 0.20,
+
+  mount: function(dock){
+    dock.className = 'dock tight';
+    var self = this;
+    var step = mkStepper(String(this.n));
+    step.minus.disabled = true;
+    step.minus.addEventListener('click', function(){ self.setN(self.n-1); redraw(); });
+    step.plus.addEventListener('click', function(){ self.setN(self.n+1); redraw(); });
+    var cut = mkBtn('剪切');
+    cut.addEventListener('click', function(){ self.play(); redraw(); });
+    var rst = mkBtn('重置');
+    rst.addEventListener('click', function(){ self.reset(); redraw(); });
+    dock.appendChild(step.wrap); dock.appendChild(cut); dock.appendChild(rst);
+    this.dock = step;
+    this.t = new Array(this.n+1).fill(0);
+    this.colors = this.makeColors(this.n);
+    setVerdict('');
+  },
+
+  makeColors: function(n){
+    var arr = new Array(n+1);
+    arr[n] = ACCENT;
+    if(n===0) return arr;
+    var hues = [], k;
+    for(k=0;k<n;k++) hues.push(36+(k+0.5)*(296/n));
+    for(var i=hues.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = hues[i]; hues[i]=hues[j]; hues[j]=tmp;
+    }
+    for(k=0;k<n;k++){
+      var hh = (hues[k]+(Math.random()-0.5)*18+360)%360;
+      var ss = 58+Math.random()*14;
+      var ll = 67+Math.random()*6;
+      arr[k] = 'hsl('+hh.toFixed(0)+', '+ss.toFixed(0)+'%, '+ll.toFixed(0)+'%)';
+    }
+    return arr;
+  },
+
+  resize: function(){
+    this.W2 = W; this.H2 = H;
+    this.cx = W/2;
+    var dockH = 84 + 34 + 14;
+    var topPad = H*0.06;
+    var usableH = H - dockH - topPad;
+    var rByW = Math.min(W*0.92, 1700)/TAU;
+    var rByH = usableH*0.90/2;
+    this.R = Math.max(36, Math.min(rByW,rByH));
+    this.cy = topPad + usableH/2;
+    this.dirty = true;
+  },
+
+  buildBand: function(j,total,bandH){
+    var R = this.R, cx = this.cx, cy = this.cy;
+    var rIn = R*j/total, rOut = R*(j+1)/total;
+    var rMid = (rIn+rOut)*0.5;
+    var Lc = TAU*rMid;
+    var t = this.t[j] || 0;
+    var yMid = cy + rMid;
+    var phi = TAU*(1-t);
+    if(phi < 1e-4) phi = 1e-4;
+    var kk = Lc/phi;
+    var half = bandH*0.5;
+    var SEG;
+    if(t > 0.995) SEG = 2;
+    else if(total > 60) SEG = 56;
+    else if(total > 20) SEG = 96;
+    else SEG = 144;
+    var out = [], inn = [];
+    for(var i=0;i<=SEG;i++){
+      var a = (i/SEG-0.5)*phi;
+      var sa = Math.sin(a*0.5);
+      var px = cx - kk*Math.sin(a);
+      var py = yMid - 2*kk*sa*sa;
+      var nx = -Math.sin(a), ny = Math.cos(a);
+      out.push(px+half*nx, py+half*ny);
+      inn.push(px-half*nx, py-half*ny);
+    }
+    return {out:out, inn:inn, t:t};
+  },
+
+  fillBand: function(bd,j){
+    var out = bd.out, inn = bd.inn;
+    ctx.beginPath();
+    ctx.moveTo(out[0],out[1]);
+    for(var m=2;m<out.length;m+=2) ctx.lineTo(out[m],out[m+1]);
+    for(var k=inn.length-2;k>=0;k-=2) ctx.lineTo(inn[k],inn[k+1]);
+    ctx.closePath();
+    ctx.fillStyle = this.colors[j] || ACCENT;
+    ctx.fill();
+  },
+
+  strokePoly: function(pts){
+    ctx.beginPath();
+    ctx.moveTo(pts[0],pts[1]);
+    for(var m=2;m<pts.length;m+=2) ctx.lineTo(pts[m],pts[m+1]);
+    ctx.stroke();
+  },
+
+  strokeBand: function(bd,lw,la){
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = INK;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = la;
+    this.strokePoly(bd.out);
+    var ca = clamp((bd.t-0.08)/0.34,0,1);
+    if(ca > 0.01){
+      var o = bd.out, q = bd.inn, e = o.length-2;
+      ctx.globalAlpha = ca*la;
+      this.strokePoly(bd.inn);
+      ctx.beginPath();
+      ctx.moveTo(o[0],o[1]); ctx.lineTo(q[0],q[1]);
+      ctx.moveTo(o[e],o[e+1]); ctx.lineTo(q[e],q[e+1]);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  },
+
+  drawGhost: function(total){
+    var n = this.n, avg = 0, j;
+    for(j=0;j<=n;j++) avg += (this.t[j]||0);
+    avg /= total;
+    var al = this.GHOST_A*avg;
+    if(al < 0.004) return;
+    ctx.save();
+    ctx.globalAlpha = al;
+    for(j=0;j<=n;j++){
+      var rIn = this.R*j/total, rOut = this.R*(j+1)/total;
+      ctx.beginPath();
+      ctx.arc(this.cx,this.cy,rOut,0,TAU);
+      if(rIn > 0.2) ctx.arc(this.cx,this.cy,rIn,0,TAU,true);
+      ctx.fillStyle = this.colors[j] || ACCENT;
+      ctx.fill('evenodd');
+    }
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = clamp((this.R/total)*0.16,0.30,2);
+    for(j=0;j<=n;j++){
+      ctx.beginPath();
+      ctx.arc(this.cx,this.cy,this.R*(j+1)/total,0,TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  draw: function(){
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,W,H);
+    var n = this.n, total = n+1, bandH = this.R/total;
+    this.drawGhost(total);
+    var bands = new Array(total);
+    for(var j=0;j<=n;j++) bands[j] = this.buildBand(j,total,bandH);
+    for(var a=n;a>=0;a--) this.fillBand(bands[a],a);
+    var lw = clamp(bandH*0.16,0.30,2);
+    var la = clamp(bandH/7,0.42,1);
+    for(var b=0;b<=n;b++) this.strokeBand(bands[b],lw,la);
+
+    var done = !this.playing && (function(self){
+      for(var q=0;q<=self.n;q++) if((self.t[q]||0) < 0.999) return false;
+      return self.t.length > 0;
+    })(this);
+    if(done){
+      setVerdict('每环摊平成长方形，累加仍是<span class="sep">｜</span>S = <b>πr²</b>');
+    } else {
+      setVerdict('');
+    }
+  },
+
+  tick: function(now){
+    if(!this.playing) return;
+    var e = (now - this.start)/1000;
+    var n = this.n, done = true;
+    var stagger = Math.min(0.36, 2.2/(n+1));
+    for(var j=0;j<=n;j++){
+      var delay = this.HOLD + (n-j)*stagger;
+      var p = (e-delay)/this.UNROLL_D;
+      if(p <= 0){ p = 0; done = false; }
+      else if(p >= 1){ p = 1; }
+      else { done = false; }
+      this.t[j] = ease(p);
+    }
+    if(done) this.playing = false;
+    this.dirty = true;
+  },
+
+  clearAnim: function(){
+    this.playing = false;
+    this.t = new Array(this.n+1).fill(0);
+    this.dirty = true;
+  },
+
+  setN: function(next){
+    next = clamp(next,0,this.MAX_N);
+    if(next === this.n) return;
+    this.n = next;
+    this.colors = this.makeColors(next);
+    this.clearAnim();
+    if(this.dock){
+      this.dock.val.textContent = String(next);
+      this.dock.minus.disabled = next <= 0;
+      this.dock.plus.disabled = next >= this.MAX_N;
+    }
+  },
+
+  play: function(){
+    if(this.playing) return;
+    this.clearAnim();
+    this.playing = true;
+    this.start = performance.now();
+    this.dirty = true;
+  },
+
+  reset: function(){
+    this.clearAnim();
+  },
+
+  keys: function(e){
+    if(e.key==='+' || e.key==='=' || e.key==='ArrowUp'){ this.setN(this.n+1); return true; }
+    if(e.key==='-' || e.key==='ArrowDown'){ this.setN(this.n-1); return true; }
+    if(e.key===' ' || e.key==='Enter'){ this.play(); return true; }
+    if(e.key==='r' || e.key==='R'){ this.reset(); return true; }
+    return false;
+  }
+};
+
+/* =====================================================================
+   模块 5：正多边形 → 排列 → 一键移动（顶点可手动拖）
+   ===================================================================== */
+var PALETTE = [
+  ['#F0C2C6','#CB858C'],['#F7D7B2','#D49C60'],['#F1E5B5','#C8B666'],['#C5E1C3','#7FB27D'],
+  ['#BFDBE8','#71A9C1'],['#C3C9E7','#828CC0'],['#DFC8EA','#A984C5'],['#F4CEDE','#D08AAD'],
+  ['#D6C6B2','#A08A6D'],['#BCDAD2','#6DAA9C'],['#E8D2BE','#BB8F6A'],['#C9D6B2','#8AA364']
+];
+
+var d5 = {
+  n: 4, phase:'idle', g:0, apex:[], auto:-1, drag:null, hover:-1,
+  dirty:true, DUR_SEP:2600, AUTO_DUR:140,
+  P:[], O:{x:0,y:0}, APO:0, SIDE:0, R:0, THETA:0, BASE_Y:0, STRIP_X:0,
+  view:{ox:0,oy:0,sc:1}, W2:0, H2:0,
+  raf:null, lastTs:0, dock:null,
+
+  fillOf: function(i,n){ return n <= PALETTE.length ? PALETTE[i][0] : 'hsl('+((i*360/n+12).toFixed(0))+',42%,82%)'; },
+
+  build: function(){
+    var w = W, h = H;
+    this.W2 = w; this.H2 = h;
+    var n = this.n;
+    this.THETA = TAU/n;
+    var k = Math.tan(Math.PI/n);
+    var topPad = 84, botPad = 132;
+    var SIZE = 0.72;
+    var regionL = w*0.075, regionR = w*0.935;
+    var regionCX = (regionL+regionR)/2;
+    var availH = Math.max(120, h-topPad-botPad);
+    var availW = Math.max(160, regionR-regionL);
+
+    var apoByH = availH*0.48*SIZE*Math.cos(Math.PI/n);
+    var apoByW = availW*0.47*SIZE/k;
+    this.APO = Math.max(12, Math.min(apoByH, apoByW));
+    this.SIDE = 2*this.APO*k;
+    this.R = this.APO/Math.cos(Math.PI/n);
+
+    this.P = [];
+    var a0 = -Math.PI/2 - Math.PI/n;
+    for(var i=0;i<n;i++){
+      var a = a0 + i*this.THETA;
+      this.P.push({x: this.R*Math.cos(a), y: this.R*Math.sin(a)+this.APO});
+    }
+    this.O.x = 0; this.O.y = this.APO;
+    this.BASE_Y = 0;
+    this.STRIP_X = this.P[0].x;
+
+    var stripW = n*this.SIDE;
+    var stripCX = this.STRIP_X + stripW/2;
+    this.view.sc = Math.min(1, (availW*0.96)/stripW);
+    this.view.ox = regionCX - stripCX*this.view.sc;
+
+    var polyMinX = Infinity;
+    for(var j=0;j<n;j++) if(this.P[j].x < polyMinX) polyMinX = this.P[j].x;
+    var leftOnScreen = polyMinX*this.view.sc + this.view.ox;
+    if(leftOnScreen < 18) this.view.ox += 18-leftOnScreen;
+
+    var HREF = 1.6*this.APO;
+    this.view.oy = topPad + availH*0.5 + (HREF*this.view.sc)/2;
+    this.dirty = true;
+  },
+
+  SX: function(x){ return x*this.view.sc + this.view.ox; },
+  SY: function(y){ return this.view.oy - y*this.view.sc; },
+  PT: function(p){ return {x:this.SX(p.x), y:this.SY(p.y)}; },
+
+  triFrom: function(k){
+    var n = this.n;
+    return {A:this.P[k%n], B:this.P[(k+1)%n], V:this.O};
+  },
+
+  groupPose: function(k,s){
+    var ang = -s*this.THETA;
+    var qx = this.STRIP_X + (k+1)*this.SIDE, qy = this.BASE_Y;
+    var pv = this.P[(k+1)%this.n];
+    var cs = Math.cos(ang), sn = Math.sin(ang);
+    var self = this;
+    return function(p){
+      var dx = p.x-pv.x, dy = p.y-pv.y;
+      return {x: qx + dx*cs - dy*sn, y: qy + dx*sn + dy*cs};
+    };
+  },
+  poseTri: function(map,t){ return {A:map(t.A), B:map(t.B), V:map(t.V)}; },
+
+  triFinal: function(k){
+    return this.poseTri(this.groupPose(k-1,k), this.triFrom(k));
+  },
+
+  sepProgress: function(){
+    var steps = this.n-1;
+    var raw = clamp(this.g,0,1)*steps;
+    var k0 = Math.floor(raw);
+    var ep = raw-k0;
+    if(k0 >= steps){ k0 = steps-1; ep = 1; }
+    return {k0:k0, s: k0+ease(clamp(ep,0,1))};
+  },
+
+  triNow: function(k){
+    var from = this.triFrom(k);
+    var fin = this.triFinal(k);
+    if(this.phase === 'sep'){
+      var sp = this.sepProgress();
+      if(k === 0){
+        /* 第一块不参与整体旋转，直接从原多边形平移到摊平区第一格，
+           这样摊平区长条是完整的 n 块，左边只留虚影。 */
+        var t0 = ease(clamp(this.g*3.0,0,1));
+        var dx = (fin.A.x - from.A.x)*t0, dy = (fin.A.y - from.A.y)*t0;
+        return { A:{x:from.A.x+dx, y:from.A.y+dy},
+                 B:{x:from.B.x+dx, y:from.B.y+dy},
+                 V:{x:from.V.x+dx, y:from.V.y+dy} };
+      }
+      if(k > sp.k0) return this.poseTri(this.groupPose(sp.k0,sp.s), from);
+    }
+    var pMove = (this.phase === 'done') ? 1 : (this.apex[k]||0);
+    var eV = easeOut(clamp(pMove,0,1));
+    var apexX = this.STRIP_X + (this.n*this.SIDE)/2;
+    return {
+      A: fin.A, B: fin.B,
+      V: {x: fin.V.x + (apexX-fin.V.x)*eV, y: fin.V.y}
+    };
+  },
+
+  triPath: function(a,b,c){
+    ctx.beginPath();
+    ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y);
+    ctx.closePath();
+  },
+
+  drawPolygon: function(){
+    var n = this.n, i;
+    for(i=0;i<n;i++){
+      var t = this.triFrom(i);
+      this.triPath(this.PT(t.A), this.PT(t.B), this.PT(t.V));
+      ctx.fillStyle = this.fillOf(i,n); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(this.SX(this.P[0].x), this.SY(this.P[0].y));
+    for(i=1;i<n;i++) ctx.lineTo(this.SX(this.P[i].x), this.SY(this.P[i].y));
+    ctx.closePath();
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(this.SX(this.O.x), this.SY(this.APO), 3.2, 0, TAU);
+    ctx.fillStyle = 'rgba(0,0,0,.8)'; ctx.fill();
+  },
+
+  drawGhost: function(){
+    var n = this.n, i;
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    for(i=0;i<n;i++){
+      var t = this.triFrom(i);
+      this.triPath(this.PT(t.A), this.PT(t.B), this.PT(t.V));
+      ctx.fillStyle = this.fillOf(i,n); ctx.fill();
+    }
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.1;
+    for(i=0;i<n;i++){
+      var t2 = this.triFrom(i);
+      this.triPath(this.PT(t2.A), this.PT(t2.B), this.PT(t2.V));
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for(i=0;i<n;i++){
+      var p = this.PT(this.P[i]);
+      if(i) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);
+    }
+    ctx.closePath(); ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.restore();
+  },
+
+  drawFlat: function(){
+    var n = this.n, i;
+    var tris = [];
+    for(i=0;i<n;i++) tris.push(this.triNow(i));
+
+    var yb = this.SY(this.BASE_Y);
+    var xL = this.SX(this.STRIP_X);
+    var xR = this.SX(this.STRIP_X + n*this.SIDE);
+
+    this.drawGhost();
+
+    ctx.save();
+    ctx.setLineDash([9,7]);
+    ctx.beginPath();
+    ctx.moveTo(xL,yb); ctx.lineTo(xR,yb);
+    ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.restore();
+
+    var lw = n > 36 ? 0 : (n > 12 ? 0.7 : 1.1);
+    var la = n > 36 ? 0 : (n > 12 ? 0.4 : 0.68);
+    for(i=n-1;i>=0;i--){
+      var t = tris[i];
+      this.triPath(this.PT(t.A), this.PT(t.B), this.PT(t.V));
+      ctx.fillStyle = this.fillOf(i,n); ctx.fill();
+      if(lw){ ctx.strokeStyle = 'rgba(0,0,0,'+la+')'; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    if(this.phase === 'move' || this.phase === 'done'){
+      var yT = this.SY(this.BASE_Y + this.APO);
+      ctx.save();
+      ctx.setLineDash([13,13]);
+      ctx.beginPath();
+      ctx.moveTo(xL,yT); ctx.lineTo(xR,yT);
+      ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.restore();
+    }
+
+    // 完成态标注：底 = n·a、高 = 边心距
+    if(this.phase === 'done'){
+      tag((xL+xR)/2, yb+34, '底 = n·a = 周长', 17);
+      tag(xR+52, (yb+this.SY(this.BASE_Y+this.APO))/2, '高 = 边心距', 16);
+    } else if(this.phase === 'move'){
+      tag((xL+xR)/2, yb+34, '顶点水平滑动：等底等高，面积不变', 16);
+    }
+  },
+
+  render: function(){
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,W,H);
+    if(this.phase === 'idle') this.drawPolygon(); else this.drawFlat();
+
+    if(this.phase === 'done'){
+      setVerdict('S = n × ½·a·d<span class="sep">＝</span>圆面积 ≈ <b>πr²</b>（n 越大越接近）');
+    } else if(this.phase === 'move'){
+      setVerdict('每块等底等高，只平移顶点<span class="sep">→</span> 拼成大三角形');
+    } else {
+      setVerdict('');
+    }
+    this.dirty = false;
+  },
+
+  pump: function(){
+    if(this.raf) return;
+    this.lastTs = 0;
+    this.active = true;
+    this.raf = requestAnimationFrame(this._tick);
+  },
+  stopAnim: function(){
+    if(this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null; this.lastTs = 0; this.active = false;
+  },
+
+  checkDone: function(){
+    if(this.phase !== 'move') return;
+    for(var i=0;i<this.n;i++) if((this.apex[i]||0) < 0.999) return;
+    this.phase = 'done'; this.auto = -1;
+  },
+
+  sync: function(){
+    if(!this.dock) return;
+    this.dock.val.textContent = this.n >= 100 ? '∞' : this.n;
+    var busy = (this.phase === 'sep') || (this.auto >= 0);
+    this.dock.arrange.disabled = (this.phase !== 'idle');
+    this.dock.auto.disabled = (this.phase !== 'move') || (this.auto >= 0);
+    this.dock.minus.disabled = busy || this.n <= 3;
+    this.dock.plus.disabled = busy || this.n >= 100;
+  },
+
+  resetApex: function(){
+    this.apex = new Array(this.n).fill(0);
+  },
+
+  setN: function(n){
+    n = clamp(Math.round(n),3,100);
+    if(n === this.n) return;
+    this.n = n;
+    this.phase = 'idle'; this.g = 0; this.auto = -1;
+    this.drag = null; this.hover = -1;
+    this.stopAnim();
+    this.resetApex();
+    this.build();
+    this.sync(); this.render();
+  },
+
+  start: function(){
+    if(this.phase !== 'idle') return;
+    this.phase = 'sep'; this.g = 0; this.auto = -1;
+    this.resetApex();
+    this.DUR_SEP = clamp(360*(this.n-1),900,3200);
+    this.build();
+    this.sync(); this.render(); this.pump();
+  },
+
+  autoMove: function(){
+    if(this.phase !== 'move' || this.auto >= 0) return;
+    this.AUTO_DUR = clamp(1400/Math.max(1,this.n-1),25,180);
+    var i = 0;
+    while(i < this.n && (this.apex[i]||0) >= 0.999) i++;
+    if(i >= this.n){ this.checkDone(); this.render(); this.sync(); return; }
+    this.auto = i;
+    this.sync(); this.pump();
+  },
+
+  hitTest: function(p){
+    if(this.phase !== 'move') return -1;
+    var tol = 15;
+    for(var i=this.n-1;i>=0;i--){
+      if((this.apex[i]||0) >= 0.999) continue;
+      var q = this.PT(this.triNow(i).V);
+      if(Math.hypot(p.x-q.x, p.y-q.y) < tol) return i;
+    }
+    return -1;
+  },
+
+  mount: function(dock){
+    dock.className = 'dock tight';
+    var self = this;
+    var arrange = mkBtn('排列');
+    var auto = mkBtn('一键移动');
+    var step = mkStepper(this.n >= 100 ? '∞' : String(this.n));
+    arrange.addEventListener('click', function(){ self.start(); });
+    auto.addEventListener('click', function(){ self.autoMove(); });
+    step.minus.addEventListener('click', function(){ self.setN(self.n-1); });
+    step.plus.addEventListener('click', function(){ self.setN(self.n+1); });
+    dock.appendChild(arrange); dock.appendChild(auto); dock.appendChild(step.wrap);
+    this.dock = {arrange:arrange, auto:auto, minus:step.minus, plus:step.plus, val:step.val};
+
+    var _this = this;
+    this._tick = function(ts){
+      if(!self.active) return;
+      if(!self.lastTs) self.lastTs = ts;
+      var dt = Math.min(48, ts - self.lastTs);
+      self.lastTs = ts;
+      if(self.phase === 'sep'){
+        self.g = clamp(self.g + dt/self.DUR_SEP, 0, 1);
+        if(self.g >= 1){ self.phase = 'move'; self.g = 1; }
+      } else if(self.phase === 'move' && self.auto >= 0){
+        var k = self.auto;
+        self.apex[k] = clamp((self.apex[k]||0) + dt/self.AUTO_DUR, 0, 1);
+        if(self.apex[k] >= 1){
+          self.apex[k] = 1;
+          self.auto = (k+1 < self.n) ? k+1 : -1;
+        }
+        self.checkDone();
+      }
+      self.render();
+      if(self.phase === 'sep' || (self.phase === 'move' && self.auto >= 0)) self.raf = requestAnimationFrame(self._tick);
+      else { self.raf = null; self.lastTs = 0; self.active = false; }
+      self.sync();
+    };
+
+    this.resetApex();
+    this.build();
+    this.sync();
+  },
+
+  resize: function(){
+    this.build();
+    this.render();
+  },
+
+  draw: function(){ this.render(); },
+
+  pointerDown: function(e){
+    var r = cv.getBoundingClientRect();
+    var p = {x:e.clientX-r.left, y:e.clientY-r.top};
+    var h = this.hitTest(p);
+    if(h > 0){
+      e.preventDefault();
+      this.stopAnim();
+      this.auto = -1;
+      try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+      this.drag = {i:h, lastX:p.x};
+      cv.style.cursor = 'grabbing';
+      this.render(); this.sync();
+    }
+  },
+  pointerMove: function(e){
+    var r = cv.getBoundingClientRect();
+    var p = {x:e.clientX-r.left, y:e.clientY-r.top};
+    if(this.drag){
+      var dx = p.x-this.drag.lastX;
+      var span = this.drag.i*this.SIDE*this.view.sc;
+      if(span > 1) this.apex[this.drag.i] = clamp((this.apex[this.drag.i]||0) - dx/span, 0, 1);
+      this.drag.lastX = p.x;
+      this.render();
+      return;
+    }
+    var h = this.hitTest(p);
+    if(h !== this.hover){
+      this.hover = h;
+      cv.style.cursor = h > 0 ? 'grab' : 'default';
+    }
+  },
+  pointerUp: function(){
+    if(!this.drag) return;
+    this.drag = null;
+    cv.style.cursor = 'default';
+    this.checkDone();
+    this.render(); this.sync();
+  },
+
+  keys: function(e){
+    if(e.key==='ArrowRight' || e.key==='ArrowUp'){ this.setN(this.n+1); return true; }
+    if(e.key==='ArrowLeft' || e.key==='ArrowDown'){ this.setN(this.n-1); return true; }
+    if(e.key===' '){ this.start(); return true; }
+    return false;
+  }
+};
+
+/* =====================================================================
+   框架
+   ===================================================================== */
+var demos = [ createPie(false), createTrape(), d3, d4, d5 ];
+
+function resizeCanvas(){
+  var rect = stage.getBoundingClientRect();
+  var w = Math.round(rect.width), h = Math.round(rect.height);
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if(w === W && h === H && dpr === DPR) return;
+  W = w; H = h; DPR = dpr;
+  cv.width = Math.round(W*DPR);
+  cv.height = Math.round(H*DPR);
+  cv.style.width = W+'px';
+  cv.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var d = demos[cur];
+  if(d && d.resize) d.resize();
+  fitDock();
+}
+
+function switchTo(i, force){
+  if(i === cur && !force) return;
+  var prev = demos[cur];
+  if(prev){
+    if(prev.stopAnim) prev.stopAnim();
+    if(prev.playing) prev.playing = false;
+  }
+  cur = i;
+  tabs.forEach(function(b,k){ b.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
+  setVerdict('');
+  dockEl.innerHTML = '';
+  dockEl.style.transform = 'scale(1)';
+  cv.style.cursor = 'default';
+  var d = demos[i];
+  d.dirty = true;
+  d.mount(dockEl);
+  d.resize();
+  if(d.draw) d.draw();
+  fitDock();
+}
+
+/* 键盘：setVerdict 之外的全局快捷键 */
+window.addEventListener('keydown', function(e){
+  if(e.repeat) return;
+  var d = demos[cur];
+  if(d && d.keys && d.keys(e)){ e.preventDefault(); return; }
+  var tag = (e.target && e.target.tagName) || '';
+  if(tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.key >= '1' && e.key <= '5'){ e.preventDefault(); switchTo(parseInt(e.key,10)-1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); switchTo((cur+1)%demos.length); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); switchTo((cur+demos.length-1)%demos.length); }
+});
+
+/* 指针：模块5 拖顶点 */
+cv.addEventListener('pointerdown', function(e){
+  var d = demos[cur];
+  if(d && d.pointerDown) d.pointerDown(e);
+});
+cv.addEventListener('pointermove', function(e){
+  var d = demos[cur];
+  if(d && d.pointerMove) d.pointerMove(e);
+});
+cv.addEventListener('pointerup', function(){ var d = demos[cur]; if(d && d.pointerUp) d.pointerUp(); });
+cv.addEventListener('pointercancel', function(){ var d = demos[cur]; if(d && d.pointerUp) d.pointerUp(); });
+
+tabs.forEach(function(b){
+  b.addEventListener('click', function(){ switchTo(parseInt(b.dataset.i,10)); });
+});
+
+/* 统一渲染循环：各模块自带 dirty 或连续动画 */
+function loop(now){
+  requestAnimationFrame(loop);
+  var d = demos[cur];
+  if(!d) return;
+  if(d.tick) d.tick(now);
+  if(d.dirty){
+    d.dirty = false;
+    if(d.draw) d.draw();
+  }
+}
+
+/* 启动 */
+resizeCanvas();
+if(window.ResizeObserver){
+  new ResizeObserver(function(){ resizeCanvas(); }).observe(stage);
+}
+window.addEventListener('resize', resizeCanvas);
+switchTo(0, true);
+requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

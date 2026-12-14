@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>正方体表面涂色 · 三面 / 两面 / 一面 / 没涂</title>
+<style>
+:root{
+  --ink:#000; --paper:#fff; --soft:#F6F6F7; --mute:#8A8A8E;
+  --accent:#EF7676; --pink:#FFB3B3; --blue:#B3D9FF; --val:#FF5600; --green:#3FB27F;
+  --c3:#EF7676; --c2:#8FC2EA; --c1:#FFB3B3; --c0:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+header{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:11px 20px;border-bottom:2px solid var(--ink);background:var(--paper);z-index:6;
+}
+.hd-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.hd-title small{font-size:11.5px;font-weight:600;color:var(--mute);margin-left:9px;letter-spacing:0}
+.tabs{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.tab{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;
+  cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+#stage{flex:1 1 auto;position:relative;min-height:0;display:flex}
+.canvasbox{flex:1 1 auto;position:relative;min-width:0;min-height:0}
+canvas{display:block;width:100%;height:100%}
+
+aside{
+  flex:0 0 288px;border-left:2px solid var(--ink);display:flex;flex-direction:column;
+  gap:9px;padding:14px 14px 12px;overflow:auto;background:var(--paper);
+}
+.paneTitle{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:1.2px;text-transform:uppercase}
+.cat{
+  border:2px solid #DCDCE0;border-radius:12px;padding:9px 12px;cursor:pointer;
+  transition:.15s;background:var(--paper);
+}
+.cat:hover{border-color:var(--ink)}
+.cat.on{border-color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.07)}
+.cat .top{display:flex;align-items:center;gap:8px}
+.dot{width:13px;height:13px;border-radius:4px;border:2px solid var(--ink);flex:0 0 auto}
+.cat .nm{font-size:12.5px;font-weight:800}
+.cat .qty{margin-left:auto;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.cat .fm{font-size:11.5px;color:var(--mute);font-weight:600;margin-top:4px;line-height:1.5}
+.cat .fm b{color:var(--ink)}
+.total{
+  margin-top:auto;border-top:2px dashed #DCDCE0;padding-top:10px;
+  font-size:12px;font-weight:700;color:var(--mute);line-height:1.75;
+}
+.total b{color:var(--ink);font-size:13.5px}
+
+footer{flex:0 0 auto;border-top:2px solid var(--ink);background:var(--paper);padding:9px 20px;z-index:6}
+.dock{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:34px}
+.field{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.field label{color:var(--mute);font-weight:600;white-space:nowrap}
+.field .num{min-width:30px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;font-weight:800;color:var(--val)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100px;height:2px;background:var(--ink);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.btn{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;
+  font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#222}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.sep{width:1px;height:20px;background:#DCDCE0}
+.grow{flex:1 1 auto}
+.hide{display:none !important}
+
+.toast{
+  position:fixed;left:50%;bottom:74px;transform:translate(-50%,14px);
+  background:#111;color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:80vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  header{padding:8px 10px;gap:6px;flex-wrap:wrap}
+  .hd-title{font-size:13px;flex:1 1 auto}
+  .hd-title small{display:none}
+  .tabs{margin-left:0;width:100%;justify-content:flex-start;gap:5px}
+  .tab{padding:4px 10px;font-size:11px}
+  #stage{flex-direction:column}
+  aside{flex:0 0 auto;border-left:0;border-top:2px solid var(--ink);flex-direction:row;flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .paneTitle{display:none}
+  .cat{flex:1 1 44%;padding:6px 9px}
+  .cat .qty{font-size:14px}
+  .cat .fm{display:none}
+  .total{width:100%;margin:0;border-top:1px dashed #DCDCE0;padding-top:6px;font-size:11px}
+  footer{padding:6px 10px}
+  .dock{gap:7px;row-gap:7px}
+  .dock .grow{display:none}
+  .btn{padding:6px 11px;font-size:11.5px}
+  input[type=range]{width:64px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-title">正方体表面涂色<small>五年级下册 · 长方体和正方体</small></div>
+  <div class="tabs" role="tablist" aria-label="演示方式">
+    <button class="tab" role="tab" aria-selected="true" data-i="0">整体看</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="1">逐层看</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="canvasbox"><canvas id="cv"></canvas></div>
+  <aside>
+    <div class="paneTitle">按涂色面数分类</div>
+
+    <div class="cat" data-cat="3">
+      <div class="top"><span class="dot" style="background:var(--c3)"></span><span class="nm">三面涂色</span><span class="qty" id="q3">8</span></div>
+      <div class="fm" id="f3"></div>
+    </div>
+    <div class="cat" data-cat="2">
+      <div class="top"><span class="dot" style="background:var(--c2)"></span><span class="nm">两面涂色</span><span class="qty" id="q2">0</span></div>
+      <div class="fm" id="f2"></div>
+    </div>
+    <div class="cat" data-cat="1">
+      <div class="top"><span class="dot" style="background:var(--c1)"></span><span class="nm">一面涂色</span><span class="qty" id="q1">0</span></div>
+      <div class="fm" id="f1"></div>
+    </div>
+    <div class="cat" data-cat="0">
+      <div class="top"><span class="dot" style="background:var(--c0)"></span><span class="nm">没有涂色</span><span class="qty" id="q0">0</span></div>
+      <div class="fm" id="f0"></div>
+    </div>
+
+    <div class="total" id="total"></div>
+  </aside>
+</main>
+
+<footer>
+  <div class="dock">
+    <div class="field"><label>棱长</label><input type="range" id="rN" min="2" max="5" step="1" value="4"><div class="num">4</div></div>
+    <div class="field hide" id="layerField"><label>只看第几层</label><input type="range" id="rK" min="1" max="4" step="1" value="1"><div class="num">1</div></div>
+    <div class="sep"></div>
+    <button class="btn" id="bReset">全部显示</button>
+    <div class="grow"></div>
+    <span style="font-size:12px;font-weight:600;color:var(--mute)" id="tip">点右侧分类，单独看它在哪儿</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+var INK='#000', PAPER='#fff', VAL='#FF5600', MUTE='#8A8A8E';
+var CATS = {
+  3:{ base:'#EF7676', top:'#F79292', side:'#DE6363', dim:'#F0D9D9' },
+  2:{ base:'#8FC2EA', top:'#A6CFEF', side:'#77AEDA', dim:'#DBE8F4' },
+  1:{ base:'#FFB3B3', top:'#FFC6C6', side:'#F3A0A0', dim:'#F7E4E4' },
+  0:{ base:'#FFFFFF', top:'#FAFAFB', side:'#F0F0F2', dim:'#F3F3F5' }
+};
+var DIM_STROKE = '#D6D6DB';
+
+var toastEl = $('#toast'), toastTm = null;
+function toast(m){ toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(toastTm); toastTm=setTimeout(function(){ toastEl.classList.remove('on'); },1900); }
+
+/* ---------------- 状态 ---------------- */
+var S = {
+  n: 4,
+  tab: 0,
+  only: null,     // 只显示某一类：0/1/2/3
+  layer: null,    // 只显示某一层（0 起）
+  cubes: []
+};
+
+function catOf(i,j,k,n){
+  var c = 0;
+  if (i===0 || i===n-1) c++;
+  if (j===0 || j===n-1) c++;
+  if (k===0 || k===n-1) c++;
+  return c;
+}
+
+function build(){
+  S.cubes = [];
+  var n = S.n;
+  for (var k=0;k<n;k++)
+    for (var j=0;j<n;j++)
+      for (var i=0;i<n;i++)
+        S.cubes.push({ i:i, j:j, k:k, cat:catOf(i,j,k,n) });
+  // 远的先画：(i+j+k) 小的在里/后
+  S.cubes.sort(function(a,b){ return (a.i+a.j+a.k) - (b.i+b.j+b.k); });
+}
+
+function counts(){
+  var n = S.n, m = n-2;
+  return {
+    3: 8 * (n>=2 ? 1 : 0),
+    2: 12 * Math.max(m,0),
+    1: 6 * Math.max(m,0) * Math.max(m,0),
+    0: Math.max(m,0)*Math.max(m,0)*Math.max(m,0),
+    total: n*n*n
+  };
+}
+
+/* ---------------- 绘制 ---------------- */
+var cv = $('#cv');
+
+function fit(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var r = cv.getBoundingClientRect();
+  cv.width = Math.max(1, Math.round(r.width*dpr));
+  cv.height = Math.max(1, Math.round(r.height*dpr));
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {w:r.width, h:r.height, ctx:ctx};
+}
+
+function draw(){
+  var f = fit();
+  var ctx = f.ctx, W = f.w, H = f.h;
+  ctx.clearRect(0,0,W,H);
+
+  var n = S.n;
+  // 等距投影比例：横向 2n*0.866s，纵向 (2n*0.5 + n)s
+  var s = Math.min( W / (1.732*n + 1.2), H / (2.02*n + 0.9) );
+  var hw = 0.8660*s, hh = 0.5*s, sv = s;
+
+  // 包围盒中心对齐
+  var bx = 0;
+  var by = (0 + (2*n*hh - n*sv)) / 2;
+  ctx.save();
+  ctx.translate(W/2 - bx, H/2 - by);
+
+  function P(i,j,k){ return [ (i-j)*hw, (i+j)*hh - k*sv ]; }
+
+  function poly(pts, fill, stroke, lw){
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var q=1;q<pts.length;q++) ctx.lineTo(pts[q][0], pts[q][1]);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+
+  // 两遍绘制：先把"不关注"的方块画成半透明透视，再把目标方块盖上去
+  var targets = [], ghosts = [];
+  for (var c=0;c<S.cubes.length;c++){
+    var cu0 = S.cubes[c];
+    var okLayer = (S.tab === 1 && S.layer !== null) ? (cu0.k === S.layer) : true;
+    var okCat   = (S.only === null) ? true : (cu0.cat === S.only);
+    if (okLayer && okCat) targets.push(cu0); else ghosts.push(cu0);
+  }
+
+  function drawCube(cu, ghost){
+    var pal = CATS[cu.cat];
+    var topC  = ghost ? 'rgba(120,122,132,0.055)' : pal.top;
+    var sideC = ghost ? 'rgba(120,122,132,0.085)' : pal.side;
+    var lineC = ghost ? 'rgba(120,122,132,0.16)'  : INK;
+    var lw    = ghost ? 0.6 : 1.15;
+
+    var i=cu.i, j=cu.j, k=cu.k;
+    poly([P(i,j,k+1), P(i+1,j,k+1), P(i+1,j+1,k+1), P(i,j+1,k+1)], topC, lineC, lw);
+    poly([P(i+1,j,k), P(i+1,j,k+1), P(i+1,j+1,k+1), P(i+1,j+1,k)], sideC, lineC, lw);
+    poly([P(i,j+1,k), P(i,j+1,k+1), P(i+1,j+1,k+1), P(i+1,j+1,k)], sideC, lineC, lw);
+  }
+
+  for (var g=0; g<ghosts.length; g++)  drawCube(ghosts[g], true);
+  for (var t2=0; t2<targets.length; t2++) drawCube(targets[t2], false);
+
+  ctx.restore();
+}
+
+/* ---------------- 面板 ---------------- */
+function syncPanel(){
+  var c = counts();
+  var n = S.n, m = n-2;
+  $('#q3').textContent = c[3];
+  $('#q2').textContent = c[2];
+  $('#q1').textContent = c[1];
+  $('#q0').textContent = c[0];
+
+  $('#f3').innerHTML = '8 个顶点，每个 <b>3 面</b>涂色 · 和棱长无关，永远是 8 个';
+  $('#f2').innerHTML = '12 条棱，每条中间 <b>n−2 = ' + Math.max(m,0) + '</b> 个<br>12 × ' + Math.max(m,0) + ' = <b>' + c[2] + '</b>';
+  $('#f1').innerHTML = '6 个面，每面中间 <b>(n−2)² = ' + (Math.max(m,0)*Math.max(m,0)) + '</b> 个<br>6 × ' + (Math.max(m,0)*Math.max(m,0)) + ' = <b>' + c[1] + '</b>';
+  $('#f0').innerHTML = '剥掉一层外壳，里面剩下的小正方体<br>(n−2)³ = ' + Math.max(m,0) + '³ = <b>' + c[0] + '</b>';
+
+  $('#total').innerHTML = '棱长 <b>' + n + '</b> · 一共 <b>' + n + '³ = ' + c.total + '</b> 个小正方体<br>' +
+    c[3] + ' + ' + c[2] + ' + ' + c[1] + ' + ' + c[0] + ' = <b>' + (c[3]+c[2]+c[1]+c[0]) + '</b>';
+
+  $$('.cat').forEach(function(el){
+    el.classList.toggle('on', S.only === +el.dataset.cat);
+  });
+}
+
+/* ---------------- 交互 ---------------- */
+$$('.cat').forEach(function(el){
+  el.addEventListener('click', function(){
+    var c = +el.dataset.cat;
+    S.only = (S.only === c) ? null : c;
+    if (S.only !== null && S.tab === 1) { S.tab = 0; setTab(0); }
+    syncPanel(); draw();
+    if (S.only !== null){
+      var names = {3:'三面',2:'两面',1:'一面',0:'没涂色'};
+      toast('只看「' + names[c] + '」的 ' + counts()[c] + ' 个');
+    }
+  });
+});
+
+function setTab(i){
+  S.tab = i;
+  $$('.tab').forEach(function(t,k){ t.setAttribute('aria-selected', k===i ? 'true':'false'); });
+  $('#layerField').classList.toggle('hide', i === 0);
+  if (i === 0){ S.layer = null; }
+  else { S.layer = (+$('#rK').value) - 1; }
+  $('#tip').textContent = (i === 0) ? '点右侧分类，单独看它在哪儿' : '拖滑块，一层一层剥开看';
+  syncPanel(); draw();
+}
+$$('.tab').forEach(function(t,i){ t.addEventListener('click', function(){ setTab(i); }); });
+
+$('#rN').addEventListener('input', function(){
+  S.n = +this.value;
+  this.parentNode.querySelector('.num').textContent = this.value;
+  var rK = $('#rK');
+  rK.max = S.n; rK.value = 1;
+  rK.parentNode.querySelector('.num').textContent = '1';
+  if (S.tab === 1) S.layer = 0;
+  build(); syncPanel(); draw();
+});
+
+$('#rK').addEventListener('input', function(){
+  this.parentNode.querySelector('.num').textContent = this.value;
+  S.layer = (+this.value) - 1;
+  draw();
+});
+
+$('#bReset').addEventListener('click', function(){
+  S.only = null;
+  if (S.tab === 1){ S.layer = (+$('#rK').value) - 1; }
+  syncPanel(); draw();
+  toast('已恢复全部显示');
+});
+
+window.addEventListener('resize', function(){ draw(); });
+
+/* ---------------- 启动 ---------------- */
+(function boot(){
+  build(); syncPanel();
+  draw();
+  setTimeout(draw, 60);
+})();
+
+})();
+</script>
+</body>
+</html>

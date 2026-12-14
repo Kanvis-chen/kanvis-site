@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kanvis Editorial Motion · 50 套 Vox 杂志级原创口播动效库</title>
+<style>
+  :root {
+    --paper: #F6F3EA;
+    --paper2: #ECE7D9;
+    --card: #FFFFFF;
+    --ink: #181816;
+    --muted: #6B675E;
+    --rule: rgba(24, 24, 22, 0.14);
+    --yellow: #FFE600;
+    --red: #D9381E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    padding-bottom: 84px;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(246, 243, 234, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--ink);
+  }
+  .topbar-in {
+    max-width: 1400px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--ink); padding: 6px 12px;
+    background: var(--card); border: 1.8px solid var(--ink); border-radius: 4px;
+  }
+  .back-link:hover { background: var(--yellow); }
+  .brand-title { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; }
+  .brand-badge {
+    font-size: 11px; padding: 3px 10px; font-weight: 900;
+    background: var(--yellow); color: var(--ink); border: 1.6px solid var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .cta-btn {
+    padding: 7px 15px; font-size: 13px; font-weight: 800;
+    background: var(--ink); color: var(--yellow); border: 1.8px solid var(--ink); border-radius: 4px;
+  }
+  .cta-btn:hover { background: #2c2c28; }
+
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 24px 0; }
+
+  /* Main Interactive Editorial Theater */
+  .theater {
+    display: grid; grid-template-columns: 1.78fr 1fr; gap: 22px;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 8px;
+    padding: 20px; box-shadow: 8px 8px 0 rgba(24, 24, 22, 0.14);
+  }
+  @media (max-width: 1024px) { .theater { grid-template-columns: 1fr; } }
+
+  .stage-col { display: flex; flex-direction: column; gap: 12px; }
+  .stage-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden;
+  }
+  #stageCanvas { width: 100%; height: 100%; display: block; }
+  .stage-nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 36px; height: 48px; border: 2px solid var(--ink); border-radius: 4px;
+    background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 20px; font-weight: 900; cursor: pointer;
+  }
+  .stage-nav-btn:hover { background: var(--yellow); }
+  .stage-prev { left: 12px; }
+  .stage-next { right: 12px; }
+
+  .controls-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--paper); border: 1.8px solid var(--ink); border-radius: 4px; padding: 8px 12px;
+  }
+  .scrubber { flex: 1; min-width: 120px; accent-color: var(--ink); cursor: pointer; }
+  .speed-pill {
+    padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 800;
+    background: var(--card); color: var(--ink); border: 1.6px solid var(--ink); cursor: pointer;
+  }
+  .speed-pill.active { background: var(--yellow); }
+
+  .inspector { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .ins-title { font-size: 24px; font-weight: 900; line-height: 1.25; }
+  .ins-slug { font-family: ui-monospace, monospace; font-size: 12px; color: var(--red); font-weight: 800; display: inline-block; margin-top: 4px; }
+  .ins-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11.5px; padding: 2px 9px; font-weight: 800;
+    background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px;
+  }
+  .tag.host { background: var(--yellow); }
+  .ins-desc { font-size: 14px; color: var(--ink); margin-top: 10px; }
+  .ins-box {
+    background: var(--paper); border: 1.6px solid var(--ink);
+    border-radius: 4px; padding: 12px 14px; font-size: 12.5px; color: var(--muted);
+  }
+  .ins-box strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .ins-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    background: var(--card); color: var(--ink); border: 1.8px solid var(--ink);
+    padding: 8px 14px; border-radius: 4px; font-size: 13px; cursor: pointer; font-weight: 800;
+  }
+  .btn:hover { background: var(--paper2); }
+  .btn.primary { background: var(--yellow); }
+  .btn.primary:hover { background: #f5dc00; }
+
+  /* Showcase Video Banner */
+  .reel-bar {
+    margin-top: 22px; background: var(--card);
+    border: 2px solid var(--ink); border-radius: 8px; padding: 18px 22px;
+    box-shadow: 6px 6px 0 rgba(24, 24, 22, 0.12);
+    display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: center;
+  }
+  @media (max-width: 860px) { .reel-bar { grid-template-columns: 1fr; } }
+  .reel-bar video { width: 100%; border-radius: 4px; border: 2px solid var(--ink); background: #161614; display: block; aspect-ratio: 16 / 9; }
+
+  /* Filter & 50-card Grid */
+  .toolbar {
+    margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    padding: 6px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    background: var(--card); color: var(--ink); border: 1.6px solid var(--ink);
+  }
+  .tab.active { background: var(--yellow); }
+  .search-input {
+    background: var(--card); border: 1.8px solid var(--ink); color: var(--ink);
+    padding: 8px 14px; border-radius: 4px; font-size: 13px; width: 250px; outline: none;
+  }
+  .search-input:focus { background: #fffef5; }
+
+  .grid {
+    margin-top: 18px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
+  }
+  .card {
+    background: var(--card); border: 1.8px solid var(--ink); border-radius: 6px;
+    padding: 14px 15px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: 4px 4px 0 rgba(24, 24, 22, 0.1);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .card:hover { transform: translate(-2px, -2px); background: #fffef6; }
+  .card.active { background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-num { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--red); font-weight: 900; }
+  .card-cat { font-size: 11px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: 1px 7px; font-weight: 700; }
+  .card-title { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .card-slug { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+  .card-desc { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card.active .card-desc, .card.active .card-slug { color: #2b2a25; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-row">
+      <a class="back-link" href="../index.html">← 官网首页</a>
+      <span class="brand-title">KANVIS EDITORIAL MOTION</span>
+      <span class="brand-badge">VOX 杂志风 · 50 套 100% 独立原创镜头</span>
+    </div>
+    <div class="top-actions">
+      <a class="cta-btn" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">Kanvis Studio 3.0 开源仓 ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="theater">
+    <div class="stage-col">
+      <div class="stage-wrap">
+        <button id="prevBtn" class="stage-nav-btn stage-prev" title="上一个镜头">‹</button>
+        <canvas id="stageCanvas" width="1280" height="720"></canvas>
+        <button id="nextBtn" class="stage-nav-btn stage-next" title="下一个镜头">›</button>
+      </div>
+      <div class="controls-bar">
+        <button id="playPauseBtn" class="btn primary" style="padding:5px 12px;font-size:12px;">⏸ 暂停</button>
+        <button id="replayBtn" class="btn" style="padding:5px 10px;font-size:12px;">↻ 重播</button>
+        <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" />
+        <button class="speed-pill" data-speed="0.3">0.3x 慢放</button>
+        <button class="speed-pill" data-speed="0.6">0.6x</button>
+        <button class="speed-pill active" data-speed="1">1.0x</button>
+        <button id="sfxToggleBtn" class="speed-pill" title="合成提示音">🔇 静音</button>
+      </div>
+    </div>
+
+    <div class="inspector">
+      <div>
+        <div>
+          <div id="insTitle" class="ins-title">KV-01 · 无限画布大运镜</div>
+          <span id="insSlug" class="ins-slug">kv-infinite-canvas</span>
+        </div>
+        <div id="insTags" class="ins-tags"></div>
+        <p id="insDesc" class="ins-desc"></p>
+      </div>
+      <div class="ins-box">
+        <strong>适用口播场景</strong>
+        <span id="insUsage"></span>
+      </div>
+      <div class="ins-box">
+        <strong>美学与引擎规格</strong>
+        <span>Vox 编辑部杂志风（暖米白纸纹 + 高亮黄 + 炭黑排版）· 100% Kanvis 独立 Canvas 2D 源码 · 零第三方模板代码</span>
+      </div>
+      <div class="ins-actions">
+        <button id="copyPromptBtn" class="btn primary">📋 复制镜头提示词</button>
+        <a class="btn" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">查看 Kanvis Studio 3.0 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel-bar">
+    <video controls playsinline preload="metadata"
+      poster="../assets/kanvis_original_50_cover.jpg"
+      src="../assets/kanvis_original_50_showcase.mp4"></video>
+    <div>
+      <span class="brand-badge">VOX EDITORIAL · 100% CLEAN-ROOM ORIGINAL</span>
+      <h2 style="font-size:20px;font-weight:900;margin-top:8px;">Kanvis 原创 50 套 Vox 杂志风口播动效全景演示（KV-01 ～ KV-50）</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">
+        采用纪录片编辑部视觉语言（程序化新闻纸纹、标志性高亮黄荧光标注、硬朗印刷卡片投影、暗炭黑跨页反差与真人抠像景深合成），全 50 套镜头均由 Kanvis 自研引擎实时渲染导出，零第三方源码。
+      </p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div id="tabs" class="tabs"></div>
+    <input id="searchBox" class="search-input" type="text" placeholder="搜索镜头编号 / 名称 / 关键词..." />
+  </div>
+  <div id="grid" class="grid"></div>
+</div>
+
+<script src="kanvis-catalog.js"></script>
+<script src="kanvis-engine.js"></script>
+<script>
+const SHOTS = window.KANVIS_SHOTS || [];
+const canvas = document.getElementById("stageCanvas");
+const ctx = canvas.getContext("2d");
+
+const hostImg = new Image();
+hostImg.src = "assets/kanvis-host.png";
+
+let curIdx = 0;
+let playing = true;
+let speed = 1.0;
+let sfxOn = false;
+let progress = 0;
+let lastTs = 0;
+let activeCat = "全部";
+let query = "";
+
+function updateInspector() {
+  const s = SHOTS[curIdx];
+  document.getElementById("insTitle").textContent = `${s.id} · ${s.title}`;
+  document.getElementById("insSlug").textContent = s.slug;
+  document.getElementById("insDesc").textContent = s.desc;
+  document.getElementById("insUsage").textContent = s.usage;
+  document.getElementById("insTags").innerHTML = [
+    `<span class="tag">${s.cat}</span>`,
+    `<span class="tag">能量·${s.energy}</span>`,
+    `<span class="tag">基准 ${s.dur}s</span>`,
+    s.host ? `<span class="tag host">✓ 含真人抠像合成</span>` : ""
+  ].join("");
+  document.querySelectorAll(".card").forEach(el => {
+    el.classList.toggle("active", Number(el.dataset.idx) === curIdx);
+  });
+}
+
+function selectShot(idx, playSound = true) {
+  curIdx = (idx + SHOTS.length) % SHOTS.length;
+  progress = 0;
+  playing = true;
+  document.getElementById("playPauseBtn").textContent = "⏸ 暂停";
+  updateInspector();
+  if (playSound && sfxOn) window.KanvisEngine.playFoley(SHOTS[curIdx].energy);
+}
+
+function tick(ts) {
+  if (!lastTs) lastTs = ts;
+  const dt = (ts - lastTs) / 1000;
+  lastTs = ts;
+  const s = SHOTS[curIdx];
+  if (playing && s) {
+    progress += (dt * speed) / s.dur;
+    if (progress >= 1) progress = progress % 1;
+    document.getElementById("scrubber").value = Math.round(progress * 1000);
+  }
+  if (s) window.KanvisEngine.renderShot(ctx, canvas.width, canvas.height, s, progress, hostImg);
+  requestAnimationFrame(tick);
+}
+
+window.__renderForExport = function (idx, p) {
+  playing = false;
+  curIdx = idx;
+  progress = p;
+  window.KanvisEngine.renderShot(ctx, canvas.width, canvas.height, SHOTS[idx], p, hostImg);
+};
+
+const cats = ["全部", ...new Set(SHOTS.map(s => s.cat))];
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = cats.map(c =>
+    `<button class="tab ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+}
+function renderGrid() {
+  const q = query.trim().toLowerCase();
+  const list = SHOTS.map((s, idx) => ({ ...s, idx })).filter(s =>
+    (activeCat === "全部" || s.cat === activeCat) &&
+    (!q || s.title.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.slug.toLowerCase().includes(q))
+  );
+  document.getElementById("grid").innerHTML = list.map(s => `
+    <div class="card ${s.idx === curIdx ? "active" : ""}" data-idx="${s.idx}">
+      <div class="card-top">
+        <span class="card-num">${s.id}</span>
+        <span class="card-cat">${s.cat}</span>
+      </div>
+      <div class="card-title">${s.title}</div>
+      <div class="card-slug">${s.slug}</div>
+      <div class="card-desc">${s.desc}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  activeCat = b.dataset.cat; renderTabs(); renderGrid();
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  selectShot(Number(c.dataset.idx));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("searchBox").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+document.getElementById("prevBtn").addEventListener("click", () => selectShot(curIdx - 1));
+document.getElementById("nextBtn").addEventListener("click", () => selectShot(curIdx + 1));
+document.getElementById("replayBtn").addEventListener("click", () => { progress = 0; playing = true; document.getElementById("playPauseBtn").textContent = "⏸ 暂停"; });
+document.getElementById("playPauseBtn").addEventListener("click", () => {
+  playing = !playing;
+  document.getElementById("playPauseBtn").textContent = playing ? "⏸ 暂停" : "▶ 播放";
+});
+document.getElementById("scrubber").addEventListener("input", e => {
+  playing = false;
+  document.getElementById("playPauseBtn").textContent = "▶ 播放";
+  progress = Number(e.target.value) / 1000;
+});
+document.querySelectorAll(".speed-pill[data-speed]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    speed = Number(btn.dataset.speed);
+    document.querySelectorAll(".speed-pill[data-speed]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+document.getElementById("sfxToggleBtn").addEventListener("click", e => {
+  sfxOn = !sfxOn;
+  e.target.textContent = sfxOn ? "🔊 音效开" : "🔇 静音";
+  e.target.classList.toggle("active", sfxOn);
+});
+document.getElementById("copyPromptBtn").addEventListener("click", e => {
+  const s = SHOTS[curIdx];
+  const txt = `请参考 Kanvis Vox 杂志风原创动效库中的「${s.id} ${s.title}」（${s.slug}）效果规范（${s.desc}），为我的口播段落生成对应分镜与动画。`;
+  navigator.clipboard?.writeText(txt);
+  e.target.textContent = "✓ 已复制镜头提示词";
+  setTimeout(() => { e.target.textContent = "📋 复制镜头提示词"; }, 1800);
+});
+
+renderTabs();
+renderGrid();
+selectShot(0, false);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

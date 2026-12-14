@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鸡兔同笼 · 动手摆 / 假设法 / 抬腿法</title>
+<style>
+:root{
+  --ink:#000; --paper:#fff; --soft:#F6F6F7; --mute:#8A8A8E;
+  --accent:#EF7676; --pink:#FFB3B3; --blue:#B3D9FF; --val:#FF5600; --green:#3FB27F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+header{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:11px 20px;border-bottom:2px solid var(--ink);background:var(--paper);z-index:6;
+}
+.hd-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.hd-title small{font-size:11.5px;font-weight:600;color:var(--mute);margin-left:9px;letter-spacing:0}
+.tabs{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.tab{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;
+  cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+#stage{flex:1 1 auto;position:relative;min-height:0;display:flex;flex-direction:column}
+.strip{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 20px;border-bottom:1px solid #E6E6EA;background:var(--soft);
+}
+.chip{
+  display:flex;align-items:baseline;gap:6px;background:var(--paper);
+  border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;
+}
+.chip span{color:var(--mute);font-weight:600;font-size:11.5px}
+.chip b{font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.chip.hot{border-color:var(--val);background:#FFF6F1}
+.chip.hot b{color:var(--val)}
+.chip.done{border-color:var(--green);background:#F1FAF5}
+.chip.done b{color:var(--green)}
+.chip.ghost{border-color:#DCDCE0;color:var(--mute)}
+.chip.ghost b{color:var(--mute)}
+
+.stagebox{flex:1 1 auto;position:relative;min-height:0}
+canvas{display:block;width:100%;height:100%;cursor:pointer}
+
+.note{
+  position:absolute;left:16px;right:16px;bottom:14px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:14px;
+  padding:12px 18px;font-size:13.5px;line-height:1.65;font-weight:600;
+  box-shadow:5px 5px 0 rgba(0,0,0,.08);display:none;
+}
+.note.on{display:block}
+.note .k{color:var(--val)}
+.note .stepno{
+  display:inline-block;background:var(--ink);color:#fff;border-radius:999px;
+  font-size:11px;font-weight:800;padding:2px 9px;margin-right:8px;letter-spacing:.4px;
+}
+.note .hintline{color:var(--mute);font-weight:600;font-size:12px;margin-top:6px}
+
+footer{flex:0 0 auto;border-top:2px solid var(--ink);background:var(--paper);padding:9px 20px;z-index:6}
+.dock{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:34px}
+.field{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.field label{color:var(--mute);font-weight:600;white-space:nowrap}
+.field .num{min-width:34px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;font-weight:800;color:var(--val)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100px;height:2px;background:var(--ink);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.btn{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;
+  font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#222}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;filter:none}
+.sep{width:1px;height:20px;background:#DCDCE0}
+.grow{flex:1 1 auto}
+
+.toast{
+  position:fixed;left:50%;bottom:78px;transform:translate(-50%,14px);
+  background:#111;color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:80vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:820px){
+  header{padding:8px 10px;gap:6px;flex-wrap:wrap}
+  .hd-title{font-size:13px;flex:1 1 auto;min-width:0}
+  .hd-title small{display:none}
+  .tabs{margin-left:0;width:100%;justify-content:flex-start;gap:5px}
+  .tab{padding:4px 10px;font-size:11px}
+  .strip{padding:6px 10px;gap:5px}
+  .chip{padding:2px 9px;font-size:10.5px}
+  .chip b{font-size:14px}
+  footer{padding:6px 10px}
+  .dock{gap:7px;row-gap:7px}
+  .dock .grow{display:none}
+  .btn{padding:6px 11px;font-size:11.5px}
+  .field{font-size:11.5px;gap:5px}
+  input[type=range]{width:62px}
+  .note{left:8px;right:8px;bottom:8px;font-size:12px;padding:9px 12px;line-height:1.55}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-title">鸡兔同笼<small>四年级下册 · 数学广角</small></div>
+  <div class="tabs" role="tablist" aria-label="演示方式">
+    <button class="tab" role="tab" aria-selected="true" data-i="0">动手摆</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="1">假设法</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="2">抬腿法</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="strip">
+    <div class="chip"><span>头</span><b id="cH">8</b><span>个</span></div>
+    <div class="chip"><span>目标腿</span><b id="cL">26</b><span>条</span></div>
+    <div class="chip hot" id="cNow"><span>现在</span><b>16</b><span>条</span></div>
+    <div class="chip" id="cGap"><span>还差</span><b>10</b><span>条</span></div>
+    <div class="chip ghost" id="cCount"><span>兔</span><b>0</b><span>/ 鸡</span><b>8</b></div>
+  </div>
+
+  <div class="stagebox">
+    <canvas id="cv"></canvas>
+    <div class="note" id="note"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="dock">
+    <div class="field"><label>头数</label><input type="range" id="rH" min="4" max="10" step="1" value="8"><div class="num">8</div></div>
+    <div class="field"><label>目标腿数</label><input type="range" id="rL" min="18" max="30" step="2" value="26"><div class="num">26</div></div>
+    <div class="sep"></div>
+    <button class="btn" id="bAllC">全变鸡</button>
+    <button class="btn" id="bAllR">全变兔</button>
+    <button class="btn primary" id="bRand">随机出题</button>
+    <button class="btn" id="bNext" style="display:none">下一步 →</button>
+    <div class="grow"></div>
+    <button class="btn accent" id="bTip">看答案</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+var INK='#000', PAPER='#fff', ACCENT='#EF7676', PINK='#FFB3B3', BLUE='#B3D9FF', VAL='#FF5600', GREEN='#3FB27F', MUTE='#8A8A8E';
+
+var toastEl = $('#toast'), toastTm=null;
+function toast(m){ toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(toastTm); toastTm=setTimeout(function(){ toastEl.classList.remove('on'); },1900); }
+
+/* ---------------- 状态 ---------------- */
+var S = {
+  H: 8,
+  L: 26,
+  rabbits: [],   // true = 兔
+  mode: 0,
+  lift: 0,       // 抬腿进度 0~1
+  liftTarget: 0,
+  step: -1,      // 假设法/抬腿法 步骤
+  conv: 0,       // 假设法：已换了几只兔（动画目标）
+  convNow: 0,    // 当前显示已换数量（平滑）
+  winning: false
+};
+
+function initState(keepTarget){
+  S.rabbits = new Array(S.H).fill(false);
+  S.step = -1; S.conv = 0; S.convNow = 0; S.lift = 0; S.liftTarget = 0; S.winning = false;
+}
+
+/* 当前腿数由「兔的数量」决定：腿 = 2H + 2×兔 */
+function rabbitsCount(){ var n=0; for (var i=0;i<S.rabbits.length;i++) if (S.rabbits[i]) n++; return n; }
+function legsNow(){ return 2*S.H + 2*rabbitsCount(); }
+
+/* 目标对应的兔数 / 鸡数 */
+function solR(){ return Math.round((S.L - 2*S.H)/2); }
+function solC(){ return S.H - solR(); }
+
+/* ---------------- 读数 ---------------- */
+function syncReadout(){
+  var r = rabbitsCount();
+  $('#cH').textContent = S.H;
+  $('#cL').textContent = S.L;
+  $('#cCount').innerHTML = '<span>兔</span><b>' + r + '</b><span>/ 鸡</span><b>' + (S.H-r) + '</b>';
+
+  // 抬腿法：重点看「地上的腿」，而不是总腿数
+  if (S.mode === 2){
+    $('#cNow').className = 'chip hot';
+    $('#cNow').innerHTML = '<span>地上</span><b>' + (2*r) + '</b><span>条</span>';
+    $('#cGap').className = 'chip';
+    $('#cGap').innerHTML = '<span>抬起</span><b>' + (2*S.H) + '</b><span>条</span>';
+    return;
+  }
+
+  var now = legsNow();
+  var gap = S.L - now;
+  var nowBox = $('#cNow'), gapBox = $('#cGap');
+  nowBox.querySelector('b').textContent = now;
+  if (Math.abs(gap) < 0.001){
+    nowBox.className = 'chip done';
+    gapBox.className = 'chip done';
+    gapBox.innerHTML = '<span>正好</span><b>✓</b>';
+  } else {
+    nowBox.className = 'chip hot';
+    gapBox.className = 'chip hot';
+    gapBox.innerHTML = '<span>' + (gap>0?'还差':'多了') + '</span><b>' + Math.abs(gap) + '</b><span>条</span>';
+  }
+}
+
+/* ---------------- 布局与绘制 ---------------- */
+var cv = $('#cv');
+var layout = null;
+
+function bestLayout(n, w, h){
+  var best = null;
+  for (var rows=1; rows<=3; rows++){
+    var cols = Math.ceil(n/rows);
+    if (cols < 1) continue;
+    var cw = w/cols, ch = h/rows;
+    var u = Math.min(cw*0.60, ch*0.66);
+    if (!best || u > best.u) best = {rows:rows, cols:cols, cw:cw, ch:ch, u:u};
+  }
+  return best;
+}
+
+function fit(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var r = cv.getBoundingClientRect();
+  cv.width = Math.max(1, Math.round(r.width*dpr));
+  cv.height = Math.max(1, Math.round(r.height*dpr));
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {w:r.width, h:r.height, ctx:ctx};
+}
+
+/* 一只动物：cx 中心，by 脚底基线，u 体型单位 */
+function drawChicken(ctx, cx, by, u, lift){
+  var bodyCy = by - u*0.44;
+  var hipY = by - u*0.24;
+
+  // 腿：鸡只有 2 条，抬腿法时全部抬起 → 地上剩 0 条
+  drawLeg(ctx, cx-u*0.09, hipY, by, lift, u);
+  drawLeg(ctx, cx+u*0.09, hipY, by, lift, u);
+
+  // 尾羽（扇面，先画，被身体压住根部）
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx+u*0.18, bodyCy+u*0.06);
+  ctx.quadraticCurveTo(cx+u*0.46, bodyCy-u*0.20, cx+u*0.41, bodyCy-u*0.30);
+  ctx.quadraticCurveTo(cx+u*0.34, bodyCy-u*0.16, cx+u*0.27, bodyCy-u*0.08);
+  ctx.closePath();
+  ctx.fillStyle = PAPER; ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx+u*0.24, bodyCy-u*0.02); ctx.lineTo(cx+u*0.38, bodyCy-u*0.22);
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.restore();
+
+  // 身体
+  ctx.beginPath(); ctx.ellipse(cx, bodyCy, u*0.30, u*0.215, 0, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // 头（与身体相交，不用画脖子）
+  var hx = cx - u*0.17, hy = by - u*0.68;
+  ctx.beginPath(); ctx.arc(hx, hy, u*0.140, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.stroke();
+
+  // 鸡冠
+  ctx.beginPath();
+  ctx.arc(hx-u*0.050, hy-u*0.135, u*0.048, Math.PI*0.95, Math.PI*2.05);
+  ctx.arc(hx+u*0.035, hy-u*0.145, u*0.052, Math.PI*0.95, Math.PI*2.05);
+  ctx.fillStyle = ACCENT; ctx.fill();
+
+  // 喙
+  ctx.beginPath();
+  ctx.moveTo(hx-u*0.120, hy-u*0.010);
+  ctx.lineTo(hx-u*0.290, hy+u*0.030);
+  ctx.lineTo(hx-u*0.115, hy+u*0.070);
+  ctx.closePath();
+  ctx.fillStyle = ACCENT; ctx.fill();
+
+  // 眼
+  ctx.beginPath(); ctx.arc(hx-u*0.030, hy-u*0.020, u*0.021, 0, Math.PI*2);
+  ctx.fillStyle = INK; ctx.fill();
+
+  // 翅膀（一道弧，不是闭合椭圆）
+  ctx.beginPath();
+  ctx.arc(cx+u*0.010, bodyCy-u*0.010, u*0.145, -0.30, Math.PI*0.98);
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.9; ctx.lineCap = 'round'; ctx.stroke();
+}
+
+function drawRabbit(ctx, cx, by, u, lift){
+  var bodyCy = by - u*0.42;
+  var hipY = by - u*0.22;
+
+  // 腿：兔 4 条，抬腿法只抬前 2 条 → 地上还剩 2 条（橙色）
+  drawLeg(ctx, cx-u*0.17, hipY, by, lift, u);
+  drawLeg(ctx, cx-u*0.05, hipY, by, lift, u);
+  drawLeg(ctx, cx+u*0.08, hipY, by, 0, u);
+  drawLeg(ctx, cx+u*0.20, hipY, by, 0, u);
+
+  // 尾巴
+  ctx.beginPath(); ctx.arc(cx-u*0.33, bodyCy-u*0.02, u*0.075, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+
+  // 身体
+  ctx.beginPath(); ctx.ellipse(cx, bodyCy, u*0.32, u*0.23, 0, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // 头
+  var hx = cx + u*0.19, hy = by - u*0.70;
+  ctx.beginPath(); ctx.arc(hx, hy, u*0.145, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.stroke();
+
+  // 长耳朵
+  ctx.save();
+  ctx.translate(hx - u*0.03, hy - u*0.11);
+  ctx.rotate(-0.18);
+  ctx.beginPath(); ctx.ellipse(0, -u*0.13, u*0.055, u*0.155, 0, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -u*0.13, u*0.022, u*0.105, 0, 0, Math.PI*2);
+  ctx.fillStyle = BLUE; ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(hx + u*0.06, hy - u*0.12);
+  ctx.rotate(0.16);
+  ctx.beginPath(); ctx.ellipse(0, -u*0.13, u*0.052, u*0.145, 0, 0, Math.PI*2);
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -u*0.13, u*0.020, u*0.098, 0, 0, Math.PI*2);
+  ctx.fillStyle = BLUE; ctx.fill();
+  ctx.restore();
+
+  // 眼 + 鼻
+  ctx.beginPath(); ctx.arc(hx+u*0.045, hy-u*0.030, u*0.020, 0, Math.PI*2);
+  ctx.fillStyle = INK; ctx.fill();
+  ctx.beginPath(); ctx.arc(hx+u*0.135, hy+u*0.045, u*0.022, 0, Math.PI*2);
+  ctx.fillStyle = ACCENT; ctx.fill();
+}
+
+function drawLeg(ctx, x, topY, botY, amt, u){
+  // amt: 0 = 站在地上, 1 = 抬起（收腿但不消失，虚线表示"抬起来的那两条"）
+  var eff = amt * 0.46;
+  var fy = botY - (botY-topY) * eff;
+  var fx = x - u*0.10*amt;
+  var airborne = amt > 0.5;
+  var onGround = amt < 0.45;
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  if (airborne) ctx.setLineDash([3.5, 3.5]);
+
+  ctx.beginPath();
+  ctx.moveTo(x, topY);
+  ctx.lineTo(fx, fy);
+
+  if (onGround && S.mode === 2){
+    ctx.strokeStyle = VAL; ctx.lineWidth = 3.4;
+  } else if (airborne){
+    ctx.strokeStyle = '#B9B9C0'; ctx.lineWidth = 2.2;
+  } else {
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+  }
+  ctx.stroke();
+
+  // 脚掌
+  ctx.beginPath();
+  ctx.moveTo(fx - u*0.045, fy); ctx.lineTo(fx + u*0.045, fy);
+  ctx.lineWidth = airborne ? 2 : 2.2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function draw(){
+  var f = fit();
+  var ctx = f.ctx, W = f.w, Hh = f.h;
+  ctx.clearRect(0,0,W,Hh);
+
+  // 说明卡片出现时，底部预留空间，避免压住动物
+  var noteOn = $('#note').classList.contains('on');
+  var reserve = noteOn ? Math.min(126, Hh*0.24) : 0;
+
+  var pad = 18;
+  var lay = bestLayout(S.H, W-pad*2, Hh-reserve-pad*2);
+  layout = lay;
+  var u = lay.u;
+
+  for (var i=0; i<S.H; i++){
+    var row = Math.floor(i/lay.cols);
+    var col = i % lay.cols;
+    var inRow = Math.min(lay.cols, S.H - row*lay.cols);
+    var offset = (lay.cols - inRow) * lay.cw / 2;
+    var cx = pad + offset + lay.cw*(col+0.5);
+    var by = pad + lay.ch*(row+0.93) - u*0.02;
+
+    var isR = S.rabbits[i];
+    var lift = 0;
+    if (S.mode === 2) lift = S.lift;
+    if (isR) drawRabbit(ctx, cx, by, u, lift);
+    else     drawChicken(ctx, cx, by, u, lift);
+  }
+  layout.pad = pad;
+}
+
+/* 逐帧平滑（用定时器驱动，避免 rAF 在无头/后台窗口被节流导致动画卡死） */
+var timer = null;
+function loop(){
+  var need = false;
+  if (Math.abs(S.convNow - S.conv) > 0.01){
+    S.convNow += (S.conv - S.convNow) * 0.18;
+    applyRabbits(Math.round(S.convNow));
+    need = true;
+  }
+  if (Math.abs(S.lift - S.liftTarget) > 0.004){
+    S.lift += (S.liftTarget - S.lift) * 0.16;
+    if (Math.abs(S.liftTarget - S.lift) < 0.004) S.lift = S.liftTarget;
+    need = true;
+  }
+  draw();
+  syncReadout();
+  timer = need ? setTimeout(loop, 16) : null;
+}
+function kick(){ if (!timer) timer = setTimeout(loop, 16); }
+
+/* 从右往左把前 n 只设成兔（视觉上像一只只换） */
+function applyRabbits(n){
+  for (var i=0;i<S.H;i++) S.rabbits[i] = (i < n);
+  syncReadout();
+}
+
+/* ---------------- 点击 ---------------- */
+function hit(x, y){
+  if (!layout) return -1;
+  var pad = layout.pad;
+  for (var i=0;i<S.H;i++){
+    var row = Math.floor(i/layout.cols), col = i%layout.cols;
+    var inRow = Math.min(layout.cols, S.H - row*layout.cols);
+    var offset = (layout.cols - inRow) * layout.cw/2;
+    var cx = pad + offset + layout.cw*(col+0.5);
+    var cyBase = pad + layout.ch*(row+0.93);
+    if (Math.abs(x-cx) < layout.cw*0.46 && y > cyBase - layout.u*1.15 && y < cyBase + 8) return i;
+  }
+  return -1;
+}
+
+cv.addEventListener('click', function(e){
+  if (S.mode === 1) { toast('「假设法」请按下面的「下一步」推演'); return; }
+  var r = cv.getBoundingClientRect();
+  var i = hit(e.clientX - r.left, e.clientY - r.top);
+  if (i < 0) return;
+  if (S.mode === 2) { toast('「抬腿法」每一步由按钮推进'); return; }
+  S.rabbits[i] = !S.rabbits[i];
+  syncReadout();
+  draw();
+  if (legsNow() === S.L && !S.winning){
+    S.winning = true;
+    toast('对了！兔 ' + rabbitsCount() + ' 只，鸡 ' + (S.H-rabbitsCount()) + ' 只');
+  } else if (legsNow() !== S.L) {
+    S.winning = false;
+  }
+});
+
+/* ---------------- 步骤脚本 ---------------- */
+function stepsFor(mode){
+  var H = S.H, L = S.L, r = solR(), c = solC();
+  var diff = L - 2*H;
+  if (mode === 1){
+    return [
+      {t:'假设笼子里<b class="k">全是鸡</b>。' + H + ' 只鸡一共 ' + H + ' × 2 = <b class="k">' + (2*H) + '</b> 条腿。', hint:'先把所有动物都当成鸡来看。'},
+      {t:'可题目说一共 <b class="k">' + L + '</b> 条腿，比 ' + (2*H) + ' 条多了 <b class="k">' + diff + '</b> 条。', hint:'多出来的腿，是谁的？'},
+      {t:'每把一只鸡换成兔，腿就从 2 条变成 4 条，<b class="k">多出 2 条</b>。', hint:'一只兔换一只鸡，账面上只多 2 条。'},
+      {t:'多出 ' + diff + ' 条，每换一只要多 2 条，所以要换 <b class="k">' + diff + ' ÷ 2 = ' + r + '</b> 只。', hint:'看画面：一只只变过去，腿数一路加上去。'},
+      {t:'所以<b class="k">兔有 ' + r + ' 只</b>，鸡就是 ' + H + ' − ' + r + ' = <b class="k">' + c + ' 只</b>。', hint:'验算：' + c + '×2 + ' + r + '×4 = ' + (c*2+r*4) + ' 条，对上了。'}
+    ];
+  }
+  return [
+    {t:'让每只动物都<b class="k">抬起 2 条腿</b>。', hint:'鸡有 2 条腿，全抬完了；兔有 4 条，还站着 2 条。'},
+    {t:'一共抬起 ' + H + ' × 2 = <b class="k">' + (2*H) + '</b> 条，地上还剩 ' + L + ' − ' + (2*H) + ' = <b class="k">' + diff + '</b> 条。', hint:'橙色就是还踩在地上的腿。'},
+    {t:'地上的腿全是<b class="k">兔子的</b>——鸡已经没腿可站了。', hint:'一只兔还剩 2 条在地上。'},
+    {t:'所以兔有 ' + diff + ' ÷ 2 = <b class="k">' + r + ' 只</b>，鸡有 ' + H + ' − ' + r + ' = <b class="k">' + c + ' 只</b>。', hint:'两种方法，同一个答案。'}
+  ];
+}
+
+function renderStep(){
+  var steps = stepsFor(S.mode);
+  var note = $('#note');
+  if (S.step < 0 || S.step >= steps.length){ note.classList.remove('on'); return; }
+  var st = steps[S.step];
+  note.innerHTML = '<span class="stepno">第 ' + (S.step+1) + ' / ' + steps.length + ' 步</span>' + st.t +
+                   '<div class="hintline">' + st.hint + '</div>';
+  note.classList.add('on');
+}
+
+function applyStepVisual(){
+  var r = Math.max(0, solR());
+  if (S.mode === 1){
+    if (S.step <= 2){ S.conv = 0; applyRabbits(0); }
+    else { S.conv = r; }
+    kick();
+  } else {
+    S.liftTarget = (S.step === 0) ? 0 : 1;
+    kick();
+  }
+}
+
+/* ---------------- 页签 ---------------- */
+function goMode(i){
+  S.mode = i;
+  S.step = -1; S.conv = 0; S.convNow = 0; S.lift = 0; S.liftTarget = 0; S.winning = false;
+  initState(true);
+  if (i === 2){
+    // 抬腿法直接呈现真实分布：鸡抬完 0 条，兔还剩 2 条在地上
+    var r = Math.max(0, solR());
+    S.conv = r; S.convNow = r; applyRabbits(r);
+  }
+  $('#note').classList.remove('on');
+  $('#bNext').style.display = (i === 0) ? 'none' : 'inline-block';
+  $('#bNext').textContent = '开始演示 →';
+  $('#bAllC').disabled = $('#bAllR').disabled = (i !== 0);
+  draw(); syncReadout();
+}
+
+$$('.tab').forEach(function(t,i){ t.addEventListener('click', function(){
+  $$('.tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+  t.setAttribute('aria-selected','true');
+  goMode(i);
+}); });
+
+$('#bNext').addEventListener('click', function(){
+  var steps = stepsFor(S.mode);
+  S.step++;
+  if (S.step >= steps.length){
+    S.step = 0;
+    if (S.mode === 1){ S.conv = 0; S.convNow = 0; applyRabbits(0); }
+    S.lift = 0;
+  }
+  renderStep();
+  applyStepVisual();
+  this.textContent = (S.step >= steps.length-1) ? '重新演示 ↺' : '下一步 →';
+  if (S.step === 0) this.textContent = '下一步 →';
+  draw();
+});
+
+/* ---------------- 控件 ---------------- */
+function LRange(h){
+  var min = 2*h + 2, max = 4*h - 2;
+  var rL = $('#rL');
+  rL.min = min; rL.max = max; rL.step = 2;
+  return {min:min, max:max};
+}
+
+function setHeads(h, keepL){
+  S.H = h;
+  var rg = LRange(h);
+  if (!keepL || S.L > rg.max || S.L < rg.min){
+    S.L = clamp(2*h + 2*Math.max(1, Math.round(h/3)), rg.min, rg.max);
+    if (S.L % 2 !== 0) S.L++;
+  }
+  $('#rL').value = S.L;
+  $('#rL').parentNode.querySelector('.num').textContent = S.L;
+  $('#rH').parentNode.querySelector('.num').textContent = h;
+  initState(true);
+  S.step = -1; $('#note').classList.remove('on');
+  syncReadout(); draw();
+  if (S.mode !== 0) $('#bNext').textContent = '开始演示 →';
+}
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+$('#rH').addEventListener('input', function(){
+  setHeads(+this.value, true);
+});
+
+$('#rL').addEventListener('input', function(){
+  S.L = +this.value;
+  this.parentNode.querySelector('.num').textContent = this.value;
+  S.step = -1; $('#note').classList.remove('on');
+  syncReadout(); draw();
+  if (S.mode !== 0) $('#bNext').textContent = '开始演示 →';
+});
+
+$('#bAllC').addEventListener('click', function(){ applyRabbits(0); draw(); });
+$('#bAllR').addEventListener('click', function(){ applyRabbits(S.H); draw(); });
+
+$('#bRand').addEventListener('click', function(){
+  var h = 5 + Math.floor(Math.random()*6);       // 5~10
+  var r = 1 + Math.floor(Math.random()*(h-1));   // 1~h-1
+  var l = 2*h + 2*r;
+  $('#rH').value = h;
+  setHeads(h, false);
+  S.L = l;
+  $('#rL').value = l;
+  $('#rL').parentNode.querySelector('.num').textContent = l;
+  initState(true);
+  S.step = -1; $('#note').classList.remove('on');
+  $('#bNext').textContent = '开始演示 →';
+  syncReadout(); draw();
+  toast('新题：' + h + ' 个头，' + l + ' 条腿');
+});
+
+$('#bTip').addEventListener('click', function(){
+  var r = solR(), c = solC();
+  applyRabbits(r);
+  draw();
+  S.winning = true;
+  toast('兔 ' + r + ' 只，鸡 ' + c + ' 只 —— 腿数 ' + (c*2+r*4) + ' 条');
+});
+
+/* ---------------- 启动 ---------------- */
+window.addEventListener('resize', function(){ draw(); });
+
+(function boot(){
+  S.rabbits = new Array(S.H).fill(false);
+  LRange(S.H);
+  $('#rL').value = S.L;
+  $('#rL').parentNode.querySelector('.num').textContent = S.L;
+  syncReadout();
+  draw();
+  setTimeout(draw, 60);
+})();
+
+})();
+</script>
+</body>
+</html>

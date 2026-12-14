@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小数乘法竖式 · 小数点往哪放 · 人教版五年级上册 · 小数乘法</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#141414;
+  font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column}
+.hdr{flex:0 0 62px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:2px solid #141414;background:#fff;z-index:5}
+.hdr .ttl{font-size:19px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .unit{font-size:12.5px;color:#98A2B3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .sp{flex:1}
+#tabs{display:flex;gap:8px;flex:0 0 auto}
+.tab{border:2px solid #141414;background:#fff;color:#141414;font:700 13px/1 inherit;padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:#141414;color:#fff}
+.stage{position:relative;flex:1 1 auto;min-height:0}
+#cv{position:absolute;inset:0;display:block}
+.panel{position:absolute;top:14px;right:14px;background:#fff;border:2px solid #141414;border-radius:14px;
+  padding:12px 16px;font-size:13px;line-height:1.75;min-width:178px;max-width:300px;box-shadow:0 6px 0 rgba(20,20,20,.06)}
+.panel b{font-size:15px}
+.panel .r{display:flex;justify-content:space-between;gap:16px}
+.panel .k{color:#6b7280}
+.panel .v{font-weight:800}
+.panel .hl{color:#FF5600}
+.panel .big{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.panel hr{border:0;border-top:1.5px dashed #E3E7EC;margin:7px 0}
+.panel .sm{font-size:11.5px;color:#98A2B3;line-height:1.5}
+.hint{position:absolute;left:14px;bottom:14px;max-width:640px;background:rgba(255,255,255,.95);border:2px solid #141414;
+  border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.6}
+.hint b.ok{color:#4E9F6B}
+.hint b.no{color:#EF7676}
+#dock{flex:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:12px 20px;border-top:2px solid #141414;background:#fff;min-height:78px}
+body.no-dock #dock{display:none}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl .lab{font-size:13px;font-weight:700;white-space:nowrap}
+.ctl .val{font-size:14px;font-weight:800;color:#FF5600;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:168px;height:6px;border-radius:99px;background:#E9EDF1;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #141414;cursor:pointer}
+.btn{border:2px solid #141414;background:#fff;color:#141414;font:800 14px/1 inherit;padding:11px 18px;border-radius:11px;cursor:pointer;transition:.12s}
+.btn:active{transform:translateY(1px)}
+.btn.main{background:#141414;color:#fff}
+.btn.hot{background:#FF5600;border-color:#FF5600;color:#fff}
+.btn:disabled{opacity:.42;cursor:default}
+.seg{display:flex;border:2px solid #141414;border-radius:11px;overflow:hidden}
+.seg-b{border:0;border-right:2px solid #141414;background:#fff;font:800 13px/1 inherit;padding:11px 13px;cursor:pointer;color:#141414}
+.seg-b:last-child{border-right:0}
+.seg-b.on{background:#141414;color:#fff}
+.note{font-size:13px;color:#6b7280;line-height:1.5;max-width:430px}
+.quiz{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.quiz .q{font-size:17px;font-weight:800}
+.quiz .qs{font-size:13px;color:#98A2B3}
+.quiz .row{display:flex;gap:10px;align-items:center}
+.quiz .ans{width:150px;border:2px solid #141414;border-radius:10px;padding:10px 12px;font:800 16px/1 inherit;outline:none}
+.quiz .score{font-size:13px;color:#6b7280;margin-left:auto}
+.steps{display:flex;align-items:center;gap:14px;width:100%}
+.steps .idx{font-weight:800;font-size:13px;color:#FF5600;min-width:44px}
+.steps .st{font-weight:800;font-size:14px;white-space:nowrap}
+.steps .bar{height:6px;background:#FF7676;border-radius:99px;max-width:200px;flex:1;transition:width .2s;min-width:40px}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-14px);background:#141414;color:#fff;font-size:14px;
+  font-weight:700;padding:10px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){
+  .hdr{flex-basis:54px;padding:0 12px;gap:9px}
+  .hdr .ttl{font-size:15px}
+  .hdr .unit{display:none}
+  #tabs{gap:6px}
+  .tab{padding:7px 10px;font-size:11.5px}
+  .panel{min-width:0;max-width:146px;font-size:11.5px;padding:7px 10px;top:7px;right:7px;line-height:1.55}
+  .panel .big{font-size:20px}
+  .hint{max-width:calc(100% - 16px);font-size:12px;padding:6px 10px;left:8px;bottom:8px;line-height:1.5}
+  #dock{padding:8px 12px;gap:8px 12px;min-height:0}
+  .ctl .lab{font-size:12px}
+  input[type=range]{width:100px}
+  .btn{padding:9px 12px;font-size:12.5px}
+  .quiz .ans{width:100px}
+  .quiz .score{display:none}
+  .steps .st{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="ttl">小数乘法竖式 · 小数点往哪放</div>
+  <div class="unit">人教版五年级上册 · 小数乘法</div>
+  <div class="sp"></div>
+  <div id="tabs"></div>
+</header>
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="panel" id="panel" style="display:none"></div>
+  <div class="hint" id="hint" style="display:none"></div>
+</div>
+<footer id="dock"></footer>
+<div id="toast"></div>
+<script>
+/* KANVIS 课件共用引擎 v1 —— 单文件内联，零依赖
+   逻辑坐标系固定 1000×560，按 contain 缩放；所有动画由 setTimeout / 事件驱动，不用 rAF。 */
+window.KV = (function () {
+  var W = 1000, H = 560;
+  var C = {
+    ink: '#141414', pink: '#EF7676', pink2: '#FFB3B3', blue: '#B3D9FF',
+    hot: '#FF5600', grey: '#98A2B3', soft: '#F4F6F8', line: '#E3E7EC', green: '#4E9F6B'
+  };
+  var cv, ctx, scale = 1, ox = 0, oy = 0, dpr = 1, drawFn = null, state = {}, lastCfg = null;
+
+  /* ---------- 画布 ---------- */
+  function initCanvas() {
+    cv = document.getElementById('cv');
+    ctx = cv.getContext('2d');
+    fit();
+    window.addEventListener('resize', function () { fit(); redraw(); });
+  }
+  function fit() {
+    var box = cv.parentNode.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.max(1, Math.round(box.width * dpr));
+    cv.height = Math.max(1, Math.round(box.height * dpr));
+    cv.style.width = box.width + 'px';
+    cv.style.height = box.height + 'px';
+    scale = Math.min(box.width / W, box.height / H);
+    ox = (box.width - W * scale) / 2;
+    oy = (box.height - H * scale) / 2;
+  }
+  function redraw() {
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, W, H);
+    if (drawFn) { try { drawFn(state); } catch (e) { console.error(e); } }
+  }
+
+  /* ---------- 绘图原语 ---------- */
+  function style(o) {
+    o = o || {};
+    ctx.lineWidth = o.w === undefined ? 2 : o.w;
+    ctx.strokeStyle = o.c || C.ink;
+    ctx.fillStyle = o.fill || 'rgba(0,0,0,0)';
+    ctx.setLineDash(o.dash || []);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  function line(x1, y1, x2, y2, o) { style(o); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  function rect(x, y, w, h, o) { style(o); ctx.beginPath(); ctx.rect(x, y, w, h); if (o && o.fill) ctx.fill(); ctx.stroke(); }
+  function rrect(x, y, w, h, r, o) {
+    o = o || {}; style(o); r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if (o.fill) ctx.fill();
+    if (o.w !== 0) ctx.stroke();
+  }
+  function circ(x, y, r, o) { o = o || {}; style(o); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (o.fill) ctx.fill(); if (o.w !== 0) ctx.stroke(); }
+  function arc(x, y, r, a0, a1, o) { style(o); ctx.beginPath(); ctx.arc(x, y, r, a0, a1); ctx.stroke(); }
+  function ellipse(x, y, rx, ry, o) {
+    o = o || {}; style(o); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (o.fill) ctx.fill(); if (o.w !== 0) ctx.stroke();
+  }
+  function earc(x, y, rx, ry, a0, a1, o) {
+    o = o || {}; style(o); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, a0, a1);
+    if (o.fill) ctx.fill(); if (o.w !== 0) ctx.stroke();
+  }
+  function sector(x, y, r, a0, a1, o) {
+    o = o || {}; style(o); ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r, a0, a1); ctx.closePath();
+    if (o.fill) ctx.fill(); if (o.w !== 0) ctx.stroke();
+  }
+  function poly(pts, o) {
+    o = o || {}; if (!pts.length) return; style(o); ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (o.close !== false) ctx.closePath();
+    if (o.fill) ctx.fill(); if (o.w !== 0) ctx.stroke();
+  }
+  function txt(s, x, y, o) {
+    o = o || {}; ctx.save(); ctx.setLineDash([]);
+    ctx.fillStyle = o.c || C.ink;
+    ctx.font = (o.bold ? '700 ' : '') + (o.size || 16) + 'px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function tw(s, size, bold) {
+    ctx.save(); ctx.font = (bold ? '700 ' : '') + (size || 16) + 'px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+    var w = ctx.measureText(s).width; ctx.restore(); return w;
+  }
+  function tag(s, x, y, o) {
+    o = o || {}; var size = o.size || 14, w = tw(s, size, true) + 22, h = size + 14;
+    var bx = o.align === 'left' ? x : (o.align === 'right' ? x - w : x - w / 2);
+    rrect(bx, y - h / 2, w, h, h / 2, { fill: o.bg || C.ink, c: o.bg || C.ink, w: 1 });
+    txt(s, bx + w / 2, y + 1, { size: size, c: o.c || '#fff', align: 'center', bold: true });
+  }
+  function arrow(x1, y1, x2, y2, o) {
+    o = o || {}; var a = Math.atan2(y2 - y1, x2 - x1), L = o.head || 11;
+    line(x1, y1, x2, y2, o);
+    line(x2, y2, x2 - L * Math.cos(a - 0.42), y2 - L * Math.sin(a - 0.42), o);
+    line(x2, y2, x2 - L * Math.cos(a + 0.42), y2 - L * Math.sin(a + 0.42), o);
+  }
+  function grid(x, y, w, h, cols, rows, o) {
+    o = o || {};
+    for (var i = 0; i <= cols; i++) line(x + w * i / cols, y, x + w * i / cols, y + h, { c: o.c || C.line, w: o.w || 1 });
+    for (var j = 0; j <= rows; j++) line(x, y + h * j / rows, x + w, y + h * j / rows, { c: o.c || C.line, w: o.w || 1 });
+    rect(x, y, w, h, { c: o.bc || C.ink, w: 2 });
+  }
+  function dim(x1, y1, x2, y2, label, o) {
+    o = o || {}; var c = o.c || C.ink;
+    arrow(x1, y1, x2, y2, { c: c, w: o.w || 1.6, head: 8 });
+    arrow(x2, y2, x1, y1, { c: c, w: o.w || 1.6, head: 8 });
+    if (label) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, horiz = Math.abs(x2 - x1) > Math.abs(y2 - y1);
+      tag(label, mx + (horiz ? 0 : 0), my, { bg: '#fff', c: c, size: o.size || 13 });
+      if (!horiz) { /* 竖排时白底遮线 */ }
+    }
+  }
+  function card(x, y, w, h, o) {
+    o = o || {};
+    rrect(x, y, w, h, o.r === undefined ? 14 : o.r, { fill: o.fill || '#fff', c: o.c || C.ink, w: o.w === undefined ? 2 : o.w });
+  }
+  function frac(n, d, x, y, size, c) {
+    size = size || 24; c = c || C.ink;
+    txt(n, x, y - size * 0.42, { size: size, align: 'center', c: c, bold: true });
+    line(x - size * 0.5, y, x + size * 0.5, y, { c: c, w: 2 });
+    txt(d, x, y + size * 0.52, { size: size, align: 'center', c: c, bold: true });
+  }
+  function wrap(s, x, y, maxW, lh, o) {
+    o = o || {}; var size = o.size || 15, line_ = '', yy = y;
+    for (var i = 0; i < s.length; i++) {
+      var t = line_ + s[i];
+      if (tw(t, size) > maxW && line_) { txt(line_, x, yy, o); line_ = s[i]; yy += lh; }
+      else line_ = t;
+    }
+    if (line_) txt(line_, x, yy, o);
+    return yy;
+  }
+
+  /* ---------- DOM 控件 ---------- */
+  function el(t, cls, html) { var e = document.createElement(t); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function dockEl() { return document.getElementById('dock'); }
+  function slider(o) {
+    var wrap = el('div', 'ctl'), lab = el('div', 'lab', o.label), val = el('div', 'val');
+    var inp = el('input'); inp.type = 'range';
+    inp.min = o.min; inp.max = o.max; inp.step = o.step || 1; inp.value = o.value;
+    function show() { val.textContent = o.fmt ? o.fmt(+inp.value) : inp.value; }
+    show();
+    inp.addEventListener('input', function () { show(); o.on(+inp.value); });
+    wrap.appendChild(lab); wrap.appendChild(inp); wrap.appendChild(val);
+    dockEl().appendChild(wrap);
+    return { el: wrap, get: function () { return +inp.value; }, set: function (v) { inp.value = v; show(); } };
+  }
+  function btn(label, on, kind) {
+    var b = el('button', 'btn' + (kind ? ' ' + kind : ''), label);
+    b.type = 'button';
+    b.addEventListener('click', on);
+    dockEl().appendChild(b);
+    return b;
+  }
+  function seg(items, on, cur) {
+    var wrap = el('div', 'seg');
+    items.forEach(function (it) {
+      var b = el('button', 'seg-b' + (it.k === cur ? ' on' : ''), it.label);
+      b.type = 'button'; b.setAttribute('data-k', it.k);
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(wrap.children, function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); on(it.k);
+      });
+      wrap.appendChild(b);
+    });
+    dockEl().appendChild(wrap);
+    return wrap;
+  }
+  function note(html) { var d = el('div', 'note', html); dockEl().appendChild(d); return d; }
+  var lastPanel = '', lastHint = '';
+  function panel(html, kind) {
+    if (html === lastPanel) return;
+    lastPanel = html;
+    var p = document.getElementById('panel');
+    p.className = 'panel' + (kind ? ' ' + kind : '');
+    p.innerHTML = html; p.style.display = 'block';
+  }
+  function panelHide() { lastPanel = ''; document.getElementById('panel').style.display = 'none'; }
+  function hint(html) {
+    if (html === lastHint) return;
+    lastHint = html;
+    var h = document.getElementById('hint');
+    if (html === null) { h.style.display = 'none'; return; }
+    h.innerHTML = html; h.style.display = 'block';
+  }
+  var tTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(tTimer); tTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function onClick(fn) {
+    cv.addEventListener('click', function (e) {
+      var b = cv.getBoundingClientRect();
+      fn((e.clientX - b.left - ox) / scale, (e.clientY - b.top - oy) / scale, e);
+    });
+  }
+  function tabs(items, on) {    var box = document.getElementById('tabs');
+    box.innerHTML = '';
+    items.forEach(function (it) {
+      var b = el('button', 'tab' + (it.on ? ' on' : ''), it.label);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(box.children, function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); on(it.k);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- 数学习惯 ---------- */
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function fix(n, d) { var p = Math.pow(10, d === undefined ? 2 : d); return Math.round(n * p) / p; }
+  function fmt(n) { return (Math.round(n * 100) / 100).toString(); }
+  function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  /* setTimeout 驱动的动画（不用 rAF，headless 与后台窗口不会被节流） */
+  function anim(dur, cb, done) {
+    var t0 = Date.now();
+    (function step() {
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      cb(p); 
+      if (p < 1) setTimeout(step, 16); else if (done) done();
+    })();
+  }
+
+  /* ---------- 选择题模式 ---------- */
+  function startChoice(cfg) {
+    var bar = el('div', 'quiz'); bar.style.width = '100%';
+    var qEl = el('div', 'q'), optBox = el('div', 'opts'), scEl = el('div', 'score');
+    optBox.style.cssText = 'display:flex;gap:9px;flex-wrap:wrap';
+    bar.appendChild(qEl); bar.appendChild(optBox); bar.appendChild(scEl);
+    dockEl().appendChild(bar);
+    var right = 0, total = 0, cur = null, locked = false;
+
+    function next() {
+      cur = cfg.gen(); locked = false;
+      if (cur.draw) { drawFn = cur.draw; }
+      if (cur.hint) hint(cur.hint);
+      paint();
+    }
+    function paint() {
+      qEl.innerHTML = cur.q; qEl.style.display = '';
+      scEl.textContent = total ? ('答 ' + total + ' 次 · 对 ' + right + ' 次') : (cfg.scoreTip || '选一个再点，答错可以重选');
+      optBox.innerHTML = '';
+      cur.opts.forEach(function (o) {
+        var b = el('button', 'btn', o);
+        b.type = 'button';
+        b.addEventListener('click', function () { answer(o, b); });
+        optBox.appendChild(b);
+      });
+      redraw();
+    }
+    function answer(o, b) {
+      if (locked) return;
+      if (o === cur.ans) {
+        total++; right++; locked = true;
+        b.style.cssText = 'background:#4E9F6B;border-color:#4E9F6B;color:#fff';
+        toast('对！');
+        hint('<b class="ok">对了</b> ' + (cur.why || ''));
+        scEl.textContent = '答 ' + total + ' 次 · 对 ' + right + ' 次';
+        setTimeout(next, cfg.gap || 1200);
+      } else {
+        total++;
+        b.style.cssText = 'background:#FDECEC;border-color:#EF7676';
+        b.disabled = true;
+        toast('不是这个');
+        hint('<b class="no">再想想</b> ' + (cur.tip || ''));
+        scEl.textContent = '答 ' + total + ' 次 · 对 ' + right + ' 次';
+      }
+    }
+    next();
+  }
+
+  /* ---------- 启动 ---------- */
+  function start(cfg) {
+    lastCfg = cfg;
+    state = cfg.state || {};
+    if (cfg.init) cfg.init(state);
+    drawFn = cfg.draw;
+    var needDock = !!cfg.dock || cfg.mode === 'quiz' || cfg.mode === 'choice' || cfg.mode === 'steps';
+    document.body.classList.toggle('no-dock', !needDock);
+
+    if (cfg.mode === 'quiz') startQuiz(cfg);
+    else if (cfg.mode === 'choice') startChoice(cfg);
+    else if (cfg.mode === 'steps') startSteps(cfg);
+    else if (cfg.mode === 'board') { if (cfg.dock) cfg.dock(state); }
+    else if (cfg.mode === 'sliders') {
+      (cfg.params || []).forEach(function (p) {
+        state[p.k] = p.value;
+        slider({
+          label: p.label, min: p.min, max: p.max, step: p.step, value: p.value, fmt: p.fmt,
+          on: function (v) { state[p.k] = v; if (cfg.onChange) cfg.onChange(state, v, p.k); if (cfg.panel) panel(cfg.panel(state)); redraw(); }
+        });
+      });
+      if (cfg.dock) cfg.dock(state);
+    }
+    if (cfg.panel) panel(cfg.panel(state));
+    if (cfg.hintText) hint(cfg.hintText(state));
+    if (cfg.after) cfg.after(state);
+    redraw();
+  }
+
+  /* ---------- 出题模式 ---------- */
+  function startQuiz(cfg) {
+    var box = el('div', 'quiz');
+    var qEl = el('div', 'q'), subEl = el('div', 'qs');
+    var row = el('div', 'row');
+    var inp = el('input', 'ans'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '填答案';
+    var okB = el('button', 'btn main', '提交'); okB.type = 'button';
+    var nextB = el('button', 'btn ghost', '换一题'); nextB.type = 'button';
+    var scoreEl = el('div', 'score');
+    row.appendChild(inp); row.appendChild(okB); row.appendChild(nextB);
+    box.appendChild(qEl); box.appendChild(subEl); box.appendChild(row); box.appendChild(scoreEl);
+    dockEl().appendChild(box);
+    var right = 0, total = 0, cur = null, locked = false;
+
+    function paint() {
+      qEl.innerHTML = cur.q; subEl.innerHTML = cur.sub || '';
+      scoreEl.textContent = total ? ('已答 ' + total + ' 题 · 对 ' + right + ' 题') : '一共 5 题，做完看看正确率';
+      if (cur.draw) { drawFn = cur.draw; redraw(); }
+    }
+    function next() {
+      cur = cfg.gen(); locked = false;
+      inp.value = ''; inp.disabled = false; okB.disabled = false;
+      if (cur.hint !== undefined) hint(cur.hint);
+      paint(); inp.focus();
+    }
+    function submit() {
+      if (locked) { next(); return; }
+      var v = (inp.value || '').trim().replace(/[，,]/g, '');
+      if (!v) { toast('先填一个答案'); return; }
+      var ok = cfg.check ? cfg.check(v, cur) : (Math.abs(parseFloat(v) - cur.ans) < 1e-6);
+      total++; if (ok) right++;
+      locked = true; okB.disabled = true;
+      if (cur.hint !== undefined) hint((ok ? '<b class="ok">对</b> ' : '<b class="no">再看一遍</b> ') + (cur.hint || ''));
+      else hint((ok ? '<b class="ok">对</b> ' : '<b class="no">再看一遍</b> ') + '正确答案：' + cur.ansText);
+      toast(ok ? '答对了' : '正确答案：' + (cur.ansText || cur.ans));
+      paint();
+      nextB.textContent = '下一题';
+    }
+    okB.addEventListener('click', submit);
+    nextB.addEventListener('click', next);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    next();
+  }
+
+  /* ---------- 分步模式 ---------- */
+  function startSteps(cfg) {
+    var i = 0, steps = cfg.steps;
+    var wrap = el('div', 'steps'), idx = el('span', 'idx'), ttl = el('span', 'st'), bar = el('span', 'bar');
+    var prev = el('button', 'btn ghost', '← 上一步'), next = el('button', 'btn main', '下一步 →');
+    prev.type = 'button'; next.type = 'button';
+    wrap.appendChild(prev); wrap.appendChild(idx); wrap.appendChild(ttl); wrap.appendChild(bar); wrap.appendChild(next);
+    dockEl().appendChild(wrap);
+
+    function go(n) {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      var s = steps[i];
+      idx.textContent = (i + 1) + ' / ' + steps.length;
+      ttl.textContent = s.title;
+      bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+      next.textContent = i === steps.length - 1 ? '已完成' : '下一步 →';
+      hint(s.body || '');
+      drawFn = s.draw || cfg.draw;
+      redraw();
+    }
+    prev.addEventListener('click', function () { go(i - 1); });
+    next.addEventListener('click', function () { go(i + 1); });
+    go(0);
+    if (cfg.after) cfg.after(state);
+  }
+
+  return {
+    W: W, H: H, C: C,
+    init: initCanvas, redraw: redraw, start: start,
+    line: line, rect: rect, rrect: rrect, circ: circ, arc: arc, sector: sector, poly: poly, ellipse: ellipse, earc: earc,
+    txt: txt, tw: tw, tag: tag, arrow: arrow, grid: grid, dim: dim, card: card, frac: frac, wrap: wrap,
+    slider: slider, btn: btn, seg: seg, note: note, panel: panel, panelHide: panelHide,
+    hint: hint, toast: toast, tabs: tabs, anim: anim, ease: ease, onClick: onClick,
+    gcd: gcd, lcm: lcm, rnd: rnd, pick: pick, fix: fix, fmt: fmt,
+    get state() { return state; }
+  };
+})();
+
+</script>
+<script>
+KV.init();
+(function () {
+  var cur = null;
+  function drawM() {
+    if (!cur) return;
+    var a = cur.a, b = cur.b;
+    KV.txt('先当整数算：' + String(a).replace('.', '') + ' × ' + String(b).replace('.', ''), 90, 96, { size: 16, bold: true });
+    KV.txt(String(a), 560, 200, { size: 40, bold: true, align: 'right' });
+    KV.txt('×', 470, 270, { size: 28, bold: true, align: 'center' });
+    KV.txt(String(b), 560, 270, { size: 40, bold: true, align: 'right' });
+    KV.line(360, 312, 576, 312, { c: KV.C.ink, w: 2.5 });
+    KV.tag('积的小数位数 = ' + (cur.da + cur.db) + ' 位', 90, 380, { bg: KV.C.hot, size: 15, align: 'left' });
+    KV.txt(a + ' 有 ' + cur.da + ' 位小数，' + b + ' 有 ' + cur.db + ' 位小数', 90, 430, { size: 15, c: '#374151' });
+    KV.txt('所以积从右往左数 ' + (cur.da + cur.db) + ' 位，点上小数点', 90, 466, { size: 15, c: '#374151' });
+  }
+  KV.start({
+    mode: 'quiz',
+    gen: function () {
+      var da = KV.rnd(1, 2), db = KV.rnd(1, 2);
+      var a = KV.rnd(11, 99) / Math.pow(10, da), b = KV.rnd(11, 99) / Math.pow(10, db);
+      cur = { a: a, b: b, da: da, db: db };
+      return {
+        q: a + ' × ' + b + ' = ？',
+        sub: '按整数乘，再看两个因数一共有几位小数',
+        ans: a * b, ansText: KV.fix(a * b, 4).toString(),
+        hint: a + '×' + b + '，两个因数一共 ' + (da + db) + ' 位小数，积也点 ' + (da + db) + ' 位 → ' + KV.fix(a * b, 4) + '。',
+        draw: drawM
+      };
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铺地毯 · 认识面积</title>
+<style>
+/* ============================================================
+   奶油小红书法 · 视觉骨架（沿用定版色板，不重新配色）
+   ============================================================ */
+:root{
+  --bg:#FBF9FF;
+  --card:rgba(255,255,255,.88);
+  --brand:#FF7A59;
+  --brand-deep:#E2653F;
+  --mint:#2EC4B6;
+  --mint-deep:#0E8A7E;
+  --violet:#6A4EF0;
+  --violet-2:#7A63EE;
+  --ink:#2F2A3D;
+  --ink-2:#5F5876;
+  --ink-3:#8B83A2;
+  --ink-4:#A49CB8;
+  --line:#E9E1F5;
+  --bad:#FF5A5A;
+  --r-card:26px;
+  --r-pill:999px;
+  --r-mini:13px;
+  --sh-card:0 30px 60px -30px rgba(60,40,96,.35);
+  --sh-lift:0 34px 66px -30px rgba(60,40,96,.42);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);overflow:hidden;
+  background:
+    radial-gradient(760px 520px at 6% -10%, #FFE7D8 0%, rgba(255,231,216,0) 62%),
+    radial-gradient(720px 520px at 100% 0%, #DDF6EF 0%, rgba(221,246,239,0) 58%),
+    radial-gradient(700px 520px at 48% 112%, #E9E3FF 0%, rgba(233,227,255,0) 60%),
+    var(--bg);
+}
+.app{height:100vh;display:flex;flex-direction:column;gap:10px;padding:13px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:0 0 auto}
+.title{font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1.15;flex:0 0 auto}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.4px;margin-top:3px}
+.tabs{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.75);border-radius:var(--r-pill);
+  border:1px solid var(--line);min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{height:0}
+.tab{position:relative;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;
+  padding:8px 11px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap;flex:0 0 auto}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(255,122,89,.7)}
+.tab:active{transform:scale(.97)}
+.tab.done::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.tab.on.done::after{background:#fff}
+
+/* ---------- 主体 ---------- */
+.main{flex:1 1 auto;min-height:0;display:flex;gap:13px}
+.stage{position:relative;flex:1 1 auto;min-height:0;border-radius:var(--r-card);overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBF8FF 54%,#F4EFFB 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-card)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stagehint{position:absolute;left:16px;bottom:14px;max-width:70%;font-size:12px;font-weight:700;color:var(--ink-3);
+  background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:7px 14px;pointer-events:none;line-height:1.5}
+.stagehint b{color:var(--brand-deep)}
+
+/* ---------- 面板 ---------- */
+.panel{width:398px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border-radius:var(--r-card);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--sh-card);padding:14px}
+.panel-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.panel-body::-webkit-scrollbar{width:6px}
+.panel-body::-webkit-scrollbar-thumb{background:#E3DCF2;border-radius:99px}
+
+.h{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:.2px;margin:0}
+.h b{color:var(--brand-deep)}
+.p{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.75;margin:0}
+.p em{font-style:normal;color:var(--brand-deep);font-weight:800}
+.p .k{color:var(--violet);font-weight:800}
+.p .m{color:var(--mint-deep);font-weight:800}
+.tiny{font-size:11.5px;font-weight:600;color:var(--ink-4);line-height:1.65;margin:0}
+
+/* 本屏目标 */
+.goal{display:flex;gap:9px;align-items:flex-start;background:rgba(46,196,182,.09);border:1px solid #BFEDE7;
+  border-radius:14px;padding:9px 12px;flex:0 0 auto}
+.goal i{flex:0 0 auto;width:4px;align-self:stretch;border-radius:99px;background:var(--mint)}
+.goal div{font-size:12.5px;font-weight:700;color:var(--mint-deep);line-height:1.55}
+.goal span{display:block;font-size:10.5px;font-weight:800;color:var(--ink-4);letter-spacing:.6px;margin-bottom:2px}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:13.5px;
+  font-weight:700;padding:10px 16px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -12px rgba(255,122,89,.8)}
+.btn-main:hover{color:#fff;background:#FF8A6C}
+.btn-mint{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 12px 24px -12px rgba(46,196,182,.85)}
+.btn-mint:hover{color:#fff;background:#3FD3C4}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.btn:disabled,.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.grow>.btn{flex:1 1 0}
+
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.card.tint{background:rgba(255,122,89,.07);border-color:#FFD9CB}
+.card.mint{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.card.vio{background:rgba(122,99,238,.07);border-color:#DCD5FB}
+
+/* 步骤条 */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:14px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);transition:.2s}
+.step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EDE7F8;color:var(--ink-3);
+  font-size:12.5px;font-weight:800;display:grid;place-items:center;transition:.2s}
+.step .tx{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.5;padding-top:2px}
+.step.on{background:#FFF4EF;border-color:#FFD2C2;box-shadow:0 10px 22px -16px rgba(255,122,89,.9)}
+.step.on .n{background:var(--brand);color:#fff}
+.step.on .tx{color:var(--brand-deep)}
+.step.ok{background:rgba(46,196,182,.09);border-color:#BFEDE7}
+.step.ok .n{background:var(--mint);color:#fff}
+.step.ok .tx{color:var(--mint-deep)}
+
+/* 选项 */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 8px;cursor:pointer;
+  font:inherit;font-size:20px;font-weight:800;color:var(--ink);transition:.18s;letter-spacing:.3px;position:relative}
+.opt:hover{border-color:#FFD2C2;transform:translateY(-1px);box-shadow:var(--sh-lift)}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--mint);background:rgba(46,196,182,.1);color:var(--mint-deep)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,90,90,.08);color:#D63B3B}
+.opt.dim{opacity:.5}
+.opt[disabled]{pointer-events:none}
+
+/* 数字卡 */
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv>div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:9px 8px;text-align:center}
+.kv b{display:block;font-size:20px;font-weight:800;color:var(--brand-deep);letter-spacing:.3px}
+.kv span{display:block;font-size:11px;font-weight:700;color:var(--ink-4);margin-top:3px}
+
+/* 公式卡 */
+.fx{background:linear-gradient(180deg,#FFF8F4,#FFFDFC);border:1px solid #FFD9CB;border-radius:18px;
+  padding:13px 14px;text-align:center;box-shadow:0 16px 30px -26px rgba(255,122,89,.9)}
+.fx .big{font-size:20px;font-weight:800;color:var(--brand-deep);letter-spacing:.5px;line-height:1.6}
+.fx .big .v{color:var(--violet)}
+.fx .big .g{color:var(--mint-deep)}
+.fx .sml{font-size:12px;font-weight:700;color:var(--ink-3);margin-top:6px;line-height:1.6}
+.fx.hi{box-shadow:0 20px 36px -22px rgba(255,122,89,1);transform:translateY(-1px)}
+
+/* 滑杆 */
+.slider{width:100%;-webkit-appearance:none;height:8px;border-radius:99px;background:#EDE6F8;outline:none;margin:6px 0}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(255,122,89,.9);cursor:pointer}
+.slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:pointer}
+
+/* 模式切换 */
+.seg{display:flex;padding:3px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:var(--r-pill)}
+.seg button{flex:1 1 0;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-3);
+  padding:7px 6px;border-radius:var(--r-pill);cursor:pointer;transition:.18s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* 滑杆行 */
+.sldrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sldrow .lb{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-3);width:16px}
+.sldrow .vv{flex:0 0 auto;font-size:13px;font-weight:800;width:30px;text-align:center}
+.sldrow .vv.a{color:var(--brand-deep)}
+.sldrow .vv.b{color:var(--mint-deep)}
+.sldrow .ut{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--ink-4)}
+.sldrow .slider{flex:1 1 auto;margin:0}
+
+/* 反馈 */
+.fb{border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.65;border:1px solid transparent}
+.fb.ok{background:rgba(46,196,182,.12);border-color:#BFEDE7;color:var(--mint-deep)}
+.fb.no{background:rgba(255,90,90,.09);border-color:#FFD2D2;color:#C93A3A}
+.fb b{font-weight:800}
+.fb .fbh{font-size:13.5px;font-weight:800;margin-bottom:5px;letter-spacing:.2px}
+.fb .fbl{display:flex;gap:7px;font-weight:600;line-height:1.68;margin-top:5px;align-items:flex-start}
+.fb .fbl i{flex:0 0 auto;font-style:normal;font-weight:800;font-size:10.5px;line-height:18px;
+  padding:0 6px;border-radius:6px;background:rgba(255,255,255,.85);white-space:nowrap;margin-top:1px}
+.fb.no .fbl i{color:#C93A3A}
+.fb.ok .fbl i{color:var(--mint-deep)}
+
+/* 错题本 */
+.wlist{display:flex;flex-direction:column;gap:9px}
+.witem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.witem .q{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.witem .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.2px}
+.chip.no{background:rgba(255,90,90,.12);color:#C93A3A}
+.chip.ok{background:rgba(46,196,182,.14);color:var(--mint-deep)}
+.chip.tag{background:#EFEAFB;color:var(--violet)}
+.witem .why{font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.6;margin-top:7px;
+  padding-top:7px;border-top:1px dashed var(--line)}
+
+/* 空态 */
+.empty{text-align:center;padding:26px 10px;color:var(--ink-4)}
+.empty .ico{font-size:30px;line-height:1;margin-bottom:10px}
+.empty b{display:block;font-size:13.5px;color:var(--ink-2);margin-bottom:5px}
+.empty span{font-size:11.5px;font-weight:600;line-height:1.6}
+
+/* 单位卡 */
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.unit .sq{width:26px;height:26px;margin:0 auto 6px;border-radius:5px;background:var(--brand);
+  box-shadow:0 4px 10px -4px rgba(255,122,89,.9)}
+.unit .sq.m{background:var(--mint);box-shadow:0 4px 10px -4px rgba(46,196,182,.9)}
+.unit .sq.v{background:var(--violet-2);box-shadow:0 4px 10px -4px rgba(122,99,238,.9)}
+.unit b{display:block;font-size:12px;font-weight:800}
+.unit span{display:block;font-size:10px;font-weight:700;color:var(--ink-4);margin-top:2px}
+
+.spark{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;
+  animation:sparkfly .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+.toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);background:rgba(47,42,61,.94);
+  color:#fff;font-size:14px;font-weight:700;padding:11px 22px;border-radius:999px;z-index:1000;
+  box-shadow:0 18px 40px -16px rgba(47,42,61,.7);animation:toastin .22s ease;max-width:80vw;text-align:center}
+@keyframes toastin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+
+.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}44%{transform:translateX(6px)}66%{transform:translateX(-4px)}88%{transform:translateX(3px)}}
+
+@media(max-width:1280px){
+  .panel{width:356px}
+  .tab{font-size:12px;padding:7px 8px}
+  .title{font-size:19px}
+  .goal{display:none}
+}
+@media(max-width:980px){
+  .main{flex-direction:column}
+  .panel{width:auto;flex:0 0 auto;max-height:48%}
+  .stagehint{font-size:11px;padding:6px 11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="title">铺地毯 · 认识面积<small>三年级下册 · 面积的意义与长方形面积</small></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-m="1">① 谁的地大</button>
+      <button class="tab" data-m="2">② 铺满它</button>
+      <button class="tab" data-m="3">③ 数出面积</button>
+      <button class="tab" data-m="4">④ 换种砖</button>
+      <button class="tab" data-m="5">⑤ 闯三关</button>
+      <button class="tab" data-m="6">⑥ 错题本</button>
+      <button class="tab" data-m="7">⑦ 小结</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="stagehint" id="stagehint"></div>
+    </div>
+    <div class="panel"><div class="panel-body" id="panelBody"></div></div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   0. 基础工具
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+const PAL={
+  carpet:'#FF8A6C', brand:'#FF7A59', brandDeep:'#E2653F',
+  mint:'#2EC4B6', mintDeep:'#0E8A7E', violet:'#7A63EE', violetDeep:'#6A4EF0',
+  ink:'#2F2A3D', ink2:'#5F5876', ink3:'#8B83A2', ink4:'#A49CB8',
+  line:'#E9E1F5', bad:'#FF5A5A'
+};
+
+function rr(x,y,w,h,r){
+  const c=CV.ctx;
+  c.beginPath();
+  if(c.roundRect){ c.roundRect(x,y,w,h,r); }
+  else{
+    r=Math.min(r,w/2,h/2);
+    c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+  }
+}
+function txt(s,x,y,o){
+  o=o||{}; const c=CV.ctx;
+  c.save();
+  c.font=(o.w||800)+' '+(o.s||14)+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+  c.textAlign=o.al||'center'; c.textBaseline=o.bl||'middle';
+  c.fillStyle=o.c||PAL.ink;
+  c.fillText(s,x,y);
+  c.restore();
+}
+function pill(s,x,y,o){
+  o=o||{}; const c=CV.ctx; const fs=o.s||12;
+  c.save();
+  c.font=(o.w||800)+' '+fs+'px "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif';
+  const m=c.measureText(s).width, px=o.px||11, py=o.py||5;
+  const w=m+px*2, h=fs+py*2, r=h/2;
+  let bx = (o.al==='left') ? x : x-w/2;
+  let by = (o.bl==='top') ? y : y-h/2;
+  rr(bx,by,w,h,r);
+  c.fillStyle=o.bg||'#fff'; c.fill();
+  if(o.bd){ c.strokeStyle=o.bd; c.lineWidth=o.lw||1; c.stroke(); }
+  c.fillStyle=o.c||PAL.ink; c.textAlign='center'; c.textBaseline='middle';
+  c.fillText(s,bx+w/2,by+h/2+.5);
+  c.restore();
+  return {w:w,h:h,x:bx,y:by};
+}
+
+/* --- 音效（Web Audio 合成，零外链） --- */
+let AC=null;
+function ac(){
+  if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+function tone(freq,dur,type,vol,delay){
+  const c=ac(); if(!c) return;
+  const t0=c.currentTime+(delay||0);
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol==null?0.16:vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,t0+(dur||0.18));
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+(dur||0.18)+0.03);
+}
+function sndOk(){ tone(784,.16,'sine',.15,0); tone(1046,.2,'sine',.13,.09); tone(1318,.26,'sine',.11,.18); }
+function sndNo(){ tone(300,.16,'triangle',.15,0); tone(220,.24,'triangle',.12,.11); }
+function sndTick(){ tone(1150,.05,'sine',.05,0); }
+
+function confetti(x,y){
+  const colors=[PAL.brand,PAL.mint,PAL.violet,'#FFD166','#FF9F1C'];
+  const rect=CV.cv.getBoundingClientRect();
+  const cx=(x==null?CV.w/2:x), cy=(y==null?CV.h*0.42:y);
+  for(let i=0;i<24;i++){
+    const d=document.createElement('i');
+    d.className='spark';
+    d.style.left=(rect.left+cx)+'px'; d.style.top=(rect.top+cy)+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty('--dx',(Math.random()*2-1)*300+'px');
+    d.style.setProperty('--dy',(Math.random()*-1.15-0.3)*300+'px');
+    d.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(d);
+    setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },1050);
+  }
+}
+let toastTimer=null;
+function toast(msg){
+  const old=document.querySelector('.toast');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  const d=document.createElement('div');
+  d.className='toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },2300);
+}
+
+/* =========================================================================
+   1. 画布（铁律：initCanvas 必须在任何 canvas 监听之前调用）
+   ========================================================================= */
+const CV={cv:null,ctx:null,w:0,h:0,dpr:1};
+
+function resizeCanvas(){
+  const r=CV.cv.getBoundingClientRect();
+  const w=Math.round(r.width), h=Math.round(r.height);
+  if(w===CV.w && h===CV.h) return;            /* 尺寸真变了才重排，避免无谓状态抖动 */
+  CV.dpr=Math.min(window.devicePixelRatio||1,2);
+  CV.w=w; CV.h=h;
+  CV.cv.width=Math.round(w*CV.dpr);
+  CV.cv.height=Math.round(h*CV.dpr);
+  CV.ctx.setTransform(CV.dpr,0,0,CV.dpr,0,0);
+}
+
+/* =========================================================================
+   2. 配置区（内容复用：换课题只改这里 + 题库）
+   ========================================================================= */
+const CFG={
+  /* 主练习地面：单位名、长、宽 */
+  floor:{ w:6, h:4, unit:'分米', unitArea:'平方分米' },
+  /* 换砖实验的三种规格 [宽,高] */
+  bricks:[ {w:1,h:1,label:'1×1 小方砖',color:PAL.carpet,name:'方砖'},
+           {w:2,h:1,label:'2×1 长条砖',color:PAL.violet,name:'长条'},
+           {w:2,h:2,label:'2×2 大方砖',color:PAL.mint,name:'方砖'} ],
+  /* 导入页两块地面 */
+  intro:[ {w:6,h:2,name:'小熊',color:PAL.carpet},
+          {w:5,h:3,name:'小兔',color:PAL.mint} ]
+};
+
+/* =========================================================================
+   3. 全局状态（全部按「格子索引」存，天然抗 resize）
+   ========================================================================= */
+const ST={
+  1:{step:0, anim:0},
+  2:{w:CFG.floor.w, h:CFG.floor.h, placed:new Set(), drag:null, hover:null, done:false, flash:0},
+  3:{w:CFG.floor.w, h:CFG.floor.h, step:0, scan:null, hitRow:-1, hitCol:-1},
+  4:{w:CFG.floor.w, h:CFG.floor.h, bi:0, reveal:0, dur:1.4},
+  5:{lv:1, qi:0, q:null, done:false, pick:null, mode:'demo', right:0, total:0, lockTimer:null},
+  6:{},
+  7:{}
+};
+const WRONG=[];      /* 错题本 */
+let cur=1;
+
+/* =========================================================================
+   4. 模块一：谁的地大
+   ========================================================================= */
+function L1(){
+  const [A,B]=CFG.intro;
+  const gap=Math.max(36,CV.w*0.055);
+  const cs=Math.max(14,Math.min((CV.w-100-gap)/(A.w+B.w), (CV.h-200)/Math.max(A.h,B.h)));
+  const totalW=A.w*cs+gap+B.w*cs;
+  const x0=(CV.w-totalW)/2;
+  const maxH=Math.max(A.h,B.h)*cs;
+  const baseY=(CV.h+maxH)/2-10;                 /* 让最高的地面垂直居中 */
+  const ax=x0, ay=baseY-A.h*cs;
+  const bx=x0+A.w*cs+gap, by=baseY-B.h*cs;
+  return {cs,ax,ay,bx,by,baseY};
+}
+const MOD={};
+
+MOD[1]={
+  hint:'两块地面形状不同，哪块更大？',
+  goal:'用「叠一叠」「铺一铺」比出大小',
+  panel(){
+    const s=ST[1];
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">小熊和小兔都想换地毯，<b>谁的地面更大</b>？</h2>
+    <p class="p">左边是 ${CFG.intro[0].w}×${CFG.intro[0].h} 的长条，右边是 ${CFG.intro[1].w}×${CFG.intro[1].h} 的方块。一个更长、一个更宽，<em>光看比不出来</em>。</p>
+    <div class="steps">
+      <div class="step ${s.step>=1?'ok':'on'}"><div class="n">${s.step>=1?'✓':'1'}</div><div class="tx">看一看：形状不一样，怎么办？</div></div>
+      <div class="step ${s.step>=2?'ok':(s.step>=1?'on':'')}"><div class="n">${s.step>=2?'✓':'2'}</div><div class="tx">叠一叠：把两块叠在一起比</div></div>
+      <div class="step ${s.step>=2?'on':''}"><div class="n">3</div><div class="tx">铺一铺：铺满同样大的小方块再数</div></div>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-main" id="b1a" ${s.step>=1?'disabled':''}>叠一叠</button>
+      <button class="btn btn-mint" id="b1b" ${s.step>=2?'disabled':''}>铺小方块</button>
+    </div>
+    ${s.step>=1?`<div class="card tint"><p class="p"><b>叠起来发现：</b>小熊的向右多出一条，小兔的向上多出一块 —— <em>还是比不出来</em>。大小差不多的图形，光靠眼睛和重叠都不行。</p></div>`:''}
+    ${s.step>=2?`<div class="card mint"><p class="p"><b>换成同样大的小方块铺满：</b><br>
+      小熊 6 × 2 = <em>12 块</em>　｜　小兔 5 × 3 = <em>15 块</em><br>
+      块数多的地面就大 → <em>小兔的房间更大</em>。</p></div>
+      <p class="tiny">这就是「面积」：一个面的大小。用同样大的方块铺满，数一数就知道谁大。</p>`:''}
+    <div class="card">
+      <p class="p"><b>这节课的三件事</b><br>
+      ① 知道什么是一个面的<em>大小</em>（面积）<br>
+      ② 会用<em>铺满数块</em>的办法比大小<br>
+      ③ 推出 <span class="k">长 × 宽</span> 求面积</p>
+    </div>`;
+  },
+  bind(){
+    const a=$('b1a'), b=$('b1b');
+    if(a&&!a.disabled) a.onclick=()=>{ sndTick(); ST[1].step=1; ST[1].anim=0; render(1); };
+    if(b) b.onclick=()=>{ sndOk(); ST[1].step=2; ST[1].anim=0; markDone(1); render(1); };
+  },
+  tick(dt){
+    const s=ST[1];
+    /* step1 叠过去，step2 退回来（铺方块时要能看清两块各自的样子） */
+    const want = s.step===1 ? 1 : 0;
+    if(s.anim<want) s.anim=Math.min(want,s.anim+dt*2.2);
+    else if(s.anim>want) s.anim=Math.max(want,s.anim-dt*3.0);
+  },
+  draw(){
+    const s=ST[1], L=L1(), c=CV.ctx;
+    const [A,B]=CFG.intro;
+    const e=easeIO(s.anim);
+
+    /* 目标位置：与 B 的左下角对齐 */
+    const tgtX=L.bx, tgtY=L.baseY-A.h*L.cs;
+    const ax=lerp(L.ax,tgtX,e), ay=lerp(L.ay,tgtY,e);
+
+    const paintA=()=>{
+      c.save();
+      c.globalAlpha=1;
+      c.shadowColor='rgba(60,40,96,.26)'; c.shadowBlur=26; c.shadowOffsetY=14;
+      rr(ax,ay,A.w*L.cs,A.h*L.cs,10); c.fillStyle=A.color; c.fill();
+      c.restore();
+    };
+    const paintB=(al)=>{
+      c.save();
+      c.globalAlpha=al;
+      c.shadowColor='rgba(60,40,96,.26)'; c.shadowBlur=26; c.shadowOffsetY=14;
+      rr(L.bx,L.by,B.w*L.cs,B.h*L.cs,10); c.fillStyle=B.color; c.fill();
+      c.restore();
+    };
+    if(e>0.02){
+      paintA(); paintB(0.92);
+      /* 小熊地面的边界用白色虚线画出来，被盖住的那部分才看得见 */
+      c.save();
+      c.setLineDash([9,7]); c.strokeStyle='rgba(255,255,255,.92)'; c.lineWidth=2.5;
+      rr(ax,ay,A.w*L.cs,A.h*L.cs,10); c.stroke();
+      c.restore();
+      c.save();
+      c.strokeStyle='rgba(255,255,255,.95)'; c.lineWidth=2.5;
+      rr(L.bx,L.by,B.w*L.cs,B.h*L.cs,10); c.stroke();
+      c.restore();
+    }else{
+      paintA(); paintB(1);
+    }
+
+    /* 铺好小方块后：画格线 + 计数 */
+    if(s.step>=2){
+      drawGridLines(ax,ay,A.w,A.h,L.cs,'rgba(255,255,255,.55)');
+      drawGridLines(L.bx,L.by,B.w,B.h,L.cs,'rgba(255,255,255,.55)');
+    }
+
+    /* 名称 */
+    if(s.step<1){
+      pill(A.name+'的地面', ax+A.w*L.cs/2, ay-22, {bg:'#fff',bd:PAL.line,c:PAL.brandDeep});
+      pill(B.name+'的地面', L.bx+B.w*L.cs/2, L.by-22, {bg:'#fff',bd:PAL.line,c:PAL.mintDeep});
+    }
+    if(s.step>=2){
+      pill(A.w+'×'+A.h+' = 12 块', ax+A.w*L.cs/2, ay-26, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:13.5,px:13,py:6});
+      pill(B.w+'×'+B.h+' = 15 块', L.bx+B.w*L.cs/2, L.by-26, {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13.5,px:13,py:6});
+      txt('小兔的大', CV.w/2, L.baseY+52, {s:18,c:PAL.mintDeep});
+    }else if(s.step>=1){
+      txt('白虚线是小熊地面的边 —— 右边多一条，上面少一行', CV.w/2, L.baseY+46, {s:13,c:PAL.ink3});
+    }else{
+      txt('两种情况看着差不多，怎么比？', CV.w/2, L.baseY+46, {s:13,c:PAL.ink3});
+    }
+  }
+};
+
+function drawGridLines(x,y,w,h,cs,color){
+  const c=CV.ctx;
+  c.save(); c.strokeStyle=color||'rgba(255,255,255,.5)'; c.lineWidth=1.4;
+  for(let i=1;i<w;i++){ c.beginPath(); c.moveTo(x+i*cs,y); c.lineTo(x+i*cs,y+h*cs); c.stroke(); }
+  for(let j=1;j<h;j++){ c.beginPath(); c.moveTo(x,y+j*cs); c.lineTo(x+w*cs,y+j*cs); c.stroke(); }
+  c.restore();
+}
+/* 一格地毯：实色 + 顶部柔光（用渐变，避免出现一条横向接缝） */
+function fillCell(x,y,cs,color){
+  const c=CV.ctx;
+  c.fillStyle=color;
+  c.fillRect(x+1,y+1,cs-2,cs-2);
+  const g=c.createLinearGradient(0,y+1,0,y+cs*0.78);
+  g.addColorStop(0,'rgba(255,255,255,.22)');
+  g.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=g;
+  c.fillRect(x+1,y+1,cs-2,cs*0.78);
+}
+
+/* =========================================================================
+   5. 模块二：铺满它（拖拽 + 点击，双通道操作）
+   ========================================================================= */
+function L2(){
+  const s=ST[2];
+  const gapG=Math.max(46, CV.w*0.05);
+  let cs=(CV.w-90-gapG)/(s.w+0.85);
+  cs=Math.min(cs,(CV.h-190)/s.h);
+  cs=clamp(cs,16,132);
+  const pileW=clamp(cs*0.85,56,120);
+  const fw=s.w*cs, fh=s.h*cs;
+  const groupW=fw+gapG+pileW;
+  const gx=Math.max(24,(CV.w-groupW)/2);
+  const x0=gx;
+  const y0=(CV.h-fh)/2+10;
+  const pileX=x0+fw+gapG;
+  const pileY=y0+fh/2-pileW*0.72;
+  return {cs,x0,y0,fw,fh,pileX,pileY,pileW};
+}
+function cellHit2(p,L){
+  const s=ST[2];
+  const i=Math.floor((p.x-L.x0)/L.cs), j=Math.floor((p.y-L.y0)/L.cs);
+  if(i<0||j<0||i>=s.w||j>=s.h) return null;
+  return {i,j,k:i+','+j};
+}
+function hitPile(p,L){
+  return p.x>L.pileX-14 && p.x<L.pileX+L.pileW+14 && p.y>L.pileY-14 && p.y<L.pileY+L.pileW*1.9;
+}
+function count2(){ return ST[2].placed.size; }
+
+MOD[2]={
+  hint:'把右边的小方块拖到地面里，或者直接点格子',
+  goal:'把地面铺满，看看要几块',
+  panel(){
+    const s=ST[2], n=count2(), tot=s.w*s.h, left=tot-n;
+    const pct=Math.round(n/tot*100);
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">给地面铺上 <b>1 分米 × 1 分米</b> 的小地毯</h2>
+    <div class="kv">
+      <div><b>${n}</b><span>已铺块数</span></div>
+      <div><b>${left}</b><span>还差块数</span></div>
+      <div><b>${pct}%</b><span>铺满进度</span></div>
+    </div>
+    <div class="card ${s.done?'mint':''}">
+      <p class="p">${s.done
+        ? `<b>铺满了！</b>这块地面一共铺了 <em>${tot}</em> 块，每块是 1 平方分米，所以地面的面积是 <em>${tot} 平方分米</em>。`
+        : `<b>铺满的两个要求：</b><br>① 不留<b>空隙</b>　② 不<b>重叠</b><br>点错了一块？再点它一下就能拿走。`}</p>
+    </div>
+    <div class="row">
+      <span class="tiny" style="margin:0;flex:0 0 auto">换个地面：</span>
+      ${[[4,3],[6,4],[5,5]].map(([a,b])=>
+        `<button class="btn btn-sm ${(s.w===a&&s.h===b)?'btn-main':''}" data-floor="${a},${b}">${a}×${b}</button>`).join('')}
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b2row">帮我铺一行</button>
+      <button class="btn btn-sm" id="b2all">全部铺满</button>
+      <button class="btn btn-sm" id="b2clr" style="color:#C93A3A">清空</button>
+    </div>
+    ${s.done?`<div class="fx hi"><div class="big">${s.w} × ${s.h} = <span class="v">${tot}</span></div>
+      <div class="sml">铺满的块数，就是面积的数值</div></div>`:`<p class="tiny">提示：铺满后才能看出「一行几块、一共几行」。</p>`}`;
+  },
+  bind(){
+    const s=ST[2];
+    const r=$('b2row'), a=$('b2all'), c=$('b2clr');
+    document.querySelectorAll('[data-floor]').forEach(b=>{
+      b.onclick=()=>{
+        const [w,h]=b.dataset.floor.split(',').map(Number);
+        s.w=w; s.h=h; s.placed.clear(); s.done=false; s.drag=null; s.hover=null;
+        sndTick(); render(2);
+      };
+    });
+    if(r) r.onclick=()=>{
+      /* 找第一个没铺满的行，把它补满 */
+      for(let j=0;j<s.h;j++){
+        let miss=false;
+        for(let i=0;i<s.w;i++) if(!s.placed.has(i+','+j)) { miss=true; break; }
+        if(miss){
+          for(let i=0;i<s.w;i++) s.placed.add(i+','+j);
+          sndTick(); checkFinish2(); render(2); return;
+        }
+      }
+      toast('每一行都已经铺满了');
+    };
+    if(a) a.onclick=()=>{
+      for(let j=0;j<s.h;j++) for(let i=0;i<s.w;i++) s.placed.add(i+','+j);
+      sndOk(); checkFinish2(); render(2);
+    };
+    if(c) c.onclick=()=>{ s.placed.clear(); s.done=false; sndTick(); render(2); };
+  },
+  tick(dt){ if(ST[2].flash>0) ST[2].flash=Math.max(0,ST[2].flash-dt*1.6); },
+  draw(){
+    const s=ST[2], L=L2(), c=CV.ctx;
+
+    /* 地面底板 */
+    c.save();
+    c.shadowColor='rgba(60,40,96,.16)'; c.shadowBlur=26; c.shadowOffsetY=12;
+    rr(L.x0-10,L.y0-10,L.fw+20,L.fh+20,20); c.fillStyle='#fff'; c.fill();
+    c.restore();
+
+    /* 待铺格的虚线 */
+    c.save();
+    c.strokeStyle='rgba(255,122,89,.30)'; c.lineWidth=1.2; c.setLineDash([5,5]);
+    for(let j=0;j<s.h;j++) for(let i=0;i<s.w;i++){
+      if(s.placed.has(i+','+j)) continue;
+      rr(L.x0+i*L.cs+3.5, L.y0+j*L.cs+3.5, L.cs-7, L.cs-7, 7); c.stroke();
+    }
+    c.restore();
+
+    /* 已铺格 */
+    for(const k of s.placed){
+      const [i,j]=k.split(',').map(Number);
+      fillCell(L.x0+i*L.cs, L.y0+j*L.cs, L.cs, PAL.carpet);
+    }
+
+    /* hover 预览 */
+    if(s.hover && !s.placed.has(s.hover) && !s.drag){
+      const [i,j]=s.hover.split(',').map(Number);
+      c.fillStyle='rgba(106,78,240,.14)';
+      c.fillRect(L.x0+i*L.cs+1, L.y0+j*L.cs+1, L.cs-2, L.cs-2);
+    }
+
+    /* 地毯堆 */
+    const pw=L.pileW;
+    for(let k=2;k>=0;k--){
+      c.save();
+      c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=14; c.shadowOffsetY=7;
+      rr(L.pileX+k*7, L.pileY+k*7, pw, pw, 9);
+      c.fillStyle=k===0?PAL.carpet:'#FFB9A6'; c.fill();
+      c.restore();
+      if(k===0){
+        c.fillStyle='rgba(255,255,255,.16)';
+        rr(L.pileX, L.pileY, pw, pw*0.42, 9); c.fill();
+      }
+    }
+    pill('拖我铺', L.pileX+pw/2+7, L.pileY+pw+30, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:12});
+
+    /* 拖拽幽灵 */
+    if(s.drag){
+      const gx=s.drag.x-L.cs/2, gy=s.drag.y-L.cs/2;
+      c.save();
+      c.shadowColor='rgba(60,40,96,.34)'; c.shadowBlur=22; c.shadowOffsetY=10;
+      rr(gx,gy,L.cs,L.cs,7); c.fillStyle=PAL.carpet; c.fill();
+      c.restore();
+      if(s.hover && !s.placed.has(s.hover)){
+        const [i,j]=s.hover.split(',').map(Number);
+        c.strokeStyle=PAL.mint; c.lineWidth=3; c.setLineDash([]);
+        rr(L.x0+i*L.cs+2, L.y0+j*L.cs+2, L.cs-4, L.cs-4, 7); c.stroke();
+      }
+    }
+
+    /* 顶部进度条 */
+    const n=count2(), tot=s.w*s.h;
+    const bw=Math.min(240,CV.w*0.3), bx=32, by=30;
+    c.fillStyle='rgba(233,225,245,.9)'; rr(bx,by,bw,12,6); c.fill();
+    c.fillStyle=s.done?PAL.mint:PAL.brand; rr(bx,by,Math.max(12,bw*n/tot),12,6); c.fill();
+    txt('已铺 '+n+' / '+tot, bx+bw+58, by+6, {s:12.5,c:PAL.ink2});
+
+    /* 完成态提示 */
+    if(s.done){
+      const pulse=1+Math.sin(performance.now()/380)*0.03;
+      c.save(); c.translate(CV.w/2,L.y0-42); c.scale(pulse,pulse);
+      pill('铺满 '+tot+' 块！', 0,0,{bg:PAL.mint,c:'#fff',s:15,px:18,py:8});
+      c.restore();
+    }
+  }
+};
+
+function checkFinish2(){
+  const s=ST[2];
+  if(!s.done && s.placed.size===s.w*s.h){
+    s.done=true; s.flash=1;
+    sndOk(); confetti();
+    markDone(2);
+    render(2);
+    toast('铺满了！一共 '+s.w*s.h+' 块');
+  }
+}
+
+/* =========================================================================
+   6. 模块三：数出面积（行列 → 公式）
+   ========================================================================= */
+function L3(){
+  const s=ST[3];
+  const cs=Math.max(18, Math.min((CV.w-176)/s.w, (CV.h-196)/s.h));
+  const fw=s.w*cs, fh=s.h*cs;
+  return {cs, x0:(CV.w-fw)/2, y0:(CV.h-fh-96)/2+38, fw, fh};
+}
+
+MOD[3]={
+  hint:'先横着数一行，再竖着数几行',
+  goal:'从「数出来」走到「算出来」',
+  panel(){
+    const s=ST[3], w=s.w, h=s.h, area=w*h;
+    const U=CFG.floor.unit, UA=CFG.floor.unitArea;
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">不用一块块数，<b>也能知道面积</b></h2>
+    <div class="steps">
+      <div class="step ${s.step>=1?'ok':'on'}"><div class="n">${s.step>=1?'✓':'1'}</div><div class="tx">横着数：一行铺几块？</div></div>
+      <div class="step ${s.step>=2?'ok':(s.step>=1?'on':'')}"><div class="n">${s.step>=2?'✓':'2'}</div><div class="tx">竖着数：一共几行？</div></div>
+      <div class="step ${s.step>=3?'ok':(s.step>=2?'on':'')}"><div class="n">${s.step>=3?'✓':'3'}</div><div class="tx">乘起来：每行的块数 × 行数</div></div>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b3a" ${s.step>=1?'disabled':''}>横着数</button>
+      <button class="btn btn-sm" id="b3b" ${s.step>=2?'disabled':''}>竖着数</button>
+      <button class="btn btn-main btn-sm" id="b3c" ${s.step>=3?'disabled':''}>算一算</button>
+    </div>
+    ${s.step>=3?`
+      <div class="fx hi">
+        <div class="big"><span class="v">${w}</span> × <span class="g">${h}</span> = ${area}</div>
+        <div class="sml">长 ${w} ${U} × 宽 ${h} ${U} = 面积 ${area} ${UA}</div>
+      </div>
+      <div class="card tint"><p class="p"><b>为什么可以相乘？</b><br>
+        每行有 ${w} 块，一共 ${h} 行，就是 <em>${w} 个 ${h}</em> 相加，
+        用乘法算最快：<em>${w} × ${h} = ${area}</em>。</p></div>`:''}
+    <div class="card vio">
+      <p class="p"><b>改一改长和宽，面积会怎么变？</b></p>
+      <div class="sldrow">
+        <span class="lb">长</span>
+        <input class="slider" type="range" min="2" max="9" step="1" value="${w}" id="sl">
+        <b class="vv a" id="vw">${w}</b><span class="ut">${U}</span>
+      </div>
+      <div class="sldrow">
+        <span class="lb">宽</span>
+        <input class="slider" type="range" min="2" max="7" step="1" value="${h}" id="sh">
+        <b class="vv b" id="vh">${h}</b><span class="ut">${U}</span>
+      </div>
+      <p class="tiny" style="margin:6px 0 0">拖动滑块 → 画布上的格子实时重排。</p>
+    </div>`;
+  },
+  bind(){
+    const s=ST[3];
+    const a=$('b3a'), b=$('b3b'), c=$('b3c');
+    if(a) a.onclick=()=>{ s.step=1; s.scan={kind:'row', t:0, n:0}; sndTick(); render(3); };
+    if(b) b.onclick=()=>{ s.step=2; s.scan={kind:'col', t:0, n:0}; sndTick(); render(3); };
+    if(c){
+      c.onclick=()=>{
+        s.step=3; sndOk(); confetti(); markDone(3); render(3);
+      };
+    }
+    const sl=$('sl'), sh=$('sh');
+    if(sl){
+      sl.oninput=()=>{ s.w=+sl.value; s.step=0; s.scan=null; $('vw').textContent=s.w; };
+      sl.onchange=()=>{ render(3); };
+    }
+    if(sh){
+      sh.oninput=()=>{ s.h=+sh.value; s.step=0; s.scan=null; $('vh').textContent=s.h; };
+      sh.onchange=()=>{ render(3); };
+    }
+  },
+  tick(dt){
+    const s=ST[3];
+    if(s.scan){
+      s.scan.t+=dt;
+      const step=0.085;
+      const want=Math.min(s.scan.kind==='row'?s.w:s.h, Math.floor(s.scan.t/step));
+      if(want>s.scan.n){ s.scan.n=want; sndTick(); }
+      if(s.scan.n>=(s.scan.kind==='row'?s.w:s.h) && s.scan.t>step*(s.scan.kind==='row'?s.w:s.h)+0.35){
+        s.scan=null;
+      }
+    }
+  },
+  draw(){
+    const s=ST[3], L=L3(), c=CV.ctx, U=CFG.floor.unit;
+    const w=s.w, h=s.h;
+
+    /* 底板 */
+    c.save();
+    c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=26; c.shadowOffsetY=12;
+    rr(L.x0-10,L.y0-10,L.fw+20,L.fh+20,20); c.fillStyle='#fff'; c.fill();
+    c.restore();
+
+    /* 已铺满的格子 */
+    for(let j=0;j<h;j++) for(let i=0;i<w;i++){
+      const x=L.x0+i*L.cs, y=L.y0+j*L.cs;
+      let fill=PAL.carpet, dim=false;
+      if(s.scan && s.scan.kind==='row'){
+        if(j===0 && i<s.scan.n) fill=PAL.mint;
+        else dim=true;
+      }
+      if(s.scan && s.scan.kind==='col'){
+        if(j<s.scan.n) fill=PAL.violet;
+        else dim=true;
+      }
+      c.globalAlpha = dim?0.38:1;
+      fillCell(x,y,L.cs,fill);
+      c.globalAlpha=1;
+    }
+
+    /* 序号（step>=3 时标数字，帮助学生核对） */
+    if(s.step>=3 && L.cs>=34){
+      for(let j=0;j<h;j++) for(let i=0;i<w;i++){
+        txt(String(j*w+i+1), L.x0+i*L.cs+L.cs/2, L.y0+j*L.cs+L.cs/2, {s:Math.min(14,L.cs*0.30),c:'rgba(255,255,255,.95)'});
+      }
+    }
+
+    /* 长宽标注 */
+    dimLabel(L.x0, L.y0+L.fh+30, L.fw, '长 '+w+' '+U, PAL.brandDeep);
+    dimLabelV(L.x0-34, L.y0, L.fh, '宽 '+h+' '+U, PAL.mintDeep);
+
+    /* 扫描计数气泡 */
+    if(s.scan && s.scan.kind==='row' && s.scan.n>0){
+      pill('1 行 '+s.scan.n+' 块', L.x0+L.fw/2, L.y0-30, {bg:PAL.mint,c:'#fff',s:14,px:16,py:7});
+    }else if(s.scan && s.scan.kind==='col' && s.scan.n>0){
+      pill('数到第 '+s.scan.n+' 行', L.x0-56, L.y0+L.fh*0.5, {bg:PAL.violet,c:'#fff',s:13.5,px:14,py:7});
+    }else if(s.step===1 && !s.scan){
+      pill('一行 '+w+' 块', L.x0+L.fw/2, L.y0-30, {bg:'#fff',bd:'#BFEDE7',c:PAL.mintDeep,s:13.5});
+    }else if(s.step===2 && !s.scan){
+      pill('一共 '+h+' 行', L.x0-56, L.y0+L.fh*0.5, {bg:'#fff',bd:'#DCD5FB',c:PAL.violetDeep,s:13});
+    }
+
+    /* 公式 */
+    if(s.step>=3){
+      txt(w+' × '+h+' = '+(w*h), L.x0+L.fw/2, L.y0+L.fh+76, {s:24,c:PAL.brandDeep});
+    }
+  }
+};
+function dimLabel(x,y,width,label,color){
+  const c=CV.ctx;
+  c.save();
+  c.strokeStyle=color; c.lineWidth=1.6; c.globalAlpha=.55;
+  c.beginPath(); c.moveTo(x,y-9); c.lineTo(x,y-4); c.moveTo(x+width,y-9); c.lineTo(x+width,y-4); c.stroke();
+  c.beginPath(); c.moveTo(x+6,y-6.5); c.lineTo(x+width-6,y-6.5); c.stroke();
+  c.globalAlpha=1; c.restore();
+  pill(label, x+width/2, y-6.5, {bg:'#fff',bd:'#FFD9CB',c:color,s:12.5,px:9,py:3});
+}
+function dimLabelV(x,y,height,label,color){
+  const c=CV.ctx;
+  c.save();
+  c.strokeStyle=color; c.lineWidth=1.6; c.globalAlpha=.55;
+  c.beginPath(); c.moveTo(x-4,y); c.lineTo(x-4,y+height); c.stroke();
+  c.globalAlpha=1; c.restore();
+  c.save();
+  c.translate(x-8,y+height/2); c.rotate(-Math.PI/2);
+  pill(label, 0,0,{bg:'#fff',bd:'#BFEDE7',c:color,s:12.5,px:9,py:3});
+  c.restore();
+}
+
+/* =========================================================================
+   7. 模块四：换种砖（块数不同，面积相同 → 为什么要统一单位）
+   ========================================================================= */
+function L4(){
+  const s=ST[4];
+  const cs=Math.max(16, Math.min((CV.w-200)/s.w, (CV.h-190)/s.h));
+  const fw=s.w*cs, fh=s.h*cs;
+  return {cs, x0:(CV.w-fw)/2, y0:(CV.h-fh-56)/2+30, fw, fh};
+}
+MOD[4]={
+  hint:'同一种地面，换不同大小的砖，块数会变',
+  goal:'发现「块数不同，面积没变」',
+  panel(){
+    const s=ST[4], b=CFG.bricks[s.bi];
+    const cols=Math.floor(s.w/b.w), rows=Math.floor(s.h/b.h);
+    const total=cols*rows;
+    const fit = (s.w%b.w===0 && s.h%b.h===0);
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">同一块地面，<b>换个砖再铺一次</b></h2>
+    <div class="row">
+      ${CFG.bricks.map((x,i)=>`<button class="btn btn-sm ${i===s.bi?'btn-main':''}" data-b="${i}">${x.label}</button>`).join('')}
+    </div>
+    <div class="kv">
+      <div><b>${total}</b><span>需要块数</span></div>
+      <div><b>${b.w}×${b.h}</b><span>每块大小</span></div>
+      <div><b>${s.w}×${s.h}</b><span>地面尺寸</span></div>
+    </div>
+    <div class="card ${s.bi===0?'tint':(s.bi===1?'vio':'mint')}">
+      <p class="p">${s.bi===0
+        ? `用 <em>1×1</em> 的小方砖，铺了 <b>${total} 块</b>。每块正好是 1 平方分米，所以能直接数出面积。`
+        : s.bi===1
+        ? `换成 <em>2×1</em> 的长条砖，只要 <b>${total} 块</b>了 —— 因为每块变大了一倍。`
+        : `换成 <em>2×2</em> 的大方砖，只要 <b>${total} 块</b> —— 每块相当于 4 个小方砖。`}
+      </p>
+    </div>
+    <div class="fx">
+      <div class="big">块数变了　<span class="g">面积没变</span></div>
+      <div class="sml">都是 ${s.w*s.h} 个 1×1 那么大</div>
+    </div>
+    <p class="p"><b>所以：</b>要说清楚一个面多大，得先<em>约好用什么砖</em>。全世界约好的三种砖，就是面积单位 👇</p>
+    <div class="units">
+      <div class="unit"><div class="sq" style="width:16px;height:16px"></div><b>平方厘米</b><span>指甲盖</span></div>
+      <div class="unit"><div class="sq m"></div><b>平方分米</b><span>手掌</span></div>
+      <div class="unit"><div class="sq v" style="width:34px;height:34px"></div><b>平方米</b><span>一块地砖</span></div>
+    </div>
+    ${!fit?`<div class="fb no">这种砖铺不满，边上会剩下一条 —— 所以更要统一用小的单位。</div>`:''}
+    <p class="tiny">想一想：如果地面是 5×5，用 2×2 的砖能铺满吗？</p>`;
+  },
+  bind(){
+    document.querySelectorAll('[data-b]').forEach(b=>{
+      b.onclick=()=>{
+        ST[4].bi=+b.dataset.b;
+        ST[4].reveal=0;
+        ST[4].dur=0.55+ (Math.floor(ST[4].w/CFG.bricks[ST[4].bi].w)*Math.floor(ST[4].h/CFG.bricks[ST[4].bi].h))*0.035;
+        sndTick(); render(4);
+      };
+    });
+  },
+  enter(){ if(ST[4].reveal===0){ ST[4].reveal=0.001; } },
+  tick(dt){
+    const s=ST[4];
+    if(s.reveal<1) s.reveal=Math.min(1,s.reveal+dt/s.dur);
+  },
+  draw(){
+    const s=ST[4], L=L4(), c=CV.ctx, b=CFG.bricks[s.bi];
+    const cols=Math.floor(s.w/b.w), rows=Math.floor(s.h/b.h);
+    const total=cols*rows;
+    const shown=Math.ceil(s.reveal*total);
+
+    /* 底板 */
+    c.save();
+    c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=26; c.shadowOffsetY=12;
+    rr(L.x0-10,L.y0-10,L.fw+20,L.fh+20,20); c.fillStyle='#fff'; c.fill();
+    c.restore();
+
+    /* 底纹（未铺部分） */
+    c.fillStyle='#F6F2FC';
+    c.fillRect(L.x0,L.y0,L.fw,L.fh);
+
+    /* 砖 */
+    let k=0;
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
+      if(k>=shown) break;
+      const x=L.x0+i*b.w*L.cs, y=L.y0+j*b.h*L.cs;
+      const wpx=b.w*L.cs-3, hpx=b.h*L.cs-3;
+      c.save();
+      c.shadowColor='rgba(60,40,96,.16)'; c.shadowBlur=8; c.shadowOffsetY=3;
+      rr(x+1.5,y+1.5,wpx,hpx, Math.min(9,L.cs*0.14));
+      c.fillStyle=b.color; c.fill();
+      c.restore();
+      const g=c.createLinearGradient(0,y+1.5,0,y+hpx*0.85);
+      g.addColorStop(0,'rgba(255,255,255,.26)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      rr(x+1.5,y+1.5,wpx,hpx, Math.min(9,L.cs*0.14));
+      c.fillStyle=g; c.fill();
+      k++;
+    }
+
+    /* 剩余未铺提示 */
+    if(shown<total){
+      txt('铺设中… '+shown+' / '+total, L.x0+L.fw/2, L.y0-30, {s:13,c:PAL.ink3});
+    }else{
+      pill('共 '+total+' 块', L.x0+L.fw/2, L.y0-30, {bg:b.color,c:'#fff',s:14,px:16,py:7});
+    }
+
+    /* 说明 */
+    txt('地面 '+s.w+' × '+s.h, L.x0+L.fw/2, L.y0+L.fh+34, {s:13,c:PAL.ink3});
+  }
+};
+
+/* =========================================================================
+   8. 模块五：闯三关（分层练习 + 错因诊断）
+   ========================================================================= */
+const QS=[
+  /* ---- 第一关：数格子 ---- */
+  {lv:1,w:4,h:3,ans:12,q:'这块地毯的面积是多少平方分米？',
+   opts:[[12,''],[7,'7 是长加宽，面积要算「每行几块 × 几行」'],[16,'当成 4×4 了，宽只有 3'],[6,'少算了行数，横着一行一行数']],
+   why:'每行 4 块，一共 3 行，4 × 3 = 12 块 = 12 平方分米。',
+   tag:'漏数行数'},
+  {lv:1,w:5,h:2,ans:10,q:'这块地毯的面积是多少平方分米？',
+   opts:[[10,''],[7,'7 是 5 + 2，那是两条边的长度和'],[14,'14 是周长 2×(5+2)，不是铺满的大小'],[25,'当成 5×5 了，宽只有 2']],
+   why:'5 × 2 = 10 块，面积 10 平方分米。',
+   tag:'周长面积混'},
+  {lv:1,w:3,h:3,ans:9,q:'这块正方形地毯的面积是多少平方分米？',
+   opts:[[9,''],[12,'12 是周长 3×4，那是走一圈的长度'],[6,'6 是 3 + 3，只加了两条边'],[3,'只数了一行，还有两行没数']],
+   why:'每行 3 块，3 行，3 × 3 = 9 块 = 9 平方分米。',
+   tag:'周长面积混'},
+  {lv:1,w:6,h:2,ans:12,q:'这块地毯的面积是多少平方分米？',
+   opts:[[12,''],[8,'8 是 6 + 2，那是两条边的和'],[16,'16 是周长 2×(6+2)'],[18,'多算了 6 块']],
+   why:'6 × 2 = 12 块，面积 12 平方分米。',
+   tag:'周长面积混'},
+
+  /* ---- 第二关：直接算 ---- */
+  {lv:2,w:7,h:4,ans:28,q:'长 7 分米、宽 4 分米的长方形地毯，面积是多少？',unit:'平方分米',
+   opts:[[28,''],[22,'22 是周长 2×(7+4)，那是走一圈的长度'],[11,'11 是 7 + 4，只加了两条边'],[21,'7×3 算错了，宽是 4 不是 3']],
+   why:'长方形面积 = 长 × 宽 = 7 × 4 = 28 平方分米。',
+   tag:'周长面积混'},
+  {lv:2,w:8,h:5,ans:40,q:'长 8 米、宽 5 米的草坪，面积是多少？',unit:'平方米',
+   opts:[[40,''],[26,'26 是周长 2×(8+5)'],[13,'13 是 8 + 5'],[32,'8×4 算错了，宽是 5']],
+   why:'8 × 5 = 40 平方米。',
+   tag:'周长面积混'},
+  {lv:2,w:9,h:3,ans:27,q:'长 9 分米、宽 3 分米的长方形，面积是多少？',unit:'平方分米',
+   opts:[[27,''],[24,'24 是周长 2×(9+3)'],[12,'12 是 9 + 3'],[18,'9×2 算错了，宽是 3']],
+   why:'9 × 3 = 27 平方分米。',
+   tag:'周长面积混'},
+  {lv:2,w:6,h:6,ans:36,q:'边长 6 分米的正方形地毯，面积是多少？',unit:'平方分米',
+   opts:[[36,''],[24,'24 是周长 6×4'],[12,'12 是 6 + 6'],[30,'6×5 算错了']],
+   why:'正方形面积 = 边长 × 边长 = 6 × 6 = 36 平方分米。',
+   tag:'周长面积混'},
+
+  /* ---- 第三关：应用与逆向 ---- */
+  {lv:3,w:6,h:4,ans:6,mode:'back',q:'一块地毯的面积是 24 平方分米，宽是 4 分米。它的长是多少分米？',
+   opts:[[6,''],[20,'20 是 24 − 4，面积不能这样减'],[96,'96 是 24 × 4，方向反了'],[28,'28 是 24 + 4']],
+   why:'面积 = 长 × 宽，所以长 = 面积 ÷ 宽 = 24 ÷ 4 = 6 分米。',
+   tag:'逆向思路'},
+  {lv:3,w:8,h:6,ans:48,mode:'room',q:'教室地面长 8 米、宽 6 米，铺满地毯需要多少平方米？',
+   opts:[[48,''],[28,'28 是周长 2×(8+6)'],[14,'14 是 8 + 6'],[36,'6×6 算错了，长是 8']],
+   why:'8 × 6 = 48 平方米。铺满用面积，不是走一圈的周长。',
+   tag:'周长面积混'},
+  {lv:3,w:5,h:5,ans:25,mode:'square',q:'一块正方形草坪的边长是 5 米，面积是多少平方米？',
+   opts:[[25,''],[20,'20 是周长 5×4'],[10,'10 是 5 + 5'],[15,'5×3 算错了']],
+   why:'5 × 5 = 25 平方米。',
+   tag:'周长面积混'},
+  {lv:3,w:6,h:4,ans:20,mode:'perimeter',q:'长 6 米、宽 4 米的地面，沿四周走一圈是多少米？',
+   opts:[[20,''],[24,'24 是面积 6×4，问的是走一圈'],[10,'10 是 6 + 4，少算了两条边'],[12,'12 是 6×2，只算了长']],
+   why:'走一圈求周长：(6 + 4) × 2 = 20 米。注意：问「铺满」才是面积。',
+   tag:'周长面积混'}
+];
+
+function poolOf(lv){ return QS.filter(q=>q.lv===lv); }
+
+function drawQ(){
+  const s=ST[5], q=s.q; if(!q) return;
+  const L={cs:0,x0:0,y0:0};
+  const c=CV.ctx;
+  const cs=Math.max(16, Math.min((CV.w-200)/q.w, (CV.h-200)/q.h, 130));
+  const fw=q.w*cs, fh=q.h*cs;
+  const x0=(CV.w-fw)/2, y0=(CV.h-fh-56)/2+22;
+
+  c.save();
+  c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=26; c.shadowOffsetY=12;
+  rr(x0-10,y0-10,fw+20,fh+20,20); c.fillStyle='#fff'; c.fill();
+  c.restore();
+
+  if(q.lv===1){
+    /* 数格子：画格线，让他自己数 */
+    for(let j=0;j<q.h;j++) for(let i=0;i<q.w;i++){
+      fillCell(x0+i*cs, y0+j*cs, cs, PAL.carpet);
+    }
+    pill('每格 1 平方分米', x0+fw/2, y0-28, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:12.5});
+  }else{
+    /* 算面积 / 应用：只画轮廓 + 长宽标注 */
+    rr(x0,y0,fw,fh,8);
+    c.fillStyle='rgba(255,122,89,.16)'; c.fill();
+    c.strokeStyle=PAL.brand; c.lineWidth=2.5; c.stroke();
+    const U = q.lv===3 && q.mode==='room' ? '米' : (q.unit==='平方米'?'米':'分米');
+    /* 逆向题不能把「长」写在图上，否则等于给答案 */
+    const labL = q.mode==='back' ? '长 ? ' + U : ('长 '+q.w+' '+U);
+    dimLabel(x0, y0+fh+30, fw, labL, PAL.brandDeep);
+    dimLabelV(x0-34, y0, fh, '宽 '+q.h+' '+U, PAL.mintDeep);
+    if(q.mode==='back'){
+      pill('面积 = '+q.w*q.h+' 平方'+U, x0+fw/2, y0+fh/2, {bg:'#fff',bd:'#FFD9CB',c:PAL.brandDeep,s:14,px:14,py:7});
+    }
+  }
+}
+
+MOD[5]={
+  hint:'选一个答案，答错会告诉你错在哪',
+  goal:'三关各练一题，错了就进错题本',
+  panel(){
+    const s=ST[5];
+    if(!s.q) return '<div class="goal"><i></i><div><span>本屏目标</span>'+this.goal+'</div></div>';
+    const q=s.q;
+    const lvName=['','⭐ 数格子','⭐⭐ 算面积','⭐⭐⭐ 应用'];
+    const U=q.unit||'平方分米';
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" style="flex:1 1 auto">
+        <button class="${s.lv===1?'on':''}" data-lv="1">⭐ 数格子</button>
+        <button class="${s.lv===2?'on':''}" data-lv="2">⭐⭐ 算面积</button>
+        <button class="${s.lv===3?'on':''}" data-lv="3">⭐⭐⭐ 应用</button>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <span class="tiny" style="margin:0">✔ ${s.right} / ${s.total} 题</span>
+      <div class="seg" style="width:auto">
+        <button class="${s.mode==='demo'?'on':''}" data-mode="demo" style="padding:6px 10px">课堂演示</button>
+        <button class="${s.mode==='self'?'on':''}" data-mode="self" style="padding:6px 10px">自主练习</button>
+      </div>
+    </div>
+    <h2 class="h" style="font-size:15.5px">${q.q}</h2>
+    <div class="opts">
+      ${q.opts.map((o,i)=>{
+        let cls='opt';
+        if(s.done){
+          if(o[0]===q.ans) cls+=' right';
+          else if(s.pick===i) cls+=' wrong';
+          else cls+=' dim';
+        }
+        return `<button class="${cls}" data-o="${i}" ${s.done?'disabled':''}>${o[0]}</button>`;
+      }).join('')}
+    </div>
+    ${s.done?this.feedback():''}
+    ${s.mode==='demo'&&!s.done?`<div class="card tint"><p class="p"><b>思路提示：</b>${
+      q.lv===1?'先横着数一行有几块，再数有几行。'
+      :q.lv===2?'面积 = 长 × 宽，把两个数乘起来。'
+      :q.mode==='back'?'面积 ÷ 宽 = 长，反过来想。'
+      :'看清问的是「铺满」还是「走一圈」。'}</p></div>`:''}
+    <div class="row grow">
+      <button class="btn btn-sm" id="b5p">上一题</button>
+      <button class="btn btn-main btn-sm" id="b5n">下一题</button>
+    </div>`;
+  },
+  feedback(){
+    const s=ST[5], q=s.q;
+    if(s.pick==null) return '';
+    const o=q.opts[s.pick];
+    if(s.pick>=0 && o[0]===q.ans){
+      return `<div class="fb ok">
+        <div class="fbh">✓ 答对了！</div>
+        <div class="fbl"><i>为什么</i><span style="font-weight:600">${q.why}</span></div>
+      </div>`;
+    }
+    return `<div class="fb no">
+      <div class="fbh">✗ 差一点，看看错在哪</div>
+      <div class="fbl"><i>错因</i><span>${o[1]||'这个数不对哦'}</span></div>
+      <div class="fbl"><i>正解</i><span>${q.why}</span></div>
+    </div>`;
+  },
+  bind(){
+    const s=ST[5];
+    document.querySelectorAll('[data-o]').forEach(b=>{
+      b.onclick=()=>choose(5,+b.dataset.o);
+    });
+    document.querySelectorAll('[data-lv]').forEach(b=>{
+      b.onclick=()=>{ s.lv=+b.dataset.lv; s.qi=0; s.done=false; s.pick=null; loadQ(); sndTick(); render(5); };
+    });
+    document.querySelectorAll('[data-mode]').forEach(b=>{
+      b.onclick=()=>{ s.mode=b.dataset.mode; sndTick(); render(5); };
+    });
+    const p=$('b5p'), n=$('b5n');
+    if(p) p.onclick=()=>{ s.qi=(s.qi-1+poolOf(s.lv).length)%poolOf(s.lv).length; s.done=false; s.pick=null; loadQ(); render(5); };
+    if(n) n.onclick=()=>{ s.qi=(s.qi+1)%poolOf(s.lv).length; s.done=false; s.pick=null; loadQ(); render(5); };
+  },
+  enter(){
+    const s=ST[5];
+    if(!s.q || s.q.lv!==s.lv) { loadQ(); }
+    else if(s.done && s.pick!=null && s.q.opts[s.pick][0]===s.q.ans){ loadQ(); }
+  },
+  draw(){ drawQ(); }
+};
+
+function loadQ(){
+  const s=ST[5];
+  const pool=poolOf(s.lv);
+  s.q=pool[s.qi%pool.length];
+  s.done=false; s.pick=null;
+}
+
+function choose(mod,i){
+  const s=ST[mod], q=s.q;
+  if(!q||s.done) return;
+  s.done=true; s.pick=i;
+  const ok=(q.opts[i][0]===q.ans);
+  s.total++;
+  if(ok){
+    s.right++;
+    sndOk(); confetti();
+    toast('答对了！');
+    markDone(5);
+    /* 铁律：自动跳题的 timer 必须变量化并在切屏时清掉 */
+    clearTimeout(s.lockTimer);
+    s.lockTimer=setTimeout(()=>{
+      if(cur!==5) return;          /* 兜底：已经切屏就不再跳 */
+      s.qi=(s.qi+1)%poolOf(s.lv).length;
+      s.done=false; s.pick=null;
+      loadQ();                      /* 换题必须同步换 q，否则画面还是旧题 */
+      render(5);
+    },2100);
+  }else{
+    sndNo();
+    WRONG.push({q:q.q, pick:q.opts[i][0], ans:q.ans, why:q.why, tip:q.opts[i][1], tag:q.tag||'理解偏差'});
+    markDone(6);
+    const panel=$('panelBody');
+    if(panel) { panel.classList.add('shake'); setTimeout(()=>panel.classList.remove('shake'),460); }
+  }
+  render(5);
+}
+
+/* =========================================================================
+   9. 模块六：错题本
+   ========================================================================= */
+MOD[6]={
+  hint:'错题会按错因分类，方便对症再练',
+  goal:'看清错在哪一类，再练同类题',
+  panel(){
+    const tags={};
+    WRONG.forEach(w=>{ tags[w.tag]=(tags[w.tag]||0)+1; });
+    const tagHtml=Object.keys(tags).map(t=>`<span class="chip tag">${t} × ${tags[t]}</span>`).join('');
+    if(!WRONG.length){
+      return `<div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+      <h2 class="h">错题本</h2>
+      <div class="empty"><div class="ico">🌿</div>
+        <b>还没有错题</b>
+        <span>去第⑤屏闯三关，错了的题会自动收进来。</span></div>
+      <div class="row grow"><button class="btn btn-main" id="b6go">去闯关</button></div>`;
+    }
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">错题本 <span style="font-size:13px;color:#8B83A2">共 ${WRONG.length} 题</span></h2>
+    ${tagHtml?`<div class="card tint"><p class="p"><b>错在哪一类：</b></p><div class="row" style="margin-top:6px">${tagHtml}</div>
+      <p class="tiny" style="margin-top:8px">同一类错 2 次以上，说明这个概念还没稳，回到对应屏幕再看一遍。</p></div>`:''}
+    <div class="wlist">
+      ${WRONG.map(w=>`<div class="witem">
+        <div class="q">${w.q}</div>
+        <div class="meta">
+          <span class="chip no">你选 ${w.pick}</span>
+          <span class="chip ok">正确 ${w.ans}</span>
+          <span class="chip tag">${w.tag}</span>
+        </div>
+        <div class="why">${w.tip||''}　${w.why}</div>
+      </div>`).join('')}
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b6go">再去练</button>
+      <button class="btn btn-sm" id="b6clr" style="color:#C93A3A">清空错题</button>
+    </div>`;
+  },
+  bind(){
+    const g=$('b6go'), c=$('b6clr');
+    if(g) g.onclick=()=>{ go(5); };
+    if(c) c.onclick=()=>{ WRONG.length=0; sndTick(); render(6); };
+  },
+  draw(){
+    const c=CV.ctx;
+    const cx=CV.w/2, cy=CV.h/2-6;
+
+    if(!WRONG.length){
+      /* 空态：一叠安静的小方砖 */
+      for(let k=2;k>=0;k--){
+        c.save();
+        c.shadowColor='rgba(60,40,96,.14)'; c.shadowBlur=18; c.shadowOffsetY=8;
+        rr(cx-58+k*5, cy-66+k*5, 62, 62, 12);
+        c.fillStyle=k===0?PAL.carpet:'#FFB39E'; c.fill();
+        c.restore();
+      }
+      txt('错题会自动收进来', cx, cy+34, {s:15,c:PAL.ink3});
+      txt('去第 ⑤ 屏闯三关试试', cx, cy+64, {s:12.5,c:PAL.ink4});
+      return;
+    }
+
+    /* 错因分布卡（画布上也做一次，投影时后排也能看清） */
+    const tags={};
+    WRONG.forEach(w=>{ tags[w.tag]=(tags[w.tag]||0)+1; });
+    const ks=Object.keys(tags).sort((a,b)=>tags[b]-tags[a]);
+    const maxN=Math.max.apply(null,ks.map(k=>tags[k]));
+
+    const cardW=Math.min(600,CV.w*0.78);
+    const rowH=46;
+    const cardH=Math.min(CV.h*0.82, 104+ks.length*rowH+64);
+    const x0=cx-cardW/2, y0=cy-cardH/2;
+
+    c.save();
+    c.shadowColor='rgba(60,40,96,.16)'; c.shadowBlur=30; c.shadowOffsetY=14;
+    rr(x0,y0,cardW,cardH,24); c.fillStyle='#fff'; c.fill();
+    c.restore();
+
+    txt('错因分布', x0+30, y0+40, {s:16,al:'left'});
+    txt('共 '+WRONG.length+' 道错题', x0+cardW-30, y0+40, {s:12.5,al:'right',c:PAL.ink4});
+
+    c.strokeStyle=PAL.line; c.lineWidth=1;
+    c.beginPath(); c.moveTo(x0+30,y0+66); c.lineTo(x0+cardW-30,y0+66); c.stroke();
+
+    const top=y0+104;
+    const labelW=86, barMax=cardW-60-labelW-78;
+    ks.forEach((k,i)=>{
+      const yy=top+i*rowH;
+      txt(k, x0+30+labelW, yy, {s:13,al:'right',c:PAL.ink2});
+      c.fillStyle='#F3EEFC';
+      rr(x0+30+labelW+14, yy-8, barMax, 16, 8); c.fill();
+      const w=Math.max(14, barMax*tags[k]/maxN);
+      c.fillStyle=PAL.brand;
+      rr(x0+30+labelW+14, yy-8, w, 16, 8); c.fill();
+      txt(tags[k]+' 次', x0+30+labelW+14+barMax+14, yy, {s:12.5,al:'left',c:PAL.brandDeep});
+    });
+
+    const worst=ks[0];
+    txt(tags[worst]>=2 ? ('「'+worst+'」错了 '+tags[worst]+' 次，回去把这屏再看一遍')
+                       : '错因还不多，再闯几关看看',
+      cx, y0+cardH-32, {s:12.5,c:PAL.ink3});
+  }
+};
+
+/* =========================================================================
+   10. 模块七：小结
+   ========================================================================= */
+MOD[7]={
+  hint:'这些结论可以直接抄进笔记',
+  goal:'把这一节的四句话记住',
+  panel(){
+    return `
+    <div class="goal"><i></i><div><span>本屏目标</span>${this.goal}</div></div>
+    <h2 class="h">铺地毯，<b>铺出了面积公式</b></h2>
+    <div class="fx hi">
+      <div class="big">长方形的面积 = <span class="v">长</span> × <span class="g">宽</span></div>
+      <div class="sml">正方形的面积 = 边长 × 边长</div>
+    </div>
+    <div class="card">
+      <p class="p"><b>① 什么是面积</b><br>物体表面或封闭图形的大小，就是它的面积。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>② 怎么比大小</b><br>观察 → 重叠 → <em>用同样大的小方块铺满，数一数</em>。前两种只能看个大概。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>③ 铺满的两条规矩</b><br>不留空隙、不重叠。缺一块或多一块，数出来的都不是真面积。</p>
+    </div>
+    <div class="card">
+      <p class="p"><b>④ 为什么可以相乘</b><br>每行 <span class="k">6</span> 块，一共 <span class="m">4</span> 行，就是 6 个 4 相加 → 6 × 4 = 24。</p>
+    </div>
+    <div class="card tint">
+      <p class="p"><b>三句口诀</b><br>
+      铺满不重不漏，<em>数块就是面积</em>；<br>
+      一行几块几行，<em>乘起来最快</em>；<br>
+      面积用平方单位，<em>周长才用米和分米</em>。</p>
+    </div>
+    <div class="row grow">
+      <button class="btn btn-sm" id="b7a">回看铺地毯</button>
+      <button class="btn btn-main btn-sm" id="b7b">再练一遍</button>
+    </div>`;
+  },
+  bind(){
+    const a=$('b7a'), b=$('b7b');
+    if(a) a.onclick=()=>go(2);
+    if(b) b.onclick=()=>{ ST[5].qi=0; ST[5].done=false; ST[5].pick=null; loadQ(); go(5); };
+  },
+  draw(){
+    const c=CV.ctx;
+    const cs=Math.max(18,Math.min((CV.w-200)/6,(CV.h-210)/4,110));
+    const fw=6*cs, fh=4*cs;
+    const x0=(CV.w-fw)/2, y0=(CV.h-fh-100)/2+30;
+    c.save();
+    c.shadowColor='rgba(60,40,96,.18)'; c.shadowBlur=26; c.shadowOffsetY=12;
+    rr(x0-10,y0-10,fw+20,fh+20,20); c.fillStyle='#fff'; c.fill();
+    c.restore();
+    for(let j=0;j<4;j++) for(let i=0;i<6;i++){
+      fillCell(x0+i*cs, y0+j*cs, cs, PAL.carpet);
+    }
+    dimLabel(x0,y0+fh+32,fw,'长 6 分米',PAL.brandDeep);
+    dimLabelV(x0-36,y0,fh,'宽 4 分米',PAL.mintDeep);
+    txt('6 × 4 = 24（平方分米）', CV.w/2, y0+fh+80, {s:22,c:PAL.brandDeep});
+  }
+};
+
+/* =========================================================================
+   11. 渲染与切屏
+   ========================================================================= */
+function render(n){
+  if(n!==cur) return;
+  const m=MOD[n];
+  if(!m) return;
+  $('panelBody').innerHTML=m.panel();
+  $('stagehint').innerHTML=m.hint||'';
+  if(m.bind) m.bind();
+}
+function go(n){
+  if(n<1||n>7) return;
+  clearTimeout(ST[5].lockTimer);           /* 切屏先清自动跳题定时器 */
+  if(ST[5].scan) ST[5].scan=null;
+  cur=n;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.m===n));
+  /* enter 必须在 panel 之前：它可能装载题目，panel 要按装载后的状态渲染 */
+  if(MOD[n].enter) MOD[n].enter();
+  $('panelBody').innerHTML=MOD[n].panel();
+  $('stagehint').innerHTML=MOD[n].hint||'';
+  if(MOD[n].bind) MOD[n].bind();
+  $('panelBody').scrollTop=0;
+  resizeCanvas();                            /* 注入面板后立刻量一次（铁律 31） */
+  try{ sessionStorage.setItem('pdt_mod',String(n)); }catch(e){}
+}
+function markDone(n){
+  const t=document.querySelector('.tab[data-m="'+n+'"]');
+  if(t) t.classList.add('done');
+}
+
+/* =========================================================================
+   12. 指针交互
+   ========================================================================= */
+function pt(e){
+  const r=CV.cv.getBoundingClientRect();
+  return {x:e.clientX-r.left, y:e.clientY-r.top};
+}
+
+function initPointer(){
+  const cv=CV.cv;
+
+  cv.addEventListener('pointerdown',e=>{
+    if(cur!==2) return;
+    const p=pt(e), s=ST[2], L=L2();
+    const cell=cellHit2(p,L);
+    if(cell){
+      if(s.placed.has(cell.k)){ s.placed.delete(cell.k); sndTick(); s.done=false; render(2); }
+      else { s.placed.add(cell.k); sndTick(); checkFinish2(); render(2); }
+      return;
+    }
+    if(hitPile(p,L)){
+      s.drag={x:p.x,y:p.y};
+      cv.setPointerCapture(e.pointerId);
+      sndTick();
+    }
+  });
+
+  cv.addEventListener('pointermove',e=>{
+    if(cur!==2) return;
+    const p=pt(e), s=ST[2], L=L2();
+    const cell=cellHit2(p,L);
+    s.hover=cell?cell.k:null;
+    if(s.drag){
+      s.drag.x=p.x; s.drag.y=p.y;
+      cv.style.cursor='grabbing';
+    }else{
+      cv.style.cursor = cell ? (s.placed.has(cell.k)?'pointer':'copy') : (hitPile(p,L)?'grab':'default');
+    }
+  });
+
+  cv.addEventListener('pointerup',e=>{
+    if(cur!==2) return;
+    const s=ST[2];
+    if(s.drag){
+      const p=pt(e), L=L2();
+      const cell=cellHit2(p,L);
+      if(cell && !s.placed.has(cell.k)){
+        s.placed.add(cell.k);
+        sndTick();
+        checkFinish2();
+        render(2);
+      }else if(cell && s.placed.has(cell.k)){
+        toast('这一格已经铺过了');
+        sndNo();
+      }
+      s.drag=null;
+      cv.style.cursor='default';
+    }
+  });
+
+  cv.addEventListener('pointercancel',()=>{ if(ST[2]) ST[2].drag=null; });
+  cv.addEventListener('pointerleave',()=>{ if(ST[2]) { ST[2].hover=null; } });
+}
+
+/* =========================================================================
+   13. 键盘（铁律 25/26：repeat 拦截 + preventDefault）
+   ========================================================================= */
+function initKeys(){
+  document.addEventListener('keydown',e=>{
+    if(e.repeat) return;
+    if(e.key>='1'&&e.key<='7'&&!e.ctrlKey&&!e.metaKey){
+      e.preventDefault();
+      go(+e.key);
+      return;
+    }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(Math.min(7,cur+1)); return; }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(Math.max(1,cur-1)); return; }
+    /* 空格不绑切屏：避免与聚焦按钮的默认行为叠加 */
+  });
+}
+
+/* =========================================================================
+   14. 启动
+   ========================================================================= */
+function boot(){
+  /* 铁律 18：initCanvas 必须在任何 canvas 监听之前 */
+  CV.cv=$('cv');
+  CV.ctx=CV.cv.getContext('2d');
+  resizeCanvas();
+  initPointer();
+  initKeys();
+
+  /* 铁律 31：ResizeObserver 必须挂，只挂 window.resize 会漏掉舞台尺寸变化 */
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{ resizeCanvas(); }).observe($('stage'));
+  }
+  window.addEventListener('resize',()=>resizeCanvas());
+
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.onclick=()=>{ sndTick(); go(+t.dataset.m); };
+  });
+
+  /* 铁律 28：记住当前屏，重载不闪回第一屏 */
+  let start=1;
+  try{ start=+(sessionStorage.getItem('pdt_mod')||1); }catch(e){ start=1; }
+  if(!(start>=1&&start<=7)) start=1;
+  go(start);
+
+  /* 主循环 */
+  let last=performance.now();
+  function loop(ts){
+    const dt=Math.min((ts-last)/1000,.05); last=ts;
+    const m=MOD[cur];
+    if(m&&m.tick) m.tick(dt);
+    CV.ctx.clearRect(0,0,CV.w,CV.h);
+    if(m&&m.draw) m.draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+boot();
+</script>
+</body>
+</html>
