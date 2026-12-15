@@ -1255,33 +1255,21 @@
               <div class="flagship-info">
                 <div class="asset-code-row">
                   <div class="asset-code">OPEN ASSET 01 · 本地优先开源剪辑工作台 3.0</div>
-                  <span class="badge-open">免费开源</span>
+                  <span class="badge-open">MIT 开源 · 永久免费</span>
                 </div>
                 <h3>Kanvis Studio 3.0 · AI 代码动效剪辑工作台</h3>
-                <p>本地优先、对齐剪映时间轴直觉的开放式视频剪辑工作台 3.0，支持自然语言驱动、自研 SVG 动效组件目录、多轨字幕精剪与 OpenAI 兼容 API 中转直连。GitHub 免费拉取自用；需要团队部署或定制改造可预约 1对1 咨询或企业服务。</p>
-                <div class="edition-compare" aria-label="开源自用与定制咨询边界">
-                  <div class="edition-col">
-                    <span class="badge-open">开源版</span>
-                    <strong>GitHub 免费拉取</strong>
-                    <p>适合个人学习与自用，不设付费墙。</p>
-                  </div>
-                  <div class="edition-col commercial">
-                    <span class="badge-founder">1对1 咨询 / 企业定制</span>
-                    <strong>¥800 1对1 咨询按需预约</strong>
-                    <p>需要结合业务做工作流选型、团队部署或定制交付，可按需预约 1对1 咨询或企业陪跑。</p>
-                  </div>
-                </div>
+                <p>本地优先、对齐剪映时间轴直觉的开放式视频剪辑工作台 3.0，支持自然语言驱动、自研 SVG 动效组件目录、多轨字幕精剪与 OpenAI 兼容 API 中转直连。遵循 MIT 协议完全免费开源，不做商用授权收费。</p>
                 <div class="chip-row">
-                  <span class="chip-soft">3.0 开源源码</span>
+                  <span class="chip-soft">MIT 开源源码</span>
                   <span class="chip-soft">自研 SVG 动效组件</span>
                   <span class="chip-soft">多轨字幕精剪</span>
                   <span class="chip-soft">内置 API 中转配置</span>
                 </div>
                 <div class="flagship-foot">
-                  <div class="ff-col"><strong>开源版</strong><span>GitHub 免费拉取 · 学习自用</span></div>
+                  <div class="ff-col"><strong>MIT 开源 ¥0</strong><span>不做商用授权限制</span></div>
                   <div class="ff-col"><strong>不绑海外会员</strong><span>接中转 API 即跑</span></div>
-                  <div class="ff-col"><strong>落地辅导</strong><span>¥800 1对1 业务咨询</span></div>
-                  <button class="btn btn-soft-blue" onclick="openModal('prod_studio')">查看开源仓库与咨询 →</button>
+                  <div class="ff-col"><strong>开箱即用</strong><span>GitHub 直接 Clone 运行</span></div>
+                  <a class="btn btn-soft-blue" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">前往 GitHub 免费获取 ↗</a>
                 </div>
               </div>
             </article>
@@ -2741,7 +2729,7 @@
 
     function openModal(type) {
       const m = {
-        prod_studio: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis Studio 3.0 · 开源剪辑工作台</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">本地优先的 AI 代码动效剪辑工作台，支持多轨字幕精剪，不绑海外会员，接中转 API 即可跑。</p><ul class="srv-list" style="margin-bottom:8px;"><li><strong>开源版（¥0）</strong>：GitHub 免费拉取，适合个人学习与自用。</li><li><strong>1对1 咨询与定制（¥800 起）</strong>：需要结合业务梳理工作流、团队部署或定制开发，可按需预约 1对1 咨询。</li></ul>${wxBox('备注「咨询」')}<div style="display:flex;gap:8px;"><a class="btn btn-outline" style="flex:1;" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">查看 GitHub ↗</a><button class="btn btn-amber" style="flex:1;" onclick="closeModal();openModal('buy_founder')">预约 ¥800 1对1 咨询</button></div>`,
+        prod_studio: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis Studio 3.0 · MIT 开源剪辑工作台</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">本地优先的 AI 代码动效剪辑工作台，支持多轨字幕精剪，不绑海外会员，接中转 API 即可跑。遵循 MIT 协议完全免费开源，不做商用授权收费。</p><a class="btn btn-blue" style="width:100%;" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">前往 GitHub 免费获取 ↗</a>`,
         prod_dispatch: `<h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">多平台自动分发插件 3.0 · 三档版本</h3><ul class="srv-list" style="margin-bottom:8px;"><li><strong>开源 Skill（¥0）</strong>：GitHub 免费获取单平台基础脚本</li><li><strong>个人插件版（¥99/年）</strong>：支持小红书/抖音/快手/B站/知识星球单机发布，卡密自助激活 + 图文文档</li><li><strong>企业矩阵版（¥1,980–¥3,980/年）</strong>：多设备多账号并发队列、定时排期与平台改版优先维护；<strong>¥5,000/月 企业陪跑免费送</strong></li></ul>${wxBox('备注「插件」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">关闭</button>`,
         prod_brain: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">Kanvis 第二大脑（v1.9.7 正式版）</h3><p style="font-size:13.5px;color:var(--ink-secondary);">支持 Windows 与 macOS 双端，与 Obsidian 及飞书深度打通，自动编译结构化原子知识库。目录规范免费公开，v1.9.7 正式插件包欢迎加微信咨询获取。</p>${wxBox('备注「第二大脑」')}<button class="btn btn-black" style="width:100%;" onclick="closeModal()">好的</button>`,
         api_key: `<h3 style="font-size:19px;font-weight:900;margin-bottom:8px;">国内直连兼容 API 中转入口</h3><p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:14px;">支持按量计费直连 Claude / GPT / Gemini，无缝兼容 Codex CLI、Kanvis Studio 与本站全部 245+ 开源 Skill。</p><a class="btn btn-blue" style="width:100%;" href="https://maxapi.vip/register?aff=JnG8" target="_blank" rel="noopener">前往注册使用 ↗</a>`,
