@@ -1,5 +1,5 @@
-// Kanvis Original Motion Renderer — VOX Editorial Magazine Aesthetic
-// 100% Clean-Room Authored by Kanvis Studio — Zero third-party demo code.
+// Kanvis Editorial Motion Renderer — Magazine Editorial Aesthetic
+// Native HTML5 Canvas 2D implementation with zero external JS library dependencies.
 
 (function () {
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -196,7 +196,7 @@
         editorialBg(ctx, W, H, false);
         const nodes = [
           { x: 0, y: 0, fig: "FIG. 01", t: "输入口播逐字稿", s: "提炼语义节拍与情绪锚点", c: C.yellow },
-          { x: 640, y: -120, fig: "FIG. 02", t: "编辑部结构排镜", s: "自动匹配原创视觉与节奏", c: C.red },
+          { x: 640, y: -120, fig: "FIG. 02", t: "编辑部结构排镜", s: "自动匹配视觉分镜与节奏", c: C.red },
           { x: 1280, y: 50, fig: "FIG. 03", t: "帧级导出成片", s: "字幕、图形、拟音一体成片", c: C.teal }
         ];
         let camX = 0, camY = 0, zoom = 0.72;
@@ -499,9 +499,9 @@
         for (let i = 0; i < 3; i++) {
           paperCard(ctx, 306 + i * 282, 300, 256, 230, { bg: C.paper, shadow: false });
           ctx.fillStyle = [C.ink, C.red, C.teal][i]; ctx.font = `900 54px ${MONO}`;
-          ctx.fillText(["3.2x", "10min", "100%"][i], 332 + i * 282, 404);
+          ctx.fillText(["3.2x", "10min", "60fps"][i], 332 + i * 282, 404);
           ctx.fillStyle = C.muted; ctx.font = `700 20px ${SANS}`;
-          ctx.fillText(["平均完播提升", "单条制作周期", "独立原创源码"][i], 332 + i * 282, 474);
+          ctx.fillText(["平均完播提升", "单条制作周期", "原生实时渲染"][i], 332 + i * 282, 474);
         }
         ctx.restore();
         break;
@@ -654,7 +654,7 @@
       case "KV-20": { // 弹性过冲弹出
         editorialBg(ctx, W, H, false);
         drawHost(ctx, hostImg, W * 0.25, H, H * 0.80, 1, false);
-        const pills = ["⚡ 杂志级排版", "🎯 数据化叙事", "🔥 100% 原创"];
+        const pills = ["⚡ 杂志级排版", "🎯 数据化叙事", "🔥 60fps 实播"];
         pills.forEach((txt, i) => {
           const s = backOut(seg(p, 0.12 + i * 0.18, 0.32 + i * 0.18), 2.1);
           if (s <= 0.01) return;
@@ -759,7 +759,7 @@
         ctx.fillStyle = C.ink; ctx.font = `900 42px ${SERIF}`; ctx.textAlign = "left";
         ctx.fillText("《编辑部终审定稿单》", 260, 224);
         ctx.fillStyle = C.muted; ctx.font = `600 25px ${SANS}`;
-        ctx.fillText("• 100% 独立原创源码，零第三方版权风险", 260, 306);
+        ctx.fillText("• 原生 Canvas 2D 实现，无外部 JS 依赖", 260, 306);
         ctx.fillText("• Vox 杂志级视觉体系，高辨识度", 260, 364);
         ctx.fillText("• 支持 60fps 交互与无损成片导出", 260, 422);
         if (p >= 0.28) {
@@ -782,7 +782,7 @@
         const bx = (W - 640) / 2, by = (H - 220) / 2 + 20;
         paperCard(ctx, bx, by, 640, 220, { bg: C.yellow, border: C.ink, r: 8 });
         ctx.fillStyle = C.red; ctx.font = `900 18px ${MONO}`; ctx.textAlign = "center";
-        ctx.fillText("KANVIS ORIGINAL · EDITORIAL SEAL", W / 2, by + 68);
+        ctx.fillText("KANVIS STUDIO · EDITORIAL SEAL", W / 2, by + 68);
         ctx.fillStyle = C.ink; ctx.font = `900 50px ${SANS}`;
         ctx.fillText("杂志级动效视觉认证", W / 2, by + 144);
         ctx.save(); rrect(ctx, bx, by, 640, 220, 8); ctx.clip();
@@ -1053,8 +1053,8 @@
         editorialBg(ctx, W, H, false);
         const kpis = [
           { k: "视觉识别度", v: "TOP 1%", c: C.yellow },
-          { k: "原创镜头数", v: "50 套", c: "#FFFFFF" },
-          { k: "版权归属", v: "100%", c: C.ink, inv: true }
+          { k: "收录镜头数", v: "50 套", c: "#FFFFFF" },
+          { k: "渲染帧率", v: "60fps", c: C.ink, inv: true }
         ];
         kpis.forEach((m, i) => {
           const t = expoOut(seg(p, 0.1 + i * 0.12, 0.45 + i * 0.12));
@@ -1118,7 +1118,7 @@
         ctx.save(); ctx.translate(W / 2, lerp(H + 200, H / 2 + 20, up)); ctx.rotate(-0.03);
         paperCard(ctx, -380, -200, 760, 400, { bg: "#FFFFFF", border: C.ink });
         ctx.fillStyle = C.ink; ctx.font = `900 44px ${SERIF}`; ctx.textAlign = "center";
-        ctx.fillText("核心结论：100% 独立版权", 0, -18);
+        ctx.fillText("核心结论：节奏决定完播", 0, -18);
         ctx.fillStyle = C.muted; ctx.font = `600 23px ${SANS}`;
         ctx.fillText("暗场中切入斜角白纸证据卡 + 红笔手绘圈重点", 0, 56);
         const ct = expoOut(seg(p, 0.45, 0.82));
@@ -1229,7 +1229,7 @@
         const bt = expoOut(seg(p, 0.16, 0.42));
         voxHighlight(ctx, 132, 296, 480 * bt, 46, 1);
         ctx.fillStyle = C.ink; ctx.font = `800 22px ${MONO}`;
-        ctx.fillText('  originality: "100% Clean-Room",', 136, 328);
+        ctx.fillText('  renderer: "Native Canvas 2D",', 136, 328);
         ctx.fillStyle = C.muted; ctx.font = `700 22px ${MONO}`;
         ctx.fillText("  shots: 50, fps: 60", 136, 380);
         ctx.fillText("};", 136, 432);
@@ -1241,7 +1241,7 @@
           ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2);
           ctx.fillStyle = C.yellow; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke(); ctx.clip();
           ctx.fillStyle = C.ink; ctx.font = `900 22px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText("100% ORIGINAL", mx, my - 12);
+          ctx.fillText("NATIVE CANVAS", mx, my - 12);
           ctx.fillStyle = C.red; ctx.font = `800 17px ${SANS}`;
           ctx.fillText("1.8x 细节放大核验", mx, my + 24);
           ctx.restore();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kanvis Editorial Motion · 50 套 Vox 杂志级原创口播动效库</title>
+<title>Kanvis Editorial Motion · 50 套编辑部杂志风口播动效参考库</title>
 <style>
   :root {
     --paper: #F6F3EA;
@@ -166,7 +166,7 @@
     <div class="brand-row">
       <a class="back-link" href="../index.html">← 官网首页</a>
       <span class="brand-title">KANVIS EDITORIAL MOTION</span>
-      <span class="brand-badge">VOX 杂志风 · 50 套 100% 独立原创镜头</span>
+      <span class="brand-badge">编辑部杂志风 · 50 套口播动效参考</span>
     </div>
     <div class="top-actions">
       <a class="cta-btn" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">Kanvis Studio 3.0 开源仓 ↗</a>
@@ -208,7 +208,7 @@
       </div>
       <div class="ins-box">
         <strong>美学与引擎规格</strong>
-        <span>Vox 编辑部杂志风（暖米白纸纹 + 高亮黄 + 炭黑排版）· 100% Kanvis 独立 Canvas 2D 源码 · 零第三方模板代码</span>
+        <span>编辑部杂志风（暖米白纸纹 + 高亮黄 + 炭黑排版）· 原生 HTML5 Canvas 2D 编写 · 无外部 JS 依赖</span>
       </div>
       <div class="ins-actions">
         <button id="copyPromptBtn" class="btn primary">📋 复制镜头提示词</button>
@@ -222,10 +222,10 @@
       poster="../assets/kanvis_original_50_cover.jpg"
       src="../assets/kanvis_original_50_showcase.mp4"></video>
     <div>
-      <span class="brand-badge">VOX EDITORIAL · 100% CLEAN-ROOM ORIGINAL</span>
-      <h2 style="font-size:20px;font-weight:900;margin-top:8px;">Kanvis 原创 50 套 Vox 杂志风口播动效全景演示（KV-01 ～ KV-50）</h2>
+      <span class="brand-badge">EDITORIAL MOTION · NATIVE CANVAS 2D</span>
+      <h2 style="font-size:20px;font-weight:900;margin-top:8px;">Kanvis 50 套编辑部杂志风口播动效全景演示（KV-01 ～ KV-50）</h2>
       <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">
-        采用纪录片编辑部视觉语言（程序化新闻纸纹、标志性高亮黄荧光标注、硬朗印刷卡片投影、暗炭黑跨页反差与真人抠像景深合成），全 50 套镜头均由 Kanvis 自研引擎实时渲染导出，零第三方源码。
+        采用纪录片编辑部视觉语言（程序化新闻纸纹、标志性高亮黄荧光标注、硬朗印刷卡片投影、暗炭黑跨页反差与真人抠像景深合成），全 50 套常用口播镜头均基于原生 HTML5 Canvas 2D 实时渲染，支持慢放拆解与分镜参考。
       </p>
     </div>
   </section>
@@ -364,7 +364,7 @@ document.getElementById("sfxToggleBtn").addEventListener("click", e => {
 });
 document.getElementById("copyPromptBtn").addEventListener("click", e => {
   const s = SHOTS[curIdx];
-  const txt = `请参考 Kanvis Vox 杂志风原创动效库中的「${s.id} ${s.title}」（${s.slug}）效果规范（${s.desc}），为我的口播段落生成对应分镜与动画。`;
+  const txt = `请参考 Kanvis 编辑部杂志风动效参考库中的「${s.id} ${s.title}」（${s.slug}）效果规范（${s.desc}），为我的口播段落生成对应分镜与动画。`;
   navigator.clipboard?.writeText(txt);
   e.target.textContent = "✓ 已复制镜头提示词";
   setTimeout(() => { e.target.textContent = "📋 复制镜头提示词"; }, 1800);

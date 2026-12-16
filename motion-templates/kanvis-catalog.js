@@ -1,4 +1,4 @@
-// Kanvis Original Motion Library — 100% Clean-Room Authored by Kanvis Studio
+// Kanvis Editorial Motion Library — Native Canvas 2D Implementation by Kanvis Studio
 // Copyright (c) 2026 Kanvis Chen. All rights reserved.
 
 window.KANVIS_SHOTS = [
