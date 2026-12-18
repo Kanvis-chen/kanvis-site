@@ -1,0 +1,15 @@
+{
+  "latestVersion": "1.0.0",
+  "minSupportedVersion": "1.0.0",
+  "forceUpdate": false,
+  "requireOnlineForAi": false,
+  "betaEnabled": true,
+  "revokedCodes": [],
+  "downloadUrl": "./#products",
+  "notice": "当前为首批限 100 名免费内测版，后续版本将上线离线人声降噪与更多 Pro 自动化能力。",
+  "changelog": [
+    "新增 MaxAPI 国内直连按量通道一键预设与快速注册入口",
+    "新增激活码授权（免费内测码 BETA / Pro 专业码）",
+    "新增远程版本检测与强制更新门禁，保障后续 Pro 付费功能平滑升级"
+  ]
+}
