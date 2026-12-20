@@ -1,18 +1,18 @@
 {
-  "latestVersion": "1.0.3",
+  "latestVersion": "1.0.4",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
   "installerUrl": "",
-  "installerSha256": "239508b9d050638760e4071f9d6d8c9e6fe6f7e7f69fe53c101e74859bf81c1a",
+  "installerSha256": "0ca99482ce0fe80c78862a8d930c3eba0e1d620355abbae4d0e5a4b3a9732506",
   "downloadUrl": "./#products",
-  "notice": "Kanvis 剪辑工作台 v1.0.3（Win / Mac 同步发布）：悬浮双轨录屏与提词器彻底免费开放、修复录屏条文字折行溢出、登录 MaxAPI 0 秒自动赠送 7 天全功能 Pro（含 MCP 直连）、全面可视化极简设置与授权体验。",
+  "notice": "Kanvis 剪辑工作台 v1.0.4（Win / Mac 同步发布）：全面重构 Capptivo 级免费多轨录屏系统（屏幕/窗口/区域拖拽框选、悬浮人像气泡、屏幕实时画笔、3 秒倒计时/暂停重录、光标停留自动放大镜特写与 1 秒分片流式落盘防崩），同步支持登录 MaxAPI 0 秒自动送 7 天全功能 Pro。",
   "changelog": [
-    "悬浮双轨录屏与提词器（Alt+R）彻底免费开放：零门槛直用桌面 + 人像分轨录制与拍手剪 NG，同步修复悬浮录屏条按钮折行溢出与停录按钮错位问题",
-    "登录 MaxAPI 自动赠送 7 天全功能 Pro：0 秒解锁 Gemini / WorkBuddy / Codex 一键 MCP 直连、Viral DNA 与高阶特效，无需等待人工发码",
-    "界面可视化极简升级：Pro 授权页新增 7 天体验倒计时进度条，MCP 接入页升级为 3 步可视化流程并默认折叠原始 JSON，主题切换增加可视化色块预览",
-    "同步包含自定义剪辑工程默认保存位置、精简双档方案（¥0 免费版 vs ¥399 永久 Pro + 社群）与 Win / Mac 双端同步发布"
+    "全面升级 Capptivo 级免费多轨录屏：支持全屏 / 应用窗口 / 自由拖拽区域框选（16:9 & 9:16 预设 + 录制期虚线边界指引）与 3 秒可取消倒计时 / 暂停继续 / 一键丢弃重录",
+    "新增独立悬浮人像实时预览气泡（圆形/圆角矩形、水平镜像、四角定位，防重影不入画）与屏幕实时画笔标注层（画笔/荧光笔/箭头/框选，Alt+D 切换穿透并直接录进画面）",
+    "底层彻底根治录屏 Bug：1 秒流式分片写盘防长录屏 OOM、内置 LGPLv3 FFmpeg 自动区域裁剪与 H.264 MP4(+faststart) 封装、20fps 全局光标停留聚合自动特写（Alt+Z 手动打点）及未录屏预热测麦",
+    "延续免费开放悬浮录屏、登录 MaxAPI 0 秒自动送 7 天全功能 Pro（含 MCP）与自定义默认工程路径，Win / Mac 双端同步升级至 v1.0.4"
   ]
 }
