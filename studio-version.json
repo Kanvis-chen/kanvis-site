@@ -1,18 +1,18 @@
 {
-  "latestVersion": "1.0.1",
+  "latestVersion": "1.0.2",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
   "installerUrl": "",
-  "installerSha256": "6cda5c8b97ca3e650d824d35e540d684e09fb785aafbd962685d3e225efceeac",
+  "installerSha256": "2d449da27afe95b7fee6180d27fc2fe0003c1f6b6144a38253dd857ce434c453",
   "downloadUrl": "./#products",
-  "notice": "Kanvis 剪辑工作台 v1.0.1（Win / Mac 同步发布）：新增剪辑工程默认保存位置自定义与确认、全 1~5 级界面 Pro 激活状态实时同步、优化 Mac 更新检测体验。",
+  "notice": "Kanvis 剪辑工作台 v1.0.2（Win / Mac 同步发布）：砍掉 ¥199 年卡，精简为「免费版 vs ¥399 永久 Pro + 社群」双档（内测仍支持加微信免费领 30 天 Pro 体验码）；同步包含默认工程保存位置设置与全 1~5 级界面 Pro 状态实时同步。",
   "changelog": [
-    "设置页新增「剪辑工程默认保存位置」：支持选择或输入自定义目录，点击「确认修改」并校验可写后生效，支持一键打开与恢复默认",
-    "全面统一 1~5 级页面授权状态：消除「MCP · Pro 解锁」文案歧义，激活 30 天或永久 Pro 码后顶栏、首页、设置导航徽章、MCP 面板与特效面板 Pro ✓ 角标即时同步",
-    "优化 MaxAPI 零余额提示：明确区分 Pro 授权状态与接口额度，避免误判授权失效",
-    "优化 Mac 端更新器兼容性与更新弹窗「重新检查」逻辑，双端同步升级至 v1.0.1"
+    "精简版本方案：下线 ¥199/年单软件年卡，清晰聚焦「¥0 免费版」与「¥399 永久 Pro + 实战社群」两档（内测继续支持免费领 30 天 Pro 体验码）",
+    "设置页支持自定义「剪辑工程默认保存位置」：选择/输入目录后点击「确认修改」并校验可写后生效，支持一键打开与恢复默认",
+    "统一 1~5 级全页面 Pro 授权状态：消除「MCP · Pro 解锁」歧义，激活后顶栏、首页、设置导航、MCP 面板与特效面板 Pro ✓ 角标实时同步",
+    "优化 Mac 端更新检测与更新弹窗「重新检查」体验，Win / Mac 双端同步升级至 v1.0.2"
   ]
 }
