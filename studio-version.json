@@ -1,18 +1,18 @@
 {
-  "latestVersion": "1.0.2",
+  "latestVersion": "1.0.3",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
   "installerUrl": "",
-  "installerSha256": "2d449da27afe95b7fee6180d27fc2fe0003c1f6b6144a38253dd857ce434c453",
+  "installerSha256": "239508b9d050638760e4071f9d6d8c9e6fe6f7e7f69fe53c101e74859bf81c1a",
   "downloadUrl": "./#products",
-  "notice": "Kanvis 剪辑工作台 v1.0.2（Win / Mac 同步发布）：砍掉 ¥199 年卡，精简为「免费版 vs ¥399 永久 Pro + 社群」双档（内测仍支持加微信免费领 30 天 Pro 体验码）；同步包含默认工程保存位置设置与全 1~5 级界面 Pro 状态实时同步。",
+  "notice": "Kanvis 剪辑工作台 v1.0.3（Win / Mac 同步发布）：悬浮双轨录屏与提词器彻底免费开放、修复录屏条文字折行溢出、登录 MaxAPI 0 秒自动赠送 7 天全功能 Pro（含 MCP 直连）、全面可视化极简设置与授权体验。",
   "changelog": [
-    "精简版本方案：下线 ¥199/年单软件年卡，清晰聚焦「¥0 免费版」与「¥399 永久 Pro + 实战社群」两档（内测继续支持免费领 30 天 Pro 体验码）",
-    "设置页支持自定义「剪辑工程默认保存位置」：选择/输入目录后点击「确认修改」并校验可写后生效，支持一键打开与恢复默认",
-    "统一 1~5 级全页面 Pro 授权状态：消除「MCP · Pro 解锁」歧义，激活后顶栏、首页、设置导航、MCP 面板与特效面板 Pro ✓ 角标实时同步",
-    "优化 Mac 端更新检测与更新弹窗「重新检查」体验，Win / Mac 双端同步升级至 v1.0.2"
+    "悬浮双轨录屏与提词器（Alt+R）彻底免费开放：零门槛直用桌面 + 人像分轨录制与拍手剪 NG，同步修复悬浮录屏条按钮折行溢出与停录按钮错位问题",
+    "登录 MaxAPI 自动赠送 7 天全功能 Pro：0 秒解锁 Gemini / WorkBuddy / Codex 一键 MCP 直连、Viral DNA 与高阶特效，无需等待人工发码",
+    "界面可视化极简升级：Pro 授权页新增 7 天体验倒计时进度条，MCP 接入页升级为 3 步可视化流程并默认折叠原始 JSON，主题切换增加可视化色块预览",
+    "同步包含自定义剪辑工程默认保存位置、精简双档方案（¥0 免费版 vs ¥399 永久 Pro + 社群）与 Win / Mac 双端同步发布"
   ]
 }
