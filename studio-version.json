@@ -5,13 +5,20 @@
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.5/Kanvis-Studio-Setup-1.0.5.exe",
+  "installerUrls": [
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.5/Kanvis-Studio-Setup-1.0.5.exe"
+  ],
   "installerSha256": "ab5601aec3ab1d8aefbb35cd9116b42ae70a7cf9faeb1145243df4e87b6b1332",
-  "downloadUrl": "./#products",
-  "notice": "Kanvis 剪辑工作台 v1.0.5（Win / Mac 同步发布）：彻底修复 Windows 暗色主题下画布比例/缩放与全部原生下拉框白底白字显示问题，同步同步系统原生深浅色主题，包含 Capptivo 级免费多轨录屏与登录 MaxAPI 自动送 7 天全功能 Pro。",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.5/Kanvis-Studio-Setup-1.0.5.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.5/Kanvis-Studio-1.0.5-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.5/Kanvis-Studio-1.0.5-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.5",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.5",
+  "notice": "Kanvis 剪辑工作台 v1.0.5（已开启自动直链更新，不再跳转飞书）：彻底修复 Windows 暗色主题下画布比例/缩放与全部原生下拉框白底白字问题，同步包含 Capptivo 级免费多轨录屏与登录 MaxAPI 自动送 7 天全功能 Pro。",
   "changelog": [
-    "修复全客户端原生下拉菜单显示异常：彻底解决 Windows 暗色主题下画布比例（原画/16:9/9:16/3:4/4:3/1:1）、视口缩放与设备选择下拉框出现白底白字看不清的问题，实心深色底与高对比度选项全面对齐",
-    "同步原生主题跟随（nativeTheme）：切换极简纯黑 / 苹果深灰 / 深蓝影视灰 / 纯净浅白主题时，系统原生控件与下拉弹窗配色实时联动",
+    "修复全客户端原生下拉菜单显示异常：彻底解决 Windows 暗色主题下画布比例（原画/16:9/9:16/3:4/4:3/1:1）、视口缩放与设备选择下拉框白底白字问题，同步联动系统深浅色主题",
+    "开启软件内自动直链更新：Windows 端后台静默下载并校验安装包，完成后右下角一键「重启以更新」或退出自动安装；Mac 端按 M 芯片 / Intel 芯片自动匹配直链下载，无需跳转飞书",
     "包含 Capptivo 级免费多轨录屏系统：支持屏幕/窗口/区域拖拽框选、悬浮人像实时气泡、屏幕实时画笔（Alt+D）、3 秒倒计时/暂停重录与 20fps 光标自动特写（Alt+Z）",
     "包含登录 MaxAPI 0 秒自动送 7 天全功能 Pro（含 MCP 直连）、精简双档方案（¥0 免费版 vs ¥399 永久 Pro + 社群），Win / Mac 双端同步升级至 v1.0.5"
   ]
