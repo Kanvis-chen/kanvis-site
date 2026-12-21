@@ -1,18 +1,18 @@
 {
-  "latestVersion": "1.0.4",
+  "latestVersion": "1.0.5",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
   "installerUrl": "",
-  "installerSha256": "0ca99482ce0fe80c78862a8d930c3eba0e1d620355abbae4d0e5a4b3a9732506",
+  "installerSha256": "ab5601aec3ab1d8aefbb35cd9116b42ae70a7cf9faeb1145243df4e87b6b1332",
   "downloadUrl": "./#products",
-  "notice": "Kanvis 剪辑工作台 v1.0.4（Win / Mac 同步发布）：全面重构 Capptivo 级免费多轨录屏系统（屏幕/窗口/区域拖拽框选、悬浮人像气泡、屏幕实时画笔、3 秒倒计时/暂停重录、光标停留自动放大镜特写与 1 秒分片流式落盘防崩），同步支持登录 MaxAPI 0 秒自动送 7 天全功能 Pro。",
+  "notice": "Kanvis 剪辑工作台 v1.0.5（Win / Mac 同步发布）：彻底修复 Windows 暗色主题下画布比例/缩放与全部原生下拉框白底白字显示问题，同步同步系统原生深浅色主题，包含 Capptivo 级免费多轨录屏与登录 MaxAPI 自动送 7 天全功能 Pro。",
   "changelog": [
-    "全面升级 Capptivo 级免费多轨录屏：支持全屏 / 应用窗口 / 自由拖拽区域框选（16:9 & 9:16 预设 + 录制期虚线边界指引）与 3 秒可取消倒计时 / 暂停继续 / 一键丢弃重录",
-    "新增独立悬浮人像实时预览气泡（圆形/圆角矩形、水平镜像、四角定位，防重影不入画）与屏幕实时画笔标注层（画笔/荧光笔/箭头/框选，Alt+D 切换穿透并直接录进画面）",
-    "底层彻底根治录屏 Bug：1 秒流式分片写盘防长录屏 OOM、内置 LGPLv3 FFmpeg 自动区域裁剪与 H.264 MP4(+faststart) 封装、20fps 全局光标停留聚合自动特写（Alt+Z 手动打点）及未录屏预热测麦",
-    "延续免费开放悬浮录屏、登录 MaxAPI 0 秒自动送 7 天全功能 Pro（含 MCP）与自定义默认工程路径，Win / Mac 双端同步升级至 v1.0.4"
+    "修复全客户端原生下拉菜单显示异常：彻底解决 Windows 暗色主题下画布比例（原画/16:9/9:16/3:4/4:3/1:1）、视口缩放与设备选择下拉框出现白底白字看不清的问题，实心深色底与高对比度选项全面对齐",
+    "同步原生主题跟随（nativeTheme）：切换极简纯黑 / 苹果深灰 / 深蓝影视灰 / 纯净浅白主题时，系统原生控件与下拉弹窗配色实时联动",
+    "包含 Capptivo 级免费多轨录屏系统：支持屏幕/窗口/区域拖拽框选、悬浮人像实时气泡、屏幕实时画笔（Alt+D）、3 秒倒计时/暂停重录与 20fps 光标自动特写（Alt+Z）",
+    "包含登录 MaxAPI 0 秒自动送 7 天全功能 Pro（含 MCP 直连）、精简双档方案（¥0 免费版 vs ¥399 永久 Pro + 社群），Win / Mac 双端同步升级至 v1.0.5"
   ]
 }
