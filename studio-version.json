@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.6",
+  "latestVersion": "1.0.7",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.6/Kanvis-Studio-Setup-1.0.6.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.7/Kanvis-Studio-Setup-1.0.7.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.6/Kanvis-Studio-Setup-1.0.6.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.7/Kanvis-Studio-Setup-1.0.7.exe"
   ],
-  "installerSha256": "39727cecd72cbe00862deeb664629f1b92e0ec62878d4bb33ff2b4f516ae4db2",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.6/Kanvis-Studio-Setup-1.0.6.exe",
-  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.6/Kanvis-Studio-1.0.6-mac-arm64.dmg",
-  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.6/Kanvis-Studio-1.0.6-mac-x64.dmg",
-  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.6",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.6",
-  "notice": "Kanvis 剪辑工作台 v1.0.6（合规加固 + macOS 硬件加速导出 + 全自动静默更新）：补齐跨平台开源许可声明与独立 CLI 边界、彻底剔除前端源码映射防泄漏、macOS 新增原生 VideoToolbox 硬件加速导出，并包含免费多轨录屏与登录 MaxAPI 自动送 7 天 Pro。",
+  "installerSha256": "7571b358115646b7866d6bd2d12ce6232e0e6f54110d42e2d0a372667aee184d",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.7/Kanvis-Studio-Setup-1.0.7.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.7/Kanvis-Studio-1.0.7-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.7/Kanvis-Studio-1.0.7-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.7",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.7",
+  "notice": "Kanvis 剪辑工作台 v1.0.7（高阶录屏体验升级 + 权益体系理顺）：新装机开放 3 次完整高阶双轨录屏与提词器免费体验；充值 ¥50 MaxAPI 剪辑额度（100% 归个人自用）免费领 1 年高阶录屏 + 7 天全功能 Pro，或可选 ¥199/年 效率年卡 / ¥399 永久社群买断。",
   "changelog": [
-    "macOS 原生硬件加速导出：新增 Apple VideoToolbox (h264_videotoolbox) 首选硬件编码支持，M 芯片与 Intel Mac 导出速度大幅提升",
-    "全面合规与安全加固：彻底剔除前端 .js.map 源码映射、补齐 Win/Mac 跨平台开源依赖与 FFmpeg 独立命令行许可声明（resources/licenses/），清理界面第三方品牌词",
-    "软件内自动直链更新：Windows 端后台静默下载并校验安装包，完成后一键「重启以更新」或退出自动安装；Mac 端按 M 芯片 / Intel 芯片直链下载",
-    "包含专业级免费多轨录屏（屏幕/窗口/区域框选、悬浮人像气泡、实时屏幕画笔、自动光标特写）与登录 MaxAPI 0 秒自动送 7 天全功能 Pro"
+    "高阶双轨录屏体验与配额提示：免费版默认赠送 3 次完整高阶双轨录屏体验（仅在成片封装入轨后扣次，悬浮条实时显示剩余次数）",
+    "新增「充 ¥50 AI 额度送 1 年高阶录屏 + 7 天全功能 Pro」首充福利，并新增 ¥199/年 效率工具年卡（1 年录屏 + 1 年多平台分发插件 + 1 年 Pro，年内补差 ¥200 可升 ¥399 永久社群）",
+    "新增独立 REC 高阶录屏授权码（KV2-REC-...）校验与居中双选解锁弹窗；老内测用户已激活的限时码与历史体验平滑保留不受影响",
+    "同步包含后端渲染引擎最新修复与 Win / Mac 双端静默更新支持"
   ]
 }
