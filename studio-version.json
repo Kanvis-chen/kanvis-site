@@ -9,7 +9,7 @@
   "installerUrls": [
     "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.8/Kanvis-Studio-Setup-1.0.8.exe"
   ],
-  "installerSha256": "2ea7570cd96d995b888537f1984ab776c4f628609531bfec3186794db60edbcf",
+  "installerSha256": "2d4ca4b624afc8058682b80c7b93abc6f3d0b3cb7a84d837d885878d5394b73c",
   "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.8/Kanvis-Studio-Setup-1.0.8.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.8/Kanvis-Studio-1.0.8-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.8/Kanvis-Studio-1.0.8-mac-x64.dmg",
@@ -18,7 +18,7 @@
   "notice": "Kanvis 剪辑工作台 v1.0.8：新增 BYO-Remotion 零捆绑可编辑宿主、四层可编辑性 Harness 与双 MCP 对齐、内部 AI 动效时间线编辑、8 张原创 Ink Press 中文排版卡，并同步升级 6 档算力白拿 Pro、单轨 ≤3 分钟免费短录与音频停播修复。",
   "changelog": [
     "BYO-Remotion 零捆绑宿主：支持静态扫描标准 <Composition> 与 Zod schema、工作台内参数/秒级时间线编辑、增量缓存、单帧预览、透明 VP9 WebM 导出与 AI 一键抽参（零捆绑依赖）",
-    "四层可编辑性 Harness 与双 MCP 对齐：External HTTP MCP 与 WorkBuddy/Codex Stdio MCP 同步新增资产语义托管、dryRun 模拟与 PublishBundle 分发桥接校验",
+    "四层可编辑性 Harness 与双 MCP 对齐：External HTTP MCP 与 WorkBuddy/Codex Stdio MCP 同步支持一键新建标准可编辑草稿入草稿箱、批量建轨与 SRT 字幕同步、资产语义托管、dryRun 模拟与 PublishBundle 分发桥接校验",
     "内部 AI 剪辑助手与动效升级：支持自然语言按秒调整动效时间线与参数；新增 8 张原创 Ink Press 墨印编辑风高清 HTML/CSS 中文排版卡",
     "权益与稳定性升级：6 档 MaxAPI 算力白拿 Pro（余额永不过期）、单轨纯屏 ≤3 分钟基础短录永久免费 + 3 次高阶双轨体验、登录 MaxAPI 领 7 天 Pro 引导，并修复示例重音与后台残留声音"
   ]
