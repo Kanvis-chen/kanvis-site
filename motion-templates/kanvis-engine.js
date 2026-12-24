@@ -13,7 +13,7 @@
   const SERIF = '"Songti SC","SimSun","Georgia",serif';
   const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 
-  // Vox Editorial Palette
+  // Kanvis Editorial Magazine Palette
   const C = {
     paper: "#F6F3EA",
     paper2: "#ECE7D9",
@@ -116,8 +116,8 @@
     ctx.restore();
   }
 
-  // Signature Vox Yellow highlighter marker bar behind text
-  function voxHighlight(ctx, x, y, w, h, prog = 1, color = C.yellow) {
+  // Signature Editorial Yellow highlighter marker bar behind text
+  function editorialHighlight(ctx, x, y, w, h, prog = 1, color = C.yellow) {
     if (prog <= 0.01) return;
     ctx.save();
     ctx.fillStyle = color;
@@ -192,7 +192,7 @@
     let isDark = false;
 
     switch (id) {
-      case "KV-01": { // 无限画布大运镜 — Vox 报纸编辑部白板路径
+      case "KV-01": { // 无限画布大运镜 — 编辑部杂志白板路径
         editorialBg(ctx, W, H, false);
         const nodes = [
           { x: 0, y: 0, fig: "FIG. 01", t: "输入口播逐字稿", s: "提炼语义节拍与情绪锚点", c: C.yellow },
@@ -243,7 +243,7 @@
         ctx.restore();
         const op = expoOut(seg(p, 0.2, 0.52));
         ctx.save(); ctx.globalAlpha = op;
-        voxHighlight(ctx, 78, H * 0.36, 380, 62, op);
+        editorialHighlight(ctx, 78, H * 0.36, 380, 62, op);
         ctx.fillStyle = C.ink; ctx.font = `900 46px ${SANS}`; ctx.textAlign = "left";
         ctx.fillText("纪录片级空间推进", 88, H * 0.36 + 46);
         ctx.fillStyle = C.muted; ctx.font = `700 18px ${MONO}`;
@@ -340,7 +340,7 @@
         ctx.restore();
         ctx.save(); ctx.translate((1 - slide) * W, 0);
         editorialBg(ctx, W, H, true);
-        voxHighlight(ctx, W / 2 - 350, H / 2 - 58, 700, 96, 1);
+        editorialHighlight(ctx, W / 2 - 350, H / 2 - 58, 700, 96, 1);
         ctx.fillStyle = C.ink; ctx.font = `900 64px ${SANS}`; ctx.textAlign = "center";
         ctx.fillText("新范式 · 靠系统提效", W / 2, H / 2 + 12);
         ctx.restore();
@@ -380,7 +380,7 @@
         ctx.translate(lerp(0, -230, zoomT), lerp(0, 120, zoomT));
         const items = [
           { x: -370, y: -200, n: "A", t: "公域选题池", s: "捕捉高讨论议题" },
-          { x: 30, y: -200, n: "B", t: "核心内容引擎", s: "Vox 级视觉叙事", hero: true },
+          { x: 30, y: -200, n: "B", t: "核心内容引擎", s: "编辑部级视觉叙事", hero: true },
           { x: -370, y: 20, n: "C", t: "私域知识沉淀", s: "长期复利资产" },
           { x: 30, y: 20, n: "D", t: "咨询与转化", s: "高信任商业闭环" }
         ];
@@ -443,7 +443,7 @@
         break;
       }
 
-      case "KV-11": { // 人物 3D 环绕卡片 (Vox 暗炭黑杂志跨页旗舰)
+      case "KV-11": { // 人物 3D 环绕卡片 (暗炭黑杂志跨页旗舰)
         isDark = true;
         editorialBg(ctx, W, H, true);
         ctx.save();
@@ -515,7 +515,7 @@
         ctx.save(); ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.clip();
         editorialBg(ctx, W, H, true);
         drawHost(ctx, hostImg, W * 0.74, H, H * 0.80, 1, true);
-        voxHighlight(ctx, 84, H * 0.41, 470, 78, 1);
+        editorialHighlight(ctx, 84, H * 0.41, 470, 78, 1);
         ctx.fillStyle = C.ink; ctx.font = `900 50px ${SANS}`; ctx.textAlign = "left";
         ctx.fillText("视觉化叙事揭晓", 104, H * 0.41 + 56);
         ctx.fillStyle = "#E5E7EB"; ctx.font = `600 26px ${SANS}`;
@@ -525,13 +525,13 @@
         break;
       }
 
-      case "KV-14": { // 人物身后大字景深 — Vox 杂志封面级
+      case "KV-14": { // 人物身后大字景深 — 杂志封面级
         editorialBg(ctx, W, H, false);
         const up = expoOut(seg(p, 0.1, 0.48));
         const drift = Math.sin(p * Math.PI * 2) * 5;
         ctx.save(); ctx.globalAlpha = up;
         // Yellow editorial stripe behind giant headline
-        voxHighlight(ctx, W * 0.14, lerp(H * 0.52, H * 0.36, up) + drift, W * 0.72, 164, up);
+        editorialHighlight(ctx, W * 0.14, lerp(H * 0.52, H * 0.36, up) + drift, W * 0.72, 164, up);
         ctx.fillStyle = C.ink; ctx.font = `900 180px ${SANS}`; ctx.textAlign = "center";
         ctx.fillText("深度拆解", W / 2, lerp(H * 0.65, H * 0.50, up) + drift);
         ctx.fillStyle = C.red; ctx.font = `800 22px ${MONO}`;
@@ -596,7 +596,7 @@
         ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip();
         editorialBg(ctx, W, H, true);
         ctx.fillStyle = C.yellow; ctx.font = `800 22px ${MONO}`; ctx.textAlign = "right";
-        ctx.fillText("VOX EDITORIAL · 高级叙事", W - 74, H * 0.40);
+        ctx.fillText("KANVIS EDITORIAL · 高级叙事", W - 74, H * 0.40);
         ctx.fillStyle = "#F6F3EA"; ctx.font = `900 52px ${SANS}`;
         ctx.fillText("杂志排版 + 信息图解", W - 74, H * 0.52);
         ctx.restore();
@@ -641,7 +641,7 @@
         ctx.save(); ctx.globalAlpha = t1;
         ctx.fillStyle = C.red; ctx.font = `800 18px ${MONO}`; ctx.textAlign = "center";
         ctx.fillText("EDITORIAL PRINCIPLE NO. 01", W / 2, H * 0.36 + (1 - t1) * 28);
-        voxHighlight(ctx, W / 2 - 375, H * 0.42 + (1 - t1) * 32, 750, 84, t1);
+        editorialHighlight(ctx, W / 2 - 375, H * 0.42 + (1 - t1) * 32, 750, 84, t1);
         ctx.fillStyle = C.ink; ctx.font = `900 60px ${SANS}`;
         ctx.fillText("克制，才是高级感的起点", W / 2, H * 0.42 + 60 + (1 - t1) * 32);
         ctx.globalAlpha = t2;
@@ -760,7 +760,7 @@
         ctx.fillText("《编辑部终审定稿单》", 260, 224);
         ctx.fillStyle = C.muted; ctx.font = `600 25px ${SANS}`;
         ctx.fillText("• 原生 Canvas 2D 实现，无外部 JS 依赖", 260, 306);
-        ctx.fillText("• Vox 杂志级视觉体系，高辨识度", 260, 364);
+        ctx.fillText("• 编辑部杂志级视觉体系，高辨识度", 260, 364);
         ctx.fillText("• 支持 60fps 交互与无损成片导出", 260, 422);
         if (p >= 0.28) {
           const sc = lerp(2.8, 1.0, expoOut(slam));
@@ -843,7 +843,7 @@
           if (t <= 0.02) return;
           const x = W * (i % 2 === 0 ? 0.34 : 0.66), y = H * (i < 2 ? 0.40 : 0.64);
           ctx.save(); ctx.translate(x, y); ctx.scale(t, t);
-          if (i === 3) voxHighlight(ctx, -195, -52, 390, 104, 1);
+          if (i === 3) editorialHighlight(ctx, -195, -52, 390, 104, 1);
           ctx.fillStyle = i === 3 ? C.ink : "#F6F3EA";
           ctx.font = `900 ${i === 3 ? 82 : 70}px ${SANS}`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -857,14 +857,14 @@
         isDark = true;
         editorialBg(ctx, W, H, true);
         darkCard(ctx, 110, 114, W - 220, H - 176, C.yellow);
-        const cmd = "$ kanvis render --style vox-editorial --shots 50";
+        const cmd = "$ kanvis render --style editorial-magazine --shots 50";
         const typed = cmd.slice(0, Math.floor(seg(p, 0.05, 0.42) * cmd.length));
         ctx.font = `700 24px ${MONO}`; ctx.textAlign = "left";
         ctx.fillStyle = C.yellow;
         ctx.fillText(typed + (p < 0.46 && Math.floor(p * 20) % 2 === 0 ? "▌" : ""), 152, 206);
         const logs = [
           "[1/3] Generating procedural newsprint texture... OK",
-          "[2/3] Rendering 50 Vox-style editorial scenes... 100%",
+          "[2/3] Rendering 50 editorial magazine scenes... 100%",
           "[3/3] Encoding H.264 + AAC showcase video... DONE",
           "✓ Output ready: kanvis_original_50_showcase.mp4"
         ];
@@ -876,7 +876,7 @@
         break;
       }
 
-      case "KV-32": { // 荧光笔划过重点 — 最经典 Vox 镜头！
+      case "KV-32": { // 荧光笔划过重点 — 经典编辑部镜头！
         editorialBg(ctx, W, H, false);
         paperCard(ctx, 130, 126, W - 260, H - 200, { bg: "#FFFFFF", border: C.ink });
         ctx.fillStyle = C.muted; ctx.font = `800 15px ${MONO}`; ctx.textAlign = "left";
@@ -884,7 +884,7 @@
         ctx.fillStyle = "rgba(24,24,22,0.38)"; ctx.font = `600 34px ${SERIF}`;
         ctx.fillText("大多数人把精力耗在寻找更花哨的剪辑插件上，", 190, 294);
         const sw = expoOut(seg(p, 0.18, 0.64));
-        voxHighlight(ctx, 184, 342, sw * 810, 56, 1, C.yellow);
+        editorialHighlight(ctx, 184, 342, sw * 810, 56, 1, C.yellow);
         ctx.fillStyle = C.ink; ctx.font = `900 36px ${SANS}`;
         ctx.fillText("真正留住观众的，是杂志级清晰的信息结构。", 190, 382);
         ctx.fillStyle = "rgba(24,24,22,0.38)"; ctx.font = `600 34px ${SERIF}`;
@@ -902,7 +902,7 @@
         ctx.fillText("问题不在特效不够炫", W * 0.46, lerp(H * 0.56, H * 0.46, t1));
         ctx.restore();
         ctx.save(); ctx.beginPath(); ctx.rect(W * 0.46, H * 0.505, 620, H * 0.24); ctx.clip();
-        voxHighlight(ctx, W * 0.46, lerp(H * 0.44, H * 0.535, t2), 470, 74, 1);
+        editorialHighlight(ctx, W * 0.46, lerp(H * 0.44, H * 0.535, t2), 470, 74, 1);
         ctx.fillStyle = C.ink; ctx.font = `900 50px ${SANS}`; ctx.textAlign = "left";
         ctx.fillText("而在叙事缺少层级", W * 0.46 + 16, lerp(H * 0.44, H * 0.59, t2));
         ctx.restore();
@@ -915,7 +915,7 @@
         const t = expoOut(seg(p, 0.10, 0.68));
         const val = (t * 86.4).toFixed(1);
         ctx.save(); ctx.translate(W * 0.66, H * 0.48);
-        voxHighlight(ctx, -230, -90, 460, 130, clamp(t * 1.4));
+        editorialHighlight(ctx, -230, -90, 460, 130, clamp(t * 1.4));
         ctx.fillStyle = C.ink; ctx.font = `900 124px ${MONO}`; ctx.textAlign = "center";
         ctx.fillText(`${val}%`, 0, 14);
         ctx.fillStyle = C.red; ctx.font = `900 28px ${SANS}`;
@@ -952,7 +952,7 @@
         break;
       }
 
-      case "KV-36": { // 柱状趋势生长图 — Vox 经典数据图
+      case "KV-36": { // 柱状趋势生长图 — 经典社论数据图
         editorialBg(ctx, W, H, false);
         const vals = [22, 34, 49, 63, 81, 100];
         const labs = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"];
@@ -1200,7 +1200,7 @@
         break;
       }
 
-      case "KV-48": { // 左下角专业人名条 — Vox 纪录片署名条
+      case "KV-48": { // 左下角专业人名条 — 纪录片署名条
         editorialBg(ctx, W, H, false);
         drawHost(ctx, hostImg, W * 0.62, H, H * 0.82, 1, false);
         const vis = expoOut(seg(p, 0.12, 0.36)) * (1 - easeInOut(seg(p, 0.78, 0.94)));
@@ -1225,9 +1225,9 @@
         paperCard(ctx, 90, 118, W - 180, H - 176, { bg: "#FFFFFF", border: C.ink });
         ctx.fillStyle = C.muted; ctx.font = `700 22px ${MONO}`; ctx.textAlign = "left";
         ctx.fillText("export const kanvisMotion = {", 136, 224);
-        ctx.fillText('  aesthetic: "vox-editorial",', 136, 276);
+        ctx.fillText('  aesthetic: "editorial-magazine",', 136, 276);
         const bt = expoOut(seg(p, 0.16, 0.42));
-        voxHighlight(ctx, 132, 296, 480 * bt, 46, 1);
+        editorialHighlight(ctx, 132, 296, 480 * bt, 46, 1);
         ctx.fillStyle = C.ink; ctx.font = `800 22px ${MONO}`;
         ctx.fillText('  renderer: "Native Canvas 2D",', 136, 328);
         ctx.fillStyle = C.muted; ctx.font = `700 22px ${MONO}`;

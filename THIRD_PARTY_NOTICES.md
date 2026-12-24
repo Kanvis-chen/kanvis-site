@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This website (`Kanvis-chen/kanvis-site`) is maintained by KANVIS. All original page code, the 50-shot Vox Editorial Canvas motion template library (`motion-templates/`), and the 62 interactive K12 courseware lessons (`courseware/lessons/`) are original works by KANVIS.
+This website (`Kanvis-chen/kanvis-site`) is maintained by KANVIS. All original page code, the 50-shot Editorial Magazine Canvas motion template library (`motion-templates/`), and the 62 interactive K12 courseware lessons (`courseware/lessons/`) are original works by KANVIS.
 
 Below are the third-party open-source projects referenced, linked, or loaded via public CDNs:
 
