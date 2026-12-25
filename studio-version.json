@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.12",
+  "latestVersion": "1.0.13",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.12/Kanvis-Studio-Setup-1.0.12.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.12/Kanvis-Studio-Setup-1.0.12.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe"
   ],
-  "installerSha256": "036f3495cad141d1ea11091781a1d183e3cf460dad42c3946b64b3928ed2ceb9",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.12/Kanvis-Studio-Setup-1.0.12.exe",
-  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.12/Kanvis-Studio-1.0.12-mac-arm64.dmg",
-  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.12/Kanvis-Studio-1.0.12-mac-x64.dmg",
-  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.12",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.12",
-  "notice": "Kanvis 剪辑工作台 v1.0.12：修复离线字幕识别与独立音频/字幕导出接口路径问题，并在顶部「设置 → 离线字幕模型」新增模型保存位置编辑、本机已有模型扫描关联与后台下载管理。",
+  "installerSha256": "36165b467681e34a6bf3efaef397ba626ef23b45c5be5e7f33721c8a4c658cfc",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-1.0.13-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-1.0.13-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.13",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.13",
+  "notice": "Kanvis 剪辑工作台 v1.0.13：本地离线 AI 字幕识别全链路实机验证版，支持 CUDA GPU 加速、默认模型路径智能跟随已扫描目录、长视频不限字幕条数与更自然的中文短句断句。",
   "changelog": [
-    "修复离线识别字幕与独立导出（音频/字幕）接口路由嵌套导致的 JSON 解析报错，已通过端到端 HTTP 实机验真",
-    "新增顶部「⚙️ 设置 → 离线字幕模型」完整管理页：支持直接编辑/选择模型保存目录、关联扫描本机已有 Whisper / faster-whisper 模型、切换默认模型与一键后台下载 MIT 开源离线模型包",
-    "左侧「字幕」面板同步展示当前复用的离线模型名称与路径，一键打开修改模型位置",
-    "完整包含右键离线 AI 识别字幕、视频/音频/字幕三合一自由导出、分离音频防双轨修复与 50 GB 超大素材流式导入"
+    "设置 → 离线字幕模型顶部高亮展示「当前生效模型与真实磁盘路径」，默认保存位置智能跟随已扫描/选用的本地模型目录（如 F 盘），不再误显 C 盘路径",
+    "自动探测 Windows CUDA 12 运行时实现 GPU 加速离线转写（9 分钟口播 ~1 分钟出字），无 GPU 自动平滑回退 CPU；彻底消除 Windows CTranslate2 退出异常与长视频超 100 条字幕写入报错",
+    "优化中文口播短句断句算法，修复长句结尾问号/感叹号被单独切分为独立字幕条的问题",
+    "完整支持右键离线 AI 识别字幕、视频/音频/字幕三合一自由导出（MP3/WAV/M4A/SRT/TXT）、分离音频防双轨去重与 50 GB 超大素材流式导入"
   ]
 }
