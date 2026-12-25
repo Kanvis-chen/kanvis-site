@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.10",
+  "latestVersion": "1.0.11",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.11/Kanvis-Studio-Setup-1.0.11.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.11/Kanvis-Studio-Setup-1.0.11.exe"
   ],
-  "installerSha256": "b70da1706c8c9547810490207c91ab78945efde40e30c7d7fd7e52a187bfda4f",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe",
-  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-1.0.10-mac-arm64.dmg",
-  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-1.0.10-mac-x64.dmg",
-  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.10",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.10",
-  "notice": "Kanvis 剪辑工作台 v1.0.10：新增右键本地离线 AI 识别字幕（支持自动扫描复用本机模型与后台下载 MIT 离线模型包）、视频/音频/字幕三合一自由导出（支持只导音频或只导字幕），并修复分离音频出现双轨的问题。",
+  "installerSha256": "ab494f63ccf8dcde01e719c70f51913e36233e7089ef2ca237724a79ebc9ad66",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.11/Kanvis-Studio-Setup-1.0.11.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.11/Kanvis-Studio-1.0.11-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.11/Kanvis-Studio-1.0.11-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.11",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.11",
+  "notice": "Kanvis 剪辑工作台 v1.0.11：修复内层工作台黑屏问题（热修正式版），完整包含右键本地离线 AI 识别字幕、视频/音频/字幕三合一自由导出、分离音频防双轨修复与 50 GB 超大素材流式导入。",
   "changelog": [
-    "新增右键「识别字幕（本地离线 AI）」与离线模型管理：优先自动扫描并零拷贝复用本机已有 Whisper / faster-whisper 模型（免重复下载）；首次无模型时引导后台下载 MIT 开源离线模型包（支持推荐 Large-v3 Turbo 547 MB / 轻量 Small 181 MB / 均衡 Medium 514 MB，可自选盘符与国内镜像加速），下载完成自动接续识别并按短视频节奏中文断句落轨",
-    "新增「视频 / 音频 / 字幕」三合一自由组合导出：导出面板支持单导音频（MP3 / WAV / M4A，精准多轨混音数秒直出）、单导字幕（SRT / TXT 瞬间直出），或视频 + 音频 + 字幕三项同步导出",
-    "修复「分离音频到音轨」在新建工程中出现两段重复音频的 Bug，并增加已分离片段防重复保护与一键定位",
-    "完整继承 v1.0.9 的 50 GB 超大高清素材流式背压导入与全链路无超时能力"
+    "修复 v1.0.10 启动或导入工程时内层画布出现黑屏的问题（热修正式版，已实机零报错验帧）",
+    "新增右键「识别字幕（本地离线 AI）」与统一离线模型管理：优先自动扫描并零拷贝复用本机已有 Whisper / faster-whisper 模型；首次无模型时引导后台下载 MIT 开源离线模型包（推荐 Large-v3 Turbo 547 MB / 轻量 Small 181 MB / 均衡 Medium 514 MB），下载完自动接续识别并中文断句落轨",
+    "新增「视频 / 音频 / 字幕」三合一自由组合导出：支持单导音频（MP3 / WAV / M4A，精准多轨混音数秒直出）、单导字幕（SRT / TXT 瞬间直出），或三项同步导出",
+    "修复「分离音频到音轨」出现两段重复音频的 Bug 并增加防重复保护；完整保留 50 GB 超大素材流式背压导入"
   ]
 }
