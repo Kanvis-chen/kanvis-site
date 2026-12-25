@@ -1677,7 +1677,7 @@
                 <div class="edition-compare" aria-label="核心免费能力与新人上手路径">
                   <div class="edition-col commercial">
                     <span class="badge-pro">⚡ 开箱即剪 · 零门槛上手</span>
-                    <strong>Win / Mac 双端免费直用（v1.0.9）</strong>
+                    <strong>Win / Mac 双端免费直用（v1.0.10）</strong>
                     <p>免装 Codex 与命令行，双击启动即可多轨剪辑、0 Token 改字、离线降噪与 <strong>1080p 无水印导出</strong>；单轨纯屏 ≤3 分钟基础录屏永久免费，另赠 <strong>3 次高阶双轨录屏体验</strong>（人像画中画 / 提词器 / 拍手 NG / 自动特写）。</p>
                   </div>
                   <div class="edition-col">
@@ -2782,7 +2782,7 @@
 
     function applyEnTextPatch() {
       const topBarSpans = document.querySelectorAll(".promo-bar > span");
-      if (topBarSpans[0]) topBarSpans[0].textContent = "🔥 Free Download · Kanvis Studio v1.0.9 (Win & Mac)";
+      if (topBarSpans[0]) topBarSpans[0].textContent = "🔥 Free Download · Kanvis Studio v1.0.10 (Win & Mac)";
       if (topBarSpans[1]) topBarSpans[1].textContent = "Zero-setup Windows EXE & macOS DMG — core editing & AI chat ¥0 free";
       const promoLink = document.querySelector(".promo-link");
       if (promoLink) promoLink.textContent = "Download Free Now →";
@@ -3324,25 +3324,25 @@
     }
 
     function buildStudioDownloadModal() {
-      const ver = "v1.0.9";
+      const ver = "v1.0.10";
       const relBase = `https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/${ver}`;
       const pkg = {
         win: {
           label: `立即免费下载 Windows 版（${ver}）`,
           short: "Windows (x64)",
-          url: `${relBase}/Kanvis-Studio-Setup-1.0.9.exe`,
+          url: `${relBase}/Kanvis-Studio-Setup-1.0.10.exe`,
           meta: "418 MB · Win10/11 免配环境"
         },
         macArm: {
           label: `立即免费下载 Mac M 芯片版（${ver}）`,
           short: "Mac M1–M4",
-          url: `${relBase}/Kanvis-Studio-1.0.9-mac-arm64.dmg`,
+          url: `${relBase}/Kanvis-Studio-1.0.10-mac-arm64.dmg`,
           meta: "385 MB · Apple Silicon"
         },
         macX64: {
           label: `立即免费下载 Mac Intel 版（${ver}）`,
           short: "Mac Intel",
-          url: `${relBase}/Kanvis-Studio-1.0.9-mac-x64.dmg`,
+          url: `${relBase}/Kanvis-Studio-1.0.10-mac-x64.dmg`,
           meta: "413 MB · Intel 芯片"
         }
       };

@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.9",
+  "latestVersion": "1.0.10",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.9/Kanvis-Studio-Setup-1.0.9.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.9/Kanvis-Studio-Setup-1.0.9.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe"
   ],
-  "installerSha256": "5c7de6619a2f543bc7247e17035b4dcaf2b90a3160ecfaf8861741cfb24d52fa",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.9/Kanvis-Studio-Setup-1.0.9.exe",
-  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.9/Kanvis-Studio-1.0.9-mac-arm64.dmg",
-  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.9/Kanvis-Studio-1.0.9-mac-x64.dmg",
-  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.9",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.9",
-  "notice": "Kanvis 剪辑工作台 v1.0.9：彻底解开单素材 500 MB 导入限制，默认支持高达 50 GB 单文件高清素材（支持环境变量无限制），全链路升级为流式背压写入并消除 2 GiB 内存上限与 5 分钟请求超时。",
+  "installerSha256": "b70da1706c8c9547810490207c91ab78945efde40e30c7d7fd7e52a187bfda4f",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-Setup-1.0.10.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-1.0.10-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.10/Kanvis-Studio-1.0.10-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.10",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.10",
+  "notice": "Kanvis 剪辑工作台 v1.0.10：新增右键本地离线 AI 识别字幕（支持自动扫描复用本机模型与后台下载 MIT 离线模型包）、视频/音频/字幕三合一自由导出（支持只导音频或只导字幕），并修复分离音频出现双轨的问题。",
   "changelog": [
-    "解开 500 MB 单素材导入上限：默认单文件导入上限提升至 50 GB（环境变量 KANVIS_MAX_UPLOAD_BYTES=0 可设为无限制），轻松导入 960 MB 及数 GB–数十 GB 4K/高清原片素材",
-    "全链路流式背压重构：桌面端改用原生流式管道替代整文件读入内存（彻底消除 Node.js 2 GiB 内存硬顶），服务端升级为 stream/promises.pipeline 自动背压写入并解除默认 5 分钟请求超时，大文件导入全程内存恒定",
-    "导入交互优化：导入 ≥100 MB 大素材时新增流式导入进度提示，超限时返回清晰中文 GB 级提示并自动清理临时分片",
-    "完整继承 v1.0.8 的 BYO-Remotion 零捆绑宿主、双 MCP 对齐、Ink Press 8 套中文排版卡与 6 档算力白拿 Pro 能力"
+    "新增右键「识别字幕（本地离线 AI）」与离线模型管理：优先自动扫描并零拷贝复用本机已有 Whisper / faster-whisper 模型（免重复下载）；首次无模型时引导后台下载 MIT 开源离线模型包（支持推荐 Large-v3 Turbo 547 MB / 轻量 Small 181 MB / 均衡 Medium 514 MB，可自选盘符与国内镜像加速），下载完成自动接续识别并按短视频节奏中文断句落轨",
+    "新增「视频 / 音频 / 字幕」三合一自由组合导出：导出面板支持单导音频（MP3 / WAV / M4A，精准多轨混音数秒直出）、单导字幕（SRT / TXT 瞬间直出），或视频 + 音频 + 字幕三项同步导出",
+    "修复「分离音频到音轨」在新建工程中出现两段重复音频的 Bug，并增加已分离片段防重复保护与一键定位",
+    "完整继承 v1.0.9 的 50 GB 超大高清素材流式背压导入与全链路无超时能力"
   ]
 }
