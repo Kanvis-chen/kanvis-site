@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策与免责声明 · Kanvis 内容分发</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f6f7f9;
+      color: #0f172a;
+      line-height: 1.75;
+      padding: 36px 20px;
+    }
+    .doc {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e7ebf1;
+      border-radius: 18px;
+      padding: 32px 38px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .meta { font-size: 12.5px; color: #64748b; margin-bottom: 24px; }
+    h2 { font-size: 15.5px; margin: 22px 0 8px; color: #1e293b; }
+    p, li { font-size: 14px; color: #334155; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    .highlight {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: #1e40af;
+    }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <article class="doc">
+    <h1>隐私政策与免责声明</h1>
+    <div class="meta">适用于 Kanvis 内容分发浏览器扩展（v4.6 及以上版本） · 最近更新：2026 年 12 月</div>
+
+    <div class="highlight">
+      <strong>核心承诺：</strong>本扩展采用「本地优先、零内容服务器」架构。您的图文草稿、图片素材、视频文件、平台登录 Cookie 及第三方 API Key 均仅保存在您本机浏览器中，绝不上传至开发者服务器。
+    </div>
+
+    <h2>一、我们收集与处理哪些数据</h2>
+    <ul>
+      <li><strong>草稿与媒体文件（仅存本机）：</strong>您采集、编辑或保存的所有标题、正文、图片及模板配置均保存在本机浏览器的 <code>IndexedDB</code> 与 <code>chrome.storage.local</code> 中，卸载扩展或清除浏览器数据后即随之清除；您可随时使用「导出备份」自行留档。</li>
+      <li><strong>内容平台表单填写：</strong>扩展仅在您主动点击「自动填写到所选平台」时，在您当前已登录的对应创作平台标签页内自动填入标题、正文、标签和配图，不读取、不上传、不存储任何平台账号密码或登录 Cookie。</li>
+      <li><strong>第三方 AI 接口（如 MaxAPI）：</strong>当您主动点击「一键登录 MaxAPI」或手动配置 API Key 并触发 AI 改图/改写时，扩展仅在本机读取您的 MaxAPI 账号显示名、余额及本扩展专用 API Key（仅存本机），AI 请求由您的浏览器直接发往您配置的 API 地址，不经开发者中转。</li>
+      <li><strong>会员授权与可选云端配置：</strong>激活码采用离线 Ed25519 非对称公钥验签；若后续启用版本公告或激活码黑名单检查，仅请求公开版本/策略信息或提交激活码本身用于校验，不采集任何创作内容或个人浏览历史。</li>
+      <li><strong>本机 MCP / Agent 桥接（仅完整版可选）：</strong>若您开启本机 <code>127.0.0.1</code> 桥接开关，扩展仅与您同一台电脑上的本地客户端通信，不对外暴露公网端口。</li>
+    </ul>
+
+    <h2>二、合规使用与免责声明</h2>
+    <ul>
+      <li>本工具定位为「创作者效率与多平台表单自动填写辅助工具」，公开版本仅协助自动填写标题、正文与配图并停留在发布页，最终内容核对与发布操作均由创作者本人自主确认完成。</li>
+      <li>创作者应确保所编辑和发布的内容符合适用法律法规及各内容平台社区规范，尊重原创版权，不得用于侵权、违规营销或恶意刷屏。因发布内容引发的账号风控或版权争议由使用者自行承担。</li>
+    </ul>
+
+    <h2>三、联系与反馈</h2>
+    <p>如需了解更多工具文档、隐私说明或版本支持，请访问官方网站 <a href="https://kanvis-chen.github.io/kanvis-site/" target="_blank" rel="noopener">kanvis-chen.github.io/kanvis-site</a> 或关注微信公众号「康哥笔记」联系开发者。</p>
+  </article>
+</body>
+</html>
