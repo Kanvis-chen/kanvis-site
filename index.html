@@ -509,18 +509,101 @@
     .prod-group-title { font-size: 16.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 8px; }
     .prod-group-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
     .edition-compare {
-      display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 10px; margin: 0 0 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; align-items: stretch;
     }
     .edition-col {
-      min-width: 0; border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 12px 10px; background: var(--surface-subtle);
+      min-width: 0; display: flex; flex-direction: column;
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px 12px; background: var(--surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .edition-col.commercial { border-color: #fcd34d; background: var(--amber-bg); }
-    .flagship-info .edition-col strong {
-      display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin: 6px 0 4px;
+    .edition-col.commercial {
+      border-color: #fde68a;
+      background: linear-gradient(180deg, #fffdf7 0%, #fffbeb 100%);
+    }
+    .edition-col.perk {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ffffff 0%, #f2fcf7 100%);
+    }
+    .edition-col > .badge-pro,
+    .edition-col > .badge-open {
+      align-self: flex-start;
+    }
+    .flagship-info .edition-col .edition-title {
+      display: block; font-size: 13.5px; font-weight: 800; color: var(--ink);
+      letter-spacing: -0.01em; line-height: 1.38; margin: 8px 0 9px;
     }
     .flagship-info .edition-col p {
-      font-size: 12px; line-height: 1.55; color: var(--ink-secondary); margin: 0;
+      font-size: 12px; line-height: 1.6; color: var(--ink-secondary); margin: 0;
+    }
+    .flagship-info .edition-col p strong,
+    .edition-list strong {
+      display: inline; font-weight: 700; color: var(--ink); margin: 0;
+    }
+    .edition-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .edition-list li {
+      display: flex; align-items: flex-start; gap: 7px;
+      font-size: 12px; line-height: 1.58; color: var(--ink-secondary);
+    }
+    .edition-dot {
+      flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; line-height: 1;
+    }
+    .edition-col.commercial .edition-dot {
+      background: #fef3c7; color: #b45309;
+    }
+    .edition-col.perk .edition-dot {
+      background: #d1fae5; color: #047857;
+    }
+    .edition-wx-pill {
+      display: inline-flex; align-items: center; gap: 5px; vertical-align: baseline;
+      padding: 1px 7px; margin: 0 2px; border-radius: 6px;
+      background: #ffffff; border: 1px solid #6ee7b7; color: #065f46;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.08);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; line-height: 1.45;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .edition-wx-pill:hover {
+      background: #ecfdf5; border-color: #10b981; color: #064e3b;
+    }
+    .edition-wx-pill .wx-copy-tag {
+      font-family: var(--sans); font-size: 10px; font-weight: 700; color: #059669;
+      padding-left: 5px; border-left: 1px solid #a7f3d0;
+    }
+    .edition-perks {
+      display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 10px 23px;
+    }
+    .edition-perk-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; color: #065f46;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.22);
+      padding: 2px 7px; border-radius: 999px; line-height: 1.45;
+    }
+    .edition-foot {
+      margin-top: auto; padding-top: 9px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.1);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .edition-col.commercial .edition-foot {
+      border-top-color: rgba(180, 83, 9, 0.16);
+    }
+    .edition-foot-meta {
+      font-size: 11px; font-weight: 600; color: var(--ink-muted);
+    }
+    .edition-foot-tag {
+      font-size: 11px; font-weight: 700; color: #b45309;
+    }
+    .edition-audit-link {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11.5px; font-weight: 700; color: #047857;
+      transition: color 0.15s ease;
+    }
+    .edition-audit-link:hover {
+      color: #065f46; text-decoration: underline; text-underline-offset: 3px;
     }
 
     /* Dark Timeline Mockup for Kanvis Studio */
@@ -1677,13 +1760,32 @@
                 <div class="edition-compare" aria-label="核心免费能力与新人上手路径">
                   <div class="edition-col commercial">
                     <span class="badge-pro">⚡ 开箱即剪 · 零门槛上手</span>
-                    <strong>Win / Mac 双端免费直用（v1.0.14）</strong>
-                    <p>免装 Codex 与命令行，双击启动即可多轨剪辑、0 Token 改字、离线降噪与 <strong>1080p 无水印导出</strong>；单轨纯屏 ≤3 分钟基础录屏永久免费，另赠 <strong>3 次高阶双轨录屏体验</strong>（人像画中画 / 提词器 / 拍手 NG / 自动特写）。</p>
+                    <div class="edition-title">Win / Mac 双端免费直用（v1.0.14）</div>
+                    <ul class="edition-list">
+                      <li><span class="edition-dot">✓</span><span>免装 Codex 与命令行，双击启动即可多轨剪辑、0 Token 改字、离线降噪与 <strong>1080p 无水印导出</strong>。</span></li>
+                      <li><span class="edition-dot">✓</span><span>单轨纯屏 ≤3 分钟基础录屏永久免费，另赠 <strong>3 次高阶双轨录屏体验</strong>（人像画中画 / 提词器 / 拍手 NG / 自动特写）。</span></li>
+                    </ul>
+                    <div class="edition-foot">
+                      <span class="edition-foot-meta">本地客户端免码直用</span>
+                      <span class="edition-foot-tag">Win / macOS 双端支持</span>
+                    </div>
                   </div>
-                  <div class="edition-col">
+                  <div class="edition-col perk">
                     <span class="badge-open">🎁 新人福利 · 开源可审计</span>
-                    <strong>登录 MaxAPI 免费领 7 天全功能 Pro</strong>
-                    <p>内置国内直连 <strong>MaxAPI</strong> 一键登录自动配好模型（免海外卡）；登录后加微信 <strong>CXYX011</strong> 可免费领 <strong>7 天 Pro 体验码</strong>，解锁无限双轨录屏、60fps 与外部 Agent MCP 直连。<br /><a href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener" style="color:var(--ink-muted);font-size:12px;text-decoration:underline;text-underline-offset:2px;">开源源码与审计（GitHub MIT）↗</a></p>
+                    <div class="edition-title">登录 MaxAPI 免费领 7 天全功能 Pro</div>
+                    <ul class="edition-list">
+                      <li><span class="edition-dot">1</span><span>内置国内直连 <strong>MaxAPI</strong>，一键登录配好模型（免海外卡）。</span></li>
+                      <li><span class="edition-dot">2</span><span>登录后加微信 <button type="button" class="edition-wx-pill" title="点击复制微信号" onclick="navigator.clipboard?.writeText('CXYX011');const t=this.querySelector('.wx-copy-tag');if(t){t.textContent='已复制 ✓';setTimeout(()=>t.textContent='复制',1800);}"><span>CXYX011</span><span class="wx-copy-tag">复制</span></button> 领 <strong>7 天 Pro 体验码</strong>。</span></li>
+                    </ul>
+                    <div class="edition-perks" aria-label="Pro 体验码解锁权益">
+                      <span class="edition-perk-chip">✦ 无限双轨录屏</span>
+                      <span class="edition-perk-chip">✦ 60fps 导出</span>
+                      <span class="edition-perk-chip">✦ 外部 Agent MCP 直连</span>
+                    </div>
+                    <div class="edition-foot">
+                      <span class="edition-foot-meta">MIT 核心代码公开</span>
+                      <a class="edition-audit-link" href="https://github.com/Kanvis-chen/kanvis-studio-3.0" target="_blank" rel="noopener">开源源码与审计（GitHub）↗</a>
+                    </div>
                   </div>
                 </div>
                 <div class="chip-row">
