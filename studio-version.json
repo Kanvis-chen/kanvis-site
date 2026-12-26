@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.14",
+  "latestVersion": "1.0.15",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe"
   ],
-  "installerSha256": "9a0050c1f0753d523341855bd02046e854225691500397d64795ed1f1e5ac87b",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe",
+  "installerSha256": "2f1815aecd022b84e176be9bd16b17c6bda173af2d35a9496dc923837443b6e2",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "notice": "Kanvis 剪辑工作台 v1.0.14：新增 ClearerVoice AI 人声降噪与主讲声纹分离（新老用户双轨管理）、防 C 盘爆满智能数据盘与自定义导出目录，以及离线字幕与三合一导出全面加固。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.15",
+  "notice": "Kanvis 剪辑工作台 v1.0.15：冷启动与导出渲染大提速、新增「AI 金句自动配动效」与「一键分发多平台 · AI 生成文案」、4 项创作能力免费开放，并深度适配 Google Gemini 与新版分发插件联动。",
   "changelog": [
-    "新增「设置 → 离线 AI 模型」AI 人声降噪与主讲声纹隔离（ClearerVoice MossFormer2 · Apache-2.0）：新用户可自选目录一键后台安装，已有本地目录/环境的用户可扫描关联零重下复用，未安装时平滑兜底内置 FFmpeg",
-    "防 C 盘写满：Windows 默认工程目录自动优先选择剩余空间充足的非 C 盘；导出面板新增音频/字幕自定义保存位置、盘符剩余空间实时预警与失败自动清理残缺文件",
-    "全面加固音频混音导出（48kHz 立体声统一重采样 + 全声道延时对齐）与离线字幕识别（并发防重入锁、磁盘预检、whisper.cpp 中文路径兼容与实时进度）",
-    "完整保留本地离线 AI 字幕 GPU 加速、视频/音频/字幕三合一自由导出、分离音频防双轨与 50 GB 超大素材流式导入"
+    "性能与渲染大提速：彻底修复断开盘符阻塞主线程与无头浏览器挂起问题，冷启动与工程加载提速 30 倍以上，降噪视频全面内置 +faststart，导出成片秒级就绪",
+    "Pro 权益升级与 4 项免费开放：3D/放大镜全模板微调、AI 改封面、FCPXML 导出与悬浮提词器免费开放；新增 Pro 算力双爽点「⚡ AI 金句自动配动效 & 标口误」与「✨ 一键分发多平台 · AI 生成文案」",
+    "AI 助手与 Google Gemini 深度适配：升级 8 场景人话引导卡与零余额秒级提醒，自动过滤 Google 非对话模型并置顶主力 Flash 模型，支持工程内联重命名",
+    "分发插件闭环升级：导出窗实时透出插件在线状态，免费版可直装配套分发插件（2 秒自动心跳接力），自动拦截旧版插件报错"
   ]
 }
