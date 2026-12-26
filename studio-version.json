@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.13",
+  "latestVersion": "1.0.14",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe"
   ],
-  "installerSha256": "36165b467681e34a6bf3efaef397ba626ef23b45c5be5e7f33721c8a4c658cfc",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-Setup-1.0.13.exe",
-  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-1.0.13-mac-arm64.dmg",
-  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.13/Kanvis-Studio-1.0.13-mac-x64.dmg",
-  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.13",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.13",
-  "notice": "Kanvis 剪辑工作台 v1.0.13：本地离线 AI 字幕识别全链路实机验证版，支持 CUDA GPU 加速、默认模型路径智能跟随已扫描目录、长视频不限字幕条数与更自然的中文短句断句。",
+  "installerSha256": "9a0050c1f0753d523341855bd02046e854225691500397d64795ed1f1e5ac87b",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-Setup-1.0.14.exe",
+  "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
+  "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
+  "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
+  "notice": "Kanvis 剪辑工作台 v1.0.14：新增 ClearerVoice AI 人声降噪与主讲声纹分离（新老用户双轨管理）、防 C 盘爆满智能数据盘与自定义导出目录，以及离线字幕与三合一导出全面加固。",
   "changelog": [
-    "设置 → 离线字幕模型顶部高亮展示「当前生效模型与真实磁盘路径」，默认保存位置智能跟随已扫描/选用的本地模型目录（如 F 盘），不再误显 C 盘路径",
-    "自动探测 Windows CUDA 12 运行时实现 GPU 加速离线转写（9 分钟口播 ~1 分钟出字），无 GPU 自动平滑回退 CPU；彻底消除 Windows CTranslate2 退出异常与长视频超 100 条字幕写入报错",
-    "优化中文口播短句断句算法，修复长句结尾问号/感叹号被单独切分为独立字幕条的问题",
-    "完整支持右键离线 AI 识别字幕、视频/音频/字幕三合一自由导出（MP3/WAV/M4A/SRT/TXT）、分离音频防双轨去重与 50 GB 超大素材流式导入"
+    "新增「设置 → 离线 AI 模型」AI 人声降噪与主讲声纹隔离（ClearerVoice MossFormer2 · Apache-2.0）：新用户可自选目录一键后台安装，已有本地目录/环境的用户可扫描关联零重下复用，未安装时平滑兜底内置 FFmpeg",
+    "防 C 盘写满：Windows 默认工程目录自动优先选择剩余空间充足的非 C 盘；导出面板新增音频/字幕自定义保存位置、盘符剩余空间实时预警与失败自动清理残缺文件",
+    "全面加固音频混音导出（48kHz 立体声统一重采样 + 全声道延时对齐）与离线字幕识别（并发防重入锁、磁盘预检、whisper.cpp 中文路径兼容与实时进度）",
+    "完整保留本地离线 AI 字幕 GPU 加速、视频/音频/字幕三合一自由导出、分离音频防双轨与 50 GB 超大素材流式导入"
   ]
 }
