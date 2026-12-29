@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.15",
+  "latestVersion": "1.0.16",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.16/Kanvis-Studio-Setup-1.0.16.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.16/Kanvis-Studio-Setup-1.0.16.exe"
   ],
-  "installerSha256": "2f1815aecd022b84e176be9bd16b17c6bda173af2d35a9496dc923837443b6e2",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.15/Kanvis-Studio-Setup-1.0.15.exe",
+  "installerSha256": "5355e0c6428e3e69a4a8f1830a60035e9b6e5b487869b9c8048bb753a6b74a6a",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.16/Kanvis-Studio-Setup-1.0.16.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.15",
-  "notice": "Kanvis 剪辑工作台 v1.0.15：冷启动与导出渲染大提速、新增「AI 金句自动配动效」与「一键分发多平台 · AI 生成文案」、4 项创作能力免费开放，并深度适配 Google Gemini 与新版分发插件联动。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.16",
+  "notice": "Kanvis 剪辑工作台 v1.0.16：彻底修复 Win10 MaxAPI 登录黑屏与新手/解绑一键建 Key，新增「⚡ MaxAPI / 🔑 自有 API」通道一键互切、三大认证 Agent 画布批注 MCP 闭环，以及悬浮录屏方案 C（单轨与提词器永久免费，高阶双轨/微距内测加微信免费领永久码）。",
   "changelog": [
-    "性能与渲染大提速：彻底修复断开盘符阻塞主线程与无头浏览器挂起问题，冷启动与工程加载提速 30 倍以上，降噪视频全面内置 +faststart，导出成片秒级就绪",
-    "Pro 权益升级与 4 项免费开放：3D/放大镜全模板微调、AI 改封面、FCPXML 导出与悬浮提词器免费开放；新增 Pro 算力双爽点「⚡ AI 金句自动配动效 & 标口误」与「✨ 一键分发多平台 · AI 生成文案」",
-    "AI 助手与 Google Gemini 深度适配：升级 8 场景人话引导卡与零余额秒级提醒，自动过滤 Google 非对话模型并置顶主力 Flash 模型，支持工程内联重命名",
-    "分发插件闭环升级：导出窗实时透出插件在线状态，免费版可直装配套分发插件（2 秒自动心跳接力），自动拦截旧版插件报错"
+    "修复 Win10 MaxAPI 登录弹窗黑屏与一键自动配置：首帧暗色加载态 + 2 次退避重连 + 中文诊断安全回填页，彻底修复新手注册与解绑重登无法自动建 Key/回填的问题",
+    "AI 通道清晰二分类与一键互切：明确区分「⚡ MaxAPI」与「🔑 自有 API（含 Google Gemini / OpenAI 等兼容接口）」，首页、AI 助手与设置页均支持通道徽标与一键互切",
+    "MCP 聚焦三大认证 Agent + 画布批注直连闭环：支持 Antigravity / Claude Code / Codex 一键写入配置，支持免费一键打包画布红点批注与截帧交给外部 Agent 精准改片",
+    "悬浮录屏方案 C 与 Pro 权益升级：基础单轨纯屏与提词器永久免费；高阶双轨人像与自动微距内测加微信免费领永久码（99 元三天课附赠），或保持 MaxAPI 余额 ≥ ¥10 自动常亮双端 Pro"
   ]
 }
