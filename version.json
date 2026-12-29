@@ -1,0 +1,6 @@
+{
+  "version": "4.8.0",
+  "releaseDate": "2026-12-29",
+  "notes": "分发 MCP 免费开放 60 次/月（彻底移除 Python 依赖）+ MaxAPI 余额 ≥ ¥10 自动常亮 Pro + 社群彻底解耦 + 一键复制 MCP 诊断日志",
+  "downloadUrl": "https://kanvis-chen.github.io/kanvis-site/downloads/Kanvis-Dist-v4.8.0.zip"
+}
