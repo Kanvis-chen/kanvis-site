@@ -1,25 +1,26 @@
 {
-  "latestVersion": "1.1.0",
+  "latestVersion": "1.1.1",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe"
   ],
-  "installerSha256": "7cb59a7c5e77dbc46d57669967971f9dd5fab44e55182fd49e61c3c9abf050df",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe",
+  "installerSha256": "58ee05dc2fe146671955df2123e2403303adaf88a10a791aa4215b6e513e1fac",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.0",
-  "notice": "Kanvis 剪辑工作台 v1.1.0：全新内置「一键 5 平台 AI 自动分发中心（内测 Pro）」、三端 AI 对话框 Antigravity 同款粘贴/直传图片与视频多模态识图、首页「AI 员工」C 位重构、统一内测 Pro 门禁与国内直连公告/更新加速。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.1",
+  "notice": "Kanvis 剪辑工作台 v1.1.1：Orca 级多工程后台并行执行（最多 3 个工程同时跑 CLI + 侧边栏实时状态点）、零拷贝 A/B 剪辑方案快照、剪辑工作台常驻可折叠左侧栏、可折叠终端原始日志抽屉与轻量 kanvis-cli 命令行控制。",
   "changelog": [
-    "内置一键 5 平台 AI 自动分发中心（内测 Pro）：内嵌多标签独立会话真实浏览器（抖音 / 小红书 / 微信视频号 / B 站 / 快手），支持视频播放预览、3:4 & 4:3 双封面预览、侧边 AI 写文案与生图助手，后台 14 步语义 CDP 代理自动填表且不抢占鼠标键盘，默认停在发布前一步人工核对",
-    "三端 AI 对话框 Antigravity 级多模态附件升级：首页、剪辑工作台与一键分发 AI 助手全面支持 [+] 直传图片/视频、全能 Ctrl+V 粘贴截图与本地视频/图片文件、多文件拖拽缩略图胶囊，并真正打通 API 多模态识图与视频关键帧分析",
-    "首页「AI 员工」主视觉与设置中心焕新：主对话框提至首屏 C 位并加宽加高，精简左侧边栏重复入口，全新设置中心拆出独立「通用」页、优化 Pro 与算力展示与独立「共创社群」弹窗",
-    "统一内测 Pro 门禁与国内更新加速：内测码即 Pro 激活码（支持 7 天 / 30 天 / 1 年 / 永久），触发内测功能支持直达输码或 MaxAPI 余额 ≥ ¥10 自动开启；新增 jsDelivr 国内镜像兜底加速公告与版本检测"
+    "多工程后台并行执行 + 侧边栏实时状态点：支持最多 3 个剪辑工程同时在后台运行本机 CLI（Antigravity / Codex / Claude），切走看其他工程不中断，左侧工程树实时展示「运行中 / 已完成 / 异常」状态点，切回自动续接实时进度与停止按钮",
+    "零拷贝 A/B 剪辑方案快照：共享同一份视频原片零体积膨胀，顶栏一键创建、重命名、删除并秒级切换「方案 A / 方案 B / 方案 C」，切换前自动快照保存当前修改，对比剪辑方案绝不丢稿",
+    "剪辑工作台常驻可折叠左侧栏：进入剪辑页依然保留「首页 / 模板中心 / 最近工程 / 一键分发 / 项目对话树」，支持顶栏按钮或 Ctrl+B 一键收起展开",
+    "可折叠终端原始日志抽屉 + 轻量 kanvis-cli：CLI 执行气泡内新增「▸ 查看终端日志」折叠抽屉，并开放 kanvis status / projects / variants / run 命令行接口，支持自动化脚本与批量工厂双向驱动",
+    "本机 CLI 稳定性全面修复：修复 Windows 10 下 agy.exe 权限执行参数、实时进度事件渲染、停止按钮进程树终止与多工程对话串扰问题"
   ]
 }
