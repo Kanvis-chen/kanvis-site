@@ -1,25 +1,25 @@
 {
-  "latestVersion": "1.0.17",
+  "latestVersion": "1.1.0",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.17/Kanvis-Studio-Setup-1.0.17.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.17/Kanvis-Studio-Setup-1.0.17.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe"
   ],
-  "installerSha256": "8fd16ec878ce1872854e91ee711b807c2afbc618877813d1f542f9dc3171d040",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.17/Kanvis-Studio-Setup-1.0.17.exe",
+  "installerSha256": "7cb59a7c5e77dbc46d57669967971f9dd5fab44e55182fd49e61c3c9abf050df",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.0/Kanvis-Studio-Setup-1.1.0.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.17",
-  "notice": "Kanvis 剪辑工作台 v1.0.17：支持本机 Antigravity / Codex / Claude CLI 免费直连、全新双栏模型选择器与丝滑思考强度滑杆（MaxAPI/Gemini 同步生效）、AI 栏左/右一键停靠、多对话工程项目树、设置页可开关「审美记忆」与一键脱敏诊断包反馈；15 秒免费注册 MaxAPI 自动永久解锁高阶双轨微距录屏与无限本机 CLI。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.0",
+  "notice": "Kanvis 剪辑工作台 v1.1.0：全新内置「一键 5 平台 AI 自动分发中心（内测 Pro）」、三端 AI 对话框 Antigravity 同款粘贴/直传图片与视频多模态识图、首页「AI 员工」C 位重构、统一内测 Pro 门禁与国内直连公告/更新加速。",
   "changelog": [
-    "本机 CLI 直连与双栏模型选择器：支持在工作台对话框内直连 Antigravity / Codex / Claude CLI，未装 CLI 时自动优先置顶 MaxAPI / 自有 API；新增 60fps 丝滑拖拽思考程度滑杆与悬停提示，并打通 MaxAPI / Google Gemini 推理强度透传与自动降级",
-    "多对话工程树与 AI 栏左/右停靠：支持工程文件夹下多条持久化对话自由切换与新建对话、右键重命名和打开所在地址；AI 对话框支持一键切换贴靠左侧或右侧",
-    "设置页升级与一键脱敏诊断包：创作者「审美记忆」移入设置页并新增总开关；「连接本地 Agent」页新增本机 CLI 一键检测与切换管理；「关于与更新」新增一键复制脱敏诊断包，方便所有用户直连反馈",
-    "纯净权益体系升级：基础剪辑、离线字幕、1080P 无水印导出、单轨录屏与提词器永久免费；15 秒免费注册 MaxAPI（无需充值）自动永久解锁高阶双轨微距录屏与无限本机 CLI，保持余额 ≥ ¥10 自动常亮全套 AI 商业引擎"
+    "内置一键 5 平台 AI 自动分发中心（内测 Pro）：内嵌多标签独立会话真实浏览器（抖音 / 小红书 / 微信视频号 / B 站 / 快手），支持视频播放预览、3:4 & 4:3 双封面预览、侧边 AI 写文案与生图助手，后台 14 步语义 CDP 代理自动填表且不抢占鼠标键盘，默认停在发布前一步人工核对",
+    "三端 AI 对话框 Antigravity 级多模态附件升级：首页、剪辑工作台与一键分发 AI 助手全面支持 [+] 直传图片/视频、全能 Ctrl+V 粘贴截图与本地视频/图片文件、多文件拖拽缩略图胶囊，并真正打通 API 多模态识图与视频关键帧分析",
+    "首页「AI 员工」主视觉与设置中心焕新：主对话框提至首屏 C 位并加宽加高，精简左侧边栏重复入口，全新设置中心拆出独立「通用」页、优化 Pro 与算力展示与独立「共创社群」弹窗",
+    "统一内测 Pro 门禁与国内更新加速：内测码即 Pro 激活码（支持 7 天 / 30 天 / 1 年 / 永久），触发内测功能支持直达输码或 MaxAPI 余额 ≥ ¥10 自动开启；新增 jsDelivr 国内镜像兜底加速公告与版本检测"
   ]
 }
