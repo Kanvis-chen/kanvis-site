@@ -1,26 +1,24 @@
 {
-  "latestVersion": "1.1.1",
+  "latestVersion": "1.1.2",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.2/Kanvis-Studio-Setup-1.1.2.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.2/Kanvis-Studio-Setup-1.1.2.exe"
   ],
-  "installerSha256": "58ee05dc2fe146671955df2123e2403303adaf88a10a791aa4215b6e513e1fac",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.1/Kanvis-Studio-Setup-1.1.1.exe",
+  "installerSha256": "a352ee83096c067338fc290a5c420a21f7ef7a9c915ac4e55e9c31c7e6e1e244",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.2/Kanvis-Studio-Setup-1.1.2.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.1",
-  "notice": "Kanvis 剪辑工作台 v1.1.1：Orca 级多工程后台并行执行（最多 3 个工程同时跑 CLI + 侧边栏实时状态点）、零拷贝 A/B 剪辑方案快照、剪辑工作台常驻可折叠左侧栏、可折叠终端原始日志抽屉与轻量 kanvis-cli 命令行控制。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.2",
+  "notice": "Kanvis 剪辑工作台 v1.1.2：Antigravity 同款对话体验上线！新增「排队消息队列」（AI 执行期间可连发多条指令按顺序自动接力，支持折叠、立即插队、编辑、删除）与「消息底部时间 / 复制 / 撤回并同步还原时间轴快照」。",
   "changelog": [
-    "多工程后台并行执行 + 侧边栏实时状态点：支持最多 3 个剪辑工程同时在后台运行本机 CLI（Antigravity / Codex / Claude），切走看其他工程不中断，左侧工程树实时展示「运行中 / 已完成 / 异常」状态点，切回自动续接实时进度与停止按钮",
-    "零拷贝 A/B 剪辑方案快照：共享同一份视频原片零体积膨胀，顶栏一键创建、重命名、删除并秒级切换「方案 A / 方案 B / 方案 C」，切换前自动快照保存当前修改，对比剪辑方案绝不丢稿",
-    "剪辑工作台常驻可折叠左侧栏：进入剪辑页依然保留「首页 / 模板中心 / 最近工程 / 一键分发 / 项目对话树」，支持顶栏按钮或 Ctrl+B 一键收起展开",
-    "可折叠终端原始日志抽屉 + 轻量 kanvis-cli：CLI 执行气泡内新增「▸ 查看终端日志」折叠抽屉，并开放 kanvis status / projects / variants / run 命令行接口，支持自动化脚本与批量工厂双向驱动",
-    "本机 CLI 稳定性全面修复：修复 Windows 10 下 agy.exe 权限执行参数、实时进度事件渲染、停止按钮进程树终止与多工程对话串扰问题"
+    "排队消息队列（按工程独立隔离）：AI 运行期间输入框保持可打字，按 Enter 直接排入「排队消息 (N) · 智能体完成工作后发送」不中断当前任务；每条支持立即插队发送 (→)、放回输入框编辑 (✎) 与删除 (🗑)，当前任务完成后自动按顺序无缝续跑",
+    "聊天气泡底部时间 + 复制 + 撤回并还原时间轴：每条用户消息下方新增「刚刚 · 复制 · 撤回」（AI 回复支持一键复制）；发送指令前自动保存零拷贝时间轴快照，点击撤回即可同步撤销该条及之后对话、原文回填输入框重改，并一键将画布时间轴还原到发送前状态",
+    "分离右下角红色停止按钮 (■) 与入队发送按钮 (↑)：AI 运行时可随时点红色按钮精准停止当前工程（不影响其他后台并行工程），或继续打字按 Enter 排队后续指令，彻底避免误停"
   ]
 }
