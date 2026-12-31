@@ -1,24 +1,23 @@
 {
-  "latestVersion": "1.1.5",
+  "latestVersion": "1.1.6",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe"
   ],
-  "installerSha256": "f8fbe9593f7b82e697c73cfd64679feef9fe6aa75c676ec46c697c6e8839d97c",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe",
+  "installerSha256": "1e5e107ab0221b7d88321f10295f808a8dcbce62a8933563edafc9efb491057c",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.5",
-  "notice": "Kanvis 剪辑工作台 v1.1.5：重构顶栏「多版本 A/B 剪辑对比」体验——单版本时自动收敛为极简图标零干扰，新建第 2 个版本后自动展开显示当前版本与数量；新增一键场景另存（抖音快节奏 / 纯字幕 / AI 试改）、⭐ 一键设为满意主版、原位重命名与两步防误删。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.6",
+  "notice": "Kanvis 剪辑工作台 v1.1.6：修复暗黑主题下「批准模式」与「多版本切换」浮层背景透底导致文字重叠的问题，并完整包含自适应多版本对比、Orca 风格 CLI 接入与排队消息/快照撤回体验。",
   "changelog": [
-    "自适应顶栏多版本切换器：单版本时自动收纳为与文件夹按钮对齐的 28px 极简图标（零干扰）；新建第 2 个版本后自动展开为彩色胶囊显示当前版本名与总数量，绝不混淆正在编辑和导出的版本",
-    "一键另存常见场景 + 满意版本一键升为主版：下拉内新增「⚡ 抖音快节奏 / 📝 纯字幕版 / 🧪 AI 试改版」快捷按钮；对 AI 试改满意的版本支持点 ⭐ 一键覆盖同步回「主版本」",
-    "细节打磨与防呆保护：默认命名改为更直观的「主版本 / 版本 2」，列表展示图层数与上次保存时间；取消丑陋弹窗改为原位重命名，删除改为两步点击确认防误删，并自动把当前分支名同步告知 AI 剪辑助手"
+    "修复暗黑主题下「批准模式」弹窗、「多版本 A/B 切换」下拉及排队消息栏背景透底导致与下方快捷建议芯片文字重叠的样式问题，统一使用不透明实色主题表面与高优先级层级",
+    "包含 v1.1.5 全部多版本对比能力：单版本极简图标零干扰、多版本自动展开胶囊、一键场景另存、⭐ 设为满意主版、原位重命名与两步防误删"
   ]
 }
