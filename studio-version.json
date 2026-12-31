@@ -15,9 +15,9 @@
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
   "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.7",
-  "notice": "Kanvis 剪辑工作台 v1.1.7：全面对齐 Antigravity 对话框极简单按钮交互——右下角仅保留一个圆形多态按钮，运行中空输入自动变为红 ■ 停止，开始打字或贴附件即自动切换为 ↑ 排队发送，发送后自动回归红 ■。",
+  "notice": "Kanvis 剪辑工作台 v1.1.7：全面优化 AI 对话框极简单按钮多态交互——右下角仅保留一个圆形按钮，运行中空输入自动变为红 ■ 停止，开始打字或贴附件即自动切换为 ↑ 排队发送，发送后自动回归红 ■。",
   "changelog": [
-    "Antigravity 同款单按钮多态交互：取消右下角双圆钮设计，仅保留一个极简圆形按钮；空闲时显示 ↑ 发送，AI 运行且输入框为空时自动变为红色 ■ 停止，开始打字或粘贴附件时同一个按钮立即切回 ↑ 排队发送，按 Enter 入队后自动切回红 ■",
-    "保留完整排队消息队列（折叠 / 立即插队发送 / 编辑 / 删除 / 自动接力）、气泡复制与时间轴快照撤回、自适应多版本 A/B 对比与 Orca 风格极速 CLI 接入"
+    "极简单按钮多态交互：优化为单个圆形操作按钮；空闲时显示 ↑ 发送，AI 运行且输入框为空时自动变为红色 ■ 停止，开始打字或粘贴附件时同一个按钮立即切回 ↑ 排队发送，按 Enter 入队后自动切回红 ■",
+    "完整支持排队消息队列（折叠 / 立即插队发送 / 编辑 / 删除 / 自动接力）、气泡复制与时间轴快照撤回、自适应多版本 A/B 对比与极速本机 CLI 接入"
   ]
 }
