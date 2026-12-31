@@ -1,23 +1,23 @@
 {
-  "latestVersion": "1.1.6",
+  "latestVersion": "1.1.7",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe"
   ],
-  "installerSha256": "1e5e107ab0221b7d88321f10295f808a8dcbce62a8933563edafc9efb491057c",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.6/Kanvis-Studio-Setup-1.1.6.exe",
+  "installerSha256": "32b1f062cf8b38ebe537af27ddc772dcfcc2e8f1ae3a67e551c030bb0b6eb4fe",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.6",
-  "notice": "Kanvis 剪辑工作台 v1.1.6：修复暗黑主题下「批准模式」与「多版本切换」浮层背景透底导致文字重叠的问题，并完整包含自适应多版本对比、Orca 风格 CLI 接入与排队消息/快照撤回体验。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.7",
+  "notice": "Kanvis 剪辑工作台 v1.1.7：全面对齐 Antigravity 对话框极简单按钮交互——右下角仅保留一个圆形多态按钮，运行中空输入自动变为红 ■ 停止，开始打字或贴附件即自动切换为 ↑ 排队发送，发送后自动回归红 ■。",
   "changelog": [
-    "修复暗黑主题下「批准模式」弹窗、「多版本 A/B 切换」下拉及排队消息栏背景透底导致与下方快捷建议芯片文字重叠的样式问题，统一使用不透明实色主题表面与高优先级层级",
-    "包含 v1.1.5 全部多版本对比能力：单版本极简图标零干扰、多版本自动展开胶囊、一键场景另存、⭐ 设为满意主版、原位重命名与两步防误删"
+    "Antigravity 同款单按钮多态交互：取消右下角双圆钮设计，仅保留一个极简圆形按钮；空闲时显示 ↑ 发送，AI 运行且输入框为空时自动变为红色 ■ 停止，开始打字或粘贴附件时同一个按钮立即切回 ↑ 排队发送，按 Enter 入队后自动切回红 ■",
+    "保留完整排队消息队列（折叠 / 立即插队发送 / 编辑 / 删除 / 自动接力）、气泡复制与时间轴快照撤回、自适应多版本 A/B 对比与 Orca 风格极速 CLI 接入"
   ]
 }
