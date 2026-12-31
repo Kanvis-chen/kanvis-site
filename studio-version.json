@@ -1,25 +1,24 @@
 {
-  "latestVersion": "1.1.4",
+  "latestVersion": "1.1.5",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.4/Kanvis-Studio-Setup-1.1.4.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.4/Kanvis-Studio-Setup-1.1.4.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe"
   ],
-  "installerSha256": "fdb8c3a2b6f5573c74fb91bdd518a8cedfd91ad198f4dbad3c0662671b3e3931",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.4/Kanvis-Studio-Setup-1.1.4.exe",
+  "installerSha256": "f8fbe9593f7b82e697c73cfd64679feef9fe6aa75c676ec46c697c6e8839d97c",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.5/Kanvis-Studio-Setup-1.1.5.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.4",
-  "notice": "Kanvis 剪辑工作台 v1.1.4：Orca 风格极速 CLI 接入全面升级（一键终端安装与登录、自定义 CLI、连通自检、全局 kanvis 命令一键注册 PATH），并完成 1~9 级全站体检，修复画布 WebContentsView 浮层遮挡、MaxAPI 优选模型匹配与一键分发通道防空错问题。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.5",
+  "notice": "Kanvis 剪辑工作台 v1.1.5：重构顶栏「多版本 A/B 剪辑对比」体验——单版本时自动收敛为极简图标零干扰，新建第 2 个版本后自动展开显示当前版本与数量；新增一键场景另存（抖音快节奏 / 纯字幕 / AI 试改）、⭐ 一键设为满意主版、原位重命名与两步防误删。",
   "changelog": [
-    "Orca 风格极速 CLI 添加与管理：支持一键终端安装与登录、手动指定任意本地可执行路径、内联添加自定义 CLI（内置 Gemini CLI / OpenCode / Qwen Code 预设）、一键测连通延迟，以及窗口回切自动识别；左下角模型选择器内也可 1 键直达添加 CLI",
-    "一键注册全局 kanvis 命令到系统 PATH：在「设置 → 连接本地 Agent」点一下即可在任意终端直接运行 kanvis status / variants / run 驱动工作台",
-    "修复 Electron 画布 WebContentsView 浮层遮挡问题：顶栏「A/B 方案切换」下拉、对话框「3 档批准模式」弹窗与侧边栏项目树右键菜单在剪辑页内均已彻底防裁剪、完整悬浮可见",
-    "MaxAPI 优选模型与全站 1~9 级防御加固：优先匹配 MaxAPI 线上主力模型（gemini-2.5-flash / pro、claude-sonnet、deepseek-chat、gpt-4.1 等）并过滤非对话模型；修复一键分发通道编辑器的 limits 空对象报错与导出带入同步刷新"
+    "自适应顶栏多版本切换器：单版本时自动收纳为与文件夹按钮对齐的 28px 极简图标（零干扰）；新建第 2 个版本后自动展开为彩色胶囊显示当前版本名与总数量，绝不混淆正在编辑和导出的版本",
+    "一键另存常见场景 + 满意版本一键升为主版：下拉内新增「⚡ 抖音快节奏 / 📝 纯字幕版 / 🧪 AI 试改版」快捷按钮；对 AI 试改满意的版本支持点 ⭐ 一键覆盖同步回「主版本」",
+    "细节打磨与防呆保护：默认命名改为更直观的「主版本 / 版本 2」，列表展示图层数与上次保存时间；取消丑陋弹窗改为原位重命名，删除改为两步点击确认防误删，并自动把当前分支名同步告知 AI 剪辑助手"
   ]
 }
