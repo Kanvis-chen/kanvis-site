@@ -1,23 +1,25 @@
 {
-  "latestVersion": "1.1.8",
+  "latestVersion": "1.1.9",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe"
   ],
-  "installerSha256": "87e718433a41c625a22efe1df99f1a8306bceb6bda182bca27c225b00fabf298",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe",
+  "installerSha256": "cd2d319d08ee1a2be97a5fa2bfc641d1f58f876b536404dd1e30770b81b9336a",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.8",
-  "notice": "Kanvis 剪辑工作台 v1.1.8 热修：彻底修复内置 API 与自定义 OpenAI 兼容接口（含本地网关）发送消息报 400 的问题，并升级全功能自动脱敏诊断包（自动记录接口与工作台异常，一键复制即可极速排查）。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.9",
+  "notice": "Kanvis 剪辑工作台 v1.1.9 热修：彻底修复一键复制脱敏诊断包无内容、Antigravity CLI 高思考强度与模型参数冲突报错、报错卡片「切换模型」按钮点击无反应，以及切换模型卡顿问题（现已实现 0ms 秒切）。",
   "changelog": [
-    "修复内置 API / 自定义 OpenAI 兼容接口（含本地网关）在发送对话时触发 400 参数校验失败的问题，并在服务端严格落实「只提方案（只读）」权限拦截",
-    "升级全功能一键脱敏诊断包：自动采集最近 30 条本地接口 4xx/5xx、桌面端 IPC 及前端异常（自动脱敏不含密钥与本地路径），并准确展示当前激活 API 模型与端点"
+    "修复一键复制脱敏诊断包（agents:copy-mcp-diag）因未定义变量导致复制失败的问题，并新增前端剪贴板兜底与真实成功提示",
+    "修复 Antigravity CLI 在模型已包含强度后缀（如 claude-opus-5-5-high）时仍传入冲突 --effort 参数导致的发送报错",
+    "修复报错卡片中「切换模型」按钮点击事件冒泡导致弹窗瞬间关闭的问题，点击直达双栏模型选择",
+    "大幅优化模型切换流畅度：移除切模型热路径的同步扫盘，延长 CLI 探测缓存至 10 分钟，前端改为 0ms 乐观秒切关窗"
   ]
 }
