@@ -1,23 +1,23 @@
 {
-  "latestVersion": "1.1.7",
+  "latestVersion": "1.1.8",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe"
   ],
-  "installerSha256": "32b1f062cf8b38ebe537af27ddc772dcfcc2e8f1ae3a67e551c030bb0b6eb4fe",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.7/Kanvis-Studio-Setup-1.1.7.exe",
+  "installerSha256": "87e718433a41c625a22efe1df99f1a8306bceb6bda182bca27c225b00fabf298",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.8/Kanvis-Studio-Setup-1.1.8.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.7",
-  "notice": "Kanvis 剪辑工作台 v1.1.7：全面优化 AI 对话框极简单按钮多态交互——右下角仅保留一个圆形按钮，运行中空输入自动变为红 ■ 停止，开始打字或贴附件即自动切换为 ↑ 排队发送，发送后自动回归红 ■。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.8",
+  "notice": "Kanvis 剪辑工作台 v1.1.8 热修：彻底修复内置 API 与自定义 OpenAI 兼容接口（含本地网关）发送消息报 400 的问题，并升级全功能自动脱敏诊断包（自动记录接口与工作台异常，一键复制即可极速排查）。",
   "changelog": [
-    "极简单按钮多态交互：优化为单个圆形操作按钮；空闲时显示 ↑ 发送，AI 运行且输入框为空时自动变为红色 ■ 停止，开始打字或粘贴附件时同一个按钮立即切回 ↑ 排队发送，按 Enter 入队后自动切回红 ■",
-    "完整支持排队消息队列（折叠 / 立即插队发送 / 编辑 / 删除 / 自动接力）、气泡复制与时间轴快照撤回、自适应多版本 A/B 对比与极速本机 CLI 接入"
+    "修复内置 API / 自定义 OpenAI 兼容接口（含本地网关）在发送对话时触发 400 参数校验失败的问题，并在服务端严格落实「只提方案（只读）」权限拦截",
+    "升级全功能一键脱敏诊断包：自动采集最近 30 条本地接口 4xx/5xx、桌面端 IPC 及前端异常（自动脱敏不含密钥与本地路径），并准确展示当前激活 API 模型与端点"
   ]
 }
