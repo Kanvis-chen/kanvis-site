@@ -1,25 +1,23 @@
 {
-  "latestVersion": "1.1.9",
+  "latestVersion": "1.1.10",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.10/Kanvis-Studio-Setup-1.1.10.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.10/Kanvis-Studio-Setup-1.1.10.exe"
   ],
-  "installerSha256": "cd2d319d08ee1a2be97a5fa2bfc641d1f58f876b536404dd1e30770b81b9336a",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.9/Kanvis-Studio-Setup-1.1.9.exe",
+  "installerSha256": "4202cc191bceb1ae18826e0a529dcd681d792cfe7a2f6c98448362c3e6035dbb",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.10/Kanvis-Studio-Setup-1.1.10.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.9",
-  "notice": "Kanvis 剪辑工作台 v1.1.9 热修：彻底修复一键复制脱敏诊断包无内容、Antigravity CLI 高思考强度与模型参数冲突报错、报错卡片「切换模型」按钮点击无反应，以及切换模型卡顿问题（现已实现 0ms 秒切）。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.10",
+  "notice": "Kanvis 剪辑工作台 v1.1.10 热修：修复本机 CLI 选用 Claude Opus 5.5 / Sonnet 5.5 系列模型时参数格式不兼容报错，全面保障 Gemini 与 Claude 全系列模型一键直连可用。",
   "changelog": [
-    "修复一键复制脱敏诊断包（agents:copy-mcp-diag）因未定义变量导致复制失败的问题，并新增前端剪贴板兜底与真实成功提示",
-    "修复 Antigravity CLI 在模型已包含强度后缀（如 claude-opus-5-5-high）时仍传入冲突 --effort 参数导致的发送报错",
-    "修复报错卡片中「切换模型」按钮点击事件冒泡导致弹窗瞬间关闭的问题，点击直达双栏模型选择",
-    "大幅优化模型切换流畅度：移除切模型热路径的同步扫盘，延长 CLI 探测缓存至 10 分钟，前端改为 0ms 乐观秒切关窗"
+    "修复本机 CLI（agy v1.6.7+）选用 Claude Opus 5.5 / Sonnet 5.5 等模型时，将模型 ID 拆分为 --model <基础模型> --effort <强度> 的兼容传参，彻底消除 model not recognized 报错",
+    "包含 v1.1.9 全部体验优化：0ms 乐观秒切模型、一键复制脱敏诊断包修复、报错卡片「切换模型」按钮修复"
   ]
 }
