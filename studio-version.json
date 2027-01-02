@@ -1,23 +1,23 @@
 {
-  "latestVersion": "1.1.11",
+  "latestVersion": "1.1.12",
   "minSupportedVersion": "1.0.0",
   "forceUpdate": false,
   "requireOnlineForAi": false,
   "betaEnabled": true,
   "revokedCodes": [],
-  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.11/Kanvis-Studio-Setup-1.1.11.exe",
+  "installerUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.12/Kanvis-Studio-Setup-1.1.12.exe",
   "installerUrls": [
-    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.11/Kanvis-Studio-Setup-1.1.11.exe"
+    "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.12/Kanvis-Studio-Setup-1.1.12.exe"
   ],
-  "installerSha256": "19f629f37305a639d4d8eca2c3e02ef236f26f2625ae4de9fcc114cfac35ae51",
-  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.11/Kanvis-Studio-Setup-1.1.11.exe",
+  "installerSha256": "289e1aa691c805643ce9cf8f4939fb614669d2b53aa8efcb6cdc26cb815c4fca",
+  "winDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.1.12/Kanvis-Studio-Setup-1.1.12.exe",
   "macArm64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-arm64.dmg",
   "macX64DownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/download/v1.0.14/Kanvis-Studio-1.0.14-mac-x64.dmg",
   "macDownloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.0.14",
-  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.11",
-  "notice": "Kanvis 剪辑工作台 v1.1.11：升级本机 CLI 长任务防误杀机制（支持最长 30 分钟持续执行 + 5 分钟无输出闲置保护），并为全部错误提示卡片补齐可展开的「查看技术说明」与「复制诊断包」按钮。",
+  "downloadUrl": "https://github.com/Kanvis-chen/kanvis-studio-updates/releases/tag/v1.1.12",
+  "notice": "Kanvis 剪辑工作台 v1.1.12 热修：彻底修复多轨透明通道视频（VP9 Alpha WebM / MOV 前景动效与真人透明抠像）在播放时误把下层后景与人像隐藏导致黑屏的问题。",
   "changelog": [
-    "升级本机 CLI 超时策略：从固定 5 分钟硬掐断升级为「30 分钟总上限 + 5 分钟无新输出闲置保护」，复杂代码开发与长时渲染任务持续输出期间绝不中途误杀",
-    "优化全部错误提示卡片：精准区分「本机 CLI 任务超时」与「网络连接不稳定」，并在所有错误卡片统一提供可展开的「查看技术说明」与「复制诊断包发微信反馈」按钮"
+    "修复画布预览播放时误将全屏透明通道视频（.webm / .mov / 抠像 / 前景叠加层）判定为不透明遮挡层，导致按下播放后下层后景与人像变黑屏的问题",
+    "包含 v1.1.11 全部升级：本机 CLI 30 分钟长任务活体防误杀超时与全报错卡片技术说明/一键诊断包"
   ]
 }
